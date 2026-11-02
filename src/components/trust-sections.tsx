@@ -14,7 +14,7 @@ export function FounderSection() {
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt="Noah Price, founder of ELEVEX" className="h-full w-full object-cover" />
+              <img src={FOUNDER_PHOTO} alt="Founder of ELEVEX" className="h-full w-full object-cover" />
             ) : (
               <FounderPlaceholder />
             )}
@@ -24,13 +24,12 @@ export function FounderSection() {
           <p className="text-xs font-extrabold uppercase tracking-widest text-primary">The person behind it</p>
           <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">You'll always know who's building your system.</h2>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted-foreground">
-            <p>I'm Noah. I started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
+            <p>As the founder, I started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
             <p>I build and run live platforms myself, every day, with the latest AI and automation tools. Then I set the same tools up for businesses like yours, and explain them in plain English.</p>
             <p className="font-semibold text-foreground">Every project is planned with you, built properly and looked after afterwards. If something needs fixing, you know exactly who to message.</p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <span className="font-extrabold">Noah Price</span>
-            <span className="text-muted-foreground">Founder & Digital Solutions Lead</span>
+            <span className="font-extrabold">Founder & Lead Developer</span>
             <a href="mailto:sales@elevex.digital" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-electric"><Mail className="h-4 w-4" aria-hidden="true" />sales@elevex.digital</a>
           </div>
         </div>
@@ -55,7 +54,7 @@ function FounderPlaceholder() {
       ))}
       <circle cx="200" cy="190" r="70" fill="none" stroke="var(--electric)" strokeOpacity="0.5" strokeWidth="2" />
       <path d="M90 420c18-80 70-120 110-120s92 40 110 120" fill="none" stroke="var(--electric)" strokeOpacity="0.5" strokeWidth="2" />
-      <text x="200" y="205" textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight="800" fontSize="44" fill="var(--cloud)">NP</text>
+      <text x="200" y="205" textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight="800" fontSize="44" fill="var(--cloud)">EX</text>
     </svg>
   );
 }

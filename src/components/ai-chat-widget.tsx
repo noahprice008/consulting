@@ -57,7 +57,7 @@ const KB: Entry[] = [
   {
     keys: ["contact", "email", "phone", "call", "reach", "sales", "support"],
     answer:
-      "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital • Phone: +972 54-896-2063",
+      "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital",
     link: { label: "Request a demo →", href: "/#consultation" },
   },
   {

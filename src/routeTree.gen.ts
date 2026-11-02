@@ -14,6 +14,8 @@ import { Route as AiAutomationRouteImport } from './routes/ai-automation'
 import { Route as AppDevelopmentRouteImport } from './routes/app-development'
 import { Route as AutomationConsultingRouteImport } from './routes/automation-consulting'
 import { Route as BlueprintsRouteImport } from './routes/blueprints'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -47,6 +49,16 @@ const AutomationConsultingRoute = AutomationConsultingRouteImport.update({
 const BlueprintsRoute = BlueprintsRouteImport.update({
   id: '/blueprints',
   path: '/blueprints',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -101,6 +113,8 @@ export interface FileRoutesByFullPath {
   '/app-development': typeof AppDevelopmentRoute
   '/automation-consulting': typeof AutomationConsultingRoute
   '/blueprints': typeof BlueprintsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
@@ -117,6 +131,8 @@ export interface FileRoutesByTo {
   '/app-development': typeof AppDevelopmentRoute
   '/automation-consulting': typeof AutomationConsultingRoute
   '/blueprints': typeof BlueprintsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
@@ -134,6 +150,8 @@ export interface FileRoutesById {
   '/app-development': typeof AppDevelopmentRoute
   '/automation-consulting': typeof AutomationConsultingRoute
   '/blueprints': typeof BlueprintsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
@@ -152,6 +170,8 @@ export interface FileRouteTypes {
     | '/app-development'
     | '/automation-consulting'
     | '/blueprints'
+    | '/how-it-works'
+    | '/pricing'
     | '/privacy'
     | '/roadmap'
     | '/terms'
@@ -168,6 +188,8 @@ export interface FileRouteTypes {
     | '/app-development'
     | '/automation-consulting'
     | '/blueprints'
+    | '/how-it-works'
+    | '/pricing'
     | '/privacy'
     | '/roadmap'
     | '/terms'
@@ -184,6 +206,8 @@ export interface FileRouteTypes {
     | '/app-development'
     | '/automation-consulting'
     | '/blueprints'
+    | '/how-it-works'
+    | '/pricing'
     | '/privacy'
     | '/roadmap'
     | '/terms'
@@ -201,6 +225,8 @@ export interface RootRouteChildren {
   AppDevelopmentRoute: typeof AppDevelopmentRoute
   AutomationConsultingRoute: typeof AutomationConsultingRoute
   BlueprintsRoute: typeof BlueprintsRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RoadmapRoute: typeof RoadmapRoute
   TermsRoute: typeof TermsRoute
@@ -247,6 +273,20 @@ declare module '@tanstack/react-router' {
       path: '/blueprints'
       fullPath: '/blueprints'
       preLoaderRoute: typeof BlueprintsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -321,6 +361,8 @@ const rootRouteChildren: RootRouteChildren = {
   AppDevelopmentRoute: AppDevelopmentRoute,
   AutomationConsultingRoute: AutomationConsultingRoute,
   BlueprintsRoute: BlueprintsRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RoadmapRoute: RoadmapRoute,
   TermsRoute: TermsRoute,

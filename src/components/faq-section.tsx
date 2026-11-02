@@ -1,69 +1,73 @@
-import { Price, useLocalizedPrice } from "@/hooks/use-currency";
+import { useLocalizedPrice } from "@/hooks/use-currency";
+import { packages, extras, terms } from "@/lib/pricing";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 type QA = { q: string; a: React.ReactNode };
 
+const GUARANTEE = `${terms.guarantee} We agree what your system will do in writing before we start, so there's no grey area.`;
+
+function PriceList() {
+  const { money } = useLocalizedPrice();
+  return (
+    <>
+      <ul className="space-y-2">
+        {packages.map((p) => (
+          <li key={p.id} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span>
+            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {p.from ? "from " : ""}{money(p.setup)} setup, then {p.from ? "from " : ""}{money(p.monthly)}/month. {p.tagline}.</span>
+          </li>
+        ))}
+        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.audit.name}</strong> — {money(extras.audit.price)}, credited in full if you go ahead.</span></li>
+        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.customApp.name}</strong> — from {money(extras.customApp.price)}.</span></li>
+      </ul>
+      <p className="mt-3">{terms.tax} <a href="/pricing" className="font-semibold text-primary hover:text-electric">Compare packages →</a></p>
+    </>
+  );
+}
+
+
 const groups: { category: string; items: QA[] }[] = [
   {
-    category: "Fast Turnaround & Free Trial",
+    category: "How it works & our guarantee",
     items: [
-      { q: "How can you deliver a live platform so fast?", a: "We've streamlined our delivery process into a structured, step-by-step experience. First, you tell us about your business by submitting your details through a short intake form. Our team reviews your submission and prepares a tailored recommendation presentation showing exactly what we'd build and why. Next, we walk you through this recommendation live on a 30-minute online video call, discuss your specific business goals, and lock in a fixed monthly price. Once you're ready to proceed, we build and deliver your live website, automations, and AI in 7 days from approval." },
-      { q: "How does the 21-day free trial work? Are there any hidden commitments?", a: "We believe you shouldn't pay for technology until you see it working in your actual business. We build a fully functional visual demo of your future website or system for free within a few business days. If you like what you see, we program the live databases and integrations and deliver your live platform 7 days from approval. You then test-drive it in your daily operations for 21 days with active support. If it delivers value, you keep it at your quoted monthly rate — if not, we turn it off and you pay nothing. No credit card required upfront, zero obligation." },
-      { q: "Do I need to provide a credit card to get started with the trial?", a: "No, there's no card required to start. Your initial 30-minute online video call, recommendation, and subsequent 21-day platform build are entirely free of financial commitment, allowing you to test the platform before making any payment decisions." },
-      { q: "What happens if I decide not to continue after the free trial?", a: "No problem — there's no penalty and nothing owed. If you decide not to continue, your platform stays live for a 7-day grace period, giving you time to request an export of your data and content. After that window, we'll take the platform offline. You're never locked in, and you only pay for what you actually choose to keep." },
+      { q: "What's free, exactly?", a: "Two things: a 30-minute discovery call, and a clickable preview of your new homepage that we design within 3–5 business days. You don't pay anything — and we don't ask for payment details — until you've seen the preview and want to go ahead." },
+      { q: "How long does it take to go live?", a: "It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: a Launch website takes about 2 weeks, Grow 3–4 weeks and Scale 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way." },
+      { q: "When do I pay?", a: "Half of the one-off setup fee when you approve your preview, and the other half at launch. Your monthly plan starts at launch. No hidden extras, no surprise invoices." },
+      { q: "What's the launch guarantee?", a: GUARANTEE },
+      { q: "What happens in the first 30 days after launch?", a: "That's your settle-in period. Ask for as many small changes as you like — wording, photos, a form field, a reminder time — and we'll show you and your team how everything works." },
     ],
   },
   {
-    category: "Pricing & Ongoing Maintenance",
+    category: "Pricing & your monthly plan",
     items: [
-      { q: "What happens after the 21-day free trial ends?", a: "If the platform is driving value for your business and you decide to stay, you'll transition to the fixed monthly price we quoted on your 30-minute video discovery call. Pricing starts from $199/month — roughly what a few hours of part-time admin help costs, for a system that answers enquiries and books work around the clock. It varies depending on your specific project scope. There are no lock-in contracts or long-term commitments, meaning you can cancel at any time if your business needs change." },
+      { q: "How much does it cost?", a: <PriceList /> },
+      { q: "Why is there a setup fee?", a: "Because building your system properly takes real work — design, setup, connecting your tools and testing. A fair setup fee keeps the monthly price low and means every client gets proper attention, rather than rushed free builds that nobody looks after." },
+      { q: "Is there a contract?", a: "A 3-month minimum on the monthly plan, then it's month to month with 30 days' notice. Many website plans lock you in for 12–36 months; we'd rather keep you because it's working." },
       {
-        q: "What do I get for the monthly fee (from $199/month — less than a few hours of admin help)?",
+        q: "What does the monthly plan cover?",
         a: (
           <>
-            <p>The fixed monthly price we quote on your call covers everything required to keep your systems running smoothly, securely, and efficiently:</p>
-            <ul className="mt-3 space-y-2">
-              {[
-                "Hosting & Secure Infrastructure — fast, reliable, and secure hosting for your platform",
-                "Ongoing Maintenance & Updates — regular technical upkeep to ensure peak performance",
-                "Priority Support — fast access to our team when you need help",
-                "Continuous Optimization — ongoing improvements to keep your digital assets aligned with your goals",
-                "Monitoring & Backups — regular backups, security monitoring, and reporting",
-                "Scalability — room to scale and add automation or AI integrations over time as your business grows",
-              ].map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span>{item}</span></li>)}
-            </ul>
-          </>
-        ),
-      },
-      { q: "Are there any setup fees or hidden surprises?", a: "None at all. We believe in straightforward, honest pricing built around your specific project. We scope and price strictly around what you actually need, meaning there are no pre-packaged plans with tools you'll never use and no hidden setup fees. The fixed price we quote on your 30-minute video discovery call is the exact price you pay — no surprises." },
-      { q: "What happens if I cancel — do I lose my site and data?", a: "No. You own your site, your customer database, and your domain 100% — that never changes. If you cancel, we help you export your files, content, and data in standard, portable formats, and we hand over domain control. The same applies after the free trial: your platform stays live for a 7-day grace period so there's time to export everything. No lock-in, no assets held hostage." },
-      {
-        q: "What counts as included maintenance vs. a new project?",
-        a: (
-          <>
-            <p>We keep the line clear so there are never surprise invoices. Anything that keeps your existing systems healthy and current is included. Anything that builds something new is scoped and quoted before we start.</p>
+            <p>Everything needed to keep your system running smoothly and getting better:</p>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wide text-primary">Included in your plan (from <Price usd={199} suffix="/month" />)</p>
+                <p className="text-xs font-extrabold uppercase tracking-wide text-primary">Included every month</p>
                 <ul className="mt-3 space-y-2">
                   {[
-                    "Hosting and secure infrastructure",
-                    "Security monitoring and backups",
-                    "Domain health and uptime checks",
-                    "Standard text and image updates",
-                    "Performance checks and tuning",
-                    "Routine operational tweaks (changing a form field, updating a phone number)",
+                    "Hosting, security and daily backups",
+                    "Keeping everything updated and working",
+                    "Monitoring your automations and AI",
+                    "Support when you need it",
+                    "Hours of changes (1, 2 or 4 depending on package)",
                   ].map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span>{item}</span></li>)}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wide text-foreground">New project scope (quoted separately)</p>
+                <p className="text-xs font-extrabold uppercase tracking-wide text-foreground">Quoted separately, always up front</p>
                 <ul className="mt-3 space-y-2">
                   {[
-                    "New pages or sections",
-                    "New automation sequences",
-                    "New third-party integrations",
-                    "Major feature additions",
+                    "Big new features or extra pages",
+                    "Automations beyond your package",
+                    "Connecting extra tools",
+                    "Moving up a package (just the difference)",
                   ].map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-bold text-muted-foreground">+</span><span>{item}</span></li>)}
                 </ul>
               </div>
@@ -71,6 +75,8 @@ const groups: { category: string; items: QA[] }[] = [
           </>
         ),
       },
+      { q: "Do you charge extra for AI and text messages?", a: "Normal use is included in your plan. If your business sends very large volumes of texts or AI conversations, we tell you in advance and agree a fair top-up before anything changes — never after." },
+      { q: "What if I cancel — do I lose my site and data?", a: "No. Your domain, content and customer data are yours from day one, and we export them in standard formats and hand over the domain. After 12 months on a plan the site code is yours too, or you can buy it out earlier. Nothing held hostage." },
     ],
   },
   {
@@ -92,8 +98,8 @@ const groups: { category: string; items: QA[] }[] = [
           </>
         ),
       },
-      { q: "Can you connect the software tools my business already uses?", a: "We design systems that respect the tools you already use. Whether it's Gmail, Outlook, HubSpot, Xero, Stripe, or an industry-specific CRM, your platform acts as the bridge connecting them — automating the movement of data between tools so you never have to re-key information again. If you'd rather replace an outdated or expensive tool entirely, we can handle that migration too." },
-      { q: "Can you build custom AI solutions for our operations?", a: "Yes, we focus on practical, value-driven AI solutions. We can design and implement custom AI assistants, automated customer support, AI-driven content generation, and smart workflow automations to improve your team's daily productivity and customer experiences." },
+      { q: "Can you connect the software tools my business already uses?", a: "We design systems that respect the tools you already use. Whether it's Gmail, Outlook, HubSpot, Xero, Stripe or an industry-specific CRM, we connect them so information moves between them on its own and you never type the same thing twice. If you'd rather replace an outdated or expensive tool entirely, we can handle that migration too." },
+      { q: "Can you build custom AI for my business?", a: "Yes. We use the latest AI models to build assistants that answer your customers, sort enquiries, draft replies and summaries, and handle routine admin. We keep it practical: if AI isn't the simplest way to solve a problem, we'll tell you." },
       { q: "Do you provide branding, content, or graphic design services?", a: "Yes. In addition to designing and developing your core responsive website, we offer branding, graphic design, video, and content support as optional add-ons to ensure your digital presence is completely tailored to your vision." },
     ],
   },
@@ -117,8 +123,8 @@ const groups: { category: string; items: QA[] }[] = [
           </>
         ),
       },
-      { q: "How do I request edits or get help once my platform is live?", a: "We don't hand over a finished build and walk away — every client gets an ongoing technical partner. Need a text change, a new automated notification, or a tweak to an AI assistant? Our team handles it. Ongoing optimization is part of the plan, so your system keeps working to reclaim your time and win you more jobs. During your 21-day trial all edits are handled free; afterwards you get priority support, maintenance, monitoring, and backups." },
-      { q: "What if my business grows and I need to add new features later?", a: "We build practical, scalable systems designed to grow with your business. Your monthly plan maintains room to scale, allowing you to add advanced business process automation, new integrations, or powerful AI capabilities over time as your operational needs expand." },
+      { q: "How do I request changes once I'm live?", a: "Just email or message us. Small changes — wording, photos, a reminder time, a tweak to your AI assistant — come out of the monthly hours in your plan, and in your first 30 days they're unlimited. Bigger additions are quoted up front before we start." },
+      { q: "What if my business grows and I need more later?", a: "Move up a package whenever you like — you only pay the difference in setup, and the new monthly price starts the following month. Or add a single feature, quoted up front." },
     ],
   },
 ];
@@ -126,14 +132,14 @@ const groups: { category: string; items: QA[] }[] = [
 export function FaqSection() {
   const { text } = useLocalizedPrice();
   return (
-    <section id="faq" className="bg-background py-24 md:py-32">
+    <section id="faq" className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase text-primary">FREQUENTLY ASKED QUESTIONS</p>
-        <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Straight answers to the questions we get most.</h2>
+        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">FREQUENTLY ASKED QUESTIONS</p>
+        <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Straight answers to the questions we get most.</h2>
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">Everything you need to know about how we work, what it costs, and what to expect.</p>
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
           {groups.map((group) => (
-            <div key={group.category} className="rounded-md border bg-secondary p-6 md:p-8">
+            <div key={group.category} className="rounded-2xl border bg-secondary p-6 md:p-8">
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-primary">{group.category}</h3>
               <Accordion type="single" collapsible className="mt-4">
                 {group.items.map((item) => (

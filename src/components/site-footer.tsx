@@ -1,6 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { ElevexLogo } from "@/components/elevex-logo";
 import { Calculator } from "lucide-react";
+import { CompanyLine } from "@/components/trust-sections";
+
+/** Fill these in once you have them — they show in the footer bar. */
+const COMPANY = {
+  legal: "ELEVEX",
+  registration: "", // e.g. "Registered in Israel, no. 000000000"
+  phone: "+972 54-896-2063",
+  phoneHref: "+972548962063",
+};
 
 function FooterColumn({ title, items }: { title: string; items: [string, string][] }) {
   return (
@@ -20,17 +29,22 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="text-2xl"><ElevexLogo /></div>
-            <p className="mt-2 text-xs uppercase text-cloud/45">Enterprise Technology. Built for the Local Business.</p>
-            <p className="mt-5 text-sm text-cloud/60">Digital solutions built for growing businesses.</p>
+            <p className="mt-2 text-xs uppercase tracking-widest text-cloud/45">Digital Solutions Development</p>
+            <p className="mt-5 max-w-xs text-sm text-cloud/60">The latest AI and automation, set up and looked after for you — explained in plain English.</p>
+            <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Solutions", "/#solutions"], ["How We Deliver", "/#how-we-deliver"], ["Automation Blueprints", "/blueprints"], ["21-Day Trial Roadmap", "/roadmap"], ["Why ELEVEX", "/#why"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
+          <FooterColumn title="Navigation" items={[["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["Why ELEVEX", "/#why"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
           <FooterColumn title="Services" items={[["AI Automation", "/ai-automation"], ["Automation Consulting", "/automation-consulting"], ["Website Design", "/website-design"], ["App Development", "/app-development"]]} />
           <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "/for/tradesmen"], ["Consultants & Professional Services", "/for/consultants"], ["Security & Facilities Firms", "/for/security"], ["Wellness Studios & Clinics", "/for/wellness"], ["Property Managers & Realtors", "/for/property-managers"]]} />
           <div>
             <h3 className="text-sm font-extrabold">Contact</h3>
-            <a href="mailto:info@elevex.digital" className="mt-4 block text-sm text-cloud/60 hover:text-electric">info@elevex.digital</a>
+            <a href="mailto:sales@elevex.digital" className="mt-4 block text-sm text-cloud/60 hover:text-electric">sales@elevex.digital</a>
+            <a href="mailto:info@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">info@elevex.digital</a>
             <a href="mailto:support@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">support@elevex.digital</a>
-            <span className="mt-2 block text-sm text-cloud/45">elevex.digital</span>
+            <a href={`tel:${COMPANY.phoneHref}`} className="mt-1 block text-sm text-cloud/60 hover:text-electric">{COMPANY.phone}</a>
+            <h3 className="mt-6 text-sm font-extrabold">Our platforms</h3>
+            <a href="https://magenalert.com" target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-cloud/60 hover:text-electric">Magen Alert ↗</a>
+            <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>
             <div className="mt-6 flex flex-col items-start gap-3">
               <Button asChild><a href="/#consultation">Build My Free Demo →</a></Button>
               <a
@@ -46,7 +60,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-14 flex flex-col justify-between gap-4 border-t border-cloud/10 pb-14 pt-6 text-xs text-cloud/45 sm:flex-row">
-          <p>© 2026 ELEVEX. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.{COMPANY.registration ? ` ${COMPANY.registration}.` : ""}</p>
           <div className="flex gap-5"><a href="/privacy" className="hover:text-electric">Privacy Policy</a><a href="/terms" className="hover:text-electric">Terms of Service</a></div>
         </div>
 

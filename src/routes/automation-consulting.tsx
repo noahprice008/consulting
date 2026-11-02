@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "Automation Consulting & Strategy Roadmaps | ELEVEX";
-const description = "Find out what to automate first. We map your bottlenecks, build the roadmap, then implement it in days — free demo in 3 days, free for 21 days.";
-const url = "https://elevexbeta.lovable.app/automation-consulting";
+const description = "Find out what to automate first. Our Automation Audit maps your week, finds the time-wasters and gives you a clear, priced plan — credited if you go ahead.";
+const url = "https://elevex.digital/automation-consulting";
 
 export const Route = createFileRoute("/automation-consulting")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/automation-consulting")({
       children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevexbeta.lovable.app/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevex.digital/" },
           { "@type": "ListItem", position: 2, name: "Automation Consulting", item: url },
         ],
       }),
@@ -32,14 +32,15 @@ function AutomationConsultingPage() {
   return (
     <ServicePage
       path="/automation-consulting"
+      recommend="grow"
       serviceFocus="Automation Consulting"
-      ctaLabel="Claim my free strategy session."
+      ctaLabel="Start with a free discovery call."
       hero={{
         breadcrumb: "Automation Consulting",
         eyebrow: "Automation Strategy & Implementation",
-        title: "From Manual Chaos to an Automated Machine — We Map It, Then We Build It",
-        subtitle: "Get a Custom Automation Roadmap, Then Watch Us Build It in Days",
-        primary: "Claim My Free Strategy Session",
+        title: "Find Out What to Automate First — Then We Build It for You",
+        subtitle: "A fixed-price Automation Audit that pays for itself: credited in full against your build if you go ahead.",
+        primary: "Claim My Free Demo",
         secondary: "See The Process",
       }}
       explanation={{
@@ -81,7 +82,7 @@ function AutomationConsultingPage() {
             copy: (
               <>
                 <p>Unlike traditional consultants, we don't stop at recommendations.</p>
-                <p>Our team can implement the entire roadmap for you, turning strategy into working systems in days rather than months.</p>
+                <p>We can build the whole plan for you, turning it into working systems in weeks — not months.</p>
               </>
             ),
           },
@@ -90,7 +91,7 @@ function AutomationConsultingPage() {
             copy: (
               <>
                 <p>Every recommendation is tied to a measurable outcome — hours reclaimed, leads recovered, admin removed.</p>
-                <p>You see the first working demo within 3 days of your session, before any commitment.</p>
+                <p>You get a written plan with prices, and a free preview of the first build before you commit to anything.</p>
               </>
             ),
           },

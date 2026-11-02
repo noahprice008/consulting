@@ -16,54 +16,54 @@ const KB: Entry[] = [
   {
     keys: ["what is elevex", "about", "who are you", "company", "elevex do", "tagline"],
     answer:
-      "ELEVEX — Enterprise Technology. Built for the Local Business. Test drive your custom digital platform in 7 days and pay nothing until it works.",
+      "ELEVEX builds websites, automations and AI for small businesses — then hosts them, looks after them and explains everything in plain English. You see a free preview of your homepage before you pay anything.",
     link: { label: "See what we do →", href: "/#solutions" },
   },
   {
     keys: ["service", "what do you offer", "solutions", "website", "automation", "ai", "lead generation", "integration"],
     answer:
-      "We cover five areas: Website & Digital Presence, Automation, AI solutions, Lead Generation and Integrations — all built around your business.",
+      "Websites that win you work, automations that take admin off your desk, AI assistants that answer customers day and night, and connections between the tools you already use.",
     link: { label: "Explore solutions →", href: "/#solutions" },
   },
   {
-    keys: ["who do you work with", "industry", "industries", "tradesmen", "tradesman", "consultant", "clients"],
+    keys: ["who do you work with", "industry", "industries", "tradesmen", "tradesman", "consultant", "clients", "property", "clinic", "security"],
     answer:
-      "Tradesmen — automated quoting systems that win jobs while you're on the tools. Consultants — AI-driven booking and follow-up systems that secure qualified leads 24/7.",
-    link: { label: "Who we work with →", href: "/#why" },
+      "Mostly tradespeople, consultants, security and facilities firms, wellness studios and clinics, and property managers — but any small business with too much admin is a good fit.",
+    link: { label: "Who we work with →", href: "/#solutions" },
   },
   {
     keys: ["how it works", "process", "steps", "deliver", "timeline", "how long", "how fast"],
     answer:
-      "1) Submit the intake form. 2) We prepare a presentation. 3) A 30-minute discovery call. 4) Your platform is built and delivered within a week. 5) 21-day free trial, no card required. 6) Continue at the monthly fee quoted at trial start — no contract.",
-    link: { label: "See how we deliver →", href: "/#how-we-deliver" },
+      "1) Short form. 2) Free 30-minute call. 3) Free homepage preview in 3–5 business days. 4) Approve and pay 50% of setup. 5) Launch — about 2 weeks for a website, 3–6 weeks with automations or AI. 6) 30-day settle-in with unlimited small changes.",
+    link: { label: "How it works →", href: "/how-it-works" },
   },
   {
-    keys: ["trial", "21 day", "free trial", "card", "risk"],
+    keys: ["guarantee", "risk", "refund", "money back", "trial", "free"],
     answer:
-      "Your trial runs 21 days, completely free, no card required. We assist with setup and edits throughout.",
+      "The call and the homepage preview are free. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee.",
     link: { label: "Start with a free demo →", href: "/#consultation" },
   },
   {
-    keys: ["cancel", "don't continue", "dont continue", "grace", "export", "leave", "offline"],
+    keys: ["cancel", "contract", "minimum", "leave", "export", "own", "ownership"],
     answer:
-      "If you don't continue, your platform stays live for a 7-day grace period so you can export your data and content, then it goes offline.",
+      "A 3-month minimum, then month to month with 30 days' notice. Your domain, content and data are always yours, and after 12 months the code is too.",
   },
   {
-    keys: ["price", "pricing", "cost", "how much", "199", "plan", "monthly", "fee"],
+    keys: ["price", "pricing", "cost", "how much", "plan", "monthly", "fee", "package"],
     answer:
-      "The Care & Growth Plan is an ongoing partnership at $199/month. There's no contract — you only pay after your 21-day free trial.",
-    link: { label: "See pricing →", href: "/#pricing" },
+      "Launch: £790 / $990 setup + £119 / $149 a month. Grow: £1,990 / $2,490 + £279 / $349 a month. Scale: from £3,900 / $4,900 + from £549 / $690 a month. Prices exclude any applicable taxes.",
+    link: { label: "See pricing →", href: "/pricing" },
   },
   {
     keys: ["contact", "email", "phone", "call", "reach", "sales", "support"],
     answer:
-      "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital • Phone: 054-896-2063",
+      "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital • Phone: +972 54-896-2063",
     link: { label: "Request a demo →", href: "/#consultation" },
   },
   {
-    keys: ["form", "intake", "demo", "get started", "sign up", "book"],
+    keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],
     answer:
-      "Start with the intake form — it takes a couple of minutes and there's no sales pressure. We'll follow up to arrange your 30-minute discovery call.",
+      "Start with the short form — it takes a couple of minutes and there's no sales pressure. We'll email you to pick a time for your free 30-minute call.",
     link: { label: "Open the form →", href: "/#consultation" },
   },
 ];
@@ -73,10 +73,10 @@ const FALLBACK =
 
 const GREETING: Msg = {
   role: "bot",
-  text: "Hi, I'm the ELEVEX assistant. Ask me about our services, pricing, timelines or the free trial.",
+  text: "Hi, I'm the ELEVEX assistant. Ask me about our services, pricing, timelines or our guarantee.",
 };
 
-const SUGGESTIONS = ["What does ELEVEX do?", "How much does it cost?", "How does the trial work?"];
+const SUGGESTIONS = ["What does ELEVEX do?", "How much does it cost?", "What's the guarantee?"];
 
 function findAnswer(input: string): Msg {
   const q = input.toLowerCase();

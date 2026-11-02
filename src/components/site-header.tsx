@@ -14,9 +14,9 @@ const groups: Group[] = [
     items: [
       ["Home", "/"],
       ["Solutions", "/#solutions"],
-      ["How We Deliver", "/#how-we-deliver"],
-      ["Why ELEVEX", "/#why"],
-      ["Pricing", "/#pricing"],
+      ["How It Works", "/how-it-works"],
+      ["Our Platforms", "/#our-platforms"],
+      ["Pricing", "/pricing"],
       ["FAQ", "/#faq"],
       ["Contact", "/#contact"],
     ],
@@ -44,7 +44,6 @@ const groups: Group[] = [
     title: "More",
     items: [
       ["Automation Blueprints", "/blueprints"],
-      ["21-Day Trial Roadmap", "/roadmap"],
       ["Privacy Policy", "/privacy"],
       ["Terms of Service", "/terms"],
     ],
@@ -90,7 +89,7 @@ export function SiteHeader() {
           <ElevexLogo />
         </a>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <div className="relative">
             <button
               ref={triggerRef}
@@ -159,12 +158,12 @@ export function SiteHeader() {
             )}
           </div>
 
-          <ThemeToggle />
+          <span className="hidden min-[420px]:contents"><ThemeToggle /></span>
           <AccessibilityMenu />
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
 
           <Button asChild size="sm">
-            <a href="/#consultation">Claim My Free Demo</a>
+            <a href="/#consultation"><span className="sm:hidden">Free Demo</span><span className="hidden sm:inline">Claim My Free Demo</span></a>
           </Button>
         </div>
       </div>

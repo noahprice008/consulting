@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { PageHero, PainPoints, Pillars, StepFlow, QaStrip, PricingBlock, ConsultationSection, FinalCta, standardPricing } from "@/components/page-blocks";
+import { PageHero, PainPoints, Pillars, StepFlow, QaStrip, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Tradesmen & Contractors | ELEVEX";
-const description = "Stop missing quotes while you are on the tools — automated booking and instant quoting for tradesmen. Custom demo in 3 days, live platform 7 days from approval, free for 21 days, from $199/month after.";
+const description = "Stop missing jobs while you're on the tools — websites, booking, instant quotes and automatic follow-ups for tradespeople. See a free preview before you pay.";
 
 export const Route = createFileRoute("/for/tradesmen")({
   head: () => ({ meta: [
@@ -21,9 +21,9 @@ function TradesmenPage() {
         eyebrow="TRADESMEN & CONTRACTORS"
         title="Get Your Evenings Back. Quotes, Jobs, and Follow-Ups Handled—Without the Paperwork."
         subtitle="Your tools belong on-site, not at a desk. We build modern websites, automated booking systems, and instant quoting tools for tradesmen. Get more jobs, secure faster payments, and stop spending your weekends chasing paperwork."
-        primary={{ label: "Claim My Free Demo →", note: "No card required. Custom demo in 3 days, live platform 7 days from approval." }}
+        primary={{ label: "Claim My Free Demo →", note: "Free 30-minute call. Free homepage preview in 3–5 days." }}
         secondary={{ label: "See How It Works", note: "Free 30-minute video consultation" }}
-        badge="Custom demo in 3 days. Live platform 7 days from approval. Free for 21 days. Pay only if it works for you. No contracts, cancel anytime."
+        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="Are you running your business, or is your paperwork running you?"
@@ -46,15 +46,9 @@ function TradesmenPage() {
         ]}
       />
       <StepFlow
-        title="Get your custom interactive demo in 3 days — and your fully programmed live platform in 7 days from approval."
-        sub="We don't do slow, expensive development projects. We build practical solutions fast so you can start saving time immediately."
-        steps={[
-          { n: "01", title: "The 30-Min Video Call (Free)", copy: "We discuss your trade, your biggest admin bottlenecks, and what you want to automate. We give you a clear recommendation and a fixed monthly quote on the spot." },
-          { n: "02", title: "We Build It in a Week", copy: "We design your website, connect your scheduling tools, and set up your automations." },
-          { n: "03", title: "21 Days to Test-Drive (Free)", copy: "We hand you the keys. You use the system for 21 days to book real jobs, send real quotes, and experience the time saved—without paying a single cent.", highlight: true, badge: "Free" },
-          { n: "04", title: "Keep It or Cancel It", copy: "If it completely changes your business, you stay on for your flat monthly price (from $199/mo — less than one recovered job a month). No long contracts, no lock-ins, cancel anytime. If you don't love it, we turn it off and you owe us nothing." },
-        ]}
-        callout="Try it free for 21 days. Only pay if you keep it."
+        title="From first call to launch — and you see it before you pay."
+        steps={processSteps}
+        callout={processCallout}
       />
       <QaStrip
         eyebrow="COMMON QUESTIONS"
@@ -65,10 +59,7 @@ function TradesmenPage() {
           ["\u201cWill I lose my personal touch?\u201d", "Never. Automation handles the repetitive chores (like typing addresses, sending reminders, and saving contact info) so you have more time to build real relationships with your customers."],
         ]}
       />
-      <PricingBlock
-        card1={{ ...standardPricing.card1, copy: "A structured 30-minute online video call about your trade, your admin bottlenecks and where automation saves you the most time — followed by a clear recommendation and a fixed quote." }}
-        card2={standardPricing.card2}
-      />
+      <PricingSection recommend="grow" />
       <ConsultationSection industry="Tradesmen & Contractors" />
       <FinalCta
         title="Stop wasting your weekends on admin. Let's automate your trade."

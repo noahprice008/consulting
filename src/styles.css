@@ -67,7 +67,7 @@
 }
 
 :root {
-  --radius: 0.3125rem;
+  --radius: 0.5rem;
   --navy: oklch(0.16 0.035 256);
   --cloud: oklch(0.984 0.003 247.858);
   --electric: oklch(0.752 0.139 232.7);

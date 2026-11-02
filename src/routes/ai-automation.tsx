@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "AI Automation Systems for Growing Businesses | ELEVEX";
-const description = "Custom AI and automation that follow up on leads, answer customers and remove manual admin. Free demo in 3 days, live in 7, free for 21 days.";
-const url = "https://elevexbeta.lovable.app/ai-automation";
+const description = "AI and automation that answer customers, follow up on leads and take the admin off your desk — set up and run for you, in plain English.";
+const url = "https://elevex.digital/ai-automation";
 
 export const Route = createFileRoute("/ai-automation")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/ai-automation")({
       children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevexbeta.lovable.app/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevex.digital/" },
           { "@type": "ListItem", position: 2, name: "AI Automation", item: url },
         ],
       }),
@@ -32,13 +32,14 @@ function AiAutomationPage() {
   return (
     <ServicePage
       path="/ai-automation"
+      recommend="scale"
       serviceFocus="AI Automation"
       ctaLabel="Build my free AI automation demo."
       hero={{
         breadcrumb: "AI Automation",
         eyebrow: "AI Automation Systems",
-        title: "Enterprise-Grade AI, Engineered to Run Your Business — Day and Night",
-        subtitle: "Test Drive Your Custom AI System in 7 Days — Pay Nothing Until It Works",
+        title: "The Same AI Big Companies Use — Set Up for a Business Your Size",
+        subtitle: "It answers customers, chases leads and does the admin — day and night. We set it up, run it and explain it in plain English.",
         primary: "Build My Free AI Demo",
         secondary: "See How It Works",
       }}
@@ -72,7 +73,7 @@ function AiAutomationPage() {
               <>
                 <p>No templates. No generic software.</p>
                 <p>We design and build systems around your existing processes, tools, and goals.</p>
-                <p>Before you spend a dollar, we'll create a working demo so you can see exactly how your automation will work inside your business.</p>
+                <p>Before you pay anything, we show you a free preview and walk you through exactly what will happen, step by step, in your business.</p>
               </>
             ),
           },

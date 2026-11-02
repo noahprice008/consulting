@@ -12,69 +12,216 @@ import { IntegrationsFinder } from "@/components/integrations-finder";
 import { RoiCalculator } from "@/components/roi-calculator";
 import { SavingsPill } from "@/components/savings-pill";
 import { ChooseYourPath } from "@/components/service-paths";
+import { StepFlow, processSteps, processCallout } from "@/components/page-blocks";
+import { PricingSection } from "@/components/pricing-section";
+import { FounderSection, BuiltByElevex, UnderTheHood, AvailabilityPill } from "@/components/trust-sections";
+import { HeroActivity } from "@/components/hero-activity";
+import { heroPromises } from "@/components/service-page";
+
+const siteTitle = "ELEVEX — Websites, Automation & AI for Small Businesses";
+const siteDescription = "Websites, automations and AI that win you work and take the admin off your desk — built, run and explained in plain English. See a free preview before you pay.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "ELEVEX — Enterprise Technology Built for Local Business" },
-    { name: "description", content: "ELEVEX helps growing businesses build better digital experiences, automate processes, capture leads overnight and connect the systems they rely on." },
-    { property: "og:title", content: "ELEVEX — Enterprise Technology Built for Local Business" },
-    { property: "og:description", content: "Business-focused digital solutions for better experiences, smarter operations and sustainable growth." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "ELEVEX — Enterprise Technology Built for Local Business" },
-  ]}), component: Index,
+  head: () => ({
+    meta: [
+      { title: siteTitle },
+      { name: "description", content: siteDescription },
+      { property: "og:title", content: siteTitle },
+      { property: "og:description", content: siteDescription },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://elevex.digital/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: siteTitle },
+      { name: "twitter:description", content: siteDescription },
+    ],
+    links: [{ rel: "canonical", href: "https://elevex.digital/" }],
+  }),
+  component: Index,
 });
 
 const solutions = [
-  { n: "01", title: "A Website That Sells While You Sleep", before: "Prospects land on a dated page, can't find your work, and leave to call the next business on the list. You spend your evenings texting back-and-forth just to prove you're credible.", after: "A fast, mobile-first site that shows your best projects and reviews, and lets an interested prospect request a quote in one tap — day or night.", freedom: "No more chasing dead-end leads after hours. Your website builds trust and captures the interested ones automatically, so your evenings stay yours.", tags: ["Web Design", "Web Development", "Landing Pages", "Conversion Optimization", "Digital Experiences"], cta: "Build My Free Demo →" },
-  { n: "02", title: "An End to Double-Data Entry", before: "A single enquiry means re-typing the same details three times — once into a quote, once into your CRM, once into your calendar — usually after a full day already spent working.", after: "One enquiry updates your calendar, logs the client in your CRM, and keeps your inbox in sync automatically — the tools you already pay for finally talking to each other.", freedom: "Stop being your own secretary. What used to eat your weekend admin time now happens on its own.", tags: ["Workflow Automation", "Lead Management", "CRM Automation", "Notifications", "Data Processing", "System Integrations"], cta: "Build My Free Demo →" },
-  { n: "03", title: "Answers at 9pm, Not 9am", before: "An enquiry lands after hours and sits unread until morning. By the time you reply, they've already booked with whoever answered first.", after: "Routine questions get answered instantly, hot leads are qualified, and a clear summary is waiting for you when you open your laptop.", freedom: "Stop losing business to whoever replies fastest. Your system is already working while you're not.", tags: ["AI Assistants", "AI Workflows", "Customer Support", "Content Automation", "Business Intelligence", "AI Integrations"], cta: "Build My Free Demo →" },
-  { n: "04", title: "A Diary That Fills Itself", before: "Hours lost to phone tag trying to book people in, chasing quotes that go quiet, and no-shows that cost you a slot you could've filled.", after: "Clients book straight into your real availability. Automated reminders cut down no-shows, and unanswered quotes get followed up without you lifting a finger.", freedom: "Stop chasing people who've gone quiet. Your schedule stays full without you managing it hour to hour.", tags: ["Lead Generation Systems", "Qualification Flows", "Appointment Booking", "CRM Integration", "Lead Follow-Up", "Analytics"], cta: "Build My Free Demo →" },
+  {
+    n: "01",
+    title: "A website that wins the job",
+    before: "People find you, see a dated page and call the next business on the list.",
+    after: "A fast, phone-friendly site that shows your best work and reviews, with a one-tap way to ask for a quote — day or night.",
+    change: "More enquiries, and evenings that stay yours.",
+    tags: ["Websites", "Landing pages", "Google profile"],
+  },
+  {
+    n: "02",
+    title: "No more typing things twice",
+    before: "One enquiry means re-typing the same details into a quote, a CRM and a calendar.",
+    after: "One enquiry updates your calendar, your CRM and your inbox on its own — the tools you already pay for, finally talking to each other.",
+    change: "Hours of admin back every week.",
+    tags: ["Automations", "CRM", "Your existing tools"],
+  },
+  {
+    n: "03",
+    title: "Answers at 9pm, not 9am",
+    before: "An enquiry lands after hours and waits until morning. By then they've booked someone else.",
+    after: "An AI assistant answers common questions instantly, sorts serious leads from time-wasters and leaves you a short summary.",
+    change: "You stop losing work to whoever replies first.",
+    tags: ["AI assistant", "Instant replies", "Lead sorting"],
+  },
+  {
+    n: "04",
+    title: "A diary that fills itself",
+    before: "Phone tag to book people in, quotes that go quiet and no-shows that cost you a slot.",
+    after: "Customers book into your real availability, get reminders automatically, and quiet quotes get a polite follow-up.",
+    change: "A full diary without chasing anyone.",
+    tags: ["Online booking", "Reminders", "Follow-ups"],
+  },
 ];
-const values = [["Business First", "We start with your goals, challenges and opportunities — not a predetermined technology stack."], ["Practical Solutions", "We only build what removes a real problem — a missed quote, a manual re-key, a lead that went cold overnight."], ["Built to Scale", "Your business will change. Your digital systems should be ready to change with it."], ["One Digital Partner", "Websites, automation, AI, integrations and growth systems — connected under one partner."]];
-const steps = [
-  { n: "01", title: "Define Your Phase 1 Essentials", copy: "Spend a couple of minutes on our guided discovery form selecting the systems your business must have on day one, your current software stack, and your visual style preferences." },
-  { n: "02", title: "We Build Your Custom Demo", copy: "Our team reviews your operational bottlenecks and builds a customized front-end visual demo of your future platform within 2–3 business days — entirely free." },
-  { n: "03", title: "Review & Fixed Quote", copy: "We send over your custom demo link and invite you to a short video call to walk through the design, map out custom workflows, and lock in a fixed monthly quote." },
-  { n: "04", title: "Live Platform in a Week", copy: "We fully program your system, connect your live databases, integrate your tools, and activate your automations or AI assistants, delivering a fully functional live platform.", highlight: true, badge: "Free" },
-  { n: "05", title: "Test-Drive Free for 21 Days", copy: "Use your custom platform in real business operations for 21 days with active support. If it drives value, keep it at your quoted rate — otherwise, pay nothing." },
+
+const values = [
+  ["Plain English", "No jargon, no tech homework. We explain what it does and what it's worth — that's it."],
+  ["See it before you pay", "A free preview of your homepage before any money changes hands."],
+  ["Looked after, not abandoned", "One monthly plan covers hosting, security, fixes and improvements. Message us, it's handled."],
+  ["You own it", "Your domain, content and customer data are yours from day one. No hostage situations."],
 ];
-
-
-const included = ["Hosting and secure infrastructure", "Ongoing maintenance and updates", "Priority support from your team", "Continuous optimization and improvements", "Monitoring, backups and reporting", "Room to add automation and AI over time"];
-
 
 function Index() {
-  const { price, billingNote } = useLocalizedPrice();
-  return <main id="top" className="overflow-hidden">
-    <SiteHeader />
-    <ChooseYourPath />
-    <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-20 text-cloud"><NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} /><div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-24 lg:px-8 lg:py-32"><div className="max-w-3xl animate-reveal"><p className="text-xs font-extrabold tracking-widest text-electric">Digital Solutions Development.</p><h1 className="mt-6 text-5xl font-extrabold leading-[1.05] md:text-6xl lg:text-7xl">Your Website, Smart Automations, and AI That Work For You — Day and Night</h1><p className="mt-5 max-w-2xl text-xl font-bold text-cloud/90 md:text-2xl">Test drive your custom digital platform — interactive demo in 3 days, live platform 7 days from approval. Pay nothing until it works.</p><div className="mt-8 max-w-2xl border-l-2 border-electric pl-6 md:pl-8"><p className="text-xs font-extrabold uppercase tracking-widest text-electric">Our Core Mission</p><p className="mt-4 text-lg leading-relaxed text-cloud/80">At ELEVEX, we empower growing, non-technical small and medium businesses by transforming complex technology into seamless, everyday growth. Through high-performance websites, AI-driven automation, and integrated systems, we eliminate manual operational friction. We handle the technical engineering so you can focus on leading — driving continuous efficiency, sustainable expansion, and compounding output.</p></div><UrgencyBadge dark /><ul className="mt-6 space-y-2">{["Custom interactive demo in 3 days", "Live platform launch in 7 days", "Test-drive completely free for 21 days"].map((item) => <li key={item} className="flex items-center gap-3 text-base font-semibold text-cloud/85"><span aria-hidden="true" className="font-extrabold text-electric">✓</span>{item}</li>)}</ul><div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg"><a href="#consultation">Claim My Free Demo →</a></Button><Button asChild size="lg" variant="outline"><a href="#roi-calculator">Calculate My Savings</a></Button></div><p className="mt-4 text-sm font-semibold text-cloud/60">A custom demo of your platform, built free — no obligation, no commitment.</p><p className="mt-3 text-sm font-extrabold text-electric">Custom demo in 3 days. Live platform 7 days from approval. Free for 21 days.</p><p className="mt-8 text-xs font-bold uppercase text-cloud/50">Websites&nbsp; • &nbsp;Automation&nbsp; • &nbsp;AI&nbsp; • &nbsp;Integrations&nbsp; • &nbsp;Growth Systems</p></div></div></section>
+  const { smallCoin } = useLocalizedPrice();
+  return (
+    <main id="top" className="overflow-hidden">
+      <SiteHeader />
 
-    <section id="how-we-deliver" className="border-y bg-secondary py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow>HOW WE DELIVER</Eyebrow><h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-6xl">From idea to live platform — demo in 3 days, live 7 days from approval.</h2><p className="mt-5 max-w-3xl text-lg text-muted-foreground">Every engagement follows the same process, whether it's a new website, an automation build, or a full platform.</p><div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-5 lg:items-start">{steps.map((step) => <article key={step.n} className={`relative rounded-md border p-6 ${step.highlight ? "border-primary bg-background shadow-lg md:p-8" : "border-border bg-background"}`}><span className="text-sm font-extrabold text-primary">{step.n}</span>{step.badge && <span className="absolute -top-3 right-4 rounded-full bg-electric px-3 py-1 text-xs font-extrabold text-navy">{step.badge}</span>}<h3 className="mt-4 text-xl font-extrabold">{step.title}</h3><p className="mt-3 text-sm text-muted-foreground">{step.copy}</p></article>)}</div><div className="mt-12 rounded-md bg-navy px-6 py-6 text-center text-lg font-extrabold text-cloud md:text-xl">Try it free for 21 days. Only pay if you keep it.</div></div></section>
+      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy pt-20 text-cloud">
+        <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_40%,color-mix(in_oklab,var(--electric)_14%,transparent),transparent)]" aria-hidden="true" />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-28">
+          <div className="animate-reveal">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Digital Solutions Development</p>
+            <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.1rem]">
+              Your Website, Smart Automations, and AI That Work For You — <span className="bg-gradient-to-r from-electric to-cloud bg-clip-text text-transparent">Day and Night</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-cloud/80 md:text-xl">
+              We build it, connect it to the tools you already use, and look after it every month. See a free preview of your new homepage before you pay a {smallCoin}.
+            </p>
+            <ul className="mt-7 grid gap-2 sm:grid-cols-3 sm:gap-4">
+              {heroPromises.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-cloud/85">
+                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-electric/15 text-[11px] font-extrabold text-electric">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg"><a href="#consultation">Claim My Free Demo →</a></Button>
+              <Button asChild size="lg" variant="outline"><a href="#roi-calculator">Calculate My Savings</a></Button>
+            </div>
+            <div className="mt-7"><AvailabilityPill dark /></div>
+          </div>
+          <HeroActivity />
+        </div>
+      </section>
 
-    <Section><Eyebrow>YOUR BUSINESS. YOUR TECHNOLOGY.</Eyebrow><div className="mt-6 grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><h2 className="text-4xl font-extrabold leading-tight md:text-6xl">Technology should make business easier.</h2><div className="space-y-6 text-lg text-muted-foreground"><p className="font-semibold text-foreground">Too much manual work. Disconnected systems. An outdated website. Missed opportunities. Tools that don't communicate with each other.</p><p>Technology should solve these problems — not create more of them.</p><p>ELEVEX helps businesses identify where technology can make the biggest difference and then builds practical solutions around those opportunities.</p></div></div></Section>
-    <section id="solutions" className="bg-background py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow>WHAT WE DO</Eyebrow><h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Digital solutions designed around your business.</h2><p className="mt-6 max-w-3xl text-lg text-muted-foreground">Every business is different. That's why we don't sell one-size-fits-all technology. We combine digital development, automation, AI and integrations to create solutions that solve real business problems.</p><div className="mt-14 grid gap-px overflow-hidden rounded-md border bg-border md:grid-cols-2">{solutions.map((item) => <article key={item.n} className="group bg-background p-7 transition-transform hover:-translate-y-1 md:p-10"><span className="text-sm font-extrabold text-primary">{item.n}</span><h3 className="mt-5 text-2xl font-extrabold md:text-3xl">{item.title}</h3><div className="mt-5 space-y-4 text-muted-foreground"><p><span className="font-extrabold text-foreground">Before:</span> {item.before}</p><p><span className="font-extrabold text-foreground">After:</span> {item.after}</p><p><span className="font-extrabold text-primary">Reclaimed Freedom:</span> {item.freedom}</p></div><div className="mt-6 flex flex-wrap gap-2">{item.tags.map((tag) => <span key={tag} className="rounded-sm border px-2.5 py-1 text-xs font-semibold text-muted-foreground">{tag}</span>)}</div><div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2"><a href="#consultation" className="text-sm font-bold text-primary hover:text-electric">{item.cta}</a><a href="/blueprints" className="text-sm font-semibold text-muted-foreground hover:text-primary">See Automation Blueprints →</a></div></article>)}</div></div></section>
-    <IntegrationsFinder />
-    <section aria-label="Who we work with" className="border-y bg-secondary py-20 md:py-24"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow>WHO WE WORK WITH</Eyebrow><h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">Built for the businesses we know best.</h2><AudienceCards /></div></section>
-    <section id="why" className="bg-navy py-24 text-cloud md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow dark>WHY ELEVEX</Eyebrow><div className="mt-6 grid gap-8 lg:grid-cols-2"><h2 className="text-4xl font-extrabold md:text-6xl">Technology built around outcomes.</h2><p className="max-w-xl text-lg text-cloud/65">You don't need more technology. You need the right technology. ELEVEX starts with your business objectives and works backward to find the right digital solution.</p></div><div className="mt-16 grid border-y border-cloud/15 md:grid-cols-2 lg:grid-cols-4">{values.map(([title, copy], index) => <div key={title} className={`py-8 md:p-8 ${index > 0 ? "border-t border-cloud/15 md:border-l md:border-t-0" : ""}`}><h3 className="text-xl font-extrabold">{title}</h3><p className="mt-4 text-sm text-cloud/60">{copy}</p></div>)}</div></div></section>
-    <RoiCalculator />
-    <section id="pricing" className="py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow>SIMPLE, HONEST PRICING</Eyebrow><h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Straightforward pricing. Built around your project.</h2><p className="mt-6 max-w-3xl text-lg text-muted-foreground">Every business starts in a different place, so we scope and price around what you actually need. No packages you'll never use, no surprises later.</p>
-      <div className="mt-14 grid gap-8 lg:grid-cols-2">
-        <article className="rounded-md border bg-secondary p-8 md:p-10"><span className="text-xs font-extrabold uppercase text-primary">Start here</span><h3 className="mt-4 text-3xl font-extrabold">Free Consultation & Discovery</h3><p className="mt-2 text-4xl font-extrabold text-primary">{price(0)}</p><p className="mt-5 text-muted-foreground">A structured 30-minute online video call about your business, your challenges and where technology can make the biggest difference — followed by a clear recommendation and a fixed quote.</p><ul className="mt-6 space-y-3 text-sm">{["No obligation, no commitment", "No card required", "Fixed monthly price quoted on the call", "Live platform delivered within 7 days of approval", "21 days free before you pay anything"].map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span className="text-muted-foreground">{item}</span></li>)}</ul></article>
-        <article className="rounded-md border border-primary bg-background p-8 md:p-10"><span className="text-xs font-extrabold uppercase text-primary">After your free trial</span><h3 className="mt-4 text-3xl font-extrabold">After Your Free Trial</h3><p className="mt-2 text-4xl font-extrabold">From {price(199)}<span className="text-lg font-bold text-muted-foreground">/month</span></p>{billingNote && <p className="mt-1 text-xs font-semibold text-muted-foreground">{billingNote}</p>}<p className="mt-2 text-sm text-muted-foreground">Less than a few hours of part-time admin help a month — for a system that answers enquiries, books jobs and chases follow-ups every hour of every day. Two recovered enquiries typically cover it.</p><ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">{included.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span className="text-muted-foreground">{item}</span></li>)}<li className="col-span-full flex gap-3 rounded-md border border-primary/20 bg-primary/5 p-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span className="font-semibold text-foreground">Custom AI workflows and complex integrations are scoped transparently on your discovery call, so you only pay for the complexity you need.</span></li></ul></article>
-      </div>
-      <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center"><Button asChild size="lg"><a href="#consultation">Build My Free Demo →</a></Button><span className="text-sm text-muted-foreground">Most owners finish the assessment in under two minutes. No sales pressure.</span></div>
-    </div></section>
-    <section id="consultation" className="py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8"><Eyebrow>REQUEST A CUSTOM DEMO</Eyebrow><p className="mt-3 text-sm font-semibold text-muted-foreground">Tell us what you need and we'll build a custom demo. Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a> &nbsp;•&nbsp; <span>elevex.digital</span></p><div className="mt-8"><ConsultationFlow /></div></div></section>
-    
-    <FaqSection />
-    <section className="bg-navy py-24 text-cloud md:py-28"><div className="mx-auto max-w-7xl px-5 text-center lg:px-8"><Eyebrow dark>READY TO MOVE FORWARD?</Eyebrow><h2 className="mt-5 text-4xl font-extrabold md:text-6xl">Let's build something better.</h2><p className="mx-auto mt-6 max-w-3xl text-lg text-cloud/65">Whether you're looking to modernize your digital presence, automate your operations, implement AI or create a better path to growth, ELEVEX can help you find the right place to start.</p><div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><Button asChild size="lg"><a href="#consultation">Build My Free Demo →</a></Button><Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email sales@elevex.digital</a></Button></div><p className="mt-5 text-sm text-cloud/60">Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-electric hover:underline">sales@elevex.digital</a></p></div></section>
-    <SiteFooter />
-    <BackToTop />
-    <SavingsPill />
-  </main>;
+      <ChooseYourPath />
+
+      <section id="solutions" className="bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Eyebrow>WHAT WE DO</Eyebrow>
+          <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-end">
+            <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">Four everyday problems. Fixed for good.</h2>
+            <p className="max-w-xl text-lg text-muted-foreground">We don't sell technology for its own sake. We find what's costing you time and money, then fix it with the simplest thing that works.</p>
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {solutions.map((item) => (
+              <article key={item.n} className="group flex flex-col rounded-2xl border bg-card p-7 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg md:p-9">
+                <span className="text-sm font-extrabold text-primary">{item.n}</span>
+                <h3 className="mt-4 text-2xl font-extrabold md:text-3xl">{item.title}</h3>
+                <div className="mt-6 grid gap-3 text-sm">
+                  <p className="rounded-xl bg-secondary p-4 text-muted-foreground"><span className="mb-1 block text-xs font-extrabold uppercase tracking-wide text-foreground/70">Today</span>{item.before}</p>
+                  <p className="rounded-xl border border-primary/20 bg-primary/[0.04] p-4 text-foreground"><span className="mb-1 block text-xs font-extrabold uppercase tracking-wide text-primary">With ELEVEX</span>{item.after}</p>
+                </div>
+                <p className="mt-5 font-extrabold">{item.change}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {item.tags.map((tag) => <span key={tag} className="rounded-full border px-3 py-1 text-xs font-semibold text-muted-foreground">{tag}</span>)}
+                </div>
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-7">
+                  <a href="#consultation" className="text-sm font-bold text-primary hover:text-electric">Build My Free Demo →</a>
+                  <a href="/blueprints" className="text-sm font-semibold text-muted-foreground hover:text-primary">See how it works step by step →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <UnderTheHood />
+      <BuiltByElevex />
+
+      <StepFlow
+        title="From first call to launch — and you see it before you pay."
+        sub="Every project follows the same simple path, whether it's a new website, a few automations or a full AI setup."
+        steps={processSteps}
+        callout={processCallout}
+      />
+
+      <IntegrationsFinder />
+
+      <section aria-label="Who we work with" className="border-y bg-secondary py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Eyebrow>WHO WE WORK WITH</Eyebrow>
+          <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">Built for the businesses we know best.</h2>
+          <AudienceCards />
+        </div>
+      </section>
+
+      <section id="why" className="bg-navy py-20 text-cloud md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Eyebrow dark>WHY ELEVEX</Eyebrow>
+          <div className="mt-6 grid gap-8 lg:grid-cols-2">
+            <h2 className="text-4xl font-extrabold md:text-5xl">The latest tech. None of the headaches.</h2>
+            <p className="max-w-xl text-lg text-cloud/65">You don't need more software. You need the right few things, set up properly and kept running. That's the whole job.</p>
+          </div>
+          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {values.map(([title, copy]) => (
+              <div key={title} className="rounded-2xl border border-cloud/10 bg-cloud/[0.03] p-7">
+                <h3 className="text-lg font-extrabold">{title}</h3>
+                <p className="mt-3 text-sm text-cloud/60">{copy}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <RoiCalculator />
+      <FounderSection />
+      <PricingSection />
+
+      <section id="consultation" className="border-t bg-secondary py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Eyebrow>YOUR FREE PREVIEW</Eyebrow>
+          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. We'll show you what it could look like.</h2>
+          <p className="mt-4 text-sm font-semibold text-muted-foreground">Takes a couple of minutes. No payment details. Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a></p>
+          <div className="mt-10"><ConsultationFlow /></div>
+        </div>
+      </section>
+
+      <FaqSection />
+
+      <section className="relative overflow-hidden bg-navy py-24 text-cloud md:py-28">
+        <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full opacity-60" forceDark intensity={0.9} />
+        <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
+          <Eyebrow dark>READY WHEN YOU ARE</Eyebrow>
+          <h2 className="mt-5 text-4xl font-extrabold md:text-6xl">Let's build something that works for you.</h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65">A free 30-minute call, a free preview of your homepage, and a clear price. If it's not right for you, you've lost nothing.</p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg"><a href="#consultation">Build My Free Demo →</a></Button>
+            <Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email sales@elevex.digital</a></Button>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+      <BackToTop />
+      <SavingsPill />
+    </main>
+  );
 }
-function Section({ children }: { children: React.ReactNode }) { return <section className="bg-secondary py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 lg:px-8">{children}</div></section>; }
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) { return <p className={`text-xs font-extrabold uppercase ${dark ? "text-electric" : "text-primary"}`}>{children}</p>; }
-function UrgencyBadge({ dark = false }: { dark?: boolean }) { return <a href="#consultation" className={`mt-7 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium uppercase tracking-wide transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${dark ? "border-electric/40 bg-electric/10 text-electric hover:border-electric/70 hover:bg-electric/20 hover:underline" : "border-primary/25 bg-primary/5 text-primary hover:border-primary/50 hover:bg-primary/10 hover:underline"}`}><span className="h-2 w-2 rounded-full bg-electric" />Currently onboarding 15 new builds this month — secure your discovery call</a>; }
+
+function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return <p className={`text-xs font-extrabold uppercase tracking-widest ${dark ? "text-electric" : "text-primary"}`}>{children}</p>;
+}

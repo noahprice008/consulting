@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { PageHero, PainPoints, Pillars, StepFlow, PricingBlock, ConsultationSection, FinalCta, standardPricing } from "@/components/page-blocks";
+import { PageHero, PainPoints, Pillars, StepFlow, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Property Managers & Realtors | ELEVEX";
-const description = "Stop chasing tenants and buyers across five apps. Custom demo in 3 days, live platform 7 days from approval, free for 21 days, from $199/month after.";
+const description = "Every enquiry, maintenance request and application answered and routed automatically — for property managers and letting agents. See a free preview before you pay.";
 
 export const Route = createFileRoute("/for/property-managers")({
   head: () => ({ meta: [
@@ -23,7 +23,7 @@ function PropertyManagersPage() {
         subtitle="Maintenance requests, showings, applications, and follow-ups don't stop at 5pm — and neither should your response time. ELEVEX builds the systems that keep every property, listing, and client moving without you chasing it manually."
         primary={{ label: "Claim My Free Demo →" }}
         secondary={{ label: "See How It Works" }}
-        badge="Custom demo in 3 days. Live platform 7 days from approval. Free for 21 days."
+        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="Property doesn't wait for office hours."
@@ -47,21 +47,15 @@ function PropertyManagersPage() {
         ]}
       />
       <StepFlow
-        title="From first conversation to interactive demo in 3 days — live platform 7 days from approval."
-        steps={[
-          { n: "01", title: "Tell Us About Your Business", copy: "A short form on what you do, what's slowing you down, and where you want to grow." },
-          { n: "02", title: "We Prepare Your Recommendation", copy: "A tailored presentation showing exactly what we'd build and why." },
-          { n: "03", title: "30-Min Video Discovery Call & Fixed Quote", copy: "We walk through the plan live and lock in one fixed monthly price." },
-          { n: "04", title: "Your Platform Goes Live in a Week", copy: "Built and delivered fast, with our team helping you get set up.", highlight: true, badge: "Free" },
-          { n: "05", title: "21 Days Free, Then Only Pay If You Stay", copy: "No contract, no obligation, cancel anytime." },
-        ]}
-        callout="Try it free for 21 days. Only pay if you keep it."
+        title="From first call to launch — and you see it before you pay."
+        steps={processSteps}
+        callout={processCallout}
       />
-      <PricingBlock card1={standardPricing.card1} card2={standardPricing.card2} />
+      <PricingSection recommend="scale" />
       <ConsultationSection industry="Property Managers & Realtors" />
       <FinalCta
         title="Ready to stop chasing tenants and leads?"
-        body="Whether it's maintenance requests, showings, or applications slowing you down, ELEVEX can help you find the right place to start — free to try, before you ever pay a cent."
+        body="Whether it's maintenance requests, showings, or applications slowing you down, ELEVEX can help you find the right place to start — starting with a free preview, before you pay anything."
         button="Build My Free Demo →"
         email="sales@elevex.digital"
       />

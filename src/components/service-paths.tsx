@@ -4,25 +4,25 @@ import { Bot, Compass, Globe, AppWindow, type LucideIcon } from "lucide-react";
 export const servicePaths: { title: string; copy: string; to: string; Icon: LucideIcon }[] = [
   {
     title: "AI Automation",
-    copy: "Let AI handle the repetitive work. Automate lead management, customer communication, internal processes, and daily operations.",
+    copy: "Let AI and automations do the repetitive work — replying to customers, chasing leads and moving admin between your tools.",
     to: "/ai-automation",
     Icon: Bot,
   },
   {
     title: "Automation Consulting",
-    copy: "Discover what to automate first. We identify the biggest opportunities, create a roadmap, and build the systems that save the most time.",
+    copy: "Not sure where to start? We map your week, find the biggest time-wasters and hand you a clear, priced plan.",
     to: "/automation-consulting",
     Icon: Compass,
   },
   {
     title: "Website Design",
-    copy: "A modern website built for growth. Launch a professional website designed to attract, engage, and convert more customers.",
+    copy: "A fast, modern website that makes people pick up the phone — designed, hosted and looked after for you.",
     to: "/website-design",
     Icon: Globe,
   },
   {
     title: "App Development",
-    copy: "Custom software built around your business. Create powerful internal tools, customer portals, and business applications tailored to your workflow.",
+    copy: "Software shaped around how you work — customer portals, staff tools and booking platforms.",
     to: "/app-development",
     Icon: AppWindow,
   },
@@ -63,14 +63,14 @@ export function ServicePathCards({ exclude }: { exclude?: string }) {
 
 export function ChooseYourPath() {
   return (
-    <section id="choose-your-path" aria-label="Choose your path" className="relative overflow-hidden border-b bg-secondary pt-28 pb-20 md:pb-24">
+    <section id="choose-your-path" aria-label="Choose your path" className="relative overflow-hidden border-b bg-secondary py-20 md:py-24">
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Choose Your Path</p>
-        <h2 className="mt-5 max-w-4xl animate-reveal text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
-          What would you like to improve in your business today?
+        <h2 className="mt-5 max-w-4xl text-4xl font-extrabold leading-tight md:text-5xl">
+          What would you like to fix first?
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          Choose the solution that best matches your business needs and discover what's possible.
+          Pick the one that sounds most like you. Each page shows what we'd build, how it works and what it costs.
         </p>
         <ServicePathCards />
       </div>

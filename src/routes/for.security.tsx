@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { PageHero, PainPoints, Pillars, StepFlow, QaStrip, PricingBlock, ConsultationSection, FinalCta, standardPricing } from "@/components/page-blocks";
+import { PageHero, PainPoints, Pillars, StepFlow, QaStrip, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Security & Facilities Firms | ELEVEX";
-const description = "Connected scheduling, automated field reporting and real-time client updates for security and facilities firms. Custom demo in 3 days, live platform 7 days from approval, free for 21 days.";
+const description = "Connected scheduling, automatic incident reports and real-time client updates for security and facilities firms. See a free preview before you pay.";
 
 export const Route = createFileRoute("/for/security")({
   head: () => ({ meta: [
@@ -20,9 +20,9 @@ function SecurityPage() {
       <PageHero
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="The Digital Backbone for Modern Security & Facilities Operations."
-        subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. Get your interactive demo in 3 days and a fully programmed live platform 7 days from approval, try it free for 21 days, and only pay if it delivers."
+        subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
         primary={{ label: "Claim My Free Demo →" }}
-        badge="No contracts or lock-ins • 100% risk-free trial • Custom demo in 3 days, fully live 7 days from approval"
+        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="You protect people and properties. Who is protecting your time?"
@@ -49,22 +49,16 @@ function SecurityPage() {
         title="Practical technology, delivered at operational speed."
         items={[
           ["Business-First Integration", "We start with the software and tools you already use (or help you find the right ones) and connect them seamlessly."],
-          ["Speed Over Bureaucracy", "Traditional agencies take 3 to 6 months to deploy custom field tools. We deliver an interactive demo in 3 days and a fully functional live platform 7 days from approval."],
-          ["Zero Upfront Risk", "Use your custom platform free for 21 days—if it doesn't save you time and impress your clients, you don't pay a penny."],
+          ["Speed Over Bureaucracy", "Traditional agencies take 3 to 6 months to deploy custom field tools. You see a free preview in days and go live in weeks."],
+          ["A Real Guarantee", "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee."],
         ]}
       />
       <StepFlow
-        title="From operational blueprint to interactive demo in 3 days — live platform 7 days from approval."
-        steps={[
-          { n: "01", title: "Tell Us About Your Business (5-Min Intake)", copy: "Submit your operational pain points—how you schedule, what reports you need, and where the bottlenecks are." },
-          { n: "02", title: "We Design Your Blueprint", copy: "We map out an operational recommendation detailing the exact integrations, forms, and client portals we'll build." },
-          { n: "03", title: "Clear Recommendation & Fixed Monthly Quote", copy: "We review the plan on a 30-minute online video call and provide a transparent, fixed monthly price quoted to your needs." },
-          { n: "04", title: "Your Custom Platform Goes Live 7 Days From Approval", copy: "You get 21 days of full, unrestricted access to run your business with it—completely free.", highlight: true, badge: "Free" },
-          { n: "05", title: "Only Pay If You Stay", copy: "If our automation saves you hours of admin work and delights your clients, keep it at the fixed price quoted. If not, cancel anytime with no lock-ins or fees." },
-        ]}
-        callout="Try it free for 21 days. Only pay if you keep it."
+        title="From first call to launch — and you see it before you pay."
+        steps={processSteps}
+        callout={processCallout}
       />
-      <PricingBlock card1={standardPricing.card1} card2={standardPricing.card2} />
+      <PricingSection recommend="grow" />
       <ConsultationSection industry="Security & Facilities Firms" />
       <FinalCta
         title="Ready to run a tighter, more profitable operation?"

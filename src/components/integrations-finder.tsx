@@ -64,7 +64,7 @@ export function IntegrationsFinder() {
         <p className="text-xs font-extrabold uppercase text-electric">YOUR STACK, COVERED</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Already using tools you love? We connect to them.</h2>
         <p className="mt-6 max-w-3xl text-lg text-cloud/65">
-          Your calendar, CRM, inbox and invoicing stop living in separate boxes — one enquiry updates all of them, automatically. Search the software you run today to see what plugs into your 7-day build.
+          Your calendar, CRM, inbox and invoicing stop living in separate boxes — one enquiry updates all of them, automatically. Search the software you run today to see what we can connect it to.
         </p>
         <p className="mt-3 max-w-3xl text-sm font-semibold text-cloud/50">
           Don't worry if your platforms aren't shown here — most other platforms can connect. These are simply the most popular ones we work with.
@@ -119,7 +119,7 @@ export function IntegrationsFinder() {
                   {initials(tool.name)}
                 </span>
                 <p className="mt-3 text-sm font-bold leading-tight">{tool.name}</p>
-                <p className="mt-2 text-[11px] font-semibold leading-snug text-emerald-400">✓ Integrates in your 7-day build</p>
+                <p className="mt-2 text-[11px] font-semibold leading-snug text-emerald-400">✓ We can connect this</p>
               </article>
             ))}
           </div>

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { PageHero, PainPoints, Pillars, StepFlow, PricingBlock, ConsultationSection, FinalCta } from "@/components/page-blocks";
+import { PageHero, PainPoints, Pillars, StepFlow, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Wellness Studios & Clinics | ELEVEX";
-const description = "Automated bookings, reminders, digital intake and client management for wellness studios and clinics. Custom demo in 3 days, live platform 7 days from approval, free for 21 days.";
+const description = "Online bookings, reminders, digital intake forms and client management for wellness studios and clinics. See a free preview before you pay.";
 
 export const Route = createFileRoute("/for/wellness")({
   head: () => ({ meta: [
@@ -23,7 +23,7 @@ function WellnessPage() {
         subtitle="Stop wrestling with clunky booking software and chasing class packages. ELEVEX builds custom, high-converting digital systems that handle your scheduling, reminders, and client intake in the background—so you can focus on the people in your studio."
         primary={{ label: "Claim My Free Demo →", note: "No obligation, no commitment" }}
         secondary={{ label: "See How It Works" }}
-        badge="Your interactive demo in 3 days, live studio platform 7 days from approval. Free for 21 days. Pay only if you love it."
+        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="You opened your studio to teach and heal—not to manage software."
@@ -45,20 +45,11 @@ function WellnessPage() {
         ]}
       />
       <StepFlow
-        title="From idea to an interactive demo in 3 days — your live, self-running studio platform 7 days from approval."
-        steps={[
-          { n: "01", title: "Tell Us About Your Studio", copy: "Fill out our brief form detailing your goals." },
-          { n: "02", title: "We Prepare Your Recommendation", copy: "We design a custom map of your ideal setup." },
-          { n: "03", title: "Live 30-Min Video Discovery Call & Fixed Quote", copy: "We lock in one honest monthly price." },
-          { n: "04", title: "Your 21-Day Free Trial", copy: "Test it live. We guide you through every step.", highlight: true, badge: "Free" },
-          { n: "05", title: "Only Pay If You Stay", copy: "Cancel anytime. No contracts or lock-ins." },
-        ]}
-        callout="Try it free for 21 days. Only pay if you keep it."
+        title="From first call to launch — and you see it before you pay."
+        steps={processSteps}
+        callout={processCallout}
       />
-      <PricingBlock
-        card1={{ label: "Start here", title: "Free Consultation & Discovery", price: "$0", copy: "A structured 30-minute online video call about your wellness studio's unique workflows, challenges, and client experience, followed by a clear recommendation and fixed quote.", items: ["No card required to start", "No obligation, no commitment", "21 days entirely free before you pay anything", "Live platform delivered 7 days from approval"] }}
-        card2={{ label: "After your free trial", title: "After Your 21-Day Free Trial", price: "From $199", priceSuffix: "/month", copy: "Less than the revenue from a couple of recovered no-shows each month. The single, fixed price quoted on your call is exactly what you pay to keep your studio running smoothly, with zero surprise fees and no contracts.", items: ["Premium hosting & secure client databases", "Ongoing platform maintenance and security updates", "Rapid support from our team", "Continuous optimization and minor edits", "Room to scale up automation and custom AI over time"] }}
-      />
+      <PricingSection recommend="grow" />
       <ConsultationSection industry="Wellness Studios & Clinics" />
       <FinalCta
         title="Let's make your studio run beautifully."

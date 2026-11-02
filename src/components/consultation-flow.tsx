@@ -357,13 +357,13 @@ export function ConsultationFlow({ serviceFocus, industry }: { serviceFocus?: st
         <div ref={containerRef} className="mx-auto max-w-3xl animate-step-in rounded-2xl border bg-background/70 p-8 text-center shadow-sm backdrop-blur md:p-12">
           <span className="mb-6 inline-flex size-14 items-center justify-center rounded-full bg-secondary text-primary"><Check className="size-6" aria-hidden="true" /></span>
           <h3 className="text-3xl font-extrabold md:text-5xl">Thanks — We've Got Everything We Need</h3>
-          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">Your requirements have been submitted successfully. Our team will review your goals, priorities, and technology stack before creating a tailored ELEVEX demo experience designed around your business.</p>
+          <p className="mx-auto mt-5 max-w-xl text-muted-foreground">Your form has been received. We'll read it properly, then email you a link to pick a time for your free 30-minute call.</p>
           <ul className="mx-auto mt-8 grid max-w-md gap-3 text-left text-sm">
-            {["A custom demo concept", "Recommended automation opportunities", "Suggested technology stack", "A follow-up link to discuss next steps"].map((item) => (
+            {["An email to book your free 30-minute call", "A recommended package and a clear price", "Your free homepage preview, 3–5 business days after the call", "No payment until you've seen it and want to go ahead"].map((item) => (
               <li key={item} className="flex items-start gap-3"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" /><span className="text-muted-foreground">{item}</span></li>
             ))}
           </ul>
-          <p className="mt-8 text-sm font-bold">Expected review time: 24–48 business hours.</p>
+          <p className="mt-8 text-sm font-bold">You'll hear from us within 1 business day.</p>
           <div className="mt-8"><Button asChild size="lg"><a href="/">Return to Homepage</a></Button></div>
         </div>
       ) : (
@@ -532,7 +532,7 @@ export function ConsultationFlow({ serviceFocus, industry }: { serviceFocus?: st
             ? <Button type="button" size="lg" onClick={goNext}>Continue →</Button>
             : <Button type="button" size="lg" onClick={submit} disabled={submitting}>{submitting ? "Submitting…" : "Build My Free Demo →"}</Button>}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">Takes less than two minutes to complete • No credit card required • No obligation</p>
+        <p className="mt-3 text-xs text-muted-foreground">Takes about two minutes • No payment details • No obligation</p>
       </div>
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-destructive">{error}</p>}
     </div>

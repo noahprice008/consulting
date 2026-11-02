@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { Price, UsdNote } from "@/hooks/use-currency";
+import { terms as T } from "@/lib/pricing";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -33,55 +33,53 @@ function TermsPage() {
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">1. Our Service</h2>
               <p className="mt-4">
-                ELEVEX designs and builds custom websites, automation systems, and AI tools for local businesses. Our standard delivery process is:
+                ELEVEX designs, builds and looks after websites, automation systems and AI tools for businesses. Our standard process is:
               </p>
               <ol className="mt-4 list-decimal space-y-2 pl-6">
-                <li>You submit our discovery form describing your business and needs.</li>
-                <li>We prepare a customized presentation and a free interactive demo, typically within a few business days.</li>
-                <li>We hold a discovery call to walk through the demo, confirm your requirements, and agree on a monthly rate.</li>
-                <li>We build and deliver your fully functional live platform, typically within 7 days of approval.</li>
-                <li>You test-drive the live platform in your business for a <strong>21-day free trial</strong>, with our support.</li>
+                <li>You submit our short discovery form describing your business and needs.</li>
+                <li>We hold a free 30-minute discovery call and recommend a package.</li>
+                <li>We design a free, clickable preview of your homepage, typically within 3–5 business days.</li>
+                <li>If you approve the preview, we confirm the scope, price and launch date in writing and you pay 50% of the setup fee.</li>
+                <li>We build and launch your platform. The remaining 50% of the setup fee is due at launch, and your monthly plan starts at launch.</li>
               </ol>
+              <p className="mt-4">No payment details are required for the discovery call or the preview. You are under no obligation to proceed after seeing your preview.</p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-navy dark:text-cloud">2. Fees and Payment</h2>
               <p className="mt-4">
-                No credit card is required to start your free trial, and there is no fixed-term contract at any point in this process.
+                Each package has a one-off setup fee and a monthly fee, as shown on our pricing page or quoted to you in writing. {T.payment} {T.tax} Prices are shown and billed in GBP for clients in the United Kingdom and in USD for everyone else.
               </p>
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-navy dark:text-cloud">2. Free Trial</h2>
+              <h2 className="text-2xl font-bold text-navy dark:text-cloud">3. Launch Guarantee and Settle-In Period</h2>
               <p className="mt-4">
-                During your 21-day free trial, you may use your platform in your day-to-day operations at no cost. If you decide the platform isn't right for your business, simply let us know before the trial ends — you will not be charged, and no card is required to have reached this point.
+                {T.guarantee} The written scope agreed before the build is what the guarantee is measured against. For 30 days after launch we make unlimited small changes (such as wording, images, form fields and reminder timings) at no extra cost.
               </p>
             </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-navy dark:text-cloud">3. Continuing After Your Trial</h2>
-              <p className="mt-4">
-                If you choose to continue using your platform after the trial, you will be charged the monthly rate quoted to you during your discovery call (starting from <Price usd={199} suffix="/month" />, depending on the complexity of your build). There is no long-term contract — you may cancel at any time.{" "}<UsdNote />
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold text-navy dark:text-cloud">4. Cancellation and Data Export</h2>
-              <p className="mt-4">If you cancel or choose not to continue after your trial:</p>
+              <h2 className="text-2xl font-bold text-navy dark:text-cloud">4. Term, Cancellation and Data Export</h2>
+              <p className="mt-4">{T.term}</p>
               <ul className="mt-4 list-disc space-y-2 pl-6">
-                <li>Your platform will remain live for a <strong>7-day grace period</strong>, during which you may request an export of your data, content, and files.</li>
-                <li>After this grace period, your platform will be taken offline.</li>
-                <li>You retain ownership of your domain, your customer data, and your content at all times. We do not hold your data, domain, or platform hostage as a condition of cancellation.</li>
+                <li>When you cancel, we export your content, files and data in standard formats and transfer control of your domain to you.</li>
+                <li>Your platform stays live until the end of your notice period, after which it is taken offline.</li>
+                <li>You retain ownership of your domain, your customer data and your content at all times. We never hold your data, domain or platform hostage as a condition of cancellation.</li>
               </ul>
             </div>
 
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">5. Ownership</h2>
               <p className="mt-4">
-                You own your website, your domain name, your customer database, and your business data. ELEVEX retains ownership of its own underlying tools, templates, and internal processes used to deliver your platform, but the finished platform and your data belong to you.
+                You own your domain name, your content, your customer database and your business data from day one. After 12 months on a monthly plan (or earlier, by agreed buyout), the code of your finished platform is transferred to you as well. ELEVEX retains ownership of its own underlying tools, templates and internal processes.
               </p>
             </div>
 
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">6. What's Included in Your Monthly Plan</h2>
               <p className="mt-4">
-                Your monthly subscription covers hosting, security monitoring, domain health, routine operational updates (such as text or image changes, minor field edits), and general performance and uptime monitoring.
+                Your monthly plan covers hosting, security monitoring, backups, domain health, monitoring of your automations and AI, support, and the number of hours of changes included in your package.
               </p>
               <p className="mt-4">
                 Requests that go beyond routine maintenance — such as new pages, new automation workflows, or new third-party integrations — are treated as new project scope and quoted separately. We'll always let you know before any additional cost is incurred.

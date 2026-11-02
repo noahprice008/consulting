@@ -21,7 +21,7 @@ export function ElevexLogo({
       <img
         src={dark ? "/elevex-wordmark-dark.png" : "/elevex-wordmark-light.png"}
         alt="ELEVEX"
-        className="h-9 w-auto object-contain md:h-10"
+        className="h-6 w-auto object-contain min-[400px]:h-7 sm:h-9 md:h-10"
       />
       {tagline && (
         <span

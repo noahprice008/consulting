@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
-import { PageHero, PainPoints, Pillars, StepFlow, PricingBlock, ConsultationSection, FinalCta } from "@/components/page-blocks";
+import { PageHero, PainPoints, Pillars, StepFlow, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Consultants & Professional Services | ELEVEX";
-const description = "Stop fielding unqualified enquiries — a site that sells your authority and screens leads for you. Custom demo in 3 days, live platform 7 days from approval, free for 21 days, from $199/month after.";
+const description = "A website that sells your expertise and an assistant that screens enquiries for you — built for consultants. See a free preview before you pay.";
 
 export const Route = createFileRoute("/for/consultants")({
   head: () => ({ meta: [
@@ -23,7 +23,7 @@ function ConsultantsPage() {
         subtitle="Your expertise is high-value, but your client acquisition shouldn't require manual chasing. ELEVEX builds premium digital presences and automated qualification systems for consultants and professional service providers—giving you back your time and bringing you highly qualified clients."
         primary={{ label: "Claim My Free Demo →" }}
         secondary={{ label: "See How It Works" }}
-        badge="Custom demo in 3 days. Live platform 7 days from approval. Free for 21 days."
+        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="Are you spending more time chasing leads than delivering expertise?"
@@ -47,20 +47,11 @@ function ConsultantsPage() {
         ]}
       />
       <StepFlow
-        title="No Contracts. No Risks. Demo in 3 Days, Live System 7 Days From Approval."
-        steps={[
-          { n: "01", title: "Free 30-Min Video Consultation & Discovery (Day 1)", copy: "We discuss your ideal client profile, your service model, and your current administrative bottlenecks, and quote a single fixed monthly fee on the call." },
-          { n: "02", title: "Tailored Build & Integration (Days 2–7)", copy: "We design your site, set up your calendar routing, configure your qualification forms, and wire up your automations." },
-          { n: "03", title: "Your Platform is Live (Day 8)", copy: "We deliver your fully functional, integrated platform." },
-          { n: "04", title: "21-Day Free Trial", copy: "You get a full 21 days to test the system in the real world, completely free.", highlight: true, badge: "Free" },
-          { n: "05", title: "Only Pay If You Stay", copy: "Keep it for the fixed monthly rate quoted on your call (from $199/month — less than an hour of your billable time), or cancel anytime — no contract, no questions asked." },
-        ]}
-        callout="Try it free for 21 days. Only pay if you keep it."
+        title="From first call to launch — and you see it before you pay."
+        steps={processSteps}
+        callout={processCallout}
       />
-      <PricingBlock
-        card1={{ label: "Start here", title: "The Build & Setup", price: "$0", copy: "Everything needed to get your practice's platform designed, integrated and live — free until you decide to stay.", items: ["Premium site design tailored to professional services", "Custom lead qualification form and onboarding flow", "Full setup of calendar scheduling & CRM integrations", "21 days of free trial usage"] }}
-        card2={{ label: "After your free trial", title: "Growth & Maintenance Support", price: "From $199", priceSuffix: "/month", copy: "Roughly an hour of your billable time each month, for a system that qualifies leads around the clock. Quoted live based on your workflow complexity — no contracts, cancel anytime.", items: ["Premium hosting and secure infrastructure", "Ongoing maintenance, patches and backups", "Continuous optimization and copy adjustments", "Priority support", "Room to expand with AI assistants and advanced automations"] }}
-      />
+      <PricingSection recommend="grow" />
       <ConsultationSection industry="Consultants & Professional Services" />
       <FinalCta
         title="Ready to reclaim your calendar and scale your firm?"

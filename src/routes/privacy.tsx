@@ -45,7 +45,7 @@ function PrivacyPage() {
                 <li><strong>Style or reference examples:</strong> any links or notes you provide about design preferences</li>
               </ul>
               <p className="mt-4">
-                We do not require payment information to start a free trial, and we do not collect financial or payment details unless and until you choose to continue as a paying client, at which point payment will be handled through our billing provider under its own terms.
+                We do not require payment information for your discovery call or free preview, and we do not collect financial or payment details unless and until you choose to go ahead as a paying client, at which point payment will be handled through our billing provider under its own terms.
               </p>
             </div>
 
@@ -55,8 +55,8 @@ function PrivacyPage() {
               <ul className="mt-4 list-disc space-y-2 pl-6">
                 <li>Prepare a customized presentation and demo of a platform built for your business</li>
                 <li>Schedule and conduct your discovery call</li>
-                <li>Build, deliver, and support your platform during your 21-day trial and afterward, if you continue</li>
-                <li>Communicate with you about your project, your trial, and your account</li>
+                <li>Design your free preview, and build, deliver and support your platform if you go ahead</li>
+                <li>Communicate with you about your project and your account</li>
                 <li>Improve our services and internal processes</li>
               </ul>
               <p className="mt-4">
@@ -82,7 +82,7 @@ function PrivacyPage() {
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">4. Data Retention and Deletion</h2>
               <ul className="mt-4 list-disc space-y-2 pl-6">
-                <li>If you do not continue past your free trial, your platform remains live for a <strong>7-day grace period</strong>, during which you may request an export of your data and content.</li>
+                <li>If you cancel, we export your data and content to you in standard formats before your platform is taken offline at the end of your notice period.</li>
                 <li>After this grace period, your platform is taken offline, and we delete your project data from our active systems within a reasonable period thereafter, except where we are required to retain limited records for legitimate business or legal purposes.</li>
                 <li>If you continue as a paying client, we retain your information for as long as your account is active, and in accordance with your cancellation rights described in our Terms of Service.</li>
               </ul>

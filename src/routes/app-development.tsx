@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "Custom App & Software Development | ELEVEX";
-const description = "Custom internal tools, portals and business applications built around how you actually work. Free working demo in 3 days, live in 7, free for 21 days.";
-const url = "https://elevexbeta.lovable.app/app-development";
+const description = "Custom portals, staff tools and booking platforms built around how you actually work. See a free clickable preview before you commit.";
+const url = "https://elevex.digital/app-development";
 
 export const Route = createFileRoute("/app-development")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/app-development")({
       children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevexbeta.lovable.app/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevex.digital/" },
           { "@type": "ListItem", position: 2, name: "App Development", item: url },
         ],
       }),
@@ -38,7 +38,7 @@ function AppDevelopmentPage() {
         breadcrumb: "App Development",
         eyebrow: "Custom Application Development",
         title: "Custom Software, Built Around How Your Business Actually Works",
-        subtitle: "Test Drive Your Custom Application in 7 Days — Pay Nothing Until It Works",
+        subtitle: "See a free clickable preview first. Then a fixed quote, a clear timeline and a guarantee — no open-ended invoices.",
         primary: "Build My Free App Demo",
         secondary: "See What's Possible",
       }}
@@ -77,7 +77,7 @@ function AppDevelopmentPage() {
           },
           {
             title: "See Your Application Before Investing",
-            copy: <p>We'll create a working front-end demo so you can experience the concept, user flow, and design before committing to development.</p>,
+            copy: <p>We create a free clickable preview so you can try the idea, the screens and the flow before committing to the build. Custom apps start from the price shown below.</p>,
           },
           {
             title: "Ready For What Comes Next",

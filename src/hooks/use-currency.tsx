@@ -3,9 +3,12 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 /**
  * Display-only currency localization.
  * All prices are authored in USD; UK visitors see the GBP equivalent.
- * Billing/checkout always happens in USD — this layer never touches payment logic.
+ * Package prices come from src/lib/pricing.ts with explicit USD and GBP amounts; UK clients are billed in GBP.
  */
-export const USD_TO_GBP = 149 / 199; // anchored on the $199/mo plan mapping to £149/mo
+import type { Money } from "@/lib/pricing";
+
+/** Only used for free-form estimates (e.g. hourly rates in the ROI calculator). Package prices are explicit in pricing.ts. */
+export const USD_TO_GBP = 0.8;
 
 type CurrencyCode = "USD" | "GBP";
 
@@ -84,8 +87,10 @@ export type LocalizedPrice = {
   price: (usd: number, options?: { decimals?: number }) => string;
   /** Rewrite any "$1,234" occurrences inside copy into the localized currency. */
   text: (copy: string) => string;
-  /** Short disclaimer shown to non-USD visitors, null otherwise. */
-  billingNote: string | null;
+  /** Format an explicit {usd, gbp} amount from pricing.ts, e.g. "£1,990". */
+  money: (m: Money) => string;
+  /** "penny" for UK visitors, "cent" otherwise. */
+  smallCoin: string;
 };
 
 export function useLocalizedPrice(): LocalizedPrice {
@@ -113,7 +118,8 @@ export function useLocalizedPrice(): LocalizedPrice {
       toUsd,
       price,
       text,
-      billingNote: isUK ? "Prices shown in GBP for convenience — billed in USD." : null,
+      money: (m: Money) => `${symbol}${(isUK ? m.gbp : m.usd).toLocaleString("en-US")}`,
+      smallCoin: isUK ? "penny" : "cent",
     };
   }, [currency]);
 }
@@ -124,9 +130,3 @@ export function Price({ usd, suffix }: { usd: number; suffix?: string }) {
   return <>{price(usd)}{suffix}</>;
 }
 
-/** Small "billed in USD" note, rendered only for non-USD visitors. */
-export function UsdNote({ className }: { className?: string }) {
-  const { billingNote } = useLocalizedPrice();
-  if (!billingNote) return null;
-  return <span className={className ?? "text-xs font-semibold opacity-70"}>{billingNote}</span>;
-}

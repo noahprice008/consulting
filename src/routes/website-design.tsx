@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "Website Design, Build & Hosting for Business | ELEVEX";
-const description = "A modern website built to convert, live in days not months. See a custom demo in 3 days, launch in 7, test it free for 21 days.";
-const url = "https://elevexbeta.lovable.app/website-design";
+const description = "A fast, modern website that turns visitors into enquiries — designed, hosted and looked after for you. See a free homepage preview before you pay.";
+const url = "https://elevex.digital/website-design";
 
 export const Route = createFileRoute("/website-design")({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/website-design")({
       children: JSON.stringify({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevexbeta.lovable.app/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://elevex.digital/" },
           { "@type": "ListItem", position: 2, name: "Website Design", item: url },
         ],
       }),
@@ -32,13 +32,14 @@ function WebsiteDesignPage() {
   return (
     <ServicePage
       path="/website-design"
+      recommend="launch"
       serviceFocus="Website Design"
       ctaLabel="Build my free website demo."
       hero={{
         breadcrumb: "Website Design",
         eyebrow: "Website Design, Build & Hosting",
-        title: "A Website Built to Convert, Live in Days — Not Months",
-        subtitle: "Test Drive Your Custom Website in 7 Days — Pay Nothing Until It Works",
+        title: "A Website That Turns Visitors Into Enquiries — Live in Weeks, Not Months",
+        subtitle: "See a free preview of your new homepage in 3–5 days. Live in about 2 weeks. Looked after every month.",
         primary: "Build My Free Website Demo",
         secondary: "View The Process",
       }}
@@ -63,16 +64,16 @@ function WebsiteDesignPage() {
               "Clear calls-to-action",
               "Lead generation focused",
               "Easy to update and manage",
-              "Secure hosting and ongoing support",
+              "Hosting, security and backups included",
             ],
           },
           {
             title: "See It Before You Buy It",
             copy: (
               <>
-                <p>Most agencies ask for payment before you've seen anything.</p>
+                <p>Most agencies want a deposit before you've seen a thing.</p>
                 <p>We do things differently.</p>
-                <p>We'll build a custom demo version of your website so you can experience the design, layout, and user journey before making a commitment.</p>
+                <p>We design a clickable preview of your new homepage first — free — so you can see the look, the layout and how customers will use it before you commit.</p>
               </>
             ),
           },

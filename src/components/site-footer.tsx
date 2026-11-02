@@ -7,8 +7,6 @@ import { CompanyLine } from "@/components/trust-sections";
 const COMPANY = {
   legal: "ELEVEX",
   registration: "", // e.g. "Registered in Israel, no. 000000000"
-  phone: "+972 54-896-2063",
-  phoneHref: "+972548962063",
 };
 
 function FooterColumn({ title, items }: { title: string; items: [string, string][] }) {
@@ -41,7 +39,6 @@ export function SiteFooter() {
             <a href="mailto:sales@elevex.digital" className="mt-4 block text-sm text-cloud/60 hover:text-electric">sales@elevex.digital</a>
             <a href="mailto:info@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">info@elevex.digital</a>
             <a href="mailto:support@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">support@elevex.digital</a>
-            <a href={`tel:${COMPANY.phoneHref}`} className="mt-1 block text-sm text-cloud/60 hover:text-electric">{COMPANY.phone}</a>
             <h3 className="mt-6 text-sm font-extrabold">Our platforms</h3>
             <a href="https://magenalert.com" target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-cloud/60 hover:text-electric">Magen Alert ↗</a>
             <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>

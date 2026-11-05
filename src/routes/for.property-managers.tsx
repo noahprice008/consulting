@@ -21,7 +21,7 @@ function PropertyManagersPage() {
         eyebrow="PROPERTY MANAGERS & REALTORS"
         title="Every Missed Call Is a Tenant, Buyer, or Listing You Didn't Get."
         subtitle="Maintenance requests, showings, applications, and follow-ups don't stop at 5pm — and neither should your response time. ELEVEX builds the systems that keep every property, listing, and client moving without you chasing it manually."
-        primary={{ label: "Claim My Free Demo →" }}
+        primary={{ label: "Book a Free Demo Call →" }}
         secondary={{ label: "See How It Works" }}
         badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
@@ -56,7 +56,7 @@ function PropertyManagersPage() {
       <FinalCta
         title="Ready to stop chasing tenants and leads?"
         body="Whether it's maintenance requests, showings, or applications slowing you down, ELEVEX can help you find the right place to start — starting with a free preview, before you pay anything."
-        button="Build My Free Demo →"
+        button="Book My Free Demo Call →"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

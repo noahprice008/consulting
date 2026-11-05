@@ -28,6 +28,26 @@ export type Package = {
 /** Update by hand each month. Shown as "Now booking builds for {NEXT_AVAILABLE}". Only say it if it's true. */
 export const NEXT_AVAILABLE = "December";
 
+/**
+ * Founding-client offer. Update `taken` by hand each time a founding client signs.
+ * When taken reaches total, the offer disappears from the site automatically.
+ */
+export const FOUNDING_OFFER = {
+  total: 5,
+  taken: 0,
+  setupDiscount: 0.5, // 50% off the one-off setup fee
+  freeMonths: 1, // first month of the plan free
+  ask: "a short testimonial and permission to feature your project as a case study",
+};
+
+export const foundingSpotsLeft = () => Math.max(0, FOUNDING_OFFER.total - FOUNDING_OFFER.taken);
+export const foundingOfferActive = () => foundingSpotsLeft() > 0;
+/** Setup fee after the founding discount, rounded to a clean number. */
+export const foundingSetup = (m: Money): Money => ({
+  usd: Math.round((m.usd * (1 - FOUNDING_OFFER.setupDiscount)) / 5) * 5,
+  gbp: Math.round((m.gbp * (1 - FOUNDING_OFFER.setupDiscount)) / 5) * 5,
+});
+
 export const packages: Package[] = [
   {
     id: "launch",

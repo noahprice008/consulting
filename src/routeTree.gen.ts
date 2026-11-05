@@ -20,6 +20,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WebsiteDesignRouteImport } from './routes/website-design'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as ForConsultantsRouteImport } from './routes/for.consultants'
 import { Route as ForPropertyManagersRouteImport } from './routes/for.property-managers'
 import { Route as ForSecurityRouteImport } from './routes/for.security'
@@ -81,6 +82,11 @@ const WebsiteDesignRoute = WebsiteDesignRouteImport.update({
   path: '/website-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForConsultantsRoute = ForConsultantsRouteImport.update({
   id: '/for/consultants',
   path: '/for/consultants',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
+  '/work': typeof WorkRoute
   '/for/consultants': typeof ForConsultantsRoute
   '/for/property-managers': typeof ForPropertyManagersRoute
   '/for/security': typeof ForSecurityRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
+  '/work': typeof WorkRoute
   '/for/consultants': typeof ForConsultantsRoute
   '/for/property-managers': typeof ForPropertyManagersRoute
   '/for/security': typeof ForSecurityRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/terms': typeof TermsRoute
   '/website-design': typeof WebsiteDesignRoute
+  '/work': typeof WorkRoute
   '/for/consultants': typeof ForConsultantsRoute
   '/for/property-managers': typeof ForPropertyManagersRoute
   '/for/security': typeof ForSecurityRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/terms'
     | '/website-design'
+    | '/work'
     | '/for/consultants'
     | '/for/property-managers'
     | '/for/security'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/terms'
     | '/website-design'
+    | '/work'
     | '/for/consultants'
     | '/for/property-managers'
     | '/for/security'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/terms'
     | '/website-design'
+    | '/work'
     | '/for/consultants'
     | '/for/property-managers'
     | '/for/security'
@@ -231,6 +243,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   TermsRoute: typeof TermsRoute
   WebsiteDesignRoute: typeof WebsiteDesignRoute
+  WorkRoute: typeof WorkRoute
   ForConsultantsRoute: typeof ForConsultantsRoute
   ForPropertyManagersRoute: typeof ForPropertyManagersRoute
   ForSecurityRoute: typeof ForSecurityRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebsiteDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/for/consultants': {
       id: '/for/consultants'
       path: '/for/consultants'
@@ -367,6 +387,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   TermsRoute: TermsRoute,
   WebsiteDesignRoute: WebsiteDesignRoute,
+  WorkRoute: WorkRoute,
   ForConsultantsRoute: ForConsultantsRoute,
   ForPropertyManagersRoute: ForPropertyManagersRoute,
   ForSecurityRoute: ForSecurityRoute,

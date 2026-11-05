@@ -2,34 +2,43 @@ import { ArrowUpRight, Bot, Workflow, CreditCard, MessageSquareText, Zap, MapPin
 import { NEXT_AVAILABLE } from "@/lib/pricing";
 
 /* ------------------------------------------------------------------ */
-/* Founder — swap FOUNDER_PHOTO for "/founder.jpg" once you add it to /public */
+/* Founder — set FOUNDER_PHOTO to "/founder.jpg" once the photo is in /public */
 /* ------------------------------------------------------------------ */
 const FOUNDER_PHOTO = "";
+const FOUNDER_NAME = "Noah Price";
 
 export function FounderSection() {
   return (
-    <section id="founder" aria-label="Meet the founder" className="bg-secondary py-20 md:py-28">
+    <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 bg-secondary py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div className="relative mx-auto w-full max-w-sm">
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt="Founder of ELEVEX" className="h-full w-full object-cover" />
+              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, founder of ELEVEX`} className="h-full w-full object-cover" />
             ) : (
               <FounderPlaceholder />
             )}
           </div>
         </div>
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-widest text-primary">The person behind it</p>
-          <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">You'll always know who's building your system.</h2>
+          <p className="text-xs font-extrabold uppercase tracking-widest text-primary">About ELEVEX</p>
+          <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">Big-company technology, built for businesses like yours.</h2>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted-foreground">
-            <p>As the founder, I started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
-            <p>I build and run live platforms myself, every day, with the latest AI and automation tools. Then I set the same tools up for businesses like yours, and explain them in plain English.</p>
-            <p className="font-semibold text-foreground">Every project is planned with you, built properly and looked after afterwards. If something needs fixing, you know exactly who to message.</p>
+            <p>We started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
+            <p>We build and run our own live platforms every day, with the latest AI and automation tools. Then we set the same tools up for you, and explain them in plain English.</p>
+            <p className="font-semibold text-foreground">Every project is planned with you, built properly and looked after afterwards. If something needs fixing, you message us and it's handled.</p>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <span className="font-extrabold">Founder & Lead Developer</span>
+          <figure className="mt-8 max-w-2xl rounded-2xl border bg-background p-6">
+            <blockquote className="text-lg font-semibold leading-relaxed">
+              “I've built every one of our platforms myself. When you work with ELEVEX, you get the same care and the same tools — and someone who answers when you call.”
+            </blockquote>
+            <figcaption className="mt-4 text-sm">
+              <span className="font-extrabold">{FOUNDER_NAME}</span>
+              <span className="text-muted-foreground"> · Founder, ELEVEX</span>
+            </figcaption>
+          </figure>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a href="mailto:sales@elevex.digital" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-electric"><Mail className="h-4 w-4" aria-hidden="true" />sales@elevex.digital</a>
           </div>
         </div>

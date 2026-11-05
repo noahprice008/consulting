@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
+import { IndustryDemo } from "@/components/sales-sections";
 import { PageHero, PainPoints, Pillars, StepFlow, QaStrip, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Security & Facilities Firms | ELEVEX";
@@ -21,9 +22,10 @@ function SecurityPage() {
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="The Digital Backbone for Modern Security & Facilities Operations."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
-        primary={{ label: "Claim My Free Demo →" }}
+        primary={{ label: "Book a Free Demo Call →" }}
         badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
+      <IndustryDemo projectId="abc-security" />
       <PainPoints
         title="You protect people and properties. Who is protecting your time?"
         body="Running a security or facilities firm is a 24/7 logistical puzzle. If you're still relying on disconnected systems, spreadsheets, or paper logs, minor friction points quickly turn into major liabilities:"
@@ -63,7 +65,7 @@ function SecurityPage() {
       <FinalCta
         title="Ready to run a tighter, more profitable operation?"
         body="Stop chasing rosters and chasing down paper incident reports. Let us build a modern digital foundation that scales alongside your business."
-        button="Build My Free Demo →"
+        button="Book My Free Demo Call →"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

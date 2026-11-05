@@ -21,7 +21,7 @@ function TradesmenPage() {
         eyebrow="TRADESMEN & CONTRACTORS"
         title="Get Your Evenings Back. Quotes, Jobs, and Follow-Ups Handled—Without the Paperwork."
         subtitle="Your tools belong on-site, not at a desk. We build modern websites, automated booking systems, and instant quoting tools for tradesmen. Get more jobs, secure faster payments, and stop spending your weekends chasing paperwork."
-        primary={{ label: "Claim My Free Demo →", note: "Free 30-minute call. Free homepage preview in 3–5 days." }}
+        primary={{ label: "Book a Free Demo Call →", note: "Free 30-minute call. Free homepage preview in 3–5 days." }}
         secondary={{ label: "See How It Works", note: "Free 30-minute video consultation" }}
         badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
@@ -63,7 +63,7 @@ function TradesmenPage() {
       <ConsultationSection industry="Tradesmen & Contractors" />
       <FinalCta
         title="Stop wasting your weekends on admin. Let's automate your trade."
-        button="Build My Free Demo →"
+        button="Book My Free Demo Call →"
         subtext="No credit card. No obligation. Just a practical plan to get your time back."
         email="sales@elevex.digital"
       />

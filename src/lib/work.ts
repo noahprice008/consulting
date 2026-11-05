@@ -1,0 +1,139 @@
+/**
+ * ELEVEX portfolio — the ONE place projects live.
+ * Shown on the home page ("Our work") and on /work.
+ * Screenshots live in /public/work. Leave `image` empty to show the illustrated mock.
+ */
+export type Project = {
+  id: string;
+  name: string;
+  /** What kind of system it is — written for buyers, not engineers. */
+  kind: string;
+  status: "live" | "demo" | "soon";
+  url?: string;
+  /** Deep link into an interactive demo, if there is one. */
+  demoUrl?: string;
+  image?: string;
+  /** "desktop" screenshots are wide; "phone" screenshots are tall. */
+  imageShape?: "desktop" | "phone";
+  summary: string;
+  /** Plain-language features a client could have too. */
+  features: string[];
+  /** Which ELEVEX clients this is relevant for. */
+  goodFor: string;
+  accent: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "abc-security",
+    name: "ABC Security",
+    kind: "Complete business platform · live demo",
+    status: "demo",
+    url: "https://abcsecurity.elevex.digital",
+    demoUrl: "https://abcsecurity.elevex.digital/demo",
+    image: "/work/abc-security.webp",
+    imageShape: "desktop",
+    summary:
+      "A full system for a company that sends engineers out to customers. The website wins the enquiry, an AI assistant answers questions 24/7, and every lead flows straight into dashboards for the office, the engineers and the customers.",
+    features: [
+      "Website with a quote form that books site visits",
+      "AI chat assistant that answers customers day and night",
+      "Office dashboard: jobs, engineers, stock and new leads",
+      "Engineer app: today's jobs, progress and materials used",
+      "Customer portal: book a visit, track every request",
+      "Automatic lead logging and follow-up",
+    ],
+    goodFor:
+      "Security and alarm installers, trades, maintenance and cleaning companies — any business with jobs, staff in the field and customers to keep updated.",
+    accent: "#c9973f",
+  },
+  {
+    id: "magen-alert",
+    name: "Magen Alert",
+    kind: "Live data platform · 24/7 automation",
+    status: "live",
+    url: "https://magenalert.com",
+    summary:
+      "Real-time safety alerts for Jewish communities worldwide. It gathers reports from official sources and the news around the clock, checks them with AI, publishes them automatically and sends push alerts to people nearby.",
+    features: [
+      "Runs 24/7 with no manual work",
+      "AI reviews and sorts every report",
+      "Push alerts to phones, by location",
+      "Live world map",
+      "English and Hebrew",
+    ],
+    goodFor:
+      "Any business that needs information collected, checked and sent to the right people automatically.",
+    accent: "#ef4444",
+  },
+  {
+    id: "travel-safety-watch",
+    name: "Travel Safety Watch",
+    kind: "Live consumer app · same engine",
+    status: "live",
+    url: "https://travelsafetywatch.com",
+    summary:
+      "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for each trip.",
+    features: [
+      "Covers the whole world",
+      "Local news translated automatically",
+      "Trip-based push alerts",
+    ],
+    goodFor: "Proof we can reuse a proven system for a new market in weeks, not months.",
+    accent: "#14b8a6",
+  },
+  {
+    id: "daywall",
+    name: "Daywall",
+    kind: "Mobile web app · free",
+    status: "live",
+    url: "https://daywall.elevex.digital",
+    image: "/work/daywall.webp",
+    imageShape: "phone",
+    summary:
+      "A private wall for life, work and money. Post thoughts and photos, log shifts and earnings, track spending and share any post as a beautiful image card.",
+    features: [
+      "Installs like an app",
+      "Shift and earnings tracker",
+      "Share posts as images",
+      "20 languages",
+    ],
+    goodFor: "Shows the app-like experience we build: fast, simple and made for phones.",
+    accent: "#2a8fa3",
+  },
+  {
+    id: "ikigai",
+    name: "My Ikigai Map",
+    kind: "Interactive tool · free",
+    status: "live",
+    url: "https://ikigai.elevex.digital",
+    image: "/work/ikigai.webp",
+    imageShape: "phone",
+    summary:
+      "A guided, interactive map based on Ikigai, the Japanese idea of a reason for being. Answer four questions, rate them with stars and get a clear result you can share.",
+    features: [
+      "Live interactive diagram",
+      "Guided steps for non-tech users",
+      "Shareable result image",
+    ],
+    goodFor:
+      "Shows how we turn a complex idea into something anyone can use in minutes — great for quizzes, calculators and lead magnets.",
+    accent: "#c9534f",
+  },
+  {
+    id: "wellness",
+    name: "Wellness & spa platform",
+    kind: "Coming soon",
+    status: "soon",
+    summary:
+      "Online booking, therapist schedules, customer accounts and an admin view for spas, salons and clinics — the same platform approach as ABC Security, built for wellness.",
+    features: [
+      "Online treatment booking",
+      "Therapist schedules",
+      "Customer accounts",
+      "Admin dashboard",
+    ],
+    goodFor: "Spas, salons, clinics and studios.",
+    accent: "#5f7a5a",
+  },
+];

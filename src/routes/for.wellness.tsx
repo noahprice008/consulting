@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
+import { IndustryDemo } from "@/components/sales-sections";
 import { PageHero, PainPoints, Pillars, StepFlow, ConsultationSection, FinalCta, PricingSection, processSteps, processCallout } from "@/components/page-blocks";
 
 const title = "Digital Systems for Wellness Studios & Clinics | ELEVEX";
@@ -21,10 +22,11 @@ function WellnessPage() {
         eyebrow="WELLNESS STUDIOS & CLINICS"
         title="Bookings, Reminders, and Client Management. Running Beautifully on Autopilot."
         subtitle="Stop wrestling with clunky booking software and chasing class packages. ELEVEX builds custom, high-converting digital systems that handle your scheduling, reminders, and client intake in the background—so you can focus on the people in your studio."
-        primary={{ label: "Claim My Free Demo →", note: "No obligation, no commitment" }}
+        primary={{ label: "Book a Free Demo Call →", note: "No obligation, no commitment" }}
         secondary={{ label: "See How It Works" }}
         badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
       />
+      <IndustryDemo projectId="wellness" />
       <PainPoints
         title="You opened your studio to teach and heal—not to manage software."
         body="As a wellness business owner, your energy belongs to your clients. But instead, too many of your evenings are spent dealing with administrative friction:"
@@ -54,7 +56,7 @@ function WellnessPage() {
       <FinalCta
         title="Let's make your studio run beautifully."
         body="Keep your energy where it matters most: with your community. Let ELEVEX build the digital foundation that works in the background so your studio can grow."
-        button="Build My Free Demo →"
+        button="Book My Free Demo Call →"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

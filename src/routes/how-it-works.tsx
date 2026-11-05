@@ -31,7 +31,7 @@ function HowItWorksPage() {
         eyebrow="HOW IT WORKS"
         title="No Mystery. Here Is Every Step From First Call to Launch."
         subtitle="You know what happens, when it happens and what it costs before you commit. You see a free preview before any money changes hands — and if what we launch doesn't do what we agreed, you get your setup fee back."
-        primary={{ label: "Claim My Free Demo →", note: "Takes a few minutes. No payment details." }}
+        primary={{ label: "Book a Free Demo Call →", note: "Takes a few minutes. No payment details." }}
         badge="Free preview first • 50% on approval, 50% at launch • Money back if it doesn't do what we agreed"
       />
 
@@ -103,7 +103,7 @@ function HowItWorksPage() {
 
       <FinalCta
         title="Ready to see your free preview?"
-        button="Build My Free Demo →"
+        button="Book My Free Demo Call →"
         subtext="A free 30-minute call, a free homepage preview and a clear price in writing."
         email="sales@elevex.digital"
       />

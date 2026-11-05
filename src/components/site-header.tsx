@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ElevexLogo } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityMenu } from "@/components/accessibility-widget";
+import { FloatingOffer, PromoBar } from "@/components/sales-sections";
 
 type Group = { title: string; items: [string, string][] };
 
@@ -80,7 +81,9 @@ export function SiteHeader() {
   const isActive = (href: string) => href.startsWith("/") && !href.includes("#") && pathname === href;
 
   return (
+    <>
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cloud/10 bg-navy/95 backdrop-blur">
+      <PromoBar />
       <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
         <a
           href="/"
@@ -171,5 +174,7 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+    <FloatingOffer />
+    </>
   );
 }

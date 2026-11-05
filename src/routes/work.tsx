@@ -29,7 +29,7 @@ export const Route = createFileRoute("/work")({
 function WorkPage() {
   return (
     <AudienceLayout>
-      <section className="relative overflow-hidden bg-navy pt-20 text-cloud">
+      <section className="relative overflow-hidden bg-navy pt-28 text-cloud">
         <NetworkVisual
           className="pointer-events-none absolute inset-0 h-full w-full"
           forceDark

@@ -33,7 +33,7 @@ export function ServiceHero({ eyebrow, title, subtitle, primary, secondary, brea
   eyebrow: string; title: string; subtitle: string; primary: string; secondary: string; breadcrumb: string;
 }) {
   return (
-    <section className="relative flex items-center overflow-hidden bg-navy pt-20 text-cloud">
+    <section className="relative flex items-center overflow-hidden bg-navy pt-28 text-cloud">
       <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
         <Breadcrumbs label={breadcrumb} />

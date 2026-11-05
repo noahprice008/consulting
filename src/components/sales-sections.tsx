@@ -1,6 +1,22 @@
-import { ArrowRight, ArrowUpRight, Check, Gift, PlayCircle, Sparkles, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Gift,
+  Mail,
+  PlayCircle,
+  Sparkles,
+  Users,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FOUNDING_OFFER, foundingOfferActive, foundingSpotsLeft } from "@/lib/pricing";
+import {
+  FOUNDING_OFFER,
+  foundingDaysLeft,
+  foundingOfferActive,
+  foundingSpotsLeft,
+} from "@/lib/pricing";
 import { projects, type Project } from "@/lib/work";
 
 /** Every "book a call" button goes to the intake form, which feeds the n8n booking workflow. */
@@ -361,5 +377,222 @@ export function IndustryDemo({ projectId }: { projectId: string }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Promotion: bar, floating card, hero offer, trust stats              */
+/* ------------------------------------------------------------------ */
+const DISMISS_BAR = "elevex-promo-bar-closed";
+const DISMISS_FLOAT = "elevex-promo-float-closed";
+
+/** Days left, computed in the browser so server and client never disagree. */
+function useOfferCountdown() {
+  const [days, setDays] = useState<number | null>(null);
+  useEffect(() => setDays(foundingDaysLeft()), []);
+  return days;
+}
+
+function offerLine(days: number | null) {
+  const left = foundingSpotsLeft();
+  const spots = `${left} of ${FOUNDING_OFFER.total} spots left`;
+  return days === null
+    ? spots
+    : `${spots} · ends ${FOUNDING_OFFER.endsLabel} (${days} day${days === 1 ? "" : "s"})`;
+}
+
+/** Slim announcement bar shown above the header on every page. */
+export function PromoBar() {
+  const days = useOfferCountdown();
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(DISMISS_BAR)) setOpen(false);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+  if (!foundingOfferActive() || !open) return null;
+  return (
+    <div className="relative z-10 bg-gradient-to-r from-primary via-[#3b5bff] to-electric text-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-3 gap-y-1 px-10 py-2 text-center text-[13px] font-semibold sm:flex-row">
+        <Gift className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+        <p>
+          <span className="font-extrabold">Founding client offer:</span> 50% off setup + first month
+          free
+          <span className="hidden opacity-90 md:inline"> · {offerLine(days)}</span>
+        </p>
+        <a
+          href="/#founding-offer"
+          className="shrink-0 rounded-full bg-white/20 px-3 py-0.5 text-xs font-extrabold transition-colors hover:bg-white/30"
+        >
+          Claim your spot →
+        </a>
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          setOpen(false);
+          try {
+            sessionStorage.setItem(DISMISS_BAR, "1");
+          } catch {
+            /* storage unavailable */
+          }
+        }}
+        aria-label="Hide offer bar"
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
+      >
+        <X className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+/** Floating offer card, bottom-left, appears after the hero. */
+export function FloatingOffer() {
+  const days = useOfferCountdown();
+  const [show, setShow] = useState(false);
+  const [closed, setClosed] = useState(true);
+  useEffect(() => {
+    try {
+      setClosed(!!sessionStorage.getItem(DISMISS_FLOAT));
+    } catch {
+      setClosed(false);
+    }
+    const onScroll = () => {
+      const pastHero = window.scrollY > window.innerHeight * 0.9;
+      const booking = document.getElementById("consultation");
+      const atBooking = booking
+        ? booking.getBoundingClientRect().top < window.innerHeight * 0.8
+        : false;
+      setShow(pastHero && !atBooking);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!foundingOfferActive() || closed) return null;
+  const left = foundingSpotsLeft();
+  const motion = show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0";
+  return (
+    <>
+      {/* Phones: one slim row that leaves room for the buttons on the right */}
+      <a
+        href="/#consultation"
+        aria-label={`Founding offer: 50% off setup, ${left} spots left. ${BOOK_LABEL}`}
+        className={`fixed bottom-4 left-3 z-40 flex h-12 w-[calc(100vw-5.5rem)] items-center gap-2 rounded-full border border-primary/25 bg-background/95 pl-3 pr-1.5 shadow-[0_12px_30px_-12px_rgba(10,20,60,0.5)] backdrop-blur transition-all duration-300 sm:hidden ${motion}`}
+      >
+        <Gift className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <span className="min-w-0 flex-1 truncate text-xs font-bold">
+          50% off setup · {left} spot{left === 1 ? "" : "s"} left
+        </span>
+        <span className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-extrabold text-primary-foreground">
+          Book a call
+        </span>
+      </a>
+      <aside
+        aria-label="Founding client offer"
+        className={`fixed bottom-4 left-4 z-40 hidden w-[19rem] rounded-2xl sm:block border border-primary/25 bg-background/95 p-4 shadow-[0_20px_50px_-20px_rgba(10,20,60,0.45)] backdrop-blur transition-all duration-300 ${motion}`}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            setClosed(true);
+            try {
+              sessionStorage.setItem(DISMISS_FLOAT, "1");
+            } catch {
+              /* storage unavailable */
+            }
+          }}
+          aria-label="Hide offer"
+          className="absolute right-2 top-2 rounded-full p-1 text-muted-foreground hover:bg-secondary"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-primary">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-electric" />
+          </span>
+          Founding offer · {left} spot{left === 1 ? "" : "s"} left
+        </p>
+        <p className="mt-1.5 pr-4 text-sm font-extrabold leading-snug">
+          50% off setup + your first month free
+        </p>
+        {days !== null && (
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Ends {FOUNDING_OFFER.endsLabel} — {days} days to go
+          </p>
+        )}
+        <a
+          href="/#consultation"
+          className="mt-3 flex h-10 items-center justify-center rounded-full bg-primary text-sm font-extrabold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {BOOK_LABEL} →
+        </a>
+        <a
+          href="mailto:sales@elevex.digital?subject=Founding%20client%20offer"
+          className="mt-2 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary"
+        >
+          <Mail className="h-3.5 w-3.5" aria-hidden="true" /> or email sales@elevex.digital
+        </a>
+      </aside>
+    </>
+  );
+}
+
+/** Offer card that sits in the hero, under the headline. */
+export function HeroOffer() {
+  const days = useOfferCountdown();
+  if (!foundingOfferActive()) return null;
+  const left = foundingSpotsLeft();
+  return (
+    <a
+      href="#founding-offer"
+      className="group mt-7 flex max-w-xl items-center gap-4 rounded-2xl border border-electric/35 bg-gradient-to-r from-electric/15 to-primary/10 p-4 transition-all hover:-translate-y-0.5 hover:border-electric/60"
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-electric text-navy">
+        <Gift className="h-6 w-6" aria-hidden="true" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-extrabold uppercase tracking-wider text-electric">
+          Founding client offer · {left} of {FOUNDING_OFFER.total} spots left
+        </span>
+        <span className="mt-0.5 block text-base font-extrabold text-cloud md:text-lg">
+          50% off setup + your first month free
+        </span>
+        <span className="block text-xs text-cloud/65">
+          {days !== null ? `Ends ${FOUNDING_OFFER.endsLabel} · ${days} days to go · ` : ""}See the
+          details →
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/** Quiet credibility row under the hero buttons. */
+export function TrustStats({ dark = false }: { dark?: boolean }) {
+  const live = projects.filter((p) => p.status !== "soon").length;
+  const items: [string, string][] = [
+    [`${live}`, "live platforms we built and run"],
+    ["2–6 wks", "from approval to launch"],
+    ["Free", "homepage preview before you pay"],
+    ["Guaranteed", "or your setup fee back"],
+  ];
+  return (
+    <dl
+      className={`mt-9 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 border-t pt-6 sm:grid-cols-4 ${dark ? "border-cloud/10" : ""}`}
+    >
+      {items.map(([v, l]) => (
+        <div key={l}>
+          <dt className={`text-xl font-extrabold ${dark ? "text-cloud" : ""}`}>{v}</dt>
+          <dd
+            className={`mt-0.5 text-xs leading-snug ${dark ? "text-cloud/60" : "text-muted-foreground"}`}
+          >
+            {l}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

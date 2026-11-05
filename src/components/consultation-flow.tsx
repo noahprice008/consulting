@@ -269,10 +269,13 @@ export function ConsultationFlow({ serviceFocus, industry }: { serviceFocus?: st
   const [celebrating, setCelebrating] = useState(false);
   const [complete, setComplete] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const firstRender = useRef(true);
+  const lastPosition = useRef({ step, complete });
 
+  // Scroll the form into view only when the visitor actually moves to another step —
+  // never on page load (a "first render" flag misfires when effects run twice).
   useEffect(() => {
-    if (firstRender.current) { firstRender.current = false; return; }
+    if (lastPosition.current.step === step && lastPosition.current.complete === complete) return;
+    lastPosition.current = { step, complete };
     const node = containerRef.current;
     if (!node) return;
     const reduce = document.documentElement.classList.contains("a11y-reduce-motion");

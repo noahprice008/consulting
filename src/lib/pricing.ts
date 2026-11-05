@@ -38,10 +38,18 @@ export const FOUNDING_OFFER = {
   setupDiscount: 0.5, // 50% off the one-off setup fee
   freeMonths: 1, // first month of the plan free
   ask: "a short testimonial and permission to feature your project as a case study",
+  /** Last day of the offer (inclusive). The offer also closes early if all spots are taken. */
+  endsOn: "2026-12-31",
+  endsLabel: "31 December",
 };
 
 export const foundingSpotsLeft = () => Math.max(0, FOUNDING_OFFER.total - FOUNDING_OFFER.taken);
-export const foundingOfferActive = () => foundingSpotsLeft() > 0;
+/** Whole days left, counting today. 0 once the end date has passed. */
+export const foundingDaysLeft = (now: Date = new Date()) => {
+  const end = new Date(`${FOUNDING_OFFER.endsOn}T23:59:59`);
+  return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000));
+};
+export const foundingOfferActive = () => foundingSpotsLeft() > 0 && foundingDaysLeft() > 0;
 /** Setup fee after the founding discount, rounded to a clean number. */
 export const foundingSetup = (m: Money): Money => ({
   usd: Math.round((m.usd * (1 - FOUNDING_OFFER.setupDiscount)) / 5) * 5,

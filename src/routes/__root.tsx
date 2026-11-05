@@ -123,7 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("elevex-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");var a=localStorage.getItem("elevex-a11y");if(a){var s=JSON.parse(a),r=document.documentElement;if(s.fontScale&&s.fontScale!==100){r.style.setProperty("--a11y-font-scale",s.fontScale+"%");r.classList.add("a11y-font-scale");}s.contrast&&r.classList.add("a11y-contrast");s.grayscale&&r.classList.add("a11y-grayscale");s.underlineLinks&&r.classList.add("a11y-underline");s.readableFont&&r.classList.add("a11y-readable");s.reduceMotion&&r.classList.add("a11y-reduce-motion");s.bigCursor&&r.classList.add("a11y-cursor");s.spacing&&r.classList.add("a11y-spacing");}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("elevex-theme");if(t==="dark")document.documentElement.classList.add("dark");var a=localStorage.getItem("elevex-a11y");if(a){var s=JSON.parse(a),r=document.documentElement;if(s.fontScale&&s.fontScale!==100){r.style.setProperty("--a11y-font-scale",s.fontScale+"%");r.classList.add("a11y-font-scale");}s.contrast&&r.classList.add("a11y-contrast");s.grayscale&&r.classList.add("a11y-grayscale");s.underlineLinks&&r.classList.add("a11y-underline");s.readableFont&&r.classList.add("a11y-readable");s.reduceMotion&&r.classList.add("a11y-reduce-motion");s.bigCursor&&r.classList.add("a11y-cursor");s.spacing&&r.classList.add("a11y-spacing");}}catch(e){}})();`,
           }}
         />
         {children}

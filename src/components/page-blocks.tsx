@@ -18,7 +18,7 @@ export function PageHero({ eyebrow, title, subtitle, primary, secondary, badge }
   primary: { label: string; note?: string }; secondary?: { label: string; note?: string }; badge: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-20 text-cloud">
+    <section className="relative overflow-hidden bg-navy pt-28 text-cloud">
       <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
         <Link to="/" className="text-xs font-bold uppercase text-cloud/50 hover:text-electric">← Back to ELEVEX</Link>

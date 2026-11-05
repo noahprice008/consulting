@@ -12,8 +12,7 @@ import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/componen
 import { PricingSection } from "@/components/pricing-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
-import { heroPromises } from "@/components/service-page";
-import { BOOK_HREF, BOOK_LABEL, FoundingBadge, FoundingOfferSection, ProofStrip, WorkShowcase } from "@/components/sales-sections";
+import { BOOK_HREF, BOOK_LABEL, FoundingBadge, FoundingOfferSection, HeroOffer, ProofStrip, TrustStats, WorkShowcase } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Websites, Automation & AI for Small Businesses";
 const siteDescription = "Websites, automations and AI that win you work and take the admin off your desk. Try our live platforms, book a free demo call and see a preview of your homepage before you pay.";
@@ -78,30 +77,24 @@ function Index() {
       <SiteHeader />
 
       {/* 1. Hero */}
-      <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-20 text-cloud">
+      <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-28 text-cloud">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_40%,color-mix(in_oklab,var(--electric)_14%,transparent),transparent)]" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <div className="animate-reveal">
-            <FoundingBadge dark />
-            <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.1rem]">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Digital Solutions Development</p>
+            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.1rem]">
               Your Website, Smart Automations, and AI That Work For You — <span className="bg-gradient-to-r from-electric to-cloud bg-clip-text text-transparent">Day and Night</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-cloud/80 md:text-xl">
               We build it, connect it to the tools you already use, and look after it every month. Book a free call and see a preview of your new homepage before you pay a {smallCoin}.
             </p>
-            <ul className="mt-7 grid gap-2 sm:grid-cols-3 sm:gap-4">
-              {heroPromises.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-cloud/85">
-                  <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-electric/15 text-[11px] font-extrabold text-electric">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <HeroOffer />
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
               <Button asChild size="lg" variant="outline"><a href="#work">See our work</a></Button>
             </div>
+            <TrustStats dark />
           </div>
           <HeroActivity />
         </div>

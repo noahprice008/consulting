@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Calculator } from "lucide-react";
+import { backToTopShouldShow } from "@/components/back-to-top";
 
 export function SavingsPill() {
   const [visible, setVisible] = useState(false);
@@ -14,7 +15,8 @@ export function SavingsPill() {
         const rect = target.getBoundingClientRect();
         beforeSection = rect.top > window.innerHeight * 0.85;
       }
-      setVisible(pastHero && beforeSection);
+      // Hand over to the back-to-top button: never show both in the same corner.
+      setVisible(pastHero && beforeSection && !backToTopShouldShow());
     };
 
     update();

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -183,7 +183,75 @@ function StatusPill({ status }: { status: Project["status"] }) {
   );
 }
 
-function ProjectVisual({ p }: { p: Project }) {
+/** Auto-playing slideshow for tall promo slides. Pauses on hover/focus and for reduced motion. */
+function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
+  const slides = p.slides ?? [];
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), {
+      threshold: 0.3,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (paused || !inView || slides.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setI((n) => (n + 1) % slides.length), 3500);
+    return () => window.clearInterval(t);
+  }, [paused, inView, slides.length]);
+  return (
+    <div
+      ref={ref}
+      className="relative flex h-full items-center justify-center overflow-hidden"
+      style={{ background: `linear-gradient(135deg, ${p.accent}26, ${p.accent}08)` }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={`${p.name} screenshots`}
+    >
+      <div
+        className={`relative aspect-[9/16] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 ${compact ? "my-7 h-[22rem]" : "my-9 h-[28rem] md:h-[34rem]"}`}
+      >
+        {slides.map((s, n) => (
+          <img
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            loading="lazy"
+            aria-hidden={n !== i}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${n === i ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
+          />
+        ))}
+      </div>
+      {slides.length > 1 && (
+        <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5">
+          {slides.map((s, n) => (
+            <button
+              key={s.src}
+              type="button"
+              onClick={() => setI(n)}
+              aria-label={`Show slide ${n + 1} of ${slides.length}`}
+              aria-current={n === i}
+              className={`h-1.5 rounded-full transition-all ${n === i ? "w-6 bg-foreground/70" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectVisual({ p, compact = false }: { p: Project; compact?: boolean }) {
+  if (p.slides?.length) return <SlideShow p={p} compact={compact} />;
   if (p.image && p.imageShape === "phone") {
     return (
       <div className="flex h-full items-end justify-center bg-gradient-to-br from-secondary to-background px-6 pt-8">
@@ -300,20 +368,32 @@ export function ProjectCard({ p }: { p: Project }) {
   return (
     <article
       id={p.id}
-      className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+      className="group grid scroll-mt-24 overflow-hidden rounded-3xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:grid-cols-[minmax(0,15rem)_1fr]"
     >
-      <div className="h-56 overflow-hidden border-b">
-        <ProjectVisual p={p} />
+      <div className="h-[26rem] border-b sm:h-auto sm:min-h-[24rem] sm:border-b-0 sm:border-r">
+        <ProjectVisual p={p} compact />
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex min-w-0 flex-col p-6 md:p-7">
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill status={p.status} />
         </div>
-        <h3 className="mt-3 text-xl font-extrabold">{p.name}</h3>
+        <h3 className="mt-3 text-2xl font-extrabold">{p.name}</h3>
         <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
           {p.kind}
         </p>
         <p className="mt-3 text-sm text-muted-foreground">{p.summary}</p>
+        <ul className="mt-4 grid gap-1.5">
+          {p.features.slice(0, 3).map((f) => (
+            <li key={f} className="flex gap-2 text-sm">
+              <Check
+                className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                strokeWidth={2.5}
+                aria-hidden="true"
+              />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
         <ProjectLinks p={p} />
       </div>
     </article>
@@ -340,10 +420,13 @@ export function WorkShowcase() {
         <div className="mt-12">
           <FeaturedProject p={featured} />
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rest.slice(0, 3).map((p) => (
-            <ProjectCard key={p.id} p={p} />
-          ))}
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {rest
+            .filter((p) => p.status !== "soon")
+            .slice(0, 4)
+            .map((p) => (
+              <ProjectCard key={p.id} p={p} />
+            ))}
         </div>
         <div className="mt-10 text-center">
           <Button asChild size="lg" variant="outline">

@@ -29,7 +29,11 @@ export function SavingsPill() {
   return (
     <button
       type="button"
-      onClick={() => document.getElementById("roi-calculator")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+      onClick={() => {
+        const target = document.getElementById("roi-calculator");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.location.href = "/pricing#roi-calculator";
+      }}
       aria-label="Calculate my savings"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}

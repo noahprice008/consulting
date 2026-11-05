@@ -31,7 +31,7 @@ export function SiteFooter() {
             <p className="mt-5 max-w-xs text-sm text-cloud/60">The latest AI and automation, set up and looked after for you — explained in plain English.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["Why ELEVEX", "/#why"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
+          <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
           <FooterColumn title="Services" items={[["AI Automation", "/ai-automation"], ["Automation Consulting", "/automation-consulting"], ["Website Design", "/website-design"], ["App Development", "/app-development"]]} />
           <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "/for/tradesmen"], ["Consultants & Professional Services", "/for/consultants"], ["Security & Facilities Firms", "/for/security"], ["Wellness Studios & Clinics", "/for/wellness"], ["Property Managers & Realtors", "/for/property-managers"]]} />
           <div>
@@ -43,9 +43,9 @@ export function SiteFooter() {
             <a href="https://magenalert.com" target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-cloud/60 hover:text-electric">Magen Alert ↗</a>
             <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <Button asChild><a href="/#consultation">Build My Free Demo →</a></Button>
+              <Button asChild><a href="/#consultation">Book My Free Demo Call →</a></Button>
               <a
-                href="/#roi-calculator"
+                href="/pricing#roi-calculator"
                 aria-label="Calculate my savings"
                 title="Calculate my savings"
                 className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-4 py-2 text-sm font-semibold text-electric transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"

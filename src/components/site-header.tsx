@@ -13,12 +13,13 @@ const groups: Group[] = [
     title: "Main",
     items: [
       ["Home", "/"],
-      ["Solutions", "/#solutions"],
+      ["Our Work", "/work"],
+      ["What We Fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
-      ["Our Platforms", "/#our-platforms"],
       ["Pricing", "/pricing"],
+      ["About", "/#about"],
       ["FAQ", "/#faq"],
-      ["Contact", "/#contact"],
+      ["Book a Free Call", "/#consultation"],
     ],
   },
   {
@@ -158,12 +159,14 @@ export function SiteHeader() {
             )}
           </div>
 
+          <a href="/work" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/work" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Our Work</a>
+          <a href="/pricing" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/pricing" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Pricing</a>
           <span className="hidden min-[420px]:contents"><ThemeToggle /></span>
           <AccessibilityMenu />
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
 
           <Button asChild size="sm">
-            <a href="/#consultation"><span className="sm:hidden">Free Demo</span><span className="hidden sm:inline">Claim My Free Demo</span></a>
+            <a href="/#consultation"><span className="sm:hidden">Book a call</span><span className="hidden sm:inline">Book a Free Demo Call</span></a>
           </Button>
         </div>
       </div>

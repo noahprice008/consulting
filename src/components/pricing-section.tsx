@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { packages, extras, terms, type PackageId } from "@/lib/pricing";
+import { packages, extras, terms, type PackageId, FOUNDING_OFFER, foundingOfferActive, foundingSetup, foundingSpotsLeft } from "@/lib/pricing";
+import { BOOK_HREF, BOOK_LABEL } from "@/components/sales-sections";
 import { Check, ShieldCheck } from "lucide-react";
 
 export function PriceTag({ amount, from, suffix, className = "" }: { amount: string; from?: boolean | undefined; suffix?: string; className?: string }) {
@@ -29,14 +30,22 @@ export function GuaranteeBand({ dark = false }: { dark?: boolean }) {
 
 export function PricingSection({ recommend, title, intro }: { recommend?: PackageId | undefined; title?: string; intro?: string }) {
   const { money } = useLocalizedPrice();
+  const founding = foundingOfferActive();
   return (
-    <section id="pricing" className="py-20 md:py-28">
+    <section id="pricing" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Simple, honest pricing</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{title ?? "Three clear packages. No surprises."}</h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           {intro ?? "A one-off setup fee to build it, then one monthly price to host it, look after it and keep improving it. You see a free preview before you pay anything."}
         </p>
+
+        {founding && (
+          <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-bold text-primary dark:border-electric/40 dark:text-electric">
+            Founding client prices shown — {Math.round(FOUNDING_OFFER.setupDiscount * 100)}% off setup + first month free.
+            <span className="font-semibold text-muted-foreground">Only {foundingSpotsLeft()} of {FOUNDING_OFFER.total} spots left.</span>
+          </p>
+        )}
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {packages.map((p) => {
@@ -53,9 +62,19 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                 <p className="mt-4 text-sm text-muted-foreground">{p.forWho}</p>
                 <div className="mt-6 border-t pt-6">
                   <PriceTag amount={money(p.monthly)} from={p.from} suffix="/month" />
-                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                    + {p.from ? "from " : ""}{money(p.setup)} one-off setup
-                  </p>
+                  {founding ? (
+                    <>
+                      <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                        + {p.from ? "from " : ""}<span className="line-through">{money(p.setup)}</span>{" "}
+                        <span className="font-extrabold text-foreground">{money(foundingSetup(p.setup))}</span> one-off setup
+                      </p>
+                      <p className="mt-2 text-xs font-bold text-primary dark:text-electric">First month free for founding clients</p>
+                    </>
+                  ) : (
+                    <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                      + {p.from ? "from " : ""}{money(p.setup)} one-off setup
+                    </p>
+                  )}
                   <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold text-foreground">{p.launchTime}</p>
                 </div>
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
@@ -67,7 +86,7 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                   ))}
                 </ul>
                 <Button asChild size="lg" variant={highlighted ? "default" : "outline"} className={`mt-8 w-full ${highlighted ? "" : "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 dark:border-electric/30 dark:bg-electric/5 dark:text-electric"}`}>
-                  <a href="#consultation">Build My Free Demo →</a>
+                  <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
                 </Button>
               </article>
             );

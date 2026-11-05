@@ -530,7 +530,7 @@ export function ConsultationFlow({ serviceFocus, industry }: { serviceFocus?: st
           {step > 1 && <Button type="button" variant="ghost" onClick={goBack}>← Back</Button>}
           {step < TOTAL
             ? <Button type="button" size="lg" onClick={goNext}>Continue →</Button>
-            : <Button type="button" size="lg" onClick={submit} disabled={submitting}>{submitting ? "Submitting…" : "Build My Free Demo →"}</Button>}
+            : <Button type="button" size="lg" onClick={submit} disabled={submitting}>{submitting ? "Submitting…" : "Book My Free Demo Call →"}</Button>}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Takes about two minutes • No payment details • No obligation</p>
       </div>

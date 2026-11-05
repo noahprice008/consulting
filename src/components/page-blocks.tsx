@@ -154,14 +154,18 @@ export function FinalCta({ title, body, button, subtext, email }: {
   );
 }
 
-export function ConsultationSection({ industry, heading = "Build my free demo." }: { industry?: string; heading?: string }) {
+/** What happens after the form: matches the n8n intake → review → booking-email workflow. */
+export const BOOKING_NOTE =
+  "About 2 minutes, no payment details. We review your answers and email you a link to pick a time for your free 30-minute call — and we'll bring a preview of your new homepage.";
+
+export function ConsultationSection({ industry, heading = "Book your free demo call." }: { industry?: string; heading?: string }) {
   return (
-    <section id="consultation" className="py-20 md:py-28">
+    <section id="consultation" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Eyebrow>YOUR FREE PREVIEW</Eyebrow>
+        <Eyebrow>BOOK YOUR FREE CALL</Eyebrow>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{heading}</h2>
         <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">
-          Takes a couple of minutes. No sales pressure, no payment details. Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a>
+          {BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a>
         </p>
         <div className="mt-12"><ConsultationFlow industry={industry} /></div>
       </div>

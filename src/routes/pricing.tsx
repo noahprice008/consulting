@@ -4,6 +4,8 @@ import { AudienceLayout } from "@/components/audience-layout";
 import { PageHero, ConsultationSection } from "@/components/page-blocks";
 import { PricingSection } from "@/components/pricing-section";
 import { FaqSection } from "@/components/faq-section";
+import { RoiCalculator } from "@/components/roi-calculator";
+import { SavingsPill } from "@/components/savings-pill";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { packages, terms } from "@/lib/pricing";
 
@@ -58,10 +60,11 @@ function PricingPage() {
         eyebrow="PRICING"
         title="Clear prices. A free preview first. Money back if it doesn't do what we agreed."
         subtitle="Pick a package, see a free preview of your homepage, and only pay once you're happy with the direction. Every plan includes hosting, security, support and monthly improvements."
-        primary={{ label: "Claim My Free Demo →", note: "Free 30-minute call. No payment details." }}
+        primary={{ label: "Book a Free Demo Call →", note: "Free 30-minute call. No payment details." }}
         badge={terms.guarantee}
       />
       <PricingSection title="Pick the package that fits today. Move up any time." />
+      <RoiCalculator />
 
       <section aria-label="Compare packages" className="bg-secondary py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -97,8 +100,9 @@ function PricingPage() {
         </div>
       </section>
 
-      <ConsultationSection heading="Build my free demo." />
+      <ConsultationSection heading="Book your free demo call." />
       <FaqSection />
+      <SavingsPill />
     </AudienceLayout>
   );
 }

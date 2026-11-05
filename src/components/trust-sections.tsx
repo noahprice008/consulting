@@ -4,7 +4,7 @@ import { NEXT_AVAILABLE } from "@/lib/pricing";
 /* ------------------------------------------------------------------ */
 /* Founder — set FOUNDER_PHOTO to "/founder.jpg" once the photo is in /public */
 /* ------------------------------------------------------------------ */
-const FOUNDER_PHOTO = "";
+const FOUNDER_PHOTO = "/founder.jpg";
 const FOUNDER_NAME = "Noah Price";
 
 export function FounderSection() {
@@ -15,7 +15,7 @@ export function FounderSection() {
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, founder of ELEVEX`} className="h-full w-full object-cover" />
+              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, Founder and Lead Developer of ELEVEX`} width={800} height={1000} loading="lazy" className="h-full w-full object-cover" />
             ) : (
               <FounderPlaceholder />
             )}
@@ -31,11 +31,11 @@ export function FounderSection() {
           </div>
           <figure className="mt-8 max-w-2xl rounded-2xl border bg-background p-6">
             <blockquote className="text-lg font-semibold leading-relaxed">
-              “I've built every one of our platforms myself. When you work with ELEVEX, you get the same care and the same tools — and someone who answers when you call.”
+              “I lead every ELEVEX project personally, from the first call to launch and beyond. You get the same tools and care we put into our own platforms — and someone who answers when you call.”
             </blockquote>
             <figcaption className="mt-4 text-sm">
               <span className="font-extrabold">{FOUNDER_NAME}</span>
-              <span className="text-muted-foreground"> · Founder, ELEVEX</span>
+              <span className="text-muted-foreground"> · Founder & Lead Developer, ELEVEX</span>
             </figcaption>
           </figure>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">

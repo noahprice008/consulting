@@ -95,6 +95,36 @@ export const projects: Project[] = [
     accent: "#14b8a6",
   },
   {
+    id: "wellness",
+    name: "Abc Spa",
+    kind: "Booking platform for wellness · live demo",
+    status: "demo",
+    url: "https://abcspa.elevex.digital",
+    demoUrl: "https://abcspa.elevex.digital/#platform",
+    image: "/work/abc-spa.webp",
+    imageShape: "desktop",
+    slides: [
+      { src: "/work/abc-spa-1.webp", alt: "Abc Spa home page with treatments and online booking" },
+      {
+        src: "/work/abc-spa-2.webp",
+        alt: "Guest booking a treatment in the Abc Spa customer portal",
+      },
+      { src: "/work/abc-spa-3.webp", alt: "Abc Spa operations dashboard for the owner" },
+    ],
+    summary:
+      "A calm, luxury website for a spa, with the whole business running behind it. Guests book online in a minute, therapists manage their own hours, the owner sees everything in one dashboard, and an AI concierge answers questions in five languages.",
+    features: [
+      "Online booking: treatment, therapist and a free hour",
+      "Customer portal to view and cancel appointments",
+      "Therapist portal: weekly hours, schedule and earnings",
+      "Owner dashboard: bookings, revenue, menu and team",
+      "AI concierge chat, day and night",
+      "English, Hebrew, Arabic, Russian and French",
+    ],
+    goodFor: "Spas, salons, beauty and wellness clinics, massage and yoga studios.",
+    accent: "#5f7a5a",
+  },
+  {
     id: "daywall",
     name: "Daywall",
     kind: "Mobile web app · free",
@@ -144,21 +174,5 @@ export const projects: Project[] = [
     goodFor:
       "Shows how we turn a complex idea into something anyone can use in minutes — great for quizzes, calculators and lead magnets.",
     accent: "#c9534f",
-  },
-  {
-    id: "wellness",
-    name: "Wellness & spa platform",
-    kind: "Coming soon",
-    status: "soon",
-    summary:
-      "Online booking, therapist schedules, customer accounts and an admin view for spas, salons and clinics — the same platform approach as ABC Security, built for wellness.",
-    features: [
-      "Online treatment booking",
-      "Therapist schedules",
-      "Customer accounts",
-      "Admin dashboard",
-    ],
-    goodFor: "Spas, salons, clinics and studios.",
-    accent: "#5f7a5a",
   },
 ];

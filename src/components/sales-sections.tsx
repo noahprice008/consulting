@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Apple,
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Gift,
   Mail,
+  Play,
   PlayCircle,
   Sparkles,
   Users,
@@ -185,6 +189,7 @@ function StatusPill({ status }: { status: Project["status"] }) {
 
 /** Auto-playing slideshow for tall promo slides. Pauses on hover/focus and for reduced motion. */
 function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
+  // compact: used in the work explorer (smaller on phones so the section stays short)
   const slides = p.slides ?? [];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -219,7 +224,7 @@ function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
       aria-label={`${p.name} screenshots`}
     >
       <div
-        className={`relative aspect-[9/16] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 ${compact ? "my-7 h-[22rem]" : "my-9 h-[28rem] md:h-[34rem]"}`}
+        className={`relative aspect-[9/16] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 ${compact ? "my-6 h-[19rem] sm:h-[24rem]" : "my-9 h-[28rem] md:h-[34rem]"}`}
       >
         {slides.map((s, n) => (
           <img
@@ -364,46 +369,348 @@ export function FeaturedProject({ p, reverse = false }: { p: Project; reverse?: 
   );
 }
 
-export function ProjectCard({ p }: { p: Project }) {
+/* ------------------------------------------------------------------ */
+/* App store sticker + badges                                          */
+/* ------------------------------------------------------------------ */
+/** Tilted sticker on the app visual: "Coming soon on Google Play & the App Store". */
+function StoreSticker({ p }: { p: Project }) {
+  if (!p.stores) return null;
+  const soon = p.stores.google === "soon" || p.stores.apple === "soon";
   return (
-    <article
-      id={p.id}
-      className="group grid scroll-mt-24 overflow-hidden rounded-3xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:grid-cols-[minmax(0,15rem)_1fr]"
-    >
-      <div className="h-[26rem] border-b sm:h-auto sm:min-h-[24rem] sm:border-b-0 sm:border-r">
-        <ProjectVisual p={p} compact />
-      </div>
-      <div className="flex min-w-0 flex-col p-6 md:p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusPill status={p.status} />
-        </div>
-        <h3 className="mt-3 text-2xl font-extrabold">{p.name}</h3>
-        <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-          {p.kind}
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">{p.summary}</p>
-        <ul className="mt-4 grid gap-1.5">
-          {p.features.slice(0, 3).map((f) => (
-            <li key={f} className="flex gap-2 text-sm">
-              <Check
-                className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                strokeWidth={2.5}
-                aria-hidden="true"
-              />
-              <span>{f}</span>
-            </li>
-          ))}
-        </ul>
-        <ProjectLinks p={p} />
-      </div>
-    </article>
+    <div className="pointer-events-none absolute left-3 top-3 z-10 -rotate-[4deg] rounded-xl bg-navy px-3 py-2 text-cloud shadow-lg ring-1 ring-white/10">
+      <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-electric">
+        {soon ? "Coming soon" : "Download now"}
+      </p>
+      <p className="mt-1 flex items-center gap-2 text-[11px] font-bold">
+        <span className="inline-flex items-center gap-1">
+          <Play className="h-3 w-3 fill-current" aria-hidden="true" /> Google Play
+        </span>
+        <span className="text-cloud/40">·</span>
+        <span className="inline-flex items-center gap-1">
+          <Apple className="h-3 w-3" aria-hidden="true" /> App Store
+        </span>
+      </p>
+    </div>
   );
 }
 
-/** Home-page version: ABC Security featured, the rest as cards. */
+function StoreBadge({
+  store,
+  status,
+  url,
+}: {
+  store: "google" | "apple";
+  status: "soon" | "live";
+  url?: string | undefined;
+}) {
+  const Icon = store === "google" ? Play : Apple;
+  const name = store === "google" ? "Google Play" : "App Store";
+  const top =
+    status === "live" ? (store === "google" ? "Get it on" : "Download on the") : "Coming soon to";
+  const body = (
+    <>
+      <Icon
+        className={`h-5 w-5 shrink-0 ${store === "google" ? "fill-current" : ""}`}
+        aria-hidden="true"
+      />
+      <span className="flex flex-col leading-tight">
+        <span className="text-[9px] font-semibold uppercase tracking-wider opacity-70">{top}</span>
+        <span className="text-sm font-extrabold">{name}</span>
+      </span>
+    </>
+  );
+  const cls =
+    "inline-flex items-center gap-2 rounded-xl border border-navy/80 bg-navy px-3 py-1.5 text-cloud";
+  return status === "live" && url ? (
+    <a href={url} target="_blank" rel="noopener" className={`${cls} hover:bg-navy/85`}>
+      {body}
+    </a>
+  ) : (
+    <span className={`${cls} opacity-90`}>{body}</span>
+  );
+}
+
+function StoreBadges({ p }: { p: Project }) {
+  if (!p.stores) return null;
+  return (
+    <div className="mt-5 flex flex-wrap gap-2">
+      <StoreBadge store="google" status={p.stores.google} url={p.stores.googleUrl} />
+      <StoreBadge store="apple" status={p.stores.apple} url={p.stores.appleUrl} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Work explorer: every app in one compact, tabbed showcase            */
+/* ------------------------------------------------------------------ */
+const GROUP_LABEL: Record<Project["group"], string> = {
+  live: "Live apps",
+  demo: "Industry demos",
+  free: "Free apps",
+  next: "Coming next",
+};
+
+function NextVisual() {
+  return (
+    <div className="relative flex h-full min-h-[19rem] items-center justify-center overflow-hidden bg-navy p-8 text-center text-cloud">
+      <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(125,211,252,0.35)_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div className="relative">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-electric/15 ring-1 ring-electric/40">
+          <Sparkles
+            className="h-7 w-7 text-electric motion-safe:animate-pulse"
+            aria-hidden="true"
+          />
+        </div>
+        <p className="mt-5 text-2xl font-extrabold">Watch this space</p>
+        <p className="mt-2 text-sm text-cloud/70">New products in the workshop</p>
+        <div className="mt-5 flex justify-center gap-1.5" aria-hidden="true">
+          {[0, 1, 2].map((n) => (
+            <span
+              key={n}
+              className="h-2 w-2 rounded-full bg-electric motion-safe:animate-bounce"
+              style={{ animationDelay: `${n * 150}ms` }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ExplorerChip({
+  p,
+  active,
+  index,
+  onPick,
+}: {
+  p: Project;
+  active: boolean;
+  index: number;
+  onPick: () => void;
+}) {
+  const thumb = p.slides?.[0]?.src ?? p.image;
+  return (
+    <button
+      type="button"
+      role="tab"
+      id={`work-tab-${p.id}`}
+      aria-selected={active}
+      aria-controls="work-panel"
+      data-i={index}
+      onClick={onPick}
+      className={`flex shrink-0 snap-start items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-bold transition-all ${
+        active
+          ? "border-primary bg-primary text-primary-foreground shadow-md"
+          : "border-border bg-card text-foreground hover:-translate-y-0.5 hover:border-primary/50"
+      }`}
+    >
+      <span
+        className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full ring-2 ring-white/60"
+        style={{ background: p.accent }}
+      >
+        {thumb ? (
+          <img
+            src={thumb}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <Sparkles className="m-2 h-4 w-4 text-white" aria-hidden="true" />
+        )}
+      </span>
+      <span className="whitespace-nowrap">{p.name}</span>
+      {p.status === "live" && p.group === "live" && (
+        <span
+          className={`h-1.5 w-1.5 rounded-full ${active ? "bg-white" : "bg-emerald-500"} motion-safe:animate-pulse`}
+          aria-label="live"
+        />
+      )}
+    </button>
+  );
+}
+
+/**
+ * All our work in one compact block: a scrollable row of app tabs (grouped), and one
+ * panel that shows the chosen app. Swipe, arrows or tabs move between apps.
+ * `full` shows every feature and the "Great for" line (used on /work).
+ */
+export function WorkExplorer({ full = false }: { full?: boolean }) {
+  const [idx, setIdx] = useState(0);
+  const railRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+  const first = useRef(true);
+  const p = projects[idx]!;
+  const count = projects.length;
+  const go = (n: number) => setIdx((n + count) % count);
+
+  // /work#travel-safety-watch (from the proof strip) opens that app.
+  useEffect(() => {
+    const pick = () => {
+      const i = projects.findIndex((x) => x.id === window.location.hash.slice(1));
+      if (i >= 0) {
+        setIdx(i);
+        document.getElementById("work-explorer")?.scrollIntoView({ block: "start" });
+      }
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
+
+  // Keep the active tab in view inside the row (without moving the page).
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const rail = railRef.current;
+    const chip = rail?.querySelector<HTMLElement>(`[data-i="${idx}"]`);
+    if (rail && chip) {
+      rail.scrollTo({
+        left: chip.offsetLeft - rail.clientWidth / 2 + chip.clientWidth / 2,
+        behavior: "smooth",
+      });
+    }
+  }, [idx]);
+
+  const groups = (["live", "demo", "free", "next"] as const).map((g) => ({
+    g,
+    items: projects.map((x, i) => ({ x, i })).filter(({ x }) => x.group === g),
+  }));
+  const next = projects[(idx + 1) % count]!;
+  const features = full ? p.features : p.features.slice(0, 4);
+
+  return (
+    <div id="work-explorer" className="scroll-mt-24">
+      {/* Tabs */}
+      <div
+        ref={railRef}
+        role="tablist"
+        aria-label="Our apps and demos"
+        className="-mx-5 flex snap-x items-end gap-5 overflow-x-auto px-5 pb-3 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {groups.map(({ g, items }) => (
+          <div key={g} className="flex shrink-0 flex-col gap-2">
+            <span className="pl-2 text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
+              {GROUP_LABEL[g]}
+            </span>
+            <div className="flex gap-2">
+              {items.map(({ x, i }) => (
+                <ExplorerChip
+                  key={x.id}
+                  p={x}
+                  index={i}
+                  active={i === idx}
+                  onPick={() => setIdx(i)}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Panel */}
+      <div
+        id="work-panel"
+        role="tabpanel"
+        aria-labelledby={`work-tab-${p.id}`}
+        className="mt-4 overflow-hidden rounded-3xl border bg-card shadow-sm"
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const start = touchX.current;
+          const end = e.changedTouches[0]?.clientX;
+          touchX.current = null;
+          if (start == null || end == null) return;
+          const dx = end - start;
+          if (Math.abs(dx) > 60) go(idx + (dx < 0 ? 1 : -1));
+        }}
+      >
+        <div
+          key={p.id}
+          className="grid motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 lg:grid-cols-[minmax(0,26rem)_1fr]"
+        >
+          <div className="relative border-b lg:border-b-0 lg:border-r">
+            {p.group === "next" ? <NextVisual /> : <ProjectVisual p={p} compact />}
+            <StoreSticker p={p} />
+          </div>
+          <div className="flex min-w-0 flex-col p-6 md:p-9">
+            <div className="flex flex-wrap items-center gap-2">
+              {p.group !== "next" && <StatusPill status={p.status} />}
+              <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                {p.kind}
+              </span>
+            </div>
+            <h3 className="mt-3 text-2xl font-extrabold md:text-3xl">{p.name}</h3>
+            <p className="mt-3 text-muted-foreground">{p.summary}</p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {features.map((f) => (
+                <li key={f} className="flex gap-2 text-sm">
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <StoreBadges p={p} />
+            {full && p.group !== "next" && (
+              <p className="mt-5 rounded-xl bg-secondary p-4 text-sm">
+                <span className="font-extrabold">Great for: </span>
+                <span className="text-muted-foreground">{p.goodFor}</span>
+              </p>
+            )}
+            {p.group === "next" ? (
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
+                <Button asChild size="sm">
+                  <a href={BOOK_HREF}>Have an idea? {BOOK_LABEL}</a>
+                </Button>
+                <a
+                  href="mailto:sales@elevex.digital?subject=Keep%20me%20posted%20on%20new%20ELEVEX%20products"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-electric"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" /> Keep me posted
+                </a>
+              </div>
+            ) : (
+              <ProjectLinks p={p} />
+            )}
+
+            {/* Prev / next */}
+            <div className="mt-6 flex items-center justify-between gap-3 border-t pt-4">
+              <button
+                type="button"
+                onClick={() => go(idx - 1)}
+                aria-label="Previous app"
+                className="grid h-10 w-10 place-items-center rounded-full border transition-colors hover:border-primary hover:text-primary"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <span className="text-xs font-bold text-muted-foreground" aria-live="polite">
+                {idx + 1} / {count}
+              </span>
+              <button
+                type="button"
+                onClick={() => go(idx + 1)}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-bold transition-colors hover:border-primary hover:text-primary"
+              >
+                <span className="max-[380px]:hidden">Next:</span> {next.name}
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Home page "Our work": the compact explorer. */
 export function WorkShowcase() {
-  const featured = projects.find((p) => p.id === "abc-security")!;
-  const rest = projects.filter((p) => p.id !== "abc-security");
   return (
     <section id="work" className="scroll-mt-20 bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -413,25 +720,17 @@ export function WorkShowcase() {
             Don't take our word for it. Try it.
           </h2>
           <p className="max-w-xl text-lg text-muted-foreground">
-            Every platform below is live right now and built by us. Open the demo, click around —
+            Every app here is live and built by us. Tap through them, open a demo and click around —
             this is the kind of system we build for you.
           </p>
         </div>
-        <div className="mt-12">
-          <FeaturedProject p={featured} />
+        <div className="mt-10">
+          <WorkExplorer />
         </div>
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {rest
-            .filter((p) => p.status !== "soon")
-            .slice(0, 4)
-            .map((p) => (
-              <ProjectCard key={p.id} p={p} />
-            ))}
-        </div>
-        <div className="mt-10 text-center">
+        <div className="mt-8 text-center">
           <Button asChild size="lg" variant="outline">
             <a href="/work">
-              See all our work <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              See every project in detail <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </a>
           </Button>
         </div>

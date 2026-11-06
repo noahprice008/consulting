@@ -1,5 +1,5 @@
 /**
- * ELEVEX portfolio — the ONE place projects live.
+ * ELEVEX portfolio — the ONE place projects live. Order here = order on the site.
  * Shown on the home page ("Our work") and on /work.
  * Screenshots live in /public/work. Leave `image` empty to show the illustrated mock.
  */
@@ -23,31 +23,43 @@ export type Project = {
   /** Which ELEVEX clients this is relevant for. */
   goodFor: string;
   accent: string;
+  /** Which group the project sits in on the showcase. */
+  group: "live" | "demo" | "free" | "next";
+  /**
+   * App store status. "soon" shows a "Coming soon" sticker; switch to "live" and add the
+   * store link when the app is published (then the official store badges can be used).
+   */
+  stores?: {
+    google: "soon" | "live";
+    apple: "soon" | "live";
+    googleUrl?: string;
+    appleUrl?: string;
+  };
 };
 
 export const projects: Project[] = [
   {
-    id: "abc-security",
-    name: "ABC Security",
-    kind: "Complete business platform · live demo",
-    status: "demo",
-    url: "https://abcsecurity.elevex.digital",
-    demoUrl: "https://abcsecurity.elevex.digital/demo",
-    image: "/work/abc-security.webp",
-    imageShape: "desktop",
-    summary:
-      "A full system for a company that sends engineers out to customers. The website wins the enquiry, an AI assistant answers questions 24/7, and every lead flows straight into dashboards for the office, the engineers and the customers.",
-    features: [
-      "Website with a quote form that books site visits",
-      "AI chat assistant that answers customers day and night",
-      "Office dashboard: jobs, engineers, stock and new leads",
-      "Engineer app: today's jobs, progress and materials used",
-      "Customer portal: book a visit, track every request",
-      "Automatic lead logging and follow-up",
+    id: "travel-safety-watch",
+    name: "Travel Safety Watch",
+    kind: "Live consumer app · same engine",
+    status: "live",
+    url: "https://travelsafetywatch.com",
+    slides: [
+      { src: "/work/tsw-1.webp", alt: "Travel Safety Watch home screen" },
+      { src: "/work/tsw-2.webp", alt: "Travel Safety Watch destination alerts" },
+      { src: "/work/tsw-3.webp", alt: "Travel Safety Watch trip alerts" },
     ],
-    goodFor:
-      "Security and alarm installers, trades, maintenance and cleaning companies — any business with jobs, staff in the field and customers to keep updated.",
-    accent: "#c9973f",
+    summary:
+      "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for each trip.",
+    features: [
+      "Covers the whole world",
+      "Local news translated automatically",
+      "Trip-based push alerts",
+    ],
+    goodFor: "Proof we can reuse a proven system for a new market in weeks, not months.",
+    accent: "#14b8a6",
+    group: "live",
+    stores: { google: "soon", apple: "soon" },
   },
   {
     id: "magen-alert",
@@ -72,27 +84,32 @@ export const projects: Project[] = [
     goodFor:
       "Any business that needs information collected, checked and sent to the right people automatically.",
     accent: "#ef4444",
+    group: "live",
+    stores: { google: "soon", apple: "soon" },
   },
   {
-    id: "travel-safety-watch",
-    name: "Travel Safety Watch",
-    kind: "Live consumer app · same engine",
-    status: "live",
-    url: "https://travelsafetywatch.com",
-    slides: [
-      { src: "/work/tsw-1.webp", alt: "Travel Safety Watch home screen" },
-      { src: "/work/tsw-2.webp", alt: "Travel Safety Watch destination alerts" },
-      { src: "/work/tsw-3.webp", alt: "Travel Safety Watch trip alerts" },
-    ],
+    id: "abc-security",
+    name: "ABC Security",
+    kind: "Complete business platform · live demo",
+    status: "demo",
+    url: "https://abcsecurity.elevex.digital",
+    demoUrl: "https://abcsecurity.elevex.digital/demo",
+    image: "/work/abc-security.webp",
+    imageShape: "desktop",
     summary:
-      "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for each trip.",
+      "A full system for a company that sends engineers out to customers. The website wins the enquiry, an AI assistant answers questions 24/7, and every lead flows straight into dashboards for the office, the engineers and the customers.",
     features: [
-      "Covers the whole world",
-      "Local news translated automatically",
-      "Trip-based push alerts",
+      "Website with a quote form that books site visits",
+      "AI chat assistant that answers customers day and night",
+      "Office dashboard: jobs, engineers, stock and new leads",
+      "Engineer app: today's jobs, progress and materials used",
+      "Customer portal: book a visit, track every request",
+      "Automatic lead logging and follow-up",
     ],
-    goodFor: "Proof we can reuse a proven system for a new market in weeks, not months.",
-    accent: "#14b8a6",
+    goodFor:
+      "Security and alarm installers, trades, maintenance and cleaning companies — any business with jobs, staff in the field and customers to keep updated.",
+    accent: "#c9973f",
+    group: "demo",
   },
   {
     id: "wellness",
@@ -123,6 +140,7 @@ export const projects: Project[] = [
     ],
     goodFor: "Spas, salons, beauty and wellness clinics, massage and yoga studios.",
     accent: "#5f7a5a",
+    group: "demo",
   },
   {
     id: "daywall",
@@ -150,6 +168,7 @@ export const projects: Project[] = [
     ],
     goodFor: "Shows the app-like experience we build: fast, simple and made for phones.",
     accent: "#2a8fa3",
+    group: "free",
   },
   {
     id: "ikigai",
@@ -174,5 +193,22 @@ export const projects: Project[] = [
     goodFor:
       "Shows how we turn a complex idea into something anyone can use in minutes — great for quizzes, calculators and lead magnets.",
     accent: "#c9534f",
+    group: "free",
+  },
+  {
+    id: "coming-next",
+    name: "What's next",
+    kind: "Watch this space",
+    status: "soon",
+    summary:
+      "We're building new products right now. Every one starts as a tool we'd want ourselves, then becomes something we can build for clients.",
+    features: [
+      "New apps in the works",
+      "Built with the same tools we use for clients",
+      "Follow along, or be the first to try them",
+    ],
+    goodFor: "Anyone curious about what we're building next.",
+    accent: "#3b82f6",
+    group: "next",
   },
 ];

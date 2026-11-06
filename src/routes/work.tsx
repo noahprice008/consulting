@@ -3,8 +3,7 @@ import { AudienceLayout } from "@/components/audience-layout";
 import { ConsultationSection } from "@/components/page-blocks";
 import { NetworkVisual } from "@/components/network-visual";
 import { Button } from "@/components/ui/button";
-import { BOOK_HREF, BOOK_LABEL, FeaturedProject, FoundingBadge } from "@/components/sales-sections";
-import { projects } from "@/lib/work";
+import { BOOK_HREF, BOOK_LABEL, FoundingBadge, WorkExplorer } from "@/components/sales-sections";
 
 const title = "Our Work — Live Platforms Built by ELEVEX";
 const description =
@@ -67,10 +66,8 @@ function WorkPage() {
       </section>
 
       <section className="bg-secondary py-16 md:py-24">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 lg:px-8">
-          {projects.map((p, i) => (
-            <FeaturedProject key={p.id} p={p} reverse={i % 2 === 1} />
-          ))}
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <WorkExplorer full />
         </div>
       </section>
 

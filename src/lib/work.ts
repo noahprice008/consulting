@@ -143,6 +143,31 @@ export const projects: Project[] = [
     group: "demo",
   },
   {
+    id: "travelplay",
+    name: "TravelPlay",
+    kind: "Offline games app · free",
+    status: "live",
+    url: "https://travelplay.fun",
+    slides: [
+      { src: "/work/travelplay-1.webp", alt: "TravelPlay home screen with the daily puzzle and trip mode" },
+      { src: "/work/travelplay-2.webp", alt: "Tile Lounge, a TravelPlay tile-matching game" },
+      { src: "/work/travelplay-3.webp", alt: "Mystery Word, the TravelPlay daily word game" },
+    ],
+    summary:
+      "Original puzzle games for flights, trains and layovers. Everything works offline once installed, there's a new puzzle every day, and progress, streaks and passport stamps stay on the phone. No sign-up, no ads.",
+    features: [
+      "Works fully offline",
+      "Installs like an app",
+      "Daily puzzles and streaks",
+      "Nothing leaves the device",
+    ],
+    goodFor:
+      "Shows how we build engaging, app-like products fast — and use one product to promote another.",
+    accent: "#F5B544",
+    group: "free",
+    stores: { google: "soon", apple: "soon" },
+  },
+  {
     id: "daywall",
     name: "Daywall",
     kind: "Mobile web app · free",

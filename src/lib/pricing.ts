@@ -318,6 +318,13 @@ export const foundingUpFront = (m: Money): Money => {
 /** How many builds we take on at once. Everyone after that joins a queue. */
 export const CAPACITY = {
   maxInProgress: 3,
+  /**
+   * How many clients are in progress right now (Accepted, Preview ready, Call
+   * done, Paid or Building). UPDATE BY HAND, the same way FOUNDING_OFFER.taken
+   * works. When this reaches maxInProgress the form tells new visitors their
+   * place in the queue instead of promising an immediate start.
+   */
+  inProgressNow: 0,
   /** Rough working days from payment to handover. Used for the queue estimate only. */
   typicalBuildDays: 7,
 };

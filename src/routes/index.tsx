@@ -148,8 +148,8 @@ function Index() {
       {/* Booking form → n8n intake workflow */}
       <section id="consultation" className="scroll-mt-20 border-t bg-secondary py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <Eyebrow>BOOK YOUR FREE CALL</Eyebrow>
-          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. We'll show you what it could look like.</h2>
+          <Eyebrow>SEE YOUR PRICE</Eyebrow>
+          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. See your price, then a free preview.</h2>
           <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a></p>
           <div className="mt-10"><ConsultationFlow /></div>
         </div>

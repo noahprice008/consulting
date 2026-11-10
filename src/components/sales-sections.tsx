@@ -23,9 +23,9 @@ import {
 } from "@/lib/pricing";
 import { projects, type Project } from "@/lib/work";
 
-/** Every "book a call" button goes to the intake form, which feeds the n8n booking workflow. */
+/** Every call-to-action goes to the intake form, which feeds the n8n workflow. */
 export const BOOK_HREF = "#consultation";
-export const BOOK_LABEL = "Book a free demo call";
+export const BOOK_LABEL = "See my price";
 
 /* ------------------------------------------------------------------ */
 /* Founding-client offer                                               */
@@ -868,7 +868,7 @@ export function FloatingOffer() {
           No build fee · {left} spot{left === 1 ? "" : "s"} left
         </span>
         <span className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-extrabold text-primary-foreground">
-          Book a call
+          See my price
         </span>
       </a>
       <aside

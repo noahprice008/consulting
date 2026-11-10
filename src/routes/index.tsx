@@ -10,12 +10,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { SavingsPill } from "@/components/savings-pill";
 import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
 import { PricingSection } from "@/components/pricing-section";
+import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
 import { BOOK_HREF, BOOK_LABEL, FoundingBadge, FoundingOfferSection, HeroOffer, ProofStrip, TrustStats, WorkShowcase } from "@/components/sales-sections";
 
-const siteTitle = "ELEVEX — Websites, Automation & AI for Small Businesses";
-const siteDescription = "Websites, automations and AI that win you work and take the admin off your desk. Try our live platforms, book a free demo call and see a preview of your homepage before you pay.";
+const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
+const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about a minute, and get a free preview before you pay anything.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,18 +83,46 @@ function Index() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_40%,color-mix(in_oklab,var(--electric)_14%,transparent),transparent)]" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <div className="animate-reveal">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Digital Solutions Development</p>
-            <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.1rem]">
-              Your Website, Smart Automations, and AI That Work For You — <span className="bg-gradient-to-r from-electric to-cloud bg-clip-text text-transparent">Day and Night</span>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Apps and social media, done for you</p>
+            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
+              You tell us what you need. We build it. You <span className="bg-gradient-to-r from-electric to-cloud bg-clip-text text-transparent">stop worrying about it</span>.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-cloud/80 md:text-xl">
-              We build it, connect it to the tools you already use, and look after it every month. Book a free call and see a preview of your new homepage before you pay a {smallCoin}.
+            <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
+              Most people who come to us don't want to learn software. They want the thing to work. Answer a few simple
+              questions and see your price in about a minute
+              <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
             </p>
-            <HeroOffer />
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            {/* The offer already sits in the bar at the very top of the screen, so on a
+                phone this card only pushes the button below the fold. */}
+            <div className="hidden sm:block">
+              <HeroOffer />
+            </div>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
               <Button asChild size="lg" variant="outline"><a href="#work">See our work</a></Button>
             </div>
+            <p className="mt-4 text-sm font-semibold text-cloud/60">No phone call needed to get your price. No card needed.</p>
+
+            {/* The two paths */}
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                { href: "#apps", title: "I need an app", copy: "Something your customers open on their phone. Bookings, sign-in, a place that is yours." },
+                { href: "#social", title: "I need my social media handled", copy: "We write and post for you, every week, so your pages stay busy without you." },
+              ].map((path) => (
+                <a
+                  key={path.href}
+                  href={path.href}
+                  className="group rounded-2xl border border-cloud/15 bg-cloud/[0.04] p-5 transition-all hover:-translate-y-0.5 hover:border-electric/50 hover:bg-cloud/[0.07]"
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <strong className="text-base font-extrabold text-cloud md:text-lg">{path.title}</strong>
+                    <span aria-hidden="true" className="text-electric transition-transform group-hover:translate-x-0.5">→</span>
+                  </span>
+                  <span className="mt-1.5 block text-sm leading-snug text-cloud/65">{path.copy}</span>
+                </a>
+              ))}
+            </div>
+
             <TrustStats dark />
           </div>
           <HeroActivity />
@@ -103,10 +132,34 @@ function Index() {
       {/* 2. Proof */}
       <ProofStrip />
 
-      {/* 3. Our work */}
+      {/* 3. How it works */}
+      <StepFlow
+        title="From first click to launch — and you see it before you pay."
+        sub="Every job follows the same simple path, whether it's an app, your social media, or both."
+        steps={processSteps}
+        callout={processCallout}
+      />
+
+      {/* 4. The plans — the headline offer */}
+      <PlansSection />
+
+      {/* 5. Founding offer */}
+      <FoundingOfferSection />
+
+      {/* 6. Intake form → n8n workflow */}
+      <section id="consultation" className="scroll-mt-20 border-t bg-secondary py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Eyebrow>SEE YOUR PRICE</Eyebrow>
+          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. See your price, then a free preview.</h2>
+          <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a></p>
+          <div className="mt-10"><ConsultationFlow /></div>
+        </div>
+      </section>
+
+      {/* 7. Our work */}
       <WorkShowcase />
 
-      {/* 4. What we fix */}
+      {/* 8. What we fix */}
       <section id="solutions" className="scroll-mt-20 bg-background py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <Eyebrow>WHAT WE FIX</Eyebrow>
@@ -128,34 +181,16 @@ function Index() {
         </div>
       </section>
 
-      {/* 5. Founding offer */}
-      <FoundingOfferSection />
-
-      {/* 6. How it works */}
-      <StepFlow
-        title="From first call to launch — and you see it before you pay."
-        sub="Every project follows the same simple path, whether it's a new website, a few automations or a full AI setup."
-        steps={processSteps}
-        callout={processCallout}
+      {/* 9. More services — websites, now secondary */}
+      <PricingSection
+        title="We also build websites."
+        intro="Apps and social media are what we do best. If you need a website first, we build those too — the same way: one build fee that includes your first month, then one monthly price, and no contract."
       />
 
-      {/* 7. Pricing */}
-      <PricingSection />
-
-      {/* 8. About */}
+      {/* 10. About */}
       <FounderSection />
 
-      {/* Booking form → n8n intake workflow */}
-      <section id="consultation" className="scroll-mt-20 border-t bg-secondary py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <Eyebrow>SEE YOUR PRICE</Eyebrow>
-          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. See your price, then a free preview.</h2>
-          <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a></p>
-          <div className="mt-10"><ConsultationFlow /></div>
-        </div>
-      </section>
-
-      {/* 9. FAQ */}
+      {/* 11. FAQ */}
       <FaqSection />
 
       <section className="relative overflow-hidden bg-navy py-24 text-cloud md:py-28">
@@ -163,7 +198,7 @@ function Index() {
         <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
           <Eyebrow dark>READY WHEN YOU ARE</Eyebrow>
           <h2 className="mt-5 text-4xl font-extrabold md:text-6xl">Let's build something that works for you.</h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65">A free 30-minute call, a free preview of your homepage, and a clear price. If it's not right for you, you've lost nothing.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65">Your price in about a minute, a free preview built for you, and a short video call. If it's not right for you, you've lost nothing.</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
             <Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email sales@elevex.digital</a></Button>

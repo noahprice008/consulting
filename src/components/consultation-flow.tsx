@@ -371,6 +371,17 @@ export function ConsultationFlow({
   const update = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((current) => ({ ...current, [key]: value }));
 
+  /**
+   * Add or remove one value from a list answer.
+   *
+   * This reads the list inside the state updater, not from the render it was
+   * called in. Computing it outside meant two quick taps both read the same
+   * stale list, so the second one wiped the first: tapping Facebook then
+   * Instagram saved Instagram alone.
+   */
+  const toggleInList = (key: "platforms", value: string) =>
+    setData((current) => ({ ...current, [key]: toggle(current[key], value) }));
+
   const steps = useMemo<StepId[]>(() => {
     const list: StepId[] = ["need"];
     if (data.need === "app" || data.need === "both") list.push("app");
@@ -662,7 +673,7 @@ export function ConsultationFlow({
                   title={platform}
                   selected={data.platforms.includes(platform)}
                   onClick={() => {
-                    update("platforms", toggle(data.platforms, platform));
+                    toggleInList("platforms", platform);
                     setError("");
                   }}
                 />

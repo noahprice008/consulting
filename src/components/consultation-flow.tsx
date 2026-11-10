@@ -56,6 +56,9 @@ type FormData = {
   email: string;
   phone: string;
   website: string;
+  /** Kept in the same shape the n8n workflow already parses: names + data URLs. */
+  logoNames: string[];
+  logoBase64: string[];
 };
 
 const initialData: FormData = {
@@ -73,6 +76,8 @@ const initialData: FormData = {
   email: "",
   phone: "",
   website: "",
+  logoNames: [],
+  logoBase64: [],
 };
 
 /* --------------------------------- options -------------------------------- */
@@ -123,6 +128,15 @@ function suggestSocialPlan(data: FormData): SocialPlanId {
 const emailValid = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 const toggle = (list: string[], value: string) =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+
+/** Read a file as a data URL, which is what the n8n workflow expects. */
+const fileToBase64 = (file: File) =>
+  new Promise<string>((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
 
 /* ------------------------------- primitives ------------------------------- */
 
@@ -775,6 +789,34 @@ export function ConsultationFlow({
                 value={data.website}
                 onChange={(value) => update("website", value)}
               />
+
+              {/* Optional, but it makes the free preview look like their business
+                  rather than a template. */}
+              <label className="block cursor-pointer rounded-xl border-2 border-dashed border-border bg-background/70 p-4 transition-colors hover:border-primary/50">
+                <span className="block text-base font-bold">
+                  Your logo <span className="font-normal text-muted-foreground">(optional)</span>
+                </span>
+                <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
+                  If you have one, send it and your preview will look like your business. Any picture file is fine,
+                  up to 5 of them.
+                </span>
+                <input
+                  type="file"
+                  multiple
+                  accept=".svg,.png,.jpg,.jpeg,.webp,.pdf"
+                  className="mt-3 block w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:font-semibold file:text-foreground hover:file:bg-secondary/80"
+                  onChange={async (event) => {
+                    const files = Array.from(event.target.files ?? []).slice(0, 5);
+                    update("logoNames", files.map((file) => file.name));
+                    update("logoBase64", await Promise.all(files.map((file) => fileToBase64(file))));
+                  }}
+                />
+                {data.logoNames.length > 0 && (
+                  <span className="mt-2 block text-sm font-semibold text-primary">
+                    Got it ({data.logoNames.length}/5): {data.logoNames.join(", ")}
+                  </span>
+                )}
+              </label>
             </div>
 
             <div className="mt-8">

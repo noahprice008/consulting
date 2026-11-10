@@ -39,7 +39,7 @@ export function FoundingBadge({ dark = false }: { dark?: boolean }) {
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold transition-all hover:-translate-y-0.5 ${dark ? "border-electric/40 bg-electric/10 text-electric hover:bg-electric/20" : "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10"}`}
     >
       <Gift className="h-3.5 w-3.5" aria-hidden="true" />
-      Founding clients: 50% off setup + first month free · {left} of {FOUNDING_OFFER.total} spots
+      Founding clients: {FOUNDING_OFFER.short} · {left} of {FOUNDING_OFFER.total} spots
       left
     </a>
   );
@@ -56,7 +56,7 @@ export function FoundingOfferSection() {
             Founding client offer
           </p>
           <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">
-            Be one of our first five clients — and pay half the setup.
+            Be one of our first five clients — and pay no build fee.
           </h2>
           <p className="mt-5 max-w-xl text-lg text-cloud/70">
             We're choosing five businesses to grow with. You get our full attention and a founding
@@ -64,10 +64,10 @@ export function FoundingOfferSection() {
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              "50% off the one-off setup fee",
-              "Your first month's plan free",
-              "Free homepage preview before you pay",
-              "Same launch guarantee as every client",
+              "No build fee at all",
+              `Your first ${FOUNDING_OFFER.monthsUpFront} months up front, then month to month`,
+              `${Math.round(FOUNDING_OFFER.monthlyDiscount * 100)}% off every month, locked for as long as you stay`,
+              "A free preview before you pay anything",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 text-sm font-semibold text-cloud/85">
                 <Check
@@ -800,8 +800,7 @@ export function PromoBar() {
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-3 gap-y-1 px-10 py-2 text-center text-[13px] font-semibold sm:flex-row">
         <Gift className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
         <p>
-          <span className="font-extrabold">Founding client offer:</span> 50% off setup + first month
-          free
+          <span className="font-extrabold">Founding client offer:</span> {FOUNDING_OFFER.short}
           <span className="hidden opacity-90 md:inline"> · {offerLine(days)}</span>
         </p>
         <a
@@ -861,12 +860,12 @@ export function FloatingOffer() {
       {/* Phones: one slim row that leaves room for the buttons on the right */}
       <a
         href="/#consultation"
-        aria-label={`Founding offer: 50% off setup, ${left} spots left. ${BOOK_LABEL}`}
+        aria-label={`Founding offer: ${FOUNDING_OFFER.short}, ${left} spots left. ${BOOK_LABEL}`}
         className={`fixed bottom-4 left-3 z-40 flex h-12 w-[calc(100vw-5.5rem)] items-center gap-2 rounded-full border border-primary/25 bg-background/95 pl-3 pr-1.5 shadow-[0_12px_30px_-12px_rgba(10,20,60,0.5)] backdrop-blur transition-all duration-300 sm:hidden ${motion}`}
       >
         <Gift className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate text-xs font-bold">
-          50% off setup · {left} spot{left === 1 ? "" : "s"} left
+          No build fee · {left} spot{left === 1 ? "" : "s"} left
         </span>
         <span className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-extrabold text-primary-foreground">
           Book a call
@@ -899,7 +898,7 @@ export function FloatingOffer() {
           Founding offer · {left} spot{left === 1 ? "" : "s"} left
         </p>
         <p className="mt-1.5 pr-4 text-sm font-extrabold leading-snug">
-          50% off setup + your first month free
+          {FOUNDING_OFFER.short}
         </p>
         {days !== null && (
           <p className="mt-0.5 text-xs text-muted-foreground">
@@ -941,7 +940,7 @@ export function HeroOffer() {
           Founding client offer · {left} of {FOUNDING_OFFER.total} spots left
         </span>
         <span className="mt-0.5 block text-base font-extrabold text-cloud md:text-lg">
-          50% off setup + your first month free
+          {FOUNDING_OFFER.short}
         </span>
         <span className="block text-xs text-cloud/65">
           {days !== null ? `Ends ${FOUNDING_OFFER.endsLabel} · ${days} days to go · ` : ""}See the
@@ -958,8 +957,8 @@ export function TrustStats({ dark = false }: { dark?: boolean }) {
   const items: [string, string][] = [
     [`${live}`, "live platforms we built and run"],
     ["2–6 wks", "from approval to launch"],
-    ["Free", "homepage preview before you pay"],
-    ["Guaranteed", "or your setup fee back"],
+    ["Free", "preview before you pay anything"],
+    ["Guaranteed", "or your build fee back"],
   ];
   return (
     <dl

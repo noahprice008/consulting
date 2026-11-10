@@ -1,5 +1,5 @@
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { packages, extras, terms } from "@/lib/pricing";
+import { appPlans, socialPlans, packages, extras, terms, FOUNDING_OFFER } from "@/lib/pricing";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 type QA = { q: string; a: React.ReactNode };
@@ -11,15 +11,20 @@ function PriceList() {
   return (
     <>
       <ul className="space-y-2">
+        {[...appPlans, ...socialPlans].map((p) => (
+          <li key={p.id} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span>
+            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {money(p.build)} to build it, which includes your first month, then {money(p.monthly)}/month. {p.tagline}.</span>
+          </li>
+        ))}
         {packages.map((p) => (
           <li key={p.id} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span>
-            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {p.from ? "from " : ""}{money(p.setup)} setup, then {p.from ? "from " : ""}{money(p.monthly)}/month. {p.tagline}.</span>
+            <span><strong className="font-extrabold text-foreground">{p.name}</strong> (website) — {money(p.setup)} to build it, which includes your first month, then {money(p.monthly)}/month. {p.tagline}.</span>
           </li>
         ))}
         <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.audit.name}</strong> — {money(extras.audit.price)}, credited in full if you go ahead.</span></li>
-        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.customApp.name}</strong> — from {money(extras.customApp.price)}.</span></li>
+        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.storePublishing.name}</strong> — from {money(extras.storePublishing.price)}, in your own Apple and Google accounts.</span></li>
       </ul>
-      <p className="mt-3">{terms.tax} <a href="/pricing" className="font-semibold text-primary hover:text-electric">Compare packages →</a></p>
+      <p className="mt-3">{terms.tax} <a href="/pricing" className="font-semibold text-primary hover:text-electric">Compare plans →</a></p>
     </>
   );
 }
@@ -29,9 +34,9 @@ const groups: { category: string; items: QA[] }[] = [
   {
     category: "How it works & our guarantee",
     items: [
-      { q: "What's free, exactly?", a: "Two things: a 30-minute discovery call, and a clickable preview of your new homepage that we design within 3–5 business days. You don't pay anything — and we don't ask for payment details — until you've seen the preview and want to go ahead." },
+      { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build you a real, clickable preview, and we send it to you. Then we talk it through on a video call. You don't pay anything — and we don't ask for payment details — until you've seen the preview and want to go ahead." },
       { q: "How long does it take to go live?", a: "It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: a Launch website takes about 2 weeks, Grow 3–4 weeks and Scale 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way." },
-      { q: "When do I pay?", a: "Half of the one-off setup fee when you approve your preview, and the other half at launch. Your monthly plan starts at launch. No hidden extras, no surprise invoices." },
+      { q: "When do I pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
       { q: "What's the launch guarantee?", a: GUARANTEE },
       { q: "What happens in the first 30 days after launch?", a: "That's your settle-in period. Ask for as many small changes as you like — wording, photos, a form field, a reminder time — and we'll show you and your team how everything works." },
     ],
@@ -40,8 +45,9 @@ const groups: { category: string; items: QA[] }[] = [
     category: "Pricing & your monthly plan",
     items: [
       { q: "How much does it cost?", a: <PriceList /> },
-      { q: "Why is there a setup fee?", a: "Because building your system properly takes real work — design, setup, connecting your tools and testing. A fair setup fee keeps the monthly price low and means every client gets proper attention, rather than rushed free builds that nobody looks after." },
-      { q: "Is there a contract?", a: "A 3-month minimum on the monthly plan, then it's month to month with 30 days' notice. Many website plans lock you in for 12–36 months; we'd rather keep you because it's working." },
+      { q: "Why is there a build fee?", a: "Because building your system properly takes real work — design, setup, connecting your tools and testing. A fair build fee keeps the monthly price low and means every client gets proper attention, rather than rushed free builds that nobody looks after. Your first month is included in it." },
+      { q: "Is there a contract?", a: "No. Once your first month is paid you can stop whenever you like, and you won't be charged again. Many website plans lock you in for 12–36 months; we'd rather keep you because it's working." },
+      { q: "What's different for founding clients?", a: `${terms.founding} In return we ask for ${FOUNDING_OFFER.ask}. It applies to apps and social media, not the website packages.` },
       {
         q: "What does the monthly plan cover?",
         a: (
@@ -76,7 +82,7 @@ const groups: { category: string; items: QA[] }[] = [
         ),
       },
       { q: "Do you charge extra for AI and text messages?", a: "Normal use is included in your plan. If your business sends very large volumes of texts or AI conversations, we tell you in advance and agree a fair top-up before anything changes — never after." },
-      { q: "What if I cancel — do I lose my site and data?", a: "No. Your domain, content and customer data are yours from day one, and we export them in standard formats and hand over the domain. After 12 months on a plan the site code is yours too, or you can buy it out earlier. Nothing held hostage." },
+      { q: "What if I cancel — do I lose my site and data?", a: "Your domain, content and customer data are yours from day one. We export them in standard formats and hand over the domain, and your social accounts were always yours. What we host stays online until the end of the month you've paid for, then comes down. Nothing held hostage." },
     ],
   },
   {

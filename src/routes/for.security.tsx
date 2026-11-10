@@ -52,7 +52,7 @@ function SecurityPage() {
         items={[
           ["Business-First Integration", "We start with the software and tools you already use (or help you find the right ones) and connect them seamlessly."],
           ["Speed Over Bureaucracy", "Traditional agencies take 3 to 6 months to deploy custom field tools. You see a free preview in days and go live in weeks."],
-          ["A Real Guarantee", "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee."],
+          ["A Real Guarantee", "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee."],
         ]}
       />
       <StepFlow

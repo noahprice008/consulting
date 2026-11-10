@@ -177,10 +177,10 @@ export { PricingSection, GuaranteeBand } from "@/components/pricing-section";
 
 /** The ELEVEX process — used on every page so the story is always the same. */
 export const processSteps: { n: string; title: string; copy: string; highlight?: boolean; badge?: string }[] = [
-  { n: "01", title: "Free discovery call", copy: "Fill in a short form, then a 30-minute video call about your business, what's slowing you down and what you'd like handled first." },
-  { n: "02", title: "Your free homepage preview", copy: "Within 3–5 business days we design a clickable preview of your new homepage, so you can see it before you spend anything.", highlight: true, badge: "Free" },
-  { n: "03", title: "Approve & we build", copy: "Happy with it? Pay half the setup fee and we build the full thing — website, automations and AI — connected to the tools you already use." },
-  { n: "04", title: "Launch + 30-day settle-in", copy: "We launch, show you how it works and make unlimited small changes for 30 days while you get used to it. The other half of setup is due at launch." },
-  { n: "05", title: "One simple monthly plan", copy: "Hosting, security, backups, support and monthly improvements. 3-month minimum, then month to month." },
+  { n: "01", title: "Tell us what you need", copy: "A few simple questions, no technical words. Takes about a minute, and your price appears on the page as you answer." },
+  { n: "02", title: "Your free preview", copy: "We build a real, clickable preview and email it to you. Nothing to pay, and nothing for you to do until it lands.", highlight: true, badge: "Free" },
+  { n: "03", title: "A video call", copy: "We walk through your preview together, you tell us what to change, and we confirm your price. Still nothing to pay." },
+  { n: "04", title: "You pay and we build", copy: "Your one-off build fee includes your first month. Once it arrives we build the whole thing, connected to the tools you already use." },
+  { n: "05", title: "One simple monthly payment", copy: "Hosting, security, backups, support and monthly improvements. No contract — stop whenever you like." },
 ];
-export const processCallout = "See it before you pay. Money back if it doesn't do what we agreed.";
+export const processCallout = "See it before you pay. No contract. Money back if it doesn't do what we agreed.";

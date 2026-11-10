@@ -34,13 +34,13 @@ const KB: Entry[] = [
   {
     keys: ["how it works", "process", "steps", "deliver", "timeline", "how long", "how fast"],
     answer:
-      "1) A few simple questions, and your price appears on the page. 2) We build you a free preview and email it to you. 3) A video call to walk through it and confirm the price. 4) You pay the build fee, which includes your first month, and we build. 5) 30-day settle-in with unlimited small changes.",
+      "1) A few simple questions, and your price appears on the page. 2) We build you a free preview. 3) A short video call, where we put it on the screen and walk through it together, and confirm the price. 4) You pay the build fee, which includes your first month, and we build. 5) 30-day settle-in with unlimited small changes.",
     link: { label: "How it works →", href: "/how-it-works" },
   },
   {
     keys: ["guarantee", "risk", "refund", "money back", "trial", "free"],
     answer:
-      "The preview and the call are free. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
+      "The preview and the call are both free. We show you the preview on the call, you decide afterwards. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
     link: { label: "Start with a free demo →", href: "/#consultation" },
   },
   {
@@ -63,7 +63,7 @@ const KB: Entry[] = [
   {
     keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],
     answer:
-      "Start with the short form — it takes a couple of minutes and there's no sales pressure. We'll email you to pick a time for your free 30-minute call.",
+      "Start with the short form — it takes about a minute and there's no sales pressure. You'll see your price as you answer. Then we build your free preview and email you to book a short video call, where we show it to you.",
     link: { label: "Open the form →", href: "/#consultation" },
   },
 ];

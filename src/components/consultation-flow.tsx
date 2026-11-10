@@ -293,7 +293,7 @@ function PriceBox({
     return (
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Pay now</p>
+          <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">To get started</p>
           <p className="text-lg font-extrabold leading-tight">{money(estimate.payNow)}</p>
         </div>
         <div className="min-w-0 text-right">
@@ -307,7 +307,7 @@ function PriceBox({
   return (
     <div className="rounded-2xl border-2 border-primary/30 bg-primary/[0.04] p-5 md:p-6">
       <p className="text-3xl font-extrabold leading-tight">
-        Pay now: {money(estimate.payNow)}
+        To get started: {money(estimate.payNow)}
       </p>
       <p className="mt-1 text-sm font-semibold text-muted-foreground">{estimate.payNowReason}</p>
 
@@ -327,7 +327,8 @@ function PriceBox({
       )}
 
       <p className="mt-5 border-t border-primary/20 pt-4 text-sm font-semibold">
-        Nothing is taken today. You pay only after you have seen your free preview and agreed.
+        Nothing is taken today and we never ask for card details. You pay only once you have seen your free preview
+        on our call and said yes.
       </p>
     </div>
   );
@@ -499,9 +500,11 @@ export function ConsultationFlow({
         <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">{queue.message}</p>
         <ul className="mx-auto mt-7 grid max-w-md gap-3 text-left text-base">
           {[
-            "We build your free preview and email it to you.",
-            "Then we book a short video call to walk through it together.",
-            "You decide. Nothing to pay until you do.",
+            data.appPlanId
+              ? "We build your free preview — a real, working version of your app."
+              : "We write you a free sample of the posts we would put out for you.",
+            "Then we email you to book a short video call, and show it to you on screen.",
+            "You decide on the call. Nothing to pay until you do.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3">
               <Check className="mt-1 size-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
@@ -734,8 +737,8 @@ export function ConsultationFlow({
         {step === "details" && (
           <StepShell>
             <StepHeading
-              title="Where do we send your free preview?"
-              copy="That is all we need. No payment details."
+              title="How do we reach you?"
+              copy="We email you to arrange a short video call. That is all we need — no payment details."
             />
             <div className="grid gap-5">
               <Field

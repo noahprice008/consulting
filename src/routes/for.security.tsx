@@ -22,8 +22,8 @@ function SecurityPage() {
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="The Digital Backbone for Modern Security & Facilities Operations."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
-        primary={{ label: "Book a Free Demo Call →" }}
-        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
+        primary={{ label: "See My Price →" }}
+        badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <IndustryDemo projectId="abc-security" />
       <PainPoints

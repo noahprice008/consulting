@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "Custom App & Software Development | ELEVEX";
-const description = "Custom portals, staff tools and booking platforms built around how you actually work. See a free clickable preview before you commit.";
+const description = "Custom portals, staff tools and booking platforms built around how you actually work. We show you a free preview on a call before you commit.";
 const url = "https://elevex.digital/app-development";
 
 export const Route = createFileRoute("/app-development")({
@@ -38,7 +38,7 @@ function AppDevelopmentPage() {
         breadcrumb: "App Development",
         eyebrow: "Custom Application Development",
         title: "Custom Software, Built Around How Your Business Actually Works",
-        subtitle: "See a free clickable preview first. Then a fixed quote, a clear timeline and a guarantee — no open-ended invoices.",
+        subtitle: "We show you a free preview on a call first. Then a fixed quote, a clear timeline and a guarantee — no open-ended invoices.",
         primary: "Build My Free App Demo",
         secondary: "See What's Possible",
       }}
@@ -77,7 +77,7 @@ function AppDevelopmentPage() {
           },
           {
             title: "See Your Application Before Investing",
-            copy: <p>We create a free clickable preview so you can try the idea, the screens and the flow before committing to the build. Custom apps start from the price shown below.</p>,
+            copy: <p>We create a free preview and show it to you on a call, so you can see the idea, the screens and the flow before committing to the build. App plans start from the price shown below.</p>,
           },
           {
             title: "Ready For What Comes Next",

@@ -27,7 +27,7 @@ function TermsPage() {
 
           <div className="mt-10 space-y-10 leading-relaxed text-foreground/90">
             <p>
-              These Terms of Service ("Terms") govern your use of elevex.digital and any platform, website, or system built and delivered by ELEVEX ("ELEVEX," "we," "us," or "our"). By submitting our intake form, participating in a discovery call, or using a platform we build for you, you agree to these Terms.
+              These Terms of Service ("Terms") govern your use of elevex.digital and any platform, website, or system built and delivered by ELEVEX ("ELEVEX," "we," "us," or "our"). By submitting our intake form, participating in a video call, or using a platform we build for you, you agree to these Terms.
             </p>
 
             <div>
@@ -37,8 +37,8 @@ function TermsPage() {
               </p>
               <ol className="mt-4 list-decimal space-y-2 pl-6">
                 <li>You complete our short form describing your business and what you need, and see an estimated price.</li>
-                <li>We build a free, clickable preview and send it to you.</li>
-                <li>We hold a video call to walk through the preview and confirm the scope and final price in writing.</li>
+                <li>We build a free, working preview of what you have asked for.</li>
+                <li>We hold a video call, present the preview on screen, and confirm the scope and final price in writing.</li>
                 <li>If you go ahead, you pay the one-off build fee, which includes your first month, and we begin building.</li>
                 <li>We build and launch your platform. Your monthly fee begins the month after the month included in your build fee.</li>
               </ol>
@@ -89,7 +89,7 @@ function TermsPage() {
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">7. Your Responsibilities</h2>
               <p className="mt-4">
-                You agree to provide accurate information about your business when using our discovery form and during your discovery call, and to use any platform we build for you in compliance with applicable laws (including with respect to any customer data you collect through it).
+                You agree to provide accurate information about your business when using our intake form and during your video call, and to use any platform we build for you in compliance with applicable laws (including with respect to any customer data you collect through it).
               </p>
             </div>
 

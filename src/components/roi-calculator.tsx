@@ -132,7 +132,7 @@ export function RoiCalculator() {
 
             <Button asChild size="lg" className="mt-8 w-full sm:w-auto"><a href="#consultation">Book My Free Demo Call →</a></Button>
             <p className="mt-5 text-xs leading-relaxed text-cloud/45">
-              An estimate based on your numbers, not a promise. Your exact price is confirmed in writing after your discovery call. Prices exclude any applicable taxes.
+              An estimate based on your numbers, not a promise. Your exact price is confirmed in writing on your video call. Prices exclude any applicable taxes.
             </p>
           </div>
         </div>

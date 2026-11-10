@@ -388,9 +388,11 @@ export function calculateEstimate(input: EstimateInput): Estimate {
     ? times(monthly, FOUNDING_OFFER.monthsUpFront)
     : chosen.reduce((sum, p) => add(sum, p.build), zero);
 
+  // Nothing is ever paid at this point: this is what it costs if they go ahead
+  // after seeing their preview on the call.
   const payNowReason = input.isFounding
-    ? `Your first ${FOUNDING_OFFER.monthsUpFront} months. No build fee.`
-    : "Your one-off build fee. Your first month is included.";
+    ? `Your first ${FOUNDING_OFFER.monthsUpFront} months, with no build fee. Paid only after you have seen your preview and said yes.`
+    : "Your one-off build fee, with your first month included. Paid only after you have seen your preview and said yes.";
 
   // Founding clients have paid monthsUpFront already; everyone else has month one
   // inside the build fee.

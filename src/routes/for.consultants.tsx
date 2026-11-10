@@ -21,9 +21,9 @@ function ConsultantsPage() {
         eyebrow="CONSULTANTS & PROFESSIONAL SERVICES"
         title="Stop Chasing Tire-Kickers. Streamline Your High-Ticket Client Pipeline."
         subtitle="Your expertise is high-value, but your client acquisition shouldn't require manual chasing. ELEVEX builds premium digital presences and automated qualification systems for consultants and professional service providers—giving you back your time and bringing you highly qualified clients."
-        primary={{ label: "Book a Free Demo Call →" }}
+        primary={{ label: "See My Price →" }}
         secondary={{ label: "See How It Works" }}
-        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
+        badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="Are you spending more time chasing leads than delivering expertise?"

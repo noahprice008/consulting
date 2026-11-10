@@ -21,9 +21,9 @@ function PropertyManagersPage() {
         eyebrow="PROPERTY MANAGERS & REALTORS"
         title="Every Missed Call Is a Tenant, Buyer, or Listing You Didn't Get."
         subtitle="Maintenance requests, showings, applications, and follow-ups don't stop at 5pm — and neither should your response time. ELEVEX builds the systems that keep every property, listing, and client moving without you chasing it manually."
-        primary={{ label: "Book a Free Demo Call →" }}
+        primary={{ label: "See My Price →" }}
         secondary={{ label: "See How It Works" }}
-        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
+        badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <PainPoints
         title="Property doesn't wait for office hours."

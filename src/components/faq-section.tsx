@@ -34,7 +34,7 @@ const groups: { category: string; items: QA[] }[] = [
   {
     category: "How it works & our guarantee",
     items: [
-      { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build you a real, clickable preview, and we send it to you. Then we talk it through on a video call. You don't pay anything — and we don't ask for payment details — until you've seen the preview and want to go ahead." },
+      { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build a real, working version of what you asked for, and we show it to you on a short video call. You don't pay anything — and we don't ask for payment details — until you've seen it and want to go ahead." },
       { q: "How long does it take to go live?", a: "It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: a Launch website takes about 2 weeks, Grow 3–4 weeks and Scale 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way." },
       { q: "When do I pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
       { q: "What's the launch guarantee?", a: GUARANTEE },

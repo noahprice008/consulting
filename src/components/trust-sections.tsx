@@ -231,7 +231,7 @@ export function AvailabilityPill({ dark = false, href = "#consultation" }: { dar
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium uppercase tracking-wide transition-all duration-200 hover:-translate-y-0.5 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${dark ? "border-electric/40 bg-electric/10 text-electric hover:border-electric/70 hover:bg-electric/20" : "border-primary/25 bg-primary/5 text-primary hover:border-primary/50 hover:bg-primary/10"}`}
     >
       <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-electric" /></span>
-      Now booking builds for {NEXT_AVAILABLE} — book your discovery call
+      Now booking builds for {NEXT_AVAILABLE} — see your price
     </a>
   );
 }

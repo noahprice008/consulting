@@ -324,7 +324,7 @@ export const CAPACITY = {
    * works. When this reaches maxInProgress the form tells new visitors their
    * place in the queue instead of promising an immediate start.
    */
-  inProgressNow: 3,
+  inProgressNow: 0,
   /** Rough working days from payment to handover. Used for the queue estimate only. */
   typicalBuildDays: 7,
 };

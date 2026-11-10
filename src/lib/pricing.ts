@@ -1,14 +1,23 @@
 /**
  * ELEVEX pricing — the ONE place prices live.
  *
- * Every page, the FAQ, the pricing table and the ROI calculator read from here.
- * Amounts are explicit per currency (no exchange-rate maths). UK visitors see
- * and are billed in GBP; everyone else in USD. Prices exclude any applicable taxes.
+ * Every page, the FAQ, the pricing table, the intake form and the ROI calculator
+ * read from here. Amounts are explicit per currency (no exchange-rate maths).
+ * UK visitors see and are billed in GBP; everyone else in USD.
+ * Prices exclude any applicable taxes.
+ *
+ * GBP is USD × 0.8, rounded to a clean number.
+ *
+ * Nov 2026 pivot: apps and social media are the headline offer. Websites
+ * (Launch / Grow / Scale) stay available but sit under "More services".
  */
 
 export type Money = { usd: number; gbp: number };
 
 export type PackageId = "launch" | "grow" | "scale";
+export type AppPlanId = "app-simple" | "app-standard" | "app-complete";
+export type SocialPlanId = "social-basic" | "social-plus" | "social-full";
+export type PlanId = PackageId | AppPlanId | SocialPlanId;
 
 export type Package = {
   id: PackageId;
@@ -25,36 +34,143 @@ export type Package = {
   features: string[];
 };
 
+/**
+ * An app or social plan.
+ * `build` is paid once, before we start, and INCLUDES the customer's first month.
+ * `monthly` starts from month two.
+ */
+export type Plan = {
+  id: AppPlanId | SocialPlanId;
+  kind: "app" | "social";
+  name: string;
+  tagline: string;
+  forWho: string;
+  build: Money;
+  monthly: Money;
+  popular?: boolean;
+  features: string[];
+};
+
 /** Update by hand each month. Shown as "Now booking builds for {NEXT_AVAILABLE}". Only say it if it's true. */
 export const NEXT_AVAILABLE = "December";
 
-/**
- * Founding-client offer. Update `taken` by hand each time a founding client signs.
- * When taken reaches total, the offer disappears from the site automatically.
- */
-export const FOUNDING_OFFER = {
-  total: 5,
-  taken: 0,
-  setupDiscount: 0.5, // 50% off the one-off setup fee
-  freeMonths: 1, // first month of the plan free
-  ask: "a short testimonial and permission to feature your project as a case study",
-  /** Last day of the offer (inclusive). The offer also closes early if all spots are taken. */
-  endsOn: "2026-12-31",
-  endsLabel: "31 December",
-};
+/* ------------------------------------------------------------------ *
+ * App plans — the headline offer
+ * ------------------------------------------------------------------ */
 
-export const foundingSpotsLeft = () => Math.max(0, FOUNDING_OFFER.total - FOUNDING_OFFER.taken);
-/** Whole days left, counting today. 0 once the end date has passed. */
-export const foundingDaysLeft = (now: Date = new Date()) => {
-  const end = new Date(`${FOUNDING_OFFER.endsOn}T23:59:59`);
-  return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000));
-};
-export const foundingOfferActive = () => foundingSpotsLeft() > 0 && foundingDaysLeft() > 0;
-/** Setup fee after the founding discount, rounded to a clean number. */
-export const foundingSetup = (m: Money): Money => ({
-  usd: Math.round((m.usd * (1 - FOUNDING_OFFER.setupDiscount)) / 5) * 5,
-  gbp: Math.round((m.gbp * (1 - FOUNDING_OFFER.setupDiscount)) / 5) * 5,
-});
+export const appPlans: Plan[] = [
+  {
+    id: "app-simple",
+    kind: "app",
+    name: "Simple App",
+    tagline: "Your business in an app people can open on their phone",
+    forWho: "You want somewhere that is yours, that looks right on a phone, without the fuss.",
+    build: { usd: 490, gbp: 390 },
+    monthly: { usd: 79, gbp: 65 },
+    features: [
+      "3 to 5 screens",
+      "Shows your information, photos and contact details",
+      "No sign-in needed",
+      "Works on every phone, nothing to download",
+      "We keep it running and fix anything that breaks",
+    ],
+  },
+  {
+    id: "app-standard",
+    kind: "app",
+    name: "Standard App",
+    tagline: "An app your customers sign in to, with their own details saved",
+    forWho: "Your customers come back, and you want them to pick up where they left off.",
+    build: { usd: 1290, gbp: 1030 },
+    monthly: { usd: 149, gbp: 119 },
+    popular: true,
+    features: [
+      "Up to about 10 screens",
+      "Customers sign in with an email and password",
+      "Their details are saved and come back next time",
+      "Send them notifications",
+      "A simple screen for you to manage it all",
+    ],
+  },
+  {
+    id: "app-complete",
+    kind: "app",
+    name: "Complete App",
+    tagline: "An app that takes bookings or payments and talks to your other tools",
+    forWho: "You want the app to do the work: take the booking, take the money, update your systems.",
+    build: { usd: 2490, gbp: 1990 },
+    monthly: { usd: 299, gbp: 239 },
+    features: [
+      "Up to about 20 screens",
+      "Everything in the Standard App",
+      "Take payments or bookings",
+      "Connects to the tools you already use",
+      "Reports so you can see what is happening",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ *
+ * Social plans
+ * ------------------------------------------------------------------ */
+
+export const socialPlans: Plan[] = [
+  {
+    id: "social-basic",
+    kind: "social",
+    name: "Social Basic",
+    tagline: "We keep two of your pages active, so you never have to think about it",
+    forWho: "Your pages have gone quiet and you have no time to feed them.",
+    build: { usd: 190, gbp: 150 },
+    monthly: { usd: 199, gbp: 159 },
+    features: [
+      "2 platforms, for example Facebook and Instagram",
+      "12 posts a month, written and posted for you",
+      "You approve the month's posts before anything goes out",
+    ],
+  },
+  {
+    id: "social-plus",
+    kind: "social",
+    name: "Social Plus",
+    tagline: "More posts, more places, and a monthly note on how it is going",
+    forWho: "You want to be seen every week, on the places your customers actually use.",
+    build: { usd: 290, gbp: 230 },
+    monthly: { usd: 349, gbp: 279 },
+    popular: true,
+    features: [
+      "3 platforms",
+      "20 posts a month, written and posted for you",
+      "You approve the month's posts before anything goes out",
+      "A short report every month in plain words",
+    ],
+  },
+  {
+    id: "social-full",
+    kind: "social",
+    name: "Social Full",
+    tagline: "A post every day and replies handled for you",
+    forWho: "You want your pages busy every day, and messages answered without you.",
+    build: { usd: 490, gbp: 390 },
+    monthly: { usd: 549, gbp: 439 },
+    features: [
+      "5 platforms",
+      "A post every day",
+      "Common questions and messages answered automatically",
+      "You approve the month's posts before anything goes out",
+      "A short report every month in plain words",
+    ],
+  },
+];
+
+export const allPlans: Plan[] = [...appPlans, ...socialPlans];
+export const getPlan = (id: AppPlanId | SocialPlanId) => allPlans.find((p) => p.id === id)!;
+
+/* ------------------------------------------------------------------ *
+ * Website packages — secondary, under "More services".
+ * Same rules as the plans: the setup fee includes month one, no contract.
+ * NOT part of the founding offer.
+ * ------------------------------------------------------------------ */
 
 export const packages: Package[] = [
   {
@@ -62,7 +178,7 @@ export const packages: Package[] = [
     name: "Launch",
     tagline: "A website that brings in enquiries",
     forWho: "You need a fast, professional website that makes people pick up the phone.",
-    setup: { usd: 990, gbp: 790 },
+    setup: { usd: 495, gbp: 395 },
     monthly: { usd: 149, gbp: 119 },
     launchTime: "Live in about 2 weeks",
     changeHours: 1,
@@ -79,7 +195,7 @@ export const packages: Package[] = [
     name: "Grow",
     tagline: "Website + the automations that stop leads going cold",
     forWho: "You're busy, and enquiries slip through while you're working.",
-    setup: { usd: 2490, gbp: 1990 },
+    setup: { usd: 1245, gbp: 995 },
     monthly: { usd: 349, gbp: 279 },
     popular: true,
     launchTime: "Live in 3–4 weeks",
@@ -100,9 +216,8 @@ export const packages: Package[] = [
     name: "Scale",
     tagline: "Everything, plus an AI assistant",
     forWho: "You want customers answered day and night and your tools working as one.",
-    setup: { usd: 4900, gbp: 3900 },
+    setup: { usd: 2450, gbp: 1950 },
     monthly: { usd: 690, gbp: 549 },
-    from: true,
     launchTime: "Live in 4–6 weeks",
     changeHours: 4,
     features: [
@@ -117,6 +232,12 @@ export const packages: Package[] = [
   },
 ];
 
+export const getPackage = (id: PackageId) => packages.find((p) => p.id === id)!;
+
+/* ------------------------------------------------------------------ *
+ * Extras — never part of a headline price
+ * ------------------------------------------------------------------ */
+
 export const extras = {
   audit: {
     name: "Automation Audit",
@@ -124,22 +245,208 @@ export const extras = {
     price: { usd: 490, gbp: 390 } as Money,
     note: "Credited in full if you go ahead with a build",
   },
-  customApp: {
-    name: "Custom App",
-    copy: "Customer portals, staff tools, booking platforms — software shaped around how you work.",
-    price: { usd: 7500, gbp: 5900 } as Money,
-    note: "Monthly plan quoted with your build",
+  /**
+   * Publishing on Google Play and the App Store, in the CUSTOMER'S OWN store
+   * accounts. They pay Apple and Google direct. Apple and Google decide whether
+   * and when an app is approved, so never promise a date for this.
+   */
+  storePublishing: {
+    name: "Put my app in the app stores",
+    copy: "We publish your finished app on Google Play and the App Store, in your own accounts, so the app belongs to you.",
+    price: { usd: 390, gbp: 310 } as Money,
+    note: "Price confirmed once we check your app qualifies. You pay Apple $99 a year and Google $25 once. Apple and Google decide approval and timing, so nobody can promise a date.",
   },
 };
 
+/* ------------------------------------------------------------------ *
+ * Discounts, the founding offer and capacity
+ * ------------------------------------------------------------------ */
+
+/** An app plan and a social plan together: this much off the combined monthly price. */
+export const BUNDLE_DISCOUNT = 0.1;
+
+/**
+ * Founding-client offer. Update `taken` by hand each time a founding client signs.
+ * When taken reaches total, the offer disappears from the site automatically.
+ *
+ * The deal: no build fee at all. Instead they pay their first `monthsUpFront`
+ * months in advance, at a monthly price `monthlyDiscount` lower, locked for as
+ * long as they stay. Apps and social only — not the website packages.
+ */
+export const FOUNDING_OFFER = {
+  total: 5,
+  taken: 0,
+  /** No build fee for founding clients. */
+  buildFeeWaived: true,
+  /** 30% off the monthly price, locked for as long as they stay. */
+  monthlyDiscount: 0.3,
+  /** Paid in advance instead of a build fee. */
+  monthsUpFront: 3,
+  ask: "a short testimonial and permission to feature your project as a case study",
+  /** Last day of the offer (inclusive). The offer also closes early if all spots are taken. */
+  endsOn: "2026-12-31",
+  endsLabel: "31 December",
+  /** One line, used wherever the offer is summarised. */
+  summary: "No build fee. Your first 3 months up front, then 30% off every month for as long as you stay.",
+  /** The shortest honest version, for badges and bars. */
+  short: "No build fee + 30% off every month",
+};
+
+export const foundingSpotsLeft = () => Math.max(0, FOUNDING_OFFER.total - FOUNDING_OFFER.taken);
+/** Whole days left, counting today. 0 once the end date has passed. */
+export const foundingDaysLeft = (now: Date = new Date()) => {
+  const end = new Date(`${FOUNDING_OFFER.endsOn}T23:59:59`);
+  return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000));
+};
+export const foundingOfferActive = () => foundingSpotsLeft() > 0 && foundingDaysLeft() > 0;
+
+/** Monthly price after the founding discount, rounded to a clean number. */
+export const foundingMonthly = (m: Money): Money => ({
+  usd: Math.round((m.usd * (1 - FOUNDING_OFFER.monthlyDiscount)) / 5) * 5,
+  gbp: Math.round((m.gbp * (1 - FOUNDING_OFFER.monthlyDiscount)) / 5) * 5,
+});
+
+/** What a founding client pays up front: their first few months, no build fee. */
+export const foundingUpFront = (m: Money): Money => {
+  const monthly = foundingMonthly(m);
+  return {
+    usd: monthly.usd * FOUNDING_OFFER.monthsUpFront,
+    gbp: monthly.gbp * FOUNDING_OFFER.monthsUpFront,
+  };
+};
+
+/** How many builds we take on at once. Everyone after that joins a queue. */
+export const CAPACITY = {
+  maxInProgress: 3,
+  /**
+   * How many clients are in progress right now (Accepted, Preview ready, Call
+   * done, Paid or Building). UPDATE BY HAND, the same way FOUNDING_OFFER.taken
+   * works. When this reaches maxInProgress the form tells new visitors their
+   * place in the queue instead of promising an immediate start.
+   */
+  inProgressNow: 0,
+  /** Rough working days from payment to handover. Used for the queue estimate only. */
+  typicalBuildDays: 7,
+};
+
+/* ------------------------------------------------------------------ *
+ * The estimate
+ *
+ * Order matters and must not change:
+ *   add the monthly prices → take off the bundle discount →
+ *   take off the founding discount → round.
+ * ------------------------------------------------------------------ */
+
+export type EstimateInput = {
+  appPlanId?: AppPlanId;
+  socialPlanId?: SocialPlanId;
+  isFounding: boolean;
+};
+
+export type Estimate = {
+  /** Paid once, before we build. */
+  payNow: Money;
+  /** Why that figure, in plain words. */
+  payNowReason: string;
+  /** Paid every month after that. */
+  monthly: Money;
+  /** The monthly price before any discount, so we can show the saving. */
+  monthlyBeforeDiscount: Money;
+  /** How much they save every month. Zero if nothing applies. */
+  monthlySaving: Money;
+  /** True when an app plan and a social plan are taken together. */
+  hasBundle: boolean;
+  /** First twelve months, for internal planning. Not shown on the site. */
+  firstYearTotal: Money;
+};
+
+const zero: Money = { usd: 0, gbp: 0 };
+const add = (a: Money, b: Money): Money => ({ usd: a.usd + b.usd, gbp: a.gbp + b.gbp });
+const times = (m: Money, n: number): Money => ({ usd: m.usd * n, gbp: m.gbp * n });
+const minus = (a: Money, b: Money): Money => ({ usd: a.usd - b.usd, gbp: a.gbp - b.gbp });
+const roundTo5 = (m: Money): Money => ({
+  usd: Math.round(m.usd / 5) * 5,
+  gbp: Math.round(m.gbp / 5) * 5,
+});
+
+export function calculateEstimate(input: EstimateInput): Estimate {
+  const chosen = [
+    input.appPlanId ? getPlan(input.appPlanId) : undefined,
+    input.socialPlanId ? getPlan(input.socialPlanId) : undefined,
+  ].filter(Boolean) as Plan[];
+
+  const monthlyBeforeDiscount = chosen.reduce((sum, p) => add(sum, p.monthly), zero);
+  const hasBundle = Boolean(input.appPlanId && input.socialPlanId);
+
+  let monthly = hasBundle ? times(monthlyBeforeDiscount, 1 - BUNDLE_DISCOUNT) : monthlyBeforeDiscount;
+  if (input.isFounding) monthly = times(monthly, 1 - FOUNDING_OFFER.monthlyDiscount);
+  // Only round when a discount actually moved the number. Otherwise a plain
+  // $149 plan would be shown as $150 and contradict its own price card.
+  if (hasBundle || input.isFounding) monthly = roundTo5(monthly);
+
+  const payNow = input.isFounding
+    ? times(monthly, FOUNDING_OFFER.monthsUpFront)
+    : chosen.reduce((sum, p) => add(sum, p.build), zero);
+
+  // Nothing is ever paid at this point: this is what it costs if they go ahead
+  // after seeing their preview on the call.
+  const payNowReason = input.isFounding
+    ? `Your first ${FOUNDING_OFFER.monthsUpFront} months, with no build fee. Paid only after you have seen your preview and said yes.`
+    : "Your one-off build fee, with your first month included. Paid only after you have seen your preview and said yes.";
+
+  // Founding clients have paid monthsUpFront already; everyone else has month one
+  // inside the build fee.
+  const remainingMonths = input.isFounding ? 12 - FOUNDING_OFFER.monthsUpFront : 11;
+
+  return {
+    payNow,
+    payNowReason,
+    monthly,
+    monthlyBeforeDiscount,
+    monthlySaving: minus(monthlyBeforeDiscount, monthly),
+    hasBundle,
+    firstYearTotal: add(payNow, times(monthly, remainingMonths)),
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * The queue
+ *
+ * `inProgress` comes from Airtable: everyone at Accepted, Preview ready,
+ * Call done, Paid or Building.
+ * ------------------------------------------------------------------ */
+
+export function queueStatus(inProgress: number): {
+  startsNow: boolean;
+  place: number;
+  message: string;
+} {
+  if (inProgress < CAPACITY.maxInProgress) {
+    return { startsNow: true, place: 0, message: "We can start on your free preview straight away." };
+  }
+  const place = inProgress - CAPACITY.maxInProgress + 1;
+  return {
+    startsNow: false,
+    place,
+    message: `We are helping ${CAPACITY.maxInProgress} people right now, so you are number ${place} in line. We will email you the moment we start your free preview.`,
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * Terms, in plain words
+ * ------------------------------------------------------------------ */
+
 export const terms = {
-  payment: "50% of setup when you approve your free preview, 50% at launch.",
-  term: "3-month minimum, then month to month with 30 days' notice.",
-  ownership: "Your domain, content and customer data are yours from day one. The code is yours after 12 months — or buy it out any time.",
+  payment:
+    "You pay nothing until you have seen your free preview and agreed. Your build fee, which includes your first month, is paid before we start building.",
+  term: "No contract. Cancel any time and you will not be charged again.",
+  founding: `Founding clients pay no build fee. Instead they pay their first ${FOUNDING_OFFER.monthsUpFront} months up front, then carry on month to month at a price that is ${Math.round(FOUNDING_OFFER.monthlyDiscount * 100)}% lower for as long as they stay.`,
+  ownership:
+    "Your domain, your content and your customer data are yours from day one. If you leave, we hand you a copy of everything.",
+  leaving:
+    "If you stop, your app stays online until the end of the month you have paid for, because it runs on our setup. Your social accounts are yours and always were.",
   guarantee:
-    "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee.",
+    "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
   settleIn: "30-day settle-in after launch — unlimited small changes while you get used to it.",
   tax: "Prices exclude any applicable taxes.",
 };
-
-export const getPackage = (id: PackageId) => packages.find((p) => p.id === id)!;

@@ -34,13 +34,13 @@ function AutomationConsultingPage() {
       path="/automation-consulting"
       recommend="grow"
       serviceFocus="Automation Consulting"
-      ctaLabel="Start with a free discovery call."
+      ctaLabel="Start by seeing your price."
       hero={{
         breadcrumb: "Automation Consulting",
         eyebrow: "Automation Strategy & Implementation",
         title: "Find Out What to Automate First — Then We Build It for You",
         subtitle: "A fixed-price Automation Audit that pays for itself: credited in full against your build if you go ahead.",
-        primary: "Book a Free Demo Call",
+        primary: "See My Price",
         secondary: "See The Process",
       }}
       explanation={{

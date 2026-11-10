@@ -58,7 +58,7 @@ function BlueprintsPage() {
         eyebrow="AUTOMATION BLUEPRINT GALLERY"
         title="See Exactly What Runs in the Background of Your Business."
         subtitle="Automation is not an abstract idea. Each blueprint below is a live system we build, install and support — mapped step by step so you can see precisely where your time comes back."
-        primary={{ label: "Book a Free Demo Call →", note: "Free 30-minute call. Free homepage preview in 3–5 days." }}
+        primary={{ label: "See My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
         badge="Grow includes up to 3 automations and Scale up to 6 — no per-automation billing."
       />
 
@@ -86,7 +86,7 @@ function BlueprintsPage() {
       <FinalCta
         title="Want one of these mapped to your business?"
         button="Book My Free Demo Call →"
-        subtext="A 30-minute online video call. No credit card, no obligation — just a clear picture of what we would automate first."
+        subtext="A short online video call. No credit card, no obligation — just a clear picture of what we would automate first."
         email="sales@elevex.digital"
       />
     </AudienceLayout>

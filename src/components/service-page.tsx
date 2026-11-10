@@ -13,7 +13,7 @@ import { ServicePathCards } from "@/components/service-paths";
 
 export const serviceSteps = processSteps;
 
-export const heroPromises = ["Free homepage preview in 3–5 days", "Live in as little as 2 weeks", "Money back if it doesn't do what we agreed"];
+export const heroPromises = ["A free preview before you pay", "Live in as little as 2 weeks", "Money back if it doesn't do what we agreed"];
 
 export function Breadcrumbs({ label }: { label: string }) {
   return (

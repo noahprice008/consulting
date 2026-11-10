@@ -10,7 +10,7 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 import { packages, terms } from "@/lib/pricing";
 
 const title = "Pricing — Websites, Automation & AI | ELEVEX";
-const description = "Clear packages for small businesses: Launch, Grow and Scale. A one-off setup fee, one monthly price, a free preview first and a launch guarantee.";
+const description = "Clear prices for small businesses: apps, social media and websites. One build fee that includes your first month, one monthly price, a free preview first, no contract and a launch guarantee.";
 const url = "https://elevex.digital/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -60,7 +60,7 @@ function PricingPage() {
         eyebrow="PRICING"
         title="Clear prices. A free preview first. Money back if it doesn't do what we agreed."
         subtitle="Pick a package, see a free preview of your homepage, and only pay once you're happy with the direction. Every plan includes hosting, security, support and monthly improvements."
-        primary={{ label: "Book a Free Demo Call →", note: "Free 30-minute call. No payment details." }}
+        primary={{ label: "See My Price →", note: "Your price in about a minute. No payment details." }}
         badge={terms.guarantee}
       />
       <PricingSection title="Pick the package that fits today. Move up any time." />

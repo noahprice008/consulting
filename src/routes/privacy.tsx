@@ -45,7 +45,7 @@ function PrivacyPage() {
                 <li><strong>Style or reference examples:</strong> any links or notes you provide about design preferences</li>
               </ul>
               <p className="mt-4">
-                We do not require payment information for your discovery call or free preview, and we do not collect financial or payment details unless and until you choose to go ahead as a paying client, at which point payment will be handled through our billing provider under its own terms.
+                We do not require payment information for your video call or free preview, and we do not collect financial or payment details unless and until you choose to go ahead as a paying client, at which point payment will be handled through our billing provider under its own terms.
               </p>
             </div>
 
@@ -54,7 +54,7 @@ function PrivacyPage() {
               <p className="mt-4">We use the information you provide to:</p>
               <ul className="mt-4 list-disc space-y-2 pl-6">
                 <li>Prepare a customized presentation and demo of a platform built for your business</li>
-                <li>Schedule and conduct your discovery call</li>
+                <li>Schedule and conduct your video call</li>
                 <li>Design your free preview, and build, deliver and support your platform if you go ahead</li>
                 <li>Communicate with you about your project and your account</li>
                 <li>Improve our services and internal processes</li>

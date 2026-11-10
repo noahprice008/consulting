@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/service-page";
 
 const title = "Website Design, Build & Hosting for Business | ELEVEX";
-const description = "A fast, modern website that turns visitors into enquiries — designed, hosted and looked after for you. See a free homepage preview before you pay.";
+const description = "A fast, modern website that turns visitors into enquiries — designed, hosted and looked after for you. We show you a free preview on a call before you pay.";
 const url = "https://elevex.digital/website-design";
 
 export const Route = createFileRoute("/website-design")({
@@ -73,7 +73,7 @@ function WebsiteDesignPage() {
               <>
                 <p>Most agencies want a deposit before you've seen a thing.</p>
                 <p>We do things differently.</p>
-                <p>We design a clickable preview of your new homepage first — free — so you can see the look, the layout and how customers will use it before you commit.</p>
+                <p>We design a preview of your new homepage first — free — and walk you through it on a call, so you can see the look, the layout and how customers will use it before you commit.</p>
               </>
             ),
           },

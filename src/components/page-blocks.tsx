@@ -154,15 +154,15 @@ export function FinalCta({ title, body, button, subtext, email }: {
   );
 }
 
-/** What happens after the form: matches the n8n intake → review → booking-email workflow. */
+/** What happens after the form: matches the n8n intake → review → preview-email workflow. */
 export const BOOKING_NOTE =
-  "About 2 minutes, no payment details. We review your answers and email you a link to pick a time for your free 30-minute call — and we'll bring a preview of your new homepage.";
+  "About a minute, no payment details. You see your price as you answer. Then we build your free preview and show it to you on a short video call.";
 
-export function ConsultationSection({ industry, heading = "Book your free demo call." }: { industry?: string; heading?: string }) {
+export function ConsultationSection({ industry, heading = "Tell us what you need and see your price." }: { industry?: string; heading?: string }) {
   return (
     <section id="consultation" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Eyebrow>BOOK YOUR FREE CALL</Eyebrow>
+        <Eyebrow>SEE YOUR PRICE</Eyebrow>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{heading}</h2>
         <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">
           {BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a>
@@ -177,10 +177,10 @@ export { PricingSection, GuaranteeBand } from "@/components/pricing-section";
 
 /** The ELEVEX process — used on every page so the story is always the same. */
 export const processSteps: { n: string; title: string; copy: string; highlight?: boolean; badge?: string }[] = [
-  { n: "01", title: "Free discovery call", copy: "Fill in a short form, then a 30-minute video call about your business, what's slowing you down and what you'd like handled first." },
-  { n: "02", title: "Your free homepage preview", copy: "Within 3–5 business days we design a clickable preview of your new homepage, so you can see it before you spend anything.", highlight: true, badge: "Free" },
-  { n: "03", title: "Approve & we build", copy: "Happy with it? Pay half the setup fee and we build the full thing — website, automations and AI — connected to the tools you already use." },
-  { n: "04", title: "Launch + 30-day settle-in", copy: "We launch, show you how it works and make unlimited small changes for 30 days while you get used to it. The other half of setup is due at launch." },
-  { n: "05", title: "One simple monthly plan", copy: "Hosting, security, backups, support and monthly improvements. 3-month minimum, then month to month." },
+  { n: "01", title: "Tell us what you need", copy: "A few simple questions, no technical words. Takes about a minute, and your price appears on the page as you answer." },
+  { n: "02", title: "We build your free preview", copy: "A real, working version of what you asked for. Nothing to pay, and nothing for you to do while we make it.", highlight: true, badge: "Free" },
+  { n: "03", title: "We show you, on a call", copy: "A short video call. We put your preview on the screen and walk through it together, you tell us what to change, and we confirm your price. Still nothing to pay." },
+  { n: "04", title: "You pay and we build", copy: "Your one-off build fee includes your first month. Once it arrives we build the whole thing, connected to the tools you already use." },
+  { n: "05", title: "One simple monthly payment", copy: "Hosting, security, backups, support and monthly improvements. No contract — stop whenever you like." },
 ];
-export const processCallout = "See it before you pay. Money back if it doesn't do what we agreed.";
+export const processCallout = "See it before you pay. No contract. Money back if it doesn't do what we agreed.";

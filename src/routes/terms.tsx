@@ -27,7 +27,7 @@ function TermsPage() {
 
           <div className="mt-10 space-y-10 leading-relaxed text-foreground/90">
             <p>
-              These Terms of Service ("Terms") govern your use of elevex.digital and any platform, website, or system built and delivered by ELEVEX ("ELEVEX," "we," "us," or "our"). By submitting our intake form, participating in a discovery call, or using a platform we build for you, you agree to these Terms.
+              These Terms of Service ("Terms") govern your use of elevex.digital and any platform, website, or system built and delivered by ELEVEX ("ELEVEX," "we," "us," or "our"). By submitting our intake form, participating in a video call, or using a platform we build for you, you agree to these Terms.
             </p>
 
             <div>
@@ -36,19 +36,19 @@ function TermsPage() {
                 ELEVEX designs, builds and looks after websites, automation systems and AI tools for businesses. Our standard process is:
               </p>
               <ol className="mt-4 list-decimal space-y-2 pl-6">
-                <li>You submit our short discovery form describing your business and needs.</li>
-                <li>We hold a free 30-minute discovery call and recommend a package.</li>
-                <li>We design a free, clickable preview of your homepage, typically within 3–5 business days.</li>
-                <li>If you approve the preview, we confirm the scope, price and launch date in writing and you pay 50% of the setup fee.</li>
-                <li>We build and launch your platform. The remaining 50% of the setup fee is due at launch, and your monthly plan starts at launch.</li>
+                <li>You complete our short form describing your business and what you need, and see an estimated price.</li>
+                <li>We build a free, working preview of what you have asked for.</li>
+                <li>We hold a video call, present the preview on screen, and confirm the scope and final price in writing.</li>
+                <li>If you go ahead, you pay the one-off build fee, which includes your first month, and we begin building.</li>
+                <li>We build and launch your platform. Your monthly fee begins the month after the month included in your build fee.</li>
               </ol>
-              <p className="mt-4">No payment details are required for the discovery call or the preview. You are under no obligation to proceed after seeing your preview.</p>
+              <p className="mt-4">No payment details are required for the form, the preview or the call. You are under no obligation to proceed after seeing your preview. Founding clients pay no build fee and instead pay their first three months in advance, as described on our pricing page.</p>
             </div>
 
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">2. Fees and Payment</h2>
               <p className="mt-4">
-                Each package has a one-off setup fee and a monthly fee, as shown on our pricing page or quoted to you in writing. {T.payment} {T.tax} Prices are shown and billed in GBP for clients in the United Kingdom and in USD for everyone else.
+                Each plan has a one-off build fee, which includes your first month, and a monthly fee thereafter, as shown on our pricing page or quoted to you in writing. {T.payment} {T.term} {T.tax} Prices are shown and billed in GBP for clients in the United Kingdom and in USD for everyone else.
               </p>
             </div>
 
@@ -89,7 +89,7 @@ function TermsPage() {
             <div>
               <h2 className="text-2xl font-bold text-navy dark:text-cloud">7. Your Responsibilities</h2>
               <p className="mt-4">
-                You agree to provide accurate information about your business when using our discovery form and during your discovery call, and to use any platform we build for you in compliance with applicable laws (including with respect to any customer data you collect through it).
+                You agree to provide accurate information about your business when using our intake form and during your video call, and to use any platform we build for you in compliance with applicable laws (including with respect to any customer data you collect through it).
               </p>
             </div>
 

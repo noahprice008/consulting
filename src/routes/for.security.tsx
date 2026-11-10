@@ -22,8 +22,8 @@ function SecurityPage() {
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="The Digital Backbone for Modern Security & Facilities Operations."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
-        primary={{ label: "Book a Free Demo Call →" }}
-        badge="Free homepage preview in 3–5 days • Live in weeks, not months • Money back if it doesn't do what we agreed"
+        primary={{ label: "See My Price →" }}
+        badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <IndustryDemo projectId="abc-security" />
       <PainPoints
@@ -52,7 +52,7 @@ function SecurityPage() {
         items={[
           ["Business-First Integration", "We start with the software and tools you already use (or help you find the right ones) and connect them seamlessly."],
           ["Speed Over Bureaucracy", "Traditional agencies take 3 to 6 months to deploy custom field tools. You see a free preview in days and go live in weeks."],
-          ["A Real Guarantee", "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee."],
+          ["A Real Guarantee", "If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee."],
         ]}
       />
       <StepFlow

@@ -34,24 +34,24 @@ const KB: Entry[] = [
   {
     keys: ["how it works", "process", "steps", "deliver", "timeline", "how long", "how fast"],
     answer:
-      "1) Short form. 2) Free 30-minute call. 3) Free homepage preview in 3–5 business days. 4) Approve and pay 50% of setup. 5) Launch — about 2 weeks for a website, 3–6 weeks with automations or AI. 6) 30-day settle-in with unlimited small changes.",
+      "1) A few simple questions, and your price appears on the page. 2) We build you a free preview. 3) A short video call, where we put it on the screen and walk through it together, and confirm the price. 4) You pay the build fee, which includes your first month, and we build. 5) 30-day settle-in with unlimited small changes.",
     link: { label: "How it works →", href: "/how-it-works" },
   },
   {
     keys: ["guarantee", "risk", "refund", "money back", "trial", "free"],
     answer:
-      "The call and the homepage preview are free. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee.",
+      "The preview and the call are both free. We show you the preview on the call, you decide afterwards. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
     link: { label: "Start with a free demo →", href: "/#consultation" },
   },
   {
     keys: ["cancel", "contract", "minimum", "leave", "export", "own", "ownership"],
     answer:
-      "A 3-month minimum, then month to month with 30 days' notice. Your domain, content and data are always yours, and after 12 months the code is too.",
+      "There is no contract. Once your first month is paid you can stop whenever you like and you will not be charged again. Your domain, content and data are always yours, and we hand you a copy of everything. Founding clients pay their first 3 months up front instead of a build fee, so they stay for those three months.",
   },
   {
     keys: ["price", "pricing", "cost", "how much", "plan", "monthly", "fee", "package"],
     answer:
-      "Launch: £790 / $990 setup + £119 / $149 a month. Grow: £1,990 / $2,490 + £279 / $349 a month. Scale: from £3,900 / $4,900 + from £549 / $690 a month. Prices exclude any applicable taxes.",
+      "Apps: Simple £390 / $490 to build + £65 / $79 a month. Standard £1,030 / $1,290 + £119 / $149 a month. Complete £1,990 / $2,490 + £239 / $299 a month. Social media: Basic £150 / $190 + £159 / $199 a month. Plus £230 / $290 + £279 / $349 a month. Full £390 / $490 + £439 / $549 a month. Websites: Launch £395 / $495 + £119 / $149 a month. Grow £995 / $1,245 + £279 / $349 a month. Scale £1,950 / $2,450 + £549 / $690 a month. Every build fee includes your first month. Prices exclude any applicable taxes.",
     link: { label: "See pricing →", href: "/pricing" },
   },
   {
@@ -63,7 +63,7 @@ const KB: Entry[] = [
   {
     keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],
     answer:
-      "Start with the short form — it takes a couple of minutes and there's no sales pressure. We'll email you to pick a time for your free 30-minute call.",
+      "Start with the short form — it takes about a minute and there's no sales pressure. You'll see your price as you answer. Then we build your free preview and email you to book a short video call, where we show it to you.",
     link: { label: "Open the form →", href: "/#consultation" },
   },
 ];

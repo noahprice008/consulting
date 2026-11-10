@@ -4,7 +4,7 @@ import { PageHero, Eyebrow, FinalCta } from "@/components/page-blocks";
 import { NodeFlow } from "@/components/node-flow";
 
 const title = "How It Works — From First Call to Launch | ELEVEX";
-const description = "Every step from your first call to launch: a free homepage preview, a 50/50 setup payment, a 30-day settle-in and a launch guarantee. No surprises.";
+const description = "Every step from your first call to launch: a free preview, one build fee that includes your first month, a 30-day settle-in and a launch guarantee. No surprises.";
 
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({ meta: [
@@ -16,12 +16,12 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const stages: { label: string; detail: string }[] = [
-  { label: "01 — Short form", detail: "Tell us what you do, what's slowing you down and which tools you already use. Takes a couple of minutes." },
-  { label: "02 — Free 30-minute call", detail: "A video call to talk it through. We recommend a package and confirm the price in writing afterwards." },
-  { label: "03 — Free homepage preview", detail: "Within 3–5 business days you get a clickable preview of your new homepage. No payment yet." },
-  { label: "04 — Approve & we build", detail: "Happy with the direction? Pay 50% of setup and we build the full thing, connected to your tools." },
-  { label: "05 — Launch", detail: "Usually 2–6 weeks depending on the package, from when we have your content. The other 50% of setup is due now." },
-  { label: "06 — 30-day settle-in", detail: "Unlimited small changes and full support while you and your team get used to it. Your monthly plan starts at launch (3-month minimum, then month to month)." },
+  { label: "01 — A few simple questions", detail: "Tell us what you need, in plain words. Takes about a minute, and there are no technical questions." },
+  { label: "02 — Your price, on the page", detail: "You see what it costs straight away. Change your choices and the price changes with them. Nothing to pay." },
+  { label: "03 — Free preview", detail: "We build a real, working version of what you asked for. Still no payment and no payment details." },
+  { label: "04 — We show you, on a call", detail: "A short video call. We put your preview on the screen and walk through it together, you tell us what to change, and we confirm your price." },
+  { label: "05 — You pay and we build", detail: "Your one-off build fee includes your first month. Once it arrives, we build the whole thing." },
+  { label: "06 — Launch + 30-day settle-in", detail: "Unlimited small changes and full support while you and your team get used to it. After that it is one monthly payment, with no contract — stop whenever you like." },
 ];
 
 function HowItWorksPage() {
@@ -29,10 +29,10 @@ function HowItWorksPage() {
     <AudienceLayout>
       <PageHero
         eyebrow="HOW IT WORKS"
-        title="No Mystery. Here Is Every Step From First Call to Launch."
-        subtitle="You know what happens, when it happens and what it costs before you commit. You see a free preview before any money changes hands — and if what we launch doesn't do what we agreed, you get your setup fee back."
-        primary={{ label: "Book a Free Demo Call →", note: "Takes a few minutes. No payment details." }}
-        badge="Free preview first • 50% on approval, 50% at launch • Money back if it doesn't do what we agreed"
+        title="No Mystery. Here Is Every Step From First Click to Launch."
+        subtitle="You know what happens, when it happens and what it costs before you commit. You see your price on the page, and we show you a free preview on a call before any money changes hands — and if what we launch doesn't do what we agreed, you get your build fee back."
+        primary={{ label: "See My Price →", note: "Takes about a minute. No payment details." }}
+        badge="Your price up front • Free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
 
       <section className="bg-navy py-24 text-cloud md:py-32">
@@ -88,13 +88,13 @@ function HowItWorksPage() {
             <div className="bg-card p-8">
               <h3 className="text-xl font-extrabold">The launch guarantee</h3>
               <p className="mt-3 text-muted-foreground">
-                If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your setup fee. Simple as that.
+                If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee. Simple as that.
               </p>
             </div>
             <div className="bg-card p-8">
               <h3 className="text-xl font-extrabold">You're never trapped</h3>
               <p className="mt-3 text-muted-foreground">
-                After the 3-month minimum it's month to month with 30 days' notice. Your domain, content and customer data are always yours, and after 12 months the code is too.
+                There is no contract. Once your first month is paid you can stop whenever you like, and you will not be charged again. Your domain, content and customer data are always yours, and we hand you a copy of everything.
               </p>
             </div>
           </div>
@@ -104,7 +104,7 @@ function HowItWorksPage() {
       <FinalCta
         title="Ready to see your free preview?"
         button="Book My Free Demo Call →"
-        subtext="A free 30-minute call, a free homepage preview and a clear price in writing."
+        subtext="Your price in about a minute, a free preview shown on a call, and a clear price in writing."
         email="sales@elevex.digital"
       />
     </AudienceLayout>

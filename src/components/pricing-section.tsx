@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { packages, extras, terms, type PackageId, FOUNDING_OFFER, foundingOfferActive, foundingSetup, foundingSpotsLeft } from "@/lib/pricing";
+import { packages, extras, terms, type PackageId } from "@/lib/pricing";
 import { BOOK_HREF, BOOK_LABEL } from "@/components/sales-sections";
 import { Check, ShieldCheck } from "lucide-react";
 
@@ -30,22 +30,14 @@ export function GuaranteeBand({ dark = false }: { dark?: boolean }) {
 
 export function PricingSection({ recommend, title, intro }: { recommend?: PackageId | undefined; title?: string; intro?: string }) {
   const { money } = useLocalizedPrice();
-  const founding = foundingOfferActive();
   return (
     <section id="pricing" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Simple, honest pricing</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{title ?? "Three clear packages. No surprises."}</h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          {intro ?? "A one-off setup fee to build it, then one monthly price to host it, look after it and keep improving it. You see a free preview before you pay anything."}
+          {intro ?? "One build fee to make it, which includes your first month, then one monthly price to host it, look after it and keep improving it. You see a free preview before you pay anything, and there is no contract."}
         </p>
-
-        {founding && (
-          <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-bold text-primary dark:border-electric/40 dark:text-electric">
-            Founding client prices shown — {Math.round(FOUNDING_OFFER.setupDiscount * 100)}% off setup + first month free.
-            <span className="font-semibold text-muted-foreground">Only {foundingSpotsLeft()} of {FOUNDING_OFFER.total} spots left.</span>
-          </p>
-        )}
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {packages.map((p) => {
@@ -62,19 +54,9 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                 <p className="mt-4 text-sm text-muted-foreground">{p.forWho}</p>
                 <div className="mt-6 border-t pt-6">
                   <PriceTag amount={money(p.monthly)} from={p.from} suffix="/month" />
-                  {founding ? (
-                    <>
-                      <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                        + {p.from ? "from " : ""}<span className="line-through">{money(p.setup)}</span>{" "}
-                        <span className="font-extrabold text-foreground">{money(foundingSetup(p.setup))}</span> one-off setup
-                      </p>
-                      <p className="mt-2 text-xs font-bold text-primary dark:text-electric">First month free for founding clients</p>
-                    </>
-                  ) : (
-                    <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                      + {p.from ? "from " : ""}{money(p.setup)} one-off setup
-                    </p>
-                  )}
+                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                    after {p.from ? "from " : ""}{money(p.setup)} to build it, which includes your first month
+                  </p>
                   <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold text-foreground">{p.launchTime}</p>
                 </div>
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
@@ -93,19 +75,17 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
           })}
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {[extras.audit, extras.customApp].map((x) => (
-            <article key={x.name} className="flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 sm:flex-row sm:items-center md:p-7">
-              <div className="max-w-md">
-                <h3 className="text-lg font-extrabold">{x.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{x.copy}</p>
-              </div>
-              <div className="shrink-0 sm:text-right">
-                <p className="text-2xl font-extrabold">{x === extras.customApp && <span className="mr-1 text-sm text-muted-foreground">from</span>}{money(x.price)}</p>
-                <p className="text-xs font-semibold text-muted-foreground">{x.note}</p>
-              </div>
-            </article>
-          ))}
+        <div className="mt-6">
+          <article className="flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 sm:flex-row sm:items-center md:p-7">
+            <div className="max-w-md">
+              <h3 className="text-lg font-extrabold">{extras.audit.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{extras.audit.copy}</p>
+            </div>
+            <div className="shrink-0 sm:text-right">
+              <p className="text-2xl font-extrabold">{money(extras.audit.price)}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{extras.audit.note}</p>
+            </div>
+          </article>
         </div>
 
         <div className="mt-10"><GuaranteeBand /></div>

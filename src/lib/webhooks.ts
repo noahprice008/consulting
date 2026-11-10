@@ -30,8 +30,16 @@ export const chatbotContactProductionWebhook =
   "https://n8n.elevex.digital/webhook/chatbot-contact-request";
 
 /**
- * Fire a JSON payload to both the test and production endpoints for a given flow.
- * Failures are swallowed by default so the UI can remain non-blocking.
+ * Send a JSON payload to n8n.
+ *
+ * Production sends to the production URL ONLY. It used to fire the test URL as
+ * well, which is the likeliest cause of the duplicate-record bug: whenever the
+ * n8n editor was listening for a test event, one submit produced two runs and
+ * two Airtable records.
+ *
+ * In development both are fired, so "Listen for test event" still works while
+ * building. Failures are swallowed by default so the UI never blocks on our
+ * own plumbing.
  */
 export async function sendToBothEndpoints(
   testUrl: string,
@@ -43,16 +51,19 @@ export async function sendToBothEndpoints(
   const body = JSON.stringify(payload);
   const headers = { "Content-Type": "application/json" };
 
-  const requests = [fetch(testUrl, { method: "POST", headers, body })];
-  if (productionUrl !== testUrl) {
-    requests.push(fetch(productionUrl, { method: "POST", headers, body }));
-  }
+  const isDev = typeof import.meta !== "undefined" && Boolean(import.meta.env?.DEV);
+
+  const targets = isDev
+    ? Array.from(new Set([testUrl, productionUrl]))
+    : [productionUrl || testUrl];
 
   try {
-    return await Promise.all(requests);
+    return await Promise.all(
+      targets.map((url) => fetch(url, { method: "POST", headers, body })),
+    );
   } catch (error) {
     if (swallowErrors) {
-      console.error("[Webhook] Parallel submission failed:", error);
+      console.error("[Webhook] Submission failed:", error);
       return [];
     }
     throw error;

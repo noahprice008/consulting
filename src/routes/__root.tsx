@@ -119,13 +119,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-96356JDH8M" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQXKF515ZZ" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-96356JDH8M');`,
+  gtag('config', 'G-MQXKF515ZZ');`,
           }}
         />
       </head>

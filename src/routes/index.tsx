@@ -12,6 +12,10 @@ import { PricingSection } from "@/components/pricing-section";
 import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
+import { HeroScene } from "@/components/hero-scene";
+import { TiltCard } from "@/components/tilt-card";
+import { CapabilityTicker } from "@/components/capability-ticker";
+import { CtaScene } from "@/components/cta-scene";
 import { BOOK_HREF, BOOK_LABEL, FoundingBadge, FoundingOfferSection, HeroOffer, ProofStrip, TrustStats, WorkShowcase } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
@@ -77,9 +81,9 @@ function Index() {
       <SiteHeader />
 
       {/* 1. Hero */}
-      <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-28 text-cloud">
+      <section className="grain relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-28 text-cloud">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_40%,color-mix(in_oklab,var(--electric)_14%,transparent),transparent)]" aria-hidden="true" />
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <div className="animate-reveal">
             <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Apps and social media, done for you</p>
@@ -124,9 +128,14 @@ function Index() {
 
             <TrustStats dark />
           </div>
-          <HeroActivity />
+          <div className="relative -mt-6 h-[400px] sm:h-[480px] lg:mt-0 lg:sticky lg:top-24 lg:h-[620px] lg:self-start">
+            <HeroScene className="absolute inset-y-0 -inset-x-6 lg:-inset-x-16" />
+            <HeroActivity compact />
+          </div>
         </div>
       </section>
+
+      <CapabilityTicker />
 
       {/* 2. Proof */}
       <ProofStrip />
@@ -168,13 +177,13 @@ function Index() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {solutions.map((item) => (
-              <article key={item.n} className="flex flex-col rounded-2xl border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+              <TiltCard as="article" key={item.n} className="scroll-reveal flex flex-col rounded-2xl border bg-card p-6 hover:border-primary/40">
                 <span className="text-sm font-extrabold text-primary">{item.n}</span>
                 <h3 className="mt-3 text-xl font-extrabold">{item.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground"><span className="font-bold text-foreground/70">Today: </span>{item.before}</p>
                 <p className="mt-3 text-sm"><span className="font-bold text-primary">With ELEVEX: </span>{item.after}</p>
                 <p className="mt-auto pt-5 text-sm font-extrabold">{item.change}</p>
-              </article>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -192,17 +201,21 @@ function Index() {
       {/* 11. FAQ */}
       <FaqSection />
 
-      <section className="relative overflow-hidden bg-navy py-24 text-cloud md:py-28">
+      <section className="grain relative overflow-hidden bg-navy py-20 text-cloud md:py-28">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full opacity-60" forceDark intensity={0.9} />
-        <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:px-8">
+          <CtaScene className="order-first h-[280px] sm:h-[340px] lg:order-last lg:h-[480px]" />
+          <div className="text-center lg:text-left">
           <Eyebrow dark>READY WHEN YOU ARE</Eyebrow>
           <h2 className="mt-5 text-4xl font-extrabold md:text-6xl">Let's build something that works for you.</h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65">Your price in about a minute, a free preview built for you, and a short video call. If it's not right for you, you've lost nothing.</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65 lg:mx-0">Your price in about a minute, a free preview built for you, and a short video call. If it's not right for you, you've lost nothing.</p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
             <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
             <Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email sales@elevex.digital</a></Button>
           </div>
-          <div className="mt-8 flex justify-center"><FoundingBadge dark /></div>
+          <div className="mt-8 flex justify-center lg:justify-start"><FoundingBadge dark /></div>
+          </div>
         </div>
       </section>
 

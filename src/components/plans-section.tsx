@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { TiltCard } from "@/components/tilt-card";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import {
   appPlans,
@@ -16,8 +17,9 @@ import { Check, Smartphone, Megaphone } from "lucide-react";
 function PlanCard({ plan }: { plan: Plan }) {
   const { money } = useLocalizedPrice();
   return (
-    <article
-      className={`relative flex flex-col rounded-2xl border p-6 transition-all duration-200 md:p-7 ${
+    <TiltCard
+      as="article"
+      className={`flex flex-col rounded-2xl border p-6 md:p-7 ${
         plan.popular
           ? "border-primary bg-background shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_55%,transparent)] lg:-translate-y-3"
           : "bg-card hover:-translate-y-1 hover:shadow-lg"
@@ -61,7 +63,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       >
         <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
       </Button>
-    </article>
+    </TiltCard>
   );
 }
 

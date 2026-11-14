@@ -44,7 +44,7 @@ export function SiteFooter() {
             <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>
             <a href="https://travelplay.fun" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">TravelPlay ↗</a>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <Button asChild><a href="/#consultation">Book My Free Demo Call →</a></Button>
+              <Button asChild><a href="/#consultation">Get My Price →</a></Button>
               <a
                 href="/pricing#roi-calculator"
                 aria-label="Calculate my savings"

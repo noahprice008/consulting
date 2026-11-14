@@ -13,7 +13,7 @@ const events: Event[] = [
   { Icon: MessageSquareText, title: "Morning summary ready", detail: "3 new leads, 2 bookings, 0 things for you to chase", time: "7:00 am" },
 ];
 
-export function HeroActivity() {
+export function HeroActivity({ compact = false }: { compact?: boolean } = {}) {
   const [start, setStart] = useState(0);
   useEffect(() => {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -21,13 +21,13 @@ export function HeroActivity() {
     const t = window.setInterval(() => setStart((s) => (s + 1) % events.length), 3200);
     return () => window.clearInterval(t);
   }, []);
-  const visible = [0, 1, 2, 3].map((i) => events[(start + i) % events.length]!);
+  const visible = (compact ? [0, 1] : [0, 1, 2, 3]).map((i) => events[(start + i) % events.length]!);
 
   return (
-    <div className="relative hidden lg:block" aria-label="Example of what runs in the background of your business" role="img">
+    <div className={compact ? "absolute inset-x-0 bottom-3 z-10 hidden lg:block" : "relative hidden lg:block"} aria-label="Example of what runs in the background of your business" role="img">
       <div className="absolute -inset-8 rounded-[2.5rem] bg-electric/10 blur-3xl" aria-hidden="true" />
-      <div className="relative rounded-[1.75rem] border border-cloud/15 bg-navy/70 p-5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-md">
-        <div className="flex items-center justify-between px-1 pb-4">
+      <div className={`relative rounded-[1.75rem] border border-cloud/15 ${compact ? "bg-navy/90 p-3" : "bg-navy/70 p-5 backdrop-blur-md"} shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]`}>
+        <div className={`flex items-center justify-between px-1 pb-4 ${compact ? "hidden" : ""}`}>
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-cloud/50">While you were busy</p>
             <p className="mt-1 text-sm font-extrabold text-cloud">Your business, running itself</p>
@@ -56,7 +56,7 @@ export function HeroActivity() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 px-1 text-[11px] text-cloud/40">Example activity. Your setup is designed around your business.</p>
+        <p className={`mt-4 px-1 text-[11px] text-cloud/40 ${compact ? "hidden" : ""}`}>Example activity. Your setup is designed around your business.</p>
       </div>
     </div>
   );

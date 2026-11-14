@@ -6,7 +6,12 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 import { ConsultationFlow } from "@/components/consultation-flow";
 
 export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <p className={`text-xs font-extrabold uppercase tracking-widest ${dark ? "text-electric" : "text-primary"}`}>{children}</p>;
+  return (
+    <p className={`inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-widest ${dark ? "text-electric" : "text-primary"}`}>
+      <span aria-hidden="true" className={`h-px w-8 ${dark ? "bg-electric/60" : "bg-primary/50"}`} />
+      {children}
+    </p>
+  );
 }
 
 export function Check({ children }: { children: ReactNode }) {

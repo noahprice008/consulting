@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { TiltCard } from "@/components/tilt-card";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { packages, extras, terms, type PackageId } from "@/lib/pricing";
 import { BOOK_HREF, BOOK_LABEL } from "@/components/sales-sections";
@@ -44,9 +45,10 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
             const highlighted = recommend ? recommend === p.id : p.popular;
             const badge = recommend === p.id ? "Recommended for you" : p.popular && !recommend ? "Most popular" : null;
             return (
-              <article
+              <TiltCard
+                as="article"
                 key={p.id}
-                className={`relative flex flex-col rounded-2xl border p-7 transition-all duration-200 md:p-8 ${highlighted ? "border-primary bg-background shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_55%,transparent)] lg:-translate-y-3" : "bg-card hover:-translate-y-1 hover:shadow-lg"}`}
+                className={`flex flex-col rounded-2xl border p-7 md:p-8 ${highlighted ? "border-primary bg-background shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_55%,transparent)] lg:-translate-y-3" : "bg-card hover:-translate-y-1 hover:shadow-lg"}`}
               >
                 {badge && <span className="absolute -top-3 left-7 rounded-full bg-electric px-3 py-1 text-xs font-extrabold text-navy">{badge}</span>}
                 <h3 className="text-2xl font-extrabold">{p.name}</h3>
@@ -70,7 +72,7 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                 <Button asChild size="lg" variant={highlighted ? "default" : "outline"} className={`mt-8 w-full ${highlighted ? "" : "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 dark:border-electric/30 dark:bg-electric/5 dark:text-electric"}`}>
                   <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
                 </Button>
-              </article>
+              </TiltCard>
             );
           })}
         </div>

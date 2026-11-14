@@ -262,3 +262,96 @@ html.a11y-reduce-motion *::after {
 @media (max-width: 767px) {
   html[data-intake-bar] .back-to-top { display: none; }
 }
+
+/* ------------------------------------------------------------------ *
+ * Flagship polish: depth, motion and finish
+ * ------------------------------------------------------------------ */
+
+html { scroll-behavior: smooth; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Keyboard focus is always visible, on every surface. */
+:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* A fine film grain and a soft glow turn flat navy into a surface. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.mesh-hero {
+  background:
+    radial-gradient(55% 60% at 82% 38%, color-mix(in oklab, var(--electric) 20%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 8% 92%, color-mix(in oklab, oklch(0.55 0.22 285) 18%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 50% -10%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%);
+}
+
+/* Cards that tilt in 3D toward the cursor. */
+.tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform 220ms ease-out, border-color 200ms, box-shadow 200ms;
+  will-change: transform;
+}
+.tilt-card:hover { box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--primary) 55%, transparent); }
+.tilt-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 200ms;
+  background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in oklab, var(--electric) 18%, transparent), transparent 62%);
+}
+.tilt-card:hover .tilt-spotlight { opacity: 1; }
+
+/* A slow ticker of what we do. Pauses on hover; still when motion is reduced. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Scroll-driven polish. Browsers without support just show everything. */
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 38%;
+  }
+  main h2 {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  .scroll-progress {
+    transform-origin: 0 50%;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Reduced motion, from the system or the site's own switch: nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .tilt-card { transform: none !important; }
+  .scroll-reveal, .scroll-progress, main h2 { animation: none !important; }
+}
+html.a11y-reduce-motion .marquee-track { animation: none; }
+html.a11y-reduce-motion .tilt-card { transform: none !important; }
+html.a11y-reduce-motion .scroll-reveal,
+html.a11y-reduce-motion main h2,
+html.a11y-reduce-motion .scroll-progress { animation: none !important; }

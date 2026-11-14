@@ -173,6 +173,7 @@ export function SiteHeader() {
           </Button>
         </div>
       </div>
+          <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary via-electric to-cloud" />
     </header>
     <FloatingOffer />
     </>

@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="text-2xl"><ElevexLogo /></div>
-            <p className="mt-2 text-xs uppercase tracking-widest text-cloud/45">Digital Solutions Development</p>
+            <p className="mt-2 text-xs text-cloud/45">Digital solutions development</p>
             <p className="mt-5 max-w-xs text-sm text-cloud/60">The latest AI and automation, set up and looked after for you — explained in plain English.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
@@ -44,7 +44,7 @@ export function SiteFooter() {
             <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>
             <a href="https://travelplay.fun" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">TravelPlay ↗</a>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <Button asChild><a href="/#consultation">Get My Price →</a></Button>
+              <Button asChild><a href="/#consultation">Start my free preview</a></Button>
               <a
                 href="/pricing#roi-calculator"
                 aria-label="Calculate my savings"
@@ -52,7 +52,7 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-4 py-2 text-sm font-semibold text-electric transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
               >
                 <Calculator className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                Calculate My Savings
+                Work out what admin costs you
               </a>
             </div>
           </div>

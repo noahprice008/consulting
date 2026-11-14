@@ -20,7 +20,7 @@ function WellnessPage() {
     <AudienceLayout>
       <PageHero
         eyebrow="WELLNESS STUDIOS & CLINICS"
-        title="Bookings, Reminders, and Client Management. Running Beautifully on Autopilot."
+        title="Bookings, reminders and client forms that look after themselves."
         subtitle="Stop wrestling with clunky booking software and chasing class packages. ELEVEX builds custom, high-converting digital systems that handle your scheduling, reminders, and client intake in the background—so you can focus on the people in your studio."
         primary={{ label: "Get My Price →", note: "No obligation, no commitment" }}
         secondary={{ label: "See How It Works" }}
@@ -38,16 +38,16 @@ function WellnessPage() {
         ]}
       />
       <Pillars
-        title="We design and connect a seamless digital ecosystem tailored specifically to how your studio or clinic flows."
+        title="Everything connected, shaped around how your studio or clinic runs."
         items={[
-          { n: "01", title: "Turn Browsers Into First Bookings", copy: "We build modern, beautifully responsive websites that instantly reflect the peaceful, professional energy of your space while making it incredibly easy for new clients to book their first visit.", bullets: ["Mobile-optimized scheduling", "Practitioner bios", "Clear class/service menus"] },
-          { n: "02", title: "Bookings & Reminders That Run Themselves", copy: "Give clients the freedom to book, reschedule, or purchase class packs 24/7. Automated workflows send friendly SMS and email confirmations and class reminders to keep your schedule full and eliminate costly no-shows.", bullets: ["Integrated calendar sync", "Automated waitlists", "Recurring membership billing"] },
-          { n: "03", title: "Effortless Client Management & Digital Intake", copy: "Ditch the paperwork completely. The moment a new client books, your system automatically sends them a beautiful digital intake form — details, waivers, and preferences logged straight into your system before they walk through your door.", bullets: ["Automated waiver signing", "Secure client profiles", "Practitioner note-taking integrations"] },
-          { n: "04", title: "Growth Systems for New Member Nurturing", copy: "Turn one-time drop-ins into committed monthly members. Smart follow-up systems automatically check in on new clients after their first class, ask for feedback, and guide them gently toward your membership options.", bullets: ["First-visit welcome flows", "Automated review requests", "Referral tracking"] },
+          { n: "01", title: "Turn browsers into first bookings", copy: "We build modern, beautifully responsive websites that instantly reflect the peaceful, professional energy of your space while making it incredibly easy for new clients to book their first visit.", bullets: ["Mobile-optimized scheduling", "Practitioner bios", "Clear class/service menus"] },
+          { n: "02", title: "Bookings and reminders that run themselves", copy: "Give clients the freedom to book, reschedule, or purchase class packs 24/7. Automated workflows send friendly SMS and email confirmations and class reminders to keep your schedule full and eliminate costly no-shows.", bullets: ["Integrated calendar sync", "Automated waitlists", "Recurring membership billing"] },
+          { n: "03", title: "Client forms done before they arrive", copy: "Ditch the paperwork completely. The moment a new client books, your system automatically sends them a beautiful digital intake form — details, waivers, and preferences logged straight into your system before they walk through your door.", bullets: ["Automated waiver signing", "Secure client profiles", "Practitioner note-taking integrations"] },
+          { n: "04", title: "Drop-ins who become regulars", copy: "Turn one-time drop-ins into committed monthly members. Smart follow-up systems automatically check in on new clients after their first class, ask for feedback, and guide them gently toward your membership options.", bullets: ["First-visit welcome flows", "Automated review requests", "Referral tracking"] },
         ]}
       />
       <StepFlow
-        title="From first call to launch — and you see it before you pay."
+        title="You see it working before you pay for it."
         steps={processSteps}
         callout={processCallout}
       />
@@ -56,7 +56,7 @@ function WellnessPage() {
       <FinalCta
         title="Let's make your studio run beautifully."
         body="Keep your energy where it matters most: with your community. Let ELEVEX build the digital foundation that works in the background so your studio can grow."
-        button="Book My Free Demo Call →"
+        button="Start my free preview"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

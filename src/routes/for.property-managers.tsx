@@ -19,7 +19,7 @@ function PropertyManagersPage() {
     <AudienceLayout>
       <PageHero
         eyebrow="PROPERTY MANAGERS & REALTORS"
-        title="Every Missed Call Is a Tenant, Buyer, or Listing You Didn't Get."
+        title="Every missed call is a tenant, buyer or listing you didn't get."
         subtitle="Maintenance requests, showings, applications, and follow-ups don't stop at 5pm — and neither should your response time. ELEVEX builds the systems that keep every property, listing, and client moving without you chasing it manually."
         primary={{ label: "Get My Price →" }}
         secondary={{ label: "See How It Works" }}
@@ -40,14 +40,14 @@ function PropertyManagersPage() {
         title="One partner. Every property, connected."
         sub="We combine digital development, automation, AI and integrations into one system built around your portfolio — not a generic listing site."
         items={[
-          { n: "01", title: "A site and listings page that actually convert", copy: "A modern, mobile-first site and listing pages that turn browsers into booked showings and serious applicants." },
-          { n: "02", title: "Automation — maintenance requests that route themselves", copy: "Tenant requests, vendor assignments, and lease reminders handled automatically, so nothing sits in an inbox overnight." },
-          { n: "03", title: "AI — answering tenant and buyer questions at any hour", copy: "AI that answers common questions, pre-qualifies leads, and books showings while you sleep." },
-          { n: "04", title: "Growth Systems — every inquiry tracked, every follow-up sent", copy: "Every lead, application, and maintenance ticket captured and followed up automatically, so nothing falls through the cracks as your portfolio grows." },
+          { n: "01", title: "A site and listings that get showings booked", copy: "A modern, mobile-first site and listing pages that turn browsers into booked showings and serious applicants." },
+          { n: "02", title: "Maintenance requests that route themselves", copy: "Tenant requests, vendor assignments, and lease reminders handled automatically, so nothing sits in an inbox overnight." },
+          { n: "03", title: "Tenant and buyer questions answered at any hour", copy: "AI that answers common questions, pre-qualifies leads, and books showings while you sleep." },
+          { n: "04", title: "Every enquiry tracked, every follow-up sent", copy: "Every lead, application, and maintenance ticket captured and followed up automatically, so nothing falls through the cracks as your portfolio grows." },
         ]}
       />
       <StepFlow
-        title="From first call to launch — and you see it before you pay."
+        title="You see it working before you pay for it."
         steps={processSteps}
         callout={processCallout}
       />
@@ -56,7 +56,7 @@ function PropertyManagersPage() {
       <FinalCta
         title="Ready to stop chasing tenants and leads?"
         body="Whether it's maintenance requests, showings, or applications slowing you down, ELEVEX can help you find the right place to start — starting with a free preview, before you pay anything."
-        button="Book My Free Demo Call →"
+        button="Start my free preview"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

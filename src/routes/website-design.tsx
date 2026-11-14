@@ -34,18 +34,18 @@ function WebsiteDesignPage() {
       path="/website-design"
       recommend="launch"
       serviceFocus="Website Design"
-      ctaLabel="Build my free website demo."
+      ctaLabel="Tell us about the website you need."
       hero={{
         breadcrumb: "Website Design",
         eyebrow: "Website Design, Build & Hosting",
-        title: "A Website That Turns Visitors Into Enquiries — Live in Weeks, Not Months",
+        title: "A website that turns visitors into enquiries, live in weeks",
         subtitle: "See a free preview of your new homepage in 3–5 days. Live in about 2 weeks. Looked after every month.",
         primary: "Build My Free Website Demo",
         secondary: "View The Process",
       }}
       explanation={{
         eyebrow: "Website Design",
-        title: "Your Website Should Be Your Best Salesperson",
+        title: "Your website should answer the phone for you",
         intro: (
           <>
             <p>For many businesses, a website is the first impression customers ever see.</p>
@@ -55,7 +55,7 @@ function WebsiteDesignPage() {
         ),
         blocks: [
           {
-            title: "What Makes An ELEVEX Website Different?",
+            title: "What makes an ELEVEX website different",
             bullets: [
               "Built around your business goals",
               "Mobile-friendly on every device",
@@ -68,7 +68,7 @@ function WebsiteDesignPage() {
             ],
           },
           {
-            title: "See It Before You Buy It",
+            title: "See it before you buy it",
             copy: (
               <>
                 <p>Most agencies want a deposit before you've seen a thing.</p>
@@ -78,11 +78,11 @@ function WebsiteDesignPage() {
             ),
           },
           {
-            title: "More Than Just A Website",
+            title: "More than just a website",
             copy: <p>Your website becomes a central part of your growth strategy, working alongside your marketing, automation, and customer experience systems.</p>,
           },
           {
-            title: "Connected To Everything Else You Run",
+            title: "Connected to everything else you run",
             copy: <p>Enquiries flow straight into your calendar, CRM, and follow-up automations — so the site doesn't just look good, it does the admin for you.</p>,
           },
         ],

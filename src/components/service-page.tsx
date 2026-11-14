@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { NetworkVisual } from "@/components/network-visual";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BackToTop } from "@/components/back-to-top";
 import { ConsultationFlow } from "@/components/consultation-flow";
 import { FaqSection } from "@/components/faq-section";
-import { StepFlow, PricingSection, Check, processSteps, processCallout } from "@/components/page-blocks";
+import { Check as CheckIcon } from "lucide-react";
+import { StepFlow, PricingSection, Check, DarkSurface, sentence, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
+import { BOOK_LABEL } from "@/components/sales-sections";
 import { NEXT_AVAILABLE, type PackageId } from "@/lib/pricing";
 import { ServicePathCards } from "@/components/service-paths";
 
@@ -17,7 +18,7 @@ export const heroPromises = ["A free preview before you pay", "Live in as little
 
 export function Breadcrumbs({ label }: { label: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-xs font-bold uppercase text-cloud/50">
+    <nav aria-label="Breadcrumb" className="text-sm font-semibold text-cloud/55">
       <ol className="flex flex-wrap items-center gap-2">
         <li><Link to="/" className="hover:text-electric">Home</Link></li>
         <li aria-hidden="true">/</li>
@@ -29,33 +30,32 @@ export function Breadcrumbs({ label }: { label: string }) {
   );
 }
 
-export function ServiceHero({ eyebrow, title, subtitle, primary, secondary, breadcrumb }: {
+export function ServiceHero({ eyebrow, title, subtitle, breadcrumb }: {
   eyebrow: string; title: string; subtitle: string; primary: string; secondary: string; breadcrumb: string;
 }) {
   return (
-    <section className="relative flex items-center overflow-hidden bg-navy pt-28 text-cloud">
-      <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-24 lg:px-8 lg:py-28">
+    <DarkSurface className="pt-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-12 lg:px-8 lg:pb-24 lg:pt-20">
         <Breadcrumbs label={breadcrumb} />
-        <div className="mt-8 max-w-4xl">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-electric">{eyebrow}</p>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-2xl text-xl font-bold text-cloud/90">{subtitle}</p>
-          <ul className="mt-7 space-y-2">
+        <div className="mt-8 max-w-4xl animate-reveal">
+          <p className="eyebrow text-electric">{sentence(eyebrow)}</p>
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">{title}</h1>
+          <p className="mt-6 max-w-2xl text-lg text-cloud/75 md:text-xl">{subtitle}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg"><a href="#consultation">{BOOK_LABEL}</a></Button>
+            <Button asChild size="lg" variant="outline"><a href="#how-we-deliver">See how it works</a></Button>
+          </div>
+          <p className="mt-4 text-sm font-semibold text-cloud/60">Now taking on builds for {NEXT_AVAILABLE}. Nothing to pay until you've seen your preview.</p>
+          <ul className="mt-8 flex flex-col gap-x-6 gap-y-2 border-t border-cloud/10 pt-6 text-sm font-semibold text-cloud/80 sm:flex-row sm:flex-wrap">
             {heroPromises.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-base font-semibold text-cloud/85">
-                <span aria-hidden="true" className="font-extrabold text-electric">✓</span>{item}
+              <li key={item} className="flex items-center gap-2">
+                <CheckIcon className="h-4 w-4 shrink-0 text-electric" strokeWidth={2.5} aria-hidden="true" />{item}
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg"><a href="#consultation">{primary} →</a></Button>
-            <Button asChild size="lg" variant="outline"><a href="#how-we-deliver">{secondary}</a></Button>
-          </div>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-electric/30 bg-electric/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-electric"><span className="h-2 w-2 rounded-full bg-electric" aria-hidden="true" />Now booking builds for {NEXT_AVAILABLE}</p>
         </div>
       </div>
-    </section>
+    </DarkSurface>
   );
 }
 
@@ -69,22 +69,19 @@ export function ServiceExplanation({ eyebrow, title, intro, blocks, result }: {
   return (
     <section className="bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase text-primary">{eyebrow}</p>
-        <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{title}</h2>
+        <p className="eyebrow text-primary">{sentence(eyebrow)}</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">{title}</h2>
         <div className="mt-6 max-w-3xl space-y-4 text-lg text-muted-foreground">{intro}</div>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {blocks.map((block) => (
-            <article key={block.title} className="bg-background p-7 md:p-9">
-              <h3 className="text-2xl font-extrabold">{block.title}</h3>
+            <article key={block.title} className="rounded-2xl border bg-card p-7 md:p-9">
+              <h3 className="text-xl font-extrabold md:text-2xl">{block.title}</h3>
               {block.copy && <div className="mt-4 space-y-3 text-muted-foreground">{block.copy}</div>}
               {block.bullets && <ul className="mt-5 space-y-3 text-sm">{block.bullets.map((b) => <Check key={b}>{b}</Check>)}</ul>}
             </article>
           ))}
         </div>
-        <div className="mt-10 rounded-2xl bg-navy px-6 py-7 text-cloud">
-          <p className="text-xs font-extrabold uppercase text-electric">The Result</p>
-          <p className="mt-3 text-lg font-extrabold md:text-xl">{result.join(" ")}</p>
-        </div>
+        <p className="mt-10 max-w-3xl border-l-2 border-primary pl-5 text-lg font-bold md:text-xl">{result.join(" ")}</p>
       </div>
     </section>
   );
@@ -104,24 +101,22 @@ export function ServicePage({ hero, explanation, serviceFocus, ctaLabel, path, r
       <ServiceHero {...hero} />
       <ServiceExplanation {...explanation} />
       <StepFlow
-        title="From first call to launch — and you see it before you pay."
+        title="You see it working before you pay for it."
         steps={serviceSteps}
         callout={processCallout}
       />
       <PricingSection recommend={recommend} />
-      <section id="consultation" className="py-20 md:py-28">
+      <section id="consultation" className="scroll-mt-20 bg-secondary py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Your free preview</p>
-          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{ctaLabel}</h2>
-          <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">Takes a couple of minutes. No sales pressure, no payment details.</p>
+          <h2 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">{ctaLabel}</h2>
+          <p className="mt-4 max-w-2xl text-base text-muted-foreground">{BOOKING_NOTE}</p>
           <div className="mt-12"><ConsultationFlow serviceFocus={serviceFocus} /></div>
         </div>
       </section>
       <FaqSection />
-      <section aria-label="Other ELEVEX services" className="border-t bg-secondary py-20 md:py-24">
+      <section aria-label="Other ELEVEX services" className="border-t bg-background py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <p className="text-xs font-extrabold uppercase text-primary">Explore More</p>
-          <h2 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">Other ways ELEVEX can help your business grow.</h2>
+          <h2 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">Other things we can take off your plate.</h2>
           <ServicePathCards exclude={path} />
         </div>
       </section>

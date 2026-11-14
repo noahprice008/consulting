@@ -41,7 +41,7 @@ const KB: Entry[] = [
     keys: ["guarantee", "risk", "refund", "money back", "trial", "free"],
     answer:
       "The preview and the call are both free. We show you the preview on the call, you decide afterwards. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
-    link: { label: "Start with a free demo →", href: "/#consultation" },
+    link: { label: "Start a free preview →", href: "/#consultation" },
   },
   {
     keys: ["cancel", "contract", "minimum", "leave", "export", "own", "ownership"],
@@ -58,7 +58,7 @@ const KB: Entry[] = [
     keys: ["contact", "email", "phone", "call", "reach", "sales", "support"],
     answer:
       "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital",
-    link: { label: "Request a demo →", href: "/#consultation" },
+    link: { label: "Start a free preview →", href: "/#consultation" },
   },
   {
     keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],

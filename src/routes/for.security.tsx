@@ -20,7 +20,7 @@ function SecurityPage() {
     <AudienceLayout>
       <PageHero
         eyebrow="SECURITY & FACILITIES FIRMS"
-        title="The Digital Backbone for Modern Security & Facilities Operations."
+        title="Rosters, reports and client updates, handled in one place."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
         primary={{ label: "Get My Price →" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
@@ -40,14 +40,14 @@ function SecurityPage() {
         title="Technology built around your field operations, not the other way around."
         sub="We don't sell generic software. We build a unified digital ecosystem designed specifically for your security or facilities brand."
         items={[
-          { n: "01", title: "Pass Procurement Before You Are In the Room", copy: "Win More Premium Commercial Contracts. Your website is your digital storefront. We build highly professional, secure, and modern websites designed to pass rigorous corporate procurement standards and position your firm as an industry leader." },
-          { n: "02", title: "Connected Scheduling & Attendance", copy: "No More Shift No-Shows or Scattered Text Chains. We connect your scheduling tools to keep your roster organized. Instantly dispatch teams, track check-ins, and notify supervisors of scheduling gaps before they become on-site issues." },
-          { n: "03", title: "Automated Field Reporting & Logs", copy: "Turn On-Site Logs into Polished Client Reports, Instantly. Equip your team to file incident reports, safety checks, or daily logs directly from their mobile devices. We automate the workflow, routing formatted, professional PDF reports to your management team and clients." },
-          { n: "04", title: "Real-Time Client Communication", copy: "Deliver the Transparency Your Competitors Can't. Build automatic notification flows that text or email clients when a patrol is completed, an incident is resolved, or a scheduled service is checked off." },
+          { n: "01", title: "Pass procurement before you're in the room", copy: "Win More Premium Commercial Contracts. Your website is your digital storefront. We build highly professional, secure, and modern websites designed to pass rigorous corporate procurement standards and position your firm as an industry leader." },
+          { n: "02", title: "Scheduling and attendance that stay in step", copy: "No More Shift No-Shows or Scattered Text Chains. We connect your scheduling tools to keep your roster organized. Instantly dispatch teams, track check-ins, and notify supervisors of scheduling gaps before they become on-site issues." },
+          { n: "03", title: "Field reports that write themselves up", copy: "Turn On-Site Logs into Polished Client Reports, Instantly. Equip your team to file incident reports, safety checks, or daily logs directly from their mobile devices. We automate the workflow, routing formatted, professional PDF reports to your management team and clients." },
+          { n: "04", title: "Clients who always know what's happening", copy: "Deliver the Transparency Your Competitors Can't. Build automatic notification flows that text or email clients when a patrol is completed, an incident is resolved, or a scheduled service is checked off." },
         ]}
       />
       <QaStrip
-        eyebrow="THE ELEVEX ADVANTAGE"
+        eyebrow="HOW WE WORK"
         title="Practical technology, delivered at operational speed."
         items={[
           ["Business-First Integration", "We start with the software and tools you already use (or help you find the right ones) and connect them seamlessly."],
@@ -56,16 +56,16 @@ function SecurityPage() {
         ]}
       />
       <StepFlow
-        title="From first call to launch — and you see it before you pay."
+        title="You see it working before you pay for it."
         steps={processSteps}
         callout={processCallout}
       />
       <PricingSection recommend="grow" />
       <ConsultationSection industry="Security & Facilities Firms" />
       <FinalCta
-        title="Ready to run a tighter, more profitable operation?"
+        title="Ready to run a tighter operation?"
         body="Stop chasing rosters and chasing down paper incident reports. Let us build a modern digital foundation that scales alongside your business."
-        button="Book My Free Demo Call →"
+        button="Start my free preview"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

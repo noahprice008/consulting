@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ElevexLogo } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityMenu } from "@/components/accessibility-widget";
-import { FloatingOffer, PromoBar } from "@/components/sales-sections";
+import { BOOK_LABEL, PromoBar } from "@/components/sales-sections";
 
 type Group = { title: string; items: [string, string][] };
 
@@ -15,12 +15,12 @@ const groups: Group[] = [
     items: [
       ["Home", "/"],
       ["Our Work", "/work"],
-      ["What We Fix", "/#solutions"],
+      ["What we fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
       ["About", "/#about"],
       ["FAQ", "/#faq"],
-      ["Book a Free Call", "/#consultation"],
+      ["Start a free preview", "/#consultation"],
     ],
   },
   {
@@ -169,13 +169,12 @@ export function SiteHeader() {
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
 
           <Button asChild size="sm">
-            <a href="/#consultation"><span className="sm:hidden">Get price</span><span className="hidden sm:inline">Get My Price</span></a>
+            <a href="/#consultation"><span className="sm:hidden">Free preview</span><span className="hidden sm:inline">{BOOK_LABEL}</span></a>
           </Button>
         </div>
       </div>
           <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary via-electric to-cloud" />
     </header>
-    <FloatingOffer />
     </>
   );
 }

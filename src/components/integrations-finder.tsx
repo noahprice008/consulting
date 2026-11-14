@@ -61,7 +61,7 @@ export function IntegrationsFinder() {
   return (
     <section id="integrations" className="bg-navy py-24 text-cloud md:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase text-electric">YOUR STACK, COVERED</p>
+        <p className="eyebrow text-electric">Your tools, covered</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-6xl">Already using tools you love? We connect to them.</h2>
         <p className="mt-6 max-w-3xl text-lg text-cloud/65">
           Your calendar, CRM, inbox and invoicing stop living in separate boxes — one enquiry updates all of them, automatically. Search the software you run today to see what we can connect it to.
@@ -129,7 +129,7 @@ export function IntegrationsFinder() {
             <p className="mt-3 text-cloud/70">
               If it has an API, we can wire it in — so a new enquiry books itself, lands in your CRM and pings your phone without anyone touching a keyboard. (Under the hood: direct APIs, Zapier, Make and n8n.)
             </p>
-            <Button asChild className="mt-6"><a href="#consultation">Ask About My Tool →</a></Button>
+            <Button asChild className="mt-6"><a href="#consultation">Ask about my tool</a></Button>
           </div>
         )}
       </div>

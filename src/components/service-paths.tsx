@@ -65,7 +65,7 @@ export function ChooseYourPath() {
   return (
     <section id="choose-your-path" aria-label="Choose your path" className="relative overflow-hidden border-b bg-secondary py-20 md:py-24">
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Choose Your Path</p>
+        <p className="eyebrow text-primary">Choose Your Path</p>
         <h2 className="mt-5 max-w-4xl text-4xl font-extrabold leading-tight md:text-5xl">
           What would you like to fix first?
         </h2>

@@ -32,7 +32,7 @@ export function RoiCalculator() {
   return (
     <section id="roi-calculator" className="border-t border-cloud/10 bg-navy py-20 text-cloud md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-electric">WHAT IS ADMIN COSTING YOU?</p>
+        <p className="eyebrow text-electric">What is admin costing you?</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Work out what your time is really worth.</h2>
         <p className="mt-6 max-w-3xl text-lg text-cloud/65">Move the slider, pick a package, and see how much time and money you could get back each month — and how quickly the setup pays for itself.</p>
 
@@ -130,7 +130,7 @@ export function RoiCalculator() {
               </div>
             </div>
 
-            <Button asChild size="lg" className="mt-8 w-full sm:w-auto"><a href="#consultation">Book My Free Demo Call →</a></Button>
+            <Button asChild size="lg" className="mt-8 w-full sm:w-auto"><a href="#consultation">Start my free preview</a></Button>
             <p className="mt-5 text-xs leading-relaxed text-cloud/45">
               An estimate based on your numbers, not a promise. Your exact price is confirmed in writing on your video call. Prices exclude any applicable taxes.
             </p>

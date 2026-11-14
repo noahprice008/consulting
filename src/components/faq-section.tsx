@@ -140,7 +140,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">FREQUENTLY ASKED QUESTIONS</p>
+        <p className="eyebrow text-primary">Questions people ask us</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Straight answers to the questions we get most.</h2>
         <p className="mt-6 max-w-3xl text-lg text-muted-foreground">Everything you need to know about how we work, what it costs, and what to expect.</p>
         <div className="mt-14 grid gap-10 lg:grid-cols-2">

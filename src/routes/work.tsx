@@ -3,7 +3,7 @@ import { AudienceLayout } from "@/components/audience-layout";
 import { ConsultationSection } from "@/components/page-blocks";
 import { NetworkVisual } from "@/components/network-visual";
 import { Button } from "@/components/ui/button";
-import { BOOK_HREF, BOOK_LABEL, FoundingBadge, WorkExplorer } from "@/components/sales-sections";
+import { BOOK_HREF, BOOK_LABEL, WorkExplorer } from "@/components/sales-sections";
 
 const title = "Our Work — Live Platforms Built by ELEVEX";
 const description =
@@ -28,21 +28,22 @@ export const Route = createFileRoute("/work")({
 function WorkPage() {
   return (
     <AudienceLayout>
-      <section className="relative overflow-hidden bg-navy pt-28 text-cloud">
+      <section className="grain relative overflow-hidden bg-navy pt-28 text-cloud">
         <NetworkVisual
           className="pointer-events-none absolute inset-0 h-full w-full"
           forceDark
           intensity={1.2}
         />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
-          <a href="/" className="text-xs font-bold uppercase text-cloud/50 hover:text-electric">
-            ← Back to ELEVEX
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-12 lg:px-8 lg:pb-24 lg:pt-20">
+          <a href="/" className="text-sm font-semibold text-cloud/55 hover:text-electric">
+            ELEVEX home
           </a>
-          <p className="mt-8 text-xs font-extrabold uppercase tracking-widest text-electric">
+          <p className="mt-8 eyebrow text-electric">
             Our work
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-[1.08] md:text-6xl">
-            Live platforms you can open, click and try — right now.
+            Live platforms you can open, click and try.
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-cloud/75">
             We build and run these ourselves. Each one shows something we can build for your
@@ -51,16 +52,13 @@ function WorkPage() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
+              <a href={BOOK_HREF}>{BOOK_LABEL}</a>
             </Button>
             <Button asChild size="lg" variant="outline">
               <a href="https://abcsecurity.elevex.digital/demo" target="_blank" rel="noopener">
                 Try the platform demo
               </a>
             </Button>
-          </div>
-          <div className="mt-6">
-            <FoundingBadge dark />
           </div>
         </div>
       </section>
@@ -71,7 +69,7 @@ function WorkPage() {
         </div>
       </section>
 
-      <ConsultationSection heading="Want one of these for your business? Book your free demo call." />
+      <ConsultationSection heading="Want one of these for your business? Tell us what you need." />
     </AudienceLayout>
   );
 }

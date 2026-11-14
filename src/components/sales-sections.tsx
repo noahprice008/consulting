@@ -25,7 +25,12 @@ import { projects, type Project } from "@/lib/work";
 
 /** Every call-to-action goes to the intake form, which feeds the n8n workflow. */
 export const BOOK_HREF = "#consultation";
-export const BOOK_LABEL = "Get my price";
+export const BOOK_LABEL = "Start my free preview";
+
+/** Open the intake form with the first answer already filled in. */
+export function startIntake(need: "app" | "social" | "both") {
+  window.dispatchEvent(new CustomEvent("elevex:need", { detail: need }));
+}
 
 /* ------------------------------------------------------------------ */
 /* Founding-client offer                                               */
@@ -52,15 +57,15 @@ export function FoundingOfferSection() {
     <section id="founding-offer" className="scroll-mt-20 bg-navy py-20 text-cloud md:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-widest text-electric">
+          <p className="eyebrow text-electric">
             Founding client offer
           </p>
           <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">
-            Be one of our first five clients — and pay no build fee.
+            We're taking on five founding clients.
           </h2>
           <p className="mt-5 max-w-xl text-lg text-cloud/70">
-            We're choosing five businesses to grow with. You get our full attention and a founding
-            price. In return, we ask for {FOUNDING_OFFER.ask}.
+            Five businesses we can give our full attention to. You pay no build fee and less each
+            month. In return, we ask for {FOUNDING_OFFER.ask}.
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
@@ -81,10 +86,10 @@ export function FoundingOfferSection() {
           </ul>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href={BOOK_HREF}>Claim a founding spot →</a>
+              <a href={BOOK_HREF}>{BOOK_LABEL}</a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="/#pricing">See founding prices</a>
+              <a href="/#plans">See the prices</a>
             </Button>
           </div>
         </div>
@@ -117,8 +122,8 @@ export function FoundingOfferSection() {
             </span>
           </p>
           <p className="mt-3 text-sm text-cloud/60">
-            When the five spots are gone, the offer closes. Spots are given in the order clients
-            approve their preview.
+            Places go in the order clients approve their preview. After the fifth, our normal
+            prices apply.
           </p>
         </div>
       </div>
@@ -134,7 +139,7 @@ export function ProofStrip() {
   return (
     <section aria-label="Platforms we've built" className="border-b bg-background py-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 md:flex-row md:justify-between lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-muted-foreground">
+        <p className="eyebrow text-muted-foreground">
           Live platforms we built and run
         </p>
         <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
@@ -667,7 +672,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
             {p.group === "next" ? (
               <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
                 <Button asChild size="sm">
-                  <a href={BOOK_HREF}>Have an idea? {BOOK_LABEL}</a>
+                  <a href={BOOK_HREF}>Have an idea? Tell us about it</a>
                 </Button>
                 <a
                   href="mailto:sales@elevex.digital?subject=Keep%20me%20posted%20on%20new%20ELEVEX%20products"
@@ -714,14 +719,14 @@ export function WorkShowcase() {
   return (
     <section id="work" className="scroll-mt-20 bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Our work</p>
+        <p className="eyebrow text-primary">Our work</p>
         <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-end">
           <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
-            Don't take our word for it. Try it.
+            Real apps you can open and try.
           </h2>
           <p className="max-w-xl text-lg text-muted-foreground">
-            Every app here is live and built by us. Tap through them, open a demo and click around —
-            this is the kind of system we build for you.
+            We built and run every one of these. Open a demo and click around. Yours would be
+            made the same way, around how you work.
           </p>
         </div>
         <div className="mt-10">
@@ -730,7 +735,7 @@ export function WorkShowcase() {
         <div className="mt-8 text-center">
           <Button asChild size="lg" variant="outline">
             <a href="/work">
-              See every project in detail <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              See every project <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </a>
           </Button>
         </div>
@@ -746,7 +751,7 @@ export function IndustryDemo({ projectId }: { projectId: string }) {
   return (
     <section className="bg-secondary py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">
+        <p className="eyebrow text-primary">
           {p.status === "soon" ? "Coming soon" : "See it working"}
         </p>
         <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">
@@ -785,7 +790,6 @@ function offerLine(days: number | null) {
 
 /** Slim announcement bar shown above the header on every page. */
 export function PromoBar() {
-  const days = useOfferCountdown();
   const [open, setOpen] = useState(true);
   useEffect(() => {
     try {
@@ -796,18 +800,18 @@ export function PromoBar() {
   }, []);
   if (!foundingOfferActive() || !open) return null;
   return (
-    <div className="relative z-10 bg-gradient-to-r from-primary via-[#3b5bff] to-electric text-white">
+    <div className="relative z-10 border-b border-cloud/10 bg-primary/25 text-cloud">
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-3 gap-y-1 px-10 py-2 text-center text-[13px] font-semibold sm:flex-row">
-        <Gift className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+        <Gift className="hidden h-4 w-4 shrink-0 text-electric sm:block" aria-hidden="true" />
         <p>
-          <span className="font-extrabold">Founding client offer:</span> {FOUNDING_OFFER.short}
-          <span className="hidden opacity-90 md:inline"> · {offerLine(days)}</span>
+          <span className="font-extrabold">Founding clients:</span> {FOUNDING_OFFER.short}
+          <span className="hidden text-cloud/70 md:inline">, for our first {FOUNDING_OFFER.total} clients</span>
         </p>
         <a
           href="/#founding-offer"
-          className="shrink-0 rounded-full bg-white/20 px-3 py-0.5 text-xs font-extrabold transition-colors hover:bg-white/30"
+          className="shrink-0 font-bold text-electric underline-offset-4 hover:underline"
         >
-          Claim your spot →
+          How it works
         </a>
       </div>
       <button
@@ -821,7 +825,7 @@ export function PromoBar() {
           }
         }}
         aria-label="Hide offer bar"
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
+        className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-cloud/70 hover:bg-cloud/10 hover:text-cloud"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>

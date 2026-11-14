@@ -491,6 +491,20 @@ export function ConsultationFlow({
   const toggleInList = (key: "platforms", value: string) =>
     setData((current) => ({ ...current, [key]: toggle(current[key], value) }));
 
+  // "I need an app" links elsewhere on the page open the form one step in.
+  useEffect(() => {
+    const onNeed = (event: Event) => {
+      const need = (event as CustomEvent<Need>).detail;
+      if (need !== "app" && need !== "social" && need !== "both") return;
+      setData((current) => (current.need ? current : { ...current, need }));
+      setIndex((current) => (current === 0 ? 1 : current));
+      // Land on the question itself, not the heading above it.
+      window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
+    };
+    window.addEventListener("elevex:need", onNeed);
+    return () => window.removeEventListener("elevex:need", onNeed);
+  }, []);
+
   const steps = useMemo<StepId[]>(() => buildSteps(data.need), [data.need]);
 
   const step = steps[index] ?? "need";
@@ -774,25 +788,21 @@ export function ConsultationFlow({
   const suggestedApp = suggestAppPlan(data);
   const suggestedSocial = suggestSocialPlan(data);
 
-  const nextLabel = step === "details" ? "Review →" : optionalUnanswered ? "Skip →" : "Continue →";
+  const nextLabel = step === "details" ? "Check my answers" : optionalUnanswered ? "Skip this one" : "Continue";
 
   return (
     <div ref={topRef} className={`relative ${barOn ? "pb-32 md:pb-0" : ""}`}>
       <div
         ref={cardRef}
-        className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-2xl border bg-background/60 p-5 shadow-sm backdrop-blur md:p-9"
+        className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
       >
         {/* Where am I? */}
         <div className="mb-7">
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
-            <p className="text-sm font-extrabold uppercase tracking-widest text-primary">
+            <p className="text-sm font-bold text-primary">
               Step {index + 1} of {total}
             </p>
-            {isFounding && (
-              <p className="text-sm font-bold text-muted-foreground">
-                {foundingSpotsLeft()} of {FOUNDING_OFFER.total} founding places left
-              </p>
-            )}
+            <p className="text-sm font-semibold text-muted-foreground">Nothing to pay today</p>
           </div>
           <div
             className="h-2 overflow-hidden rounded-full bg-border"
@@ -1187,12 +1197,12 @@ export function ConsultationFlow({
                 onClick={submit}
                 disabled={submitting}
               >
-                {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
+                {submitting ? "Sending…" : "Send. Build my free preview"}
               </Button>
             )}
           </div>
           <p className="text-sm text-muted-foreground md:mt-3">
-            Takes about a minute • No payment details • Nothing to pay today
+            Takes about a minute. No payment details. You can change any answer before you send.
           </p>
           {error && (
             <p role="alert" className="mt-3 text-sm font-semibold text-destructive max-md:hidden">
@@ -1243,7 +1253,7 @@ export function ConsultationFlow({
                 onClick={submit}
                 disabled={submitting}
               >
-                {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
+                {submitting ? "Sending…" : "Send. Build my free preview"}
               </Button>
             )}
           </div>

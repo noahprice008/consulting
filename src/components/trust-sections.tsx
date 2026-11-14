@@ -22,7 +22,7 @@ export function FounderSection() {
           </div>
         </div>
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-widest text-primary">About ELEVEX</p>
+          <p className="eyebrow text-primary">About ELEVEX</p>
           <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">Big-company technology, built for businesses like yours.</h2>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted-foreground">
             <p>We started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
@@ -98,7 +98,7 @@ export function BuiltByElevex() {
   return (
     <section id="our-platforms" aria-label="Platforms built by ELEVEX" className="bg-navy py-20 text-cloud md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Proof, not promises</p>
+        <p className="eyebrow text-electric">Proof, not promises</p>
         <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-end">
           <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">We build and run our own live platforms.</h2>
           <p className="max-w-xl text-lg text-cloud/65">These are ELEVEX's own products — live right now, running on the same AI and automation we set up for clients. Have a look before you talk to us.</p>
@@ -202,7 +202,7 @@ export function UnderTheHood() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-widest text-primary">What's under the hood</p>
+            <p className="eyebrow text-primary">What's under the hood</p>
             <h2 className="mt-3 text-2xl font-extrabold md:text-3xl">The latest tools — you'll never need to touch them.</h2>
           </div>
           <p className="text-sm text-muted-foreground">We set it up, run it and keep it up to date for you.</p>

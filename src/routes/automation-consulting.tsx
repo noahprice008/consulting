@@ -34,18 +34,18 @@ function AutomationConsultingPage() {
       path="/automation-consulting"
       recommend="grow"
       serviceFocus="Automation Consulting"
-      ctaLabel="Start by seeing your price."
+      ctaLabel="Tell us where your week goes."
       hero={{
         breadcrumb: "Automation Consulting",
         eyebrow: "Automation Strategy & Implementation",
-        title: "Find Out What to Automate First — Then We Build It for You",
+        title: "Find out what to automate first. Then we build it for you.",
         subtitle: "A fixed-price Automation Audit that pays for itself: credited in full against your build if you go ahead.",
         primary: "Get My Price",
         secondary: "See The Process",
       }}
       explanation={{
         eyebrow: "Automation Consulting",
-        title: "Not Sure What To Automate First?",
+        title: "Not sure what to automate first?",
         intro: (
           <>
             <p>Most businesses know they have inefficiencies.</p>
@@ -55,7 +55,7 @@ function AutomationConsultingPage() {
         ),
         blocks: [
           {
-            title: "We Start With Strategy",
+            title: "We start by understanding your week",
             copy: <p>Before building anything, we take a deep look at how your business operates today. We identify:</p>,
             bullets: [
               "Time-consuming manual tasks",
@@ -67,7 +67,7 @@ function AutomationConsultingPage() {
             ],
           },
           {
-            title: "Then We Build The Roadmap",
+            title: "Then we write the plan",
             copy: <p>You'll receive a clear plan showing:</p>,
             bullets: [
               "What should be automated first",
@@ -78,7 +78,7 @@ function AutomationConsultingPage() {
             ],
           },
           {
-            title: "And If You Want, We Build It Too",
+            title: "And if you want, we build it too",
             copy: (
               <>
                 <p>Unlike traditional consultants, we don't stop at recommendations.</p>
@@ -87,7 +87,7 @@ function AutomationConsultingPage() {
             ),
           },
           {
-            title: "Strategy That Ends in Working Systems",
+            title: "A plan that ends in working systems",
             copy: (
               <>
                 <p>Every recommendation is tied to a measurable outcome — hours reclaimed, leads recovered, admin removed.</p>

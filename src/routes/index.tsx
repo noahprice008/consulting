@@ -8,15 +8,13 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
-import { PricingSection } from "@/components/pricing-section";
 import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
 import { HeroScene } from "@/components/hero-scene";
-import { TiltCard } from "@/components/tilt-card";
-import { CapabilityTicker } from "@/components/capability-ticker";
 import { CtaScene } from "@/components/cta-scene";
-import { BOOK_HREF, BOOK_LABEL, FoundingBadge, FoundingOfferSection, HeroOffer, ProofStrip, WorkShowcase } from "@/components/sales-sections";
+import { ArrowRight } from "lucide-react";
+import { BOOK_HREF, BOOK_LABEL, FoundingOfferSection, ProofStrip, WorkShowcase, startIntake } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
 const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about a minute, and get a free preview before you pay anything.";
@@ -84,42 +82,38 @@ function Index() {
       <section className="grain relative flex min-h-[88vh] items-center overflow-hidden bg-navy pt-28 text-cloud">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
           <div className="animate-reveal">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-electric">Apps and social media, done for you</p>
-            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] tracking-tight sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
-              You tell us what you need. We build it. You <span className="bg-gradient-to-r from-electric to-cloud bg-clip-text text-transparent">stop worrying about it</span>.
+            <p className="eyebrow text-electric">Apps and social media, done for you</p>
+            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
+              You tell us what you need. We build it. You stop worrying about it.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
-              Most people who come to us don't want to learn software. They want the thing to work. Answer a few simple
-              questions and see your price in about a minute
+              Most people who come to us don't want to learn software. They want the thing to work. Answer a few
+              simple questions and we'll build you a free preview
               <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
             </p>
-            {/* The offer already sits in the bar at the very top of the screen, so on a
-                phone this card only pushes the button below the fold. */}
-            <div className="hidden sm:block">
-              <HeroOffer />
-            </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
               <Button asChild size="lg" variant="outline"><a href="#work">See our work</a></Button>
             </div>
-            <p className="mt-4 text-sm font-semibold text-cloud/60">No phone call needed to get your price. No card needed.</p>
+            <p className="mt-4 text-sm font-semibold text-cloud/60">Takes about a minute. You see your price as you answer. No call and no card needed.</p>
 
-            {/* The two paths */}
+            {/* The two paths: each one opens the questions with the first answer filled in. */}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {[
-                { href: "#apps", title: "I need an app", copy: "Something your customers open on their phone. Bookings, sign-in, a place that is yours." },
-                { href: "#social", title: "I need my social media handled", copy: "We write and post for you, every week, so your pages stay busy without you." },
-              ].map((path) => (
+              {([
+                { need: "app", title: "I need an app", copy: "Something your customers open on their phone. Bookings, sign-in, a place that is yours." },
+                { need: "social", title: "I need my social media handled", copy: "We write and post for you, every week, so your pages stay busy without you." },
+              ] as const).map((path) => (
                 <a
-                  key={path.href}
-                  href={path.href}
-                  className="group rounded-2xl border border-cloud/15 bg-cloud/[0.04] p-5 transition-all hover:-translate-y-0.5 hover:border-electric/50 hover:bg-cloud/[0.07]"
+                  key={path.need}
+                  href={BOOK_HREF}
+                  onClick={() => startIntake(path.need)}
+                  className="group rounded-2xl border border-cloud/15 bg-cloud/[0.04] p-5 transition-colors hover:border-electric/50 hover:bg-cloud/[0.07]"
                 >
                   <span className="flex items-center justify-between gap-3">
                     <strong className="text-base font-extrabold text-cloud md:text-lg">{path.title}</strong>
-                    <span aria-hidden="true" className="text-electric transition-transform group-hover:translate-x-0.5">→</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-electric transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                   <span className="mt-1.5 block text-sm leading-snug text-cloud/65">{path.copy}</span>
                 </a>
@@ -133,86 +127,86 @@ function Index() {
         </div>
       </section>
 
-      <CapabilityTicker />
-
       {/* 2. Proof */}
       <ProofStrip />
 
-      {/* 3. How it works */}
+      {/* 3. What we fix: the problem first, then what changes */}
+      <section id="solutions" className="scroll-mt-20 bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Four everyday problems we fix for good.</h2>
+            <p className="max-w-xl text-lg text-muted-foreground">We don't sell technology for its own sake. We find what's costing you time and money, then fix it with the simplest thing that works.</p>
+          </div>
+          <div className="mt-12 border-b">
+            <div className="hidden grid-cols-[1fr_1.15fr_1.35fr] gap-10 pb-3 text-sm font-bold text-muted-foreground lg:grid">
+              <span>The problem</span><span>Today</span><span>Once we've fixed it</span>
+            </div>
+            {solutions.map((item) => (
+              <article key={item.n} className="grid gap-3 border-t py-7 lg:grid-cols-[1fr_1.15fr_1.35fr] lg:gap-10 lg:py-8">
+                <h3 className="text-xl font-extrabold leading-snug md:text-2xl">{item.title}</h3>
+                <p className="text-muted-foreground"><span className="font-bold text-foreground/70 lg:hidden">Today: </span>{item.before}</p>
+                <div>
+                  <p><span className="font-bold text-primary lg:hidden">Once we've fixed it: </span>{item.after}</p>
+                  <p className="mt-2 font-extrabold text-primary">{item.change}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-lg">
+            <span className="text-muted-foreground">Recognise one of these?</span>{" "}
+            <a href={BOOK_HREF} className="inline-flex items-center gap-1.5 font-bold text-primary underline-offset-4 hover:underline">
+              Tell us which, and we'll show you the fix <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* 4. Our work */}
+      <WorkShowcase />
+
+      {/* 5. How it works */}
       <StepFlow
-        title="From first click to launch — and you see it before you pay."
-        sub="Every job follows the same simple path, whether it's an app, your social media, or both."
+        title="You see it working before you pay for it."
+        sub="Every job follows the same path, whether it's an app, your social media, or both."
         steps={processSteps}
         callout={processCallout}
       />
 
-      {/* 4. The plans — the headline offer */}
-      <PlansSection />
-
-      {/* 5. Founding offer */}
-      <FoundingOfferSection />
-
       {/* 6. Intake form → n8n workflow */}
-      <section id="consultation" className="scroll-mt-20 border-t bg-secondary py-20 md:py-28">
+      <section id="consultation" className="scroll-mt-20 bg-background py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <Eyebrow>SEE YOUR PRICE</Eyebrow>
-          <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Tell us what you need. See your price, then a free preview.</h2>
-          <p className="mt-4 max-w-2xl text-sm font-semibold text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a></p>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
+            <p className="mt-4 text-base text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
+          </div>
           <div className="mt-10"><ConsultationFlow /></div>
         </div>
       </section>
 
-      {/* 7. Our work */}
-      <WorkShowcase />
+      {/* 7. Every price, one tab each */}
+      <div className="border-t"><PlansSection /></div>
 
-      {/* 8. What we fix */}
-      <section id="solutions" className="scroll-mt-20 bg-background py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <Eyebrow>WHAT WE FIX</Eyebrow>
-          <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-end">
-            <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">Four everyday problems. Fixed for good.</h2>
-            <p className="max-w-xl text-lg text-muted-foreground">We don't sell technology for its own sake. We find what's costing you time and money, then fix it with the simplest thing that works.</p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {solutions.map((item) => (
-              <TiltCard as="article" key={item.n} className="scroll-reveal flex flex-col rounded-2xl border bg-card p-6 hover:border-primary/40">
-                <span className="text-sm font-extrabold text-primary">{item.n}</span>
-                <h3 className="mt-3 text-xl font-extrabold">{item.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground"><span className="font-bold text-foreground/70">Today: </span>{item.before}</p>
-                <p className="mt-3 text-sm"><span className="font-bold text-primary">With ELEVEX: </span>{item.after}</p>
-                <p className="mt-auto pt-5 text-sm font-extrabold">{item.change}</p>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 8. Founding clients */}
+      <FoundingOfferSection />
 
-      {/* 9. More services — websites, now secondary */}
-      <PricingSection
-        title="We also build websites."
-        intro="Apps and social media are what we do best. If you need a website first, we build those too — the same way: one build fee that includes your first month, then one monthly price, and no contract."
-      />
-
-      {/* 10. About */}
+      {/* 9. About */}
       <FounderSection />
 
-      {/* 11. FAQ */}
+      {/* 10. FAQ */}
       <FaqSection />
 
       <section className="grain relative overflow-hidden bg-navy py-20 text-cloud md:py-28">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full opacity-60" forceDark intensity={0.9} />
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:px-8">
-          <CtaScene className="order-first h-[280px] sm:h-[340px] lg:order-last lg:h-[480px]" />
+          <CtaScene className="order-first h-[240px] sm:h-[320px] lg:order-last lg:h-[460px]" />
           <div className="text-center lg:text-left">
-          <Eyebrow dark>READY WHEN YOU ARE</Eyebrow>
-          <h2 className="mt-5 text-4xl font-extrabold md:text-6xl">Let's build something that works for you.</h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/65 lg:mx-0">Your price in about a minute, a free preview built for you, and a short video call. If it's not right for you, you've lost nothing.</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-            <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} →</a></Button>
-            <Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email sales@elevex.digital</a></Button>
-          </div>
-          <div className="mt-8 flex justify-center lg:justify-start"><FoundingBadge dark /></div>
+            <h2 className="text-3xl font-extrabold leading-tight md:text-6xl">Let's build something that works for you.</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-cloud/70 lg:mx-0">Tell us what you need and we'll build you a free preview. If it's not right for you, you've lost nothing.</p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+              <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
+              <Button asChild size="lg" variant="outline"><a href="mailto:sales@elevex.digital">Email us instead</a></Button>
+            </div>
           </div>
         </div>
       </section>
@@ -221,8 +215,4 @@ function Index() {
       <BackToTop />
     </main>
   );
-}
-
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return <p className={`text-xs font-extrabold uppercase tracking-widest ${dark ? "text-electric" : "text-primary"}`}>{children}</p>;
 }

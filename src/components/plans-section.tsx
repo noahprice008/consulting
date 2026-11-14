@@ -1,51 +1,98 @@
+import { useEffect, useRef, useState } from "react";
+import { Check, Globe, Megaphone, Smartphone, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TiltCard } from "@/components/tilt-card";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import {
   appPlans,
   socialPlans,
+  packages,
   extras,
   terms,
   BUNDLE_DISCOUNT,
   foundingOfferActive,
   FOUNDING_OFFER,
-  type Plan,
+  type Money,
 } from "@/lib/pricing";
-import { BOOK_HREF, BOOK_LABEL } from "@/components/sales-sections";
-import { Check, Smartphone, Megaphone } from "lucide-react";
+import { BOOK_HREF, BOOK_LABEL, startIntake } from "@/components/sales-sections";
+import { GuaranteeBand } from "@/components/pricing-section";
 
-function PlanCard({ plan }: { plan: Plan }) {
+type TabId = "apps" | "social" | "websites";
+
+type Card = {
+  id: string;
+  name: string;
+  tagline: string;
+  forWho: string;
+  monthly: Money;
+  build: Money;
+  from?: boolean | undefined;
+  popular?: boolean | undefined;
+  note?: string | undefined;
+  features: string[];
+};
+
+const tabs: { id: TabId; label: string; icon: LucideIcon; title: string; intro: string; cards: Card[] }[] = [
+  {
+    id: "apps",
+    label: "An app",
+    icon: Smartphone,
+    title: "An app your customers open on their phone.",
+    intro: "Choose the closest fit. If another one suits you better, we'll say so on the call.",
+    cards: appPlans,
+  },
+  {
+    id: "social",
+    label: "Social media",
+    icon: Megaphone,
+    title: "We write the posts and put them up, every week.",
+    intro:
+      "You approve the month's posts once and we do the rest. Your pages stay yours. If you ever leave, you keep every account and everything on it.",
+    cards: socialPlans,
+  },
+  {
+    id: "websites",
+    label: "A website",
+    icon: Globe,
+    title: "A website that brings in enquiries.",
+    intro: "Built, hosted and looked after for you, the same way as our apps.",
+    cards: packages.map((p) => ({ ...p, build: p.setup, note: p.launchTime })),
+  },
+];
+
+function PlanCard({ card, tab }: { card: Card; tab: TabId }) {
   const { money } = useLocalizedPrice();
   return (
-    <TiltCard
-      as="article"
-      className={`flex flex-col rounded-2xl border p-6 md:p-7 ${
-        plan.popular
-          ? "border-primary bg-background shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_55%,transparent)] lg:-translate-y-3"
-          : "bg-card hover:-translate-y-1 hover:shadow-lg"
+    <article
+      className={`relative flex w-[84%] shrink-0 snap-center flex-col rounded-2xl border p-6 sm:w-[60%] md:p-7 lg:w-auto ${
+        card.popular ? "border-primary bg-background shadow-[0_24px_60px_-34px_color-mix(in_oklab,var(--primary)_60%,transparent)]" : "bg-card"
       }`}
     >
-      {plan.popular && (
-        <span className="absolute -top-3 left-6 rounded-full bg-electric px-3 py-1 text-xs font-extrabold text-navy">
-          Most popular
+      {card.popular && (
+        <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+          Most chosen
         </span>
       )}
-      <h3 className="text-2xl font-extrabold">{plan.name}</h3>
-      <p className="mt-1 text-sm font-semibold text-primary">{plan.tagline}</p>
-      <p className="mt-4 text-sm text-muted-foreground">{plan.forWho}</p>
+      <h4 className="text-xl font-extrabold md:text-2xl">{card.name}</h4>
+      <p className="mt-1 text-sm font-semibold text-primary">{card.tagline}</p>
+      <p className="mt-3 text-sm text-muted-foreground">{card.forWho}</p>
 
-      <div className="mt-6 border-t pt-6">
+      <div className="mt-5 border-t pt-5">
         <p>
-          <span className="text-4xl font-extrabold tracking-tight">{money(plan.monthly)}</span>
-          <span className="ml-1 text-base font-bold text-muted-foreground">a month</span>
+          {card.from && <span className="mr-1 text-sm font-bold text-muted-foreground">from</span>}
+          <span className="text-4xl font-extrabold tracking-tight">{money(card.monthly)}</span>
+          <span className="ml-1 text-base font-semibold text-muted-foreground">a month</span>
         </p>
-        <p className="mt-1 text-sm font-semibold text-muted-foreground">
-          after {money(plan.build)} to build it, which includes your first month
+        <p className="mt-1 text-sm text-muted-foreground">
+          after {card.from ? "from " : ""}
+          {money(card.build)} to build it, which includes your first month
         </p>
+        {card.note && (
+          <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold">{card.note}</p>
+        )}
       </div>
 
-      <ul className="mt-6 flex-1 space-y-3 text-sm">
-        {plan.features.map((f) => (
+      <ul className="mt-5 flex-1 space-y-2.5 text-sm">
+        {card.features.map((f) => (
           <li key={f} className="flex gap-3">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
             <span className={f.startsWith("Everything in") ? "font-bold text-foreground" : "text-muted-foreground"}>
@@ -55,123 +102,148 @@ function PlanCard({ plan }: { plan: Plan }) {
         ))}
       </ul>
 
-      <Button
-        asChild
-        size="lg"
-        variant={plan.popular ? "default" : "outline"}
-        className={`mt-8 w-full ${plan.popular ? "" : "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 dark:border-electric/30 dark:bg-electric/5 dark:text-electric"}`}
-      >
-        <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
+      <Button asChild size="lg" variant={card.popular ? "default" : "outline"} className="mt-7 w-full">
+        <a
+          href={BOOK_HREF}
+          onClick={() => {
+            if (tab !== "websites") startIntake(tab === "apps" ? "app" : "social");
+          }}
+        >
+          {BOOK_LABEL}
+        </a>
       </Button>
-    </TiltCard>
+    </article>
   );
 }
 
-function Group({
-  id,
-  icon: Icon,
-  eyebrow,
-  title,
-  intro,
-  plans,
-  children,
-}: {
-  id: string;
-  icon: typeof Smartphone;
-  eyebrow: string;
-  title: string;
-  intro: string;
-  plans: Plan[];
-  children?: React.ReactNode;
-}) {
-  return (
-    <div id={id} className="scroll-mt-20">
-      <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-primary">
-        <Icon className="h-4 w-4" aria-hidden="true" />
-        {eyebrow}
-      </p>
-      <h3 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
-      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{intro}</p>
-      <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-        {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} />
-        ))}
-      </div>
-      {children}
-    </div>
-  );
-}
-
-export function PlansSection() {
+/**
+ * Every price in one place. Three tabs instead of three stacked price grids,
+ * so the page stays short and people only read the prices that apply to them.
+ */
+export function PlansSection({ title, intro }: { title?: string; intro?: string }) {
   const { money } = useLocalizedPrice();
   const founding = foundingOfferActive();
+  const [tab, setTab] = useState<TabId>("apps");
+  const sectionRef = useRef<HTMLElement>(null);
+  const active = tabs.find((t) => t.id === tab)!;
+
+  // Links such as /#social or /#pricing open the matching tab.
+  useEffect(() => {
+    const fromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const next = hash === "pricing" ? "websites" : (tabs.find((t) => t.id === hash)?.id ?? null);
+      if (!next) return;
+      setTab(next);
+      sectionRef.current?.scrollIntoView({ block: "start" });
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const onKey = (event: React.KeyboardEvent) => {
+    const i = tabs.findIndex((t) => t.id === tab);
+    const move = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!move) return;
+    event.preventDefault();
+    const next = tabs[(i + move + tabs.length) % tabs.length]!;
+    setTab(next.id);
+    document.getElementById(`plans-tab-${next.id}`)?.focus();
+  };
 
   return (
-    <section id="plans" className="scroll-mt-20 bg-background py-20 md:py-28">
+    <section ref={sectionRef} id="plans" className="scroll-mt-20 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">What it costs</p>
-        <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">
-          Pick what sounds like you. See the price. Nothing to pay today.
+        <p className="eyebrow text-primary">What it costs</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">
+          {title ?? "Every price, in the open."}
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          One build fee to make it, which includes your first month. Then one monthly price to host it, look after it
-          and keep improving it. No contract — stop whenever you like.
+          {intro ??
+            "One fee to build it, which includes your first month. Then one monthly price to host it, look after it and keep improving it. No contract, and nothing to pay until you've seen your free preview."}
         </p>
 
-        {founding && (
-          <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-bold text-primary dark:border-electric/40 dark:text-electric">
-            Our first five clients: {FOUNDING_OFFER.short}.
-            <a href="#founding-offer" className="font-semibold text-muted-foreground underline underline-offset-2">
-              See how it works
-            </a>
-          </p>
-        )}
+        <div
+          role="tablist"
+          aria-label="What do you need?"
+          onKeyDown={onKey}
+          className="mt-9 inline-flex max-w-full gap-1 rounded-full border bg-secondary p-1"
+        >
+          {tabs.map(({ id, label, icon: Icon }) => {
+            const on = id === tab;
+            return (
+              <button
+                key={id}
+                id={`plans-tab-${id}`}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls="plans-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTab(id)}
+                className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition-colors sm:px-5 ${
+                  on ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="hidden h-4 w-4 min-[400px]:block" aria-hidden="true" />
+                {label}
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="mt-16">
-          <Group
-            id="apps"
-            icon={Smartphone}
-            eyebrow="Your own app"
-            title="An app your customers open on their phone."
-            intro="Pick the one that sounds like you. Not sure? Pick the closest — we tell you on the call if another one suits you better."
-            plans={appPlans}
-          >
-            <div className="mt-6 rounded-2xl border bg-secondary p-6 md:p-7">
-              <h4 className="text-lg font-extrabold">{extras.storePublishing.name}</h4>
+        <div id="plans-panel" role="tabpanel" aria-labelledby={`plans-tab-${tab}`} key={tab} className="animate-step-in">
+          <h3 className="mt-9 max-w-3xl text-2xl font-extrabold leading-tight md:text-3xl">{active.title}</h3>
+          <p className="mt-3 max-w-2xl text-muted-foreground">{active.intro}</p>
+
+          <div className="snap-row -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0">
+            {active.cards.map((card) => (
+              <PlanCard key={card.id} card={card} tab={tab} />
+            ))}
+          </div>
+          <p className="text-xs font-semibold text-muted-foreground lg:hidden">Swipe to see all three.</p>
+
+          {tab === "apps" && (
+            <div className="mt-6 rounded-2xl border bg-secondary p-6">
+              <h4 className="text-base font-extrabold">{extras.storePublishing.name}</h4>
               <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
                 {extras.storePublishing.copy} An extra, from {money(extras.storePublishing.price)}.{" "}
                 {extras.storePublishing.note}
               </p>
             </div>
-          </Group>
-        </div>
-
-        <div className="mt-20 border-t pt-20">
-          <Group
-            id="social"
-            icon={Megaphone}
-            eyebrow="Your social media"
-            title="We write the posts and put them up, every week."
-            intro="You approve the month's posts once, and we do the rest. Your pages stay yours — if you ever leave, you keep every account and everything on it."
-            plans={socialPlans}
-          />
-        </div>
-
-        {/* Both together */}
-        <div className="mt-16 flex flex-col gap-5 rounded-2xl border-2 border-primary/25 bg-primary/[0.04] p-7 sm:flex-row sm:items-center sm:justify-between md:p-9">
-          <div className="max-w-xl">
-            <h3 className="text-2xl font-extrabold">Need both?</h3>
-            <p className="mt-2 text-muted-foreground">
-              Take an app plan and a social plan together and we take {Math.round(BUNDLE_DISCOUNT * 100)}% off your
-              monthly payment, for as long as you stay.
+          )}
+          {tab === "websites" && (
+            <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 sm:flex-row sm:items-center">
+              <div className="max-w-xl">
+                <h4 className="text-base font-extrabold">{extras.audit.name}</h4>
+                <p className="mt-1 text-sm text-muted-foreground">{extras.audit.copy}</p>
+              </div>
+              <div className="shrink-0 sm:text-right">
+                <p className="text-2xl font-extrabold">{money(extras.audit.price)}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{extras.audit.note}</p>
+              </div>
+            </div>
+          )}
+          {tab !== "websites" && (
+            <p className="mt-6 text-sm text-muted-foreground">
+              <span className="font-bold text-foreground">Need an app and social media?</span> Take both and we take{" "}
+              {Math.round(BUNDLE_DISCOUNT * 100)}% off your monthly payment, for as long as you stay.
+              {founding && (
+                <>
+                  {" "}
+                  <a href="#founding-offer" className="font-semibold text-primary underline-offset-4 hover:underline">
+                    Founding clients: {FOUNDING_OFFER.short.toLowerCase()}.
+                  </a>
+                </>
+              )}
             </p>
-          </div>
-          <Button asChild size="lg" className="shrink-0">
-            <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
-          </Button>
+          )}
         </div>
 
-        <ul className="mt-10 grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
+        <div className="mt-10">
+          <GuaranteeBand />
+        </div>
+        <ul className="mt-8 grid gap-4 text-sm text-muted-foreground md:grid-cols-3">
           {[terms.payment, terms.term, terms.ownership].map((t) => (
             <li key={t} className="flex gap-3">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />

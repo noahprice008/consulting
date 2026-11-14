@@ -34,18 +34,18 @@ function AiAutomationPage() {
       path="/ai-automation"
       recommend="scale"
       serviceFocus="AI Automation"
-      ctaLabel="Build my free AI automation demo."
+      ctaLabel="Tell us what you'd like taken off your hands."
       hero={{
         breadcrumb: "AI Automation",
         eyebrow: "AI Automation Systems",
-        title: "The Same AI Big Companies Use — Set Up for a Business Your Size",
+        title: "The AI big companies use, set up for a business your size",
         subtitle: "It answers customers, chases leads and does the admin — day and night. We set it up, run it and explain it in plain English.",
         primary: "Build My Free AI Demo",
         secondary: "See How It Works",
       }}
       explanation={{
         eyebrow: "AI Automation",
-        title: "Stop Doing Work That Software Can Do For You",
+        title: "Stop doing work that software can do for you",
         intro: (
           <>
             <p>Most businesses waste hours every week on repetitive tasks that slow down growth.</p>
@@ -55,7 +55,7 @@ function AiAutomationPage() {
         ),
         blocks: [
           {
-            title: "What Can Be Automated?",
+            title: "What can be automated",
             bullets: [
               "Lead capture and follow-up",
               "Customer service and support",
@@ -68,7 +68,7 @@ function AiAutomationPage() {
             ],
           },
           {
-            title: "Built Specifically For Your Business",
+            title: "Built for your business, not a template",
             copy: (
               <>
                 <p>No templates. No generic software.</p>

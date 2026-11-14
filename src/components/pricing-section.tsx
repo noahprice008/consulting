@@ -34,7 +34,7 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
   return (
     <section id="pricing" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Simple, honest pricing</p>
+        <p className="eyebrow text-primary">Simple, honest pricing</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">{title ?? "Three clear packages. No surprises."}</h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           {intro ?? "One build fee to make it, which includes your first month, then one monthly price to host it, look after it and keep improving it. You see a free preview before you pay anything, and there is no contract."}
@@ -70,7 +70,7 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                   ))}
                 </ul>
                 <Button asChild size="lg" variant={highlighted ? "default" : "outline"} className={`mt-8 w-full ${highlighted ? "" : "border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 dark:border-electric/30 dark:bg-electric/5 dark:text-electric"}`}>
-                  <a href={BOOK_HREF}>{BOOK_LABEL} →</a>
+                  <a href={BOOK_HREF}>{BOOK_LABEL}</a>
                 </Button>
               </TiltCard>
             );

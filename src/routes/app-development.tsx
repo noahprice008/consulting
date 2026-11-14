@@ -33,18 +33,18 @@ function AppDevelopmentPage() {
     <ServicePage
       path="/app-development"
       serviceFocus="App Development"
-      ctaLabel="Build my free app demo."
+      ctaLabel="Tell us about the app you need."
       hero={{
         breadcrumb: "App Development",
         eyebrow: "Custom Application Development",
-        title: "Custom Software, Built Around How Your Business Actually Works",
+        title: "Software built around how your business actually works",
         subtitle: "We show you a free preview on a call first. Then a fixed quote, a clear timeline and a guarantee — no open-ended invoices.",
         primary: "Build My Free App Demo",
         secondary: "See What's Possible",
       }}
       explanation={{
         eyebrow: "App Development",
-        title: "When Off-The-Shelf Software Doesn't Fit",
+        title: "When off-the-shelf software doesn't fit",
         intro: (
           <>
             <p>Many businesses are forced to adapt their processes to generic software.</p>
@@ -54,7 +54,7 @@ function AppDevelopmentPage() {
         ),
         blocks: [
           {
-            title: "What Can We Build?",
+            title: "What we can build",
             bullets: [
               "Internal business tools",
               "Customer portals",
@@ -67,7 +67,7 @@ function AppDevelopmentPage() {
             ],
           },
           {
-            title: "Built Around Your Process",
+            title: "Built around your process",
             copy: (
               <>
                 <p>Instead of forcing your team to change how they work, we build software that supports your existing operations and improves them.</p>
@@ -76,11 +76,11 @@ function AppDevelopmentPage() {
             ),
           },
           {
-            title: "See Your Application Before Investing",
+            title: "See it before you spend anything",
             copy: <p>We create a free preview and show it to you on a call, so you can see the idea, the screens and the flow before committing to the build. App plans start from the price shown below.</p>,
           },
           {
-            title: "Ready For What Comes Next",
+            title: "Ready for what comes next",
             copy: <p>Your application connects to the tools you already use and leaves room to layer in automation and AI as your operation grows.</p>,
           },
         ],

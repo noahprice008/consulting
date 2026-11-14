@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PlansSection } from "@/components/plans-section";
 import { Check, Minus } from "lucide-react";
 import { AudienceLayout } from "@/components/audience-layout";
 import { PageHero, ConsultationSection } from "@/components/page-blocks";
-import { PricingSection } from "@/components/pricing-section";
 import { FaqSection } from "@/components/faq-section";
 import { RoiCalculator } from "@/components/roi-calculator";
 import { useLocalizedPrice } from "@/hooks/use-currency";
@@ -58,17 +58,17 @@ function PricingPage() {
       <PageHero
         eyebrow="PRICING"
         title="Clear prices. A free preview first. Money back if it doesn't do what we agreed."
-        subtitle="Pick a package, see a free preview of your homepage, and only pay once you're happy with the direction. Every plan includes hosting, security, support and monthly improvements."
+        subtitle="See every price up front, get a free preview of what we'd build, and only pay once you're happy with it. Every plan includes hosting, security, support and monthly improvements."
         primary={{ label: "Get My Price →", note: "Your price in about a minute. No payment details." }}
         badge={terms.guarantee}
       />
-      <PricingSection title="Pick the package that fits today. Move up any time." />
+      <PlansSection title="Choose what fits today. Move up any time." />
       <RoiCalculator />
 
       <section aria-label="Compare packages" className="bg-secondary py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-primary">Compare in detail</p>
-          <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">Everything side by side.</h2>
+          <p className="eyebrow text-primary">Website packages</p>
+          <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">The three website packages, side by side.</h2>
           <div className="mt-10 overflow-x-auto rounded-2xl border bg-card">
             <table className="w-full min-w-[640px] text-left">
               <thead>
@@ -99,7 +99,7 @@ function PricingPage() {
         </div>
       </section>
 
-      <ConsultationSection heading="Book your free demo call." />
+      <ConsultationSection heading="Tell us what you need. We'll show you what we'd build." />
       <FaqSection />
     </AudienceLayout>
   );

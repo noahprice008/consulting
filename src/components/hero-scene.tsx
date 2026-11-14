@@ -310,6 +310,35 @@ export function HeroScene({ className = "" }: { className?: string }) {
       phone.rotation.set(0.06, -0.38, 0.03);
       root.add(phone);
 
+      // A soft glow behind the phone lifts it off the page.
+      const glowTex = track(
+        new THREE.CanvasTexture(
+          makeCanvas(256, 256, 0, (ctx) => {
+            const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+            g.addColorStop(0, "rgba(56,189,248,0.6)");
+            g.addColorStop(0.4, "rgba(37,99,235,0.22)");
+            g.addColorStop(1, "rgba(37,99,235,0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 256, 256);
+          }),
+        ),
+      );
+      glowTex.colorSpace = THREE.SRGBColorSpace;
+      const glow = new THREE.Mesh(
+        track(new THREE.PlaneGeometry(8.5, 8.5)),
+        track(
+          new THREE.MeshBasicMaterial({
+            map: glowTex,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false,
+          }),
+        ),
+      );
+      glow.position.set(0.2, 0, -1.4);
+      root.add(glow);
+
       // --- Floating glass cards
       const cardDefs: {
         kind: "review" | "booking" | "post" | "lead";
@@ -332,10 +361,13 @@ export function HeroScene({ className = "" }: { className?: string }) {
           new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
         );
         const mesh = new THREE.Mesh(track(new THREE.PlaneGeometry(2.0, 2.0 * (h / w))), mat);
-        mesh.position.set(...def.pos);
+        // On a phone the cards sit closer in, so everything can be drawn bigger.
+        const k = small ? 0.8 : 1;
+        const base = new THREE.Vector3(def.pos[0] * k, def.pos[1] * k, def.pos[2]);
+        mesh.position.copy(base);
         mesh.rotation.y = def.rot;
         root.add(mesh);
-        return { mesh, base: new THREE.Vector3(...def.pos), phase: def.phase };
+        return { mesh, base, phase: def.phase };
       });
 
       // --- Orbit rings
@@ -383,8 +415,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
         camera.aspect = w / h;
         // Stand far enough back that the phone fits the height and the cards fit the width.
         const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-        const needWidth = 7.6 / (2 * Math.tan(halfFov) * camera.aspect);
-        camera.position.set(0, 0.15, Math.max(8.6, needWidth));
+        const compact = window.innerWidth < 1024;
+        const needWidth = (compact ? 6.2 : 7.6) / (2 * Math.tan(halfFov) * camera.aspect);
+        camera.position.set(0, compact ? 0.05 : 0.15, Math.max(compact ? 7.6 : 8.6, needWidth));
         root.scale.setScalar(1);
         // On a wide screen the activity feed sits along the bottom, so lift the scene clear of it.
         root.position.y = (host.clientWidth || 0) >= 560 && window.innerWidth >= 1024 ? 0.7 : 0;
@@ -423,14 +456,20 @@ export function HeroScene({ className = "" }: { className?: string }) {
           current.x += (target.x - current.x) * 0.06;
           current.y += (target.y - current.y) * 0.06;
         }
-        const sway = still ? 0 : Math.sin(t * 0.45) * 0.07;
+        const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
         root.rotation.y = current.x * 0.35 + sway + scrollProgress * 0.9;
         root.rotation.x = current.y * 0.18 - scrollProgress * 0.25;
         phone.position.y = still ? 0 : Math.sin(t * 0.9) * 0.09;
         cards.forEach((c) => {
           c.mesh.position.y = c.base.y + (still ? 0 : Math.sin(t * 0.8 + c.phase) * 0.12);
-          c.mesh.position.x = c.base.x + (still ? 0 : Math.cos(t * 0.5 + c.phase) * 0.05);
+          // Nearer cards slide further with the pointer, which reads as real depth.
+          c.mesh.position.x = c.base.x + (still ? 0 : Math.cos(t * 0.5 + c.phase) * 0.05) + current.x * c.base.z * 0.2;
         });
+        if (!still) {
+          // A slow sweep of light across the metal edge of the phone, and a gentle glow pulse.
+          rim.position.set(Math.cos(t * 0.5) * 3.8, 1.5 + Math.sin(t * 0.4) * 1.2, -3);
+          glow.scale.setScalar(1 + Math.sin(t * 0.7) * 0.04);
+        }
         ring.rotation.z = still ? 0.3 : t * 0.12 + 0.3;
         ring2.rotation.z = still ? -0.4 : -t * 0.09 - 0.4;
         particles.rotation.y = still ? 0 : t * 0.025;

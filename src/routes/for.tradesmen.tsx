@@ -21,7 +21,7 @@ function TradesmenPage() {
         eyebrow="TRADESMEN & CONTRACTORS"
         title="Get Your Evenings Back. Quotes, Jobs, and Follow-Ups Handled—Without the Paperwork."
         subtitle="Your tools belong on-site, not at a desk. We build modern websites, automated booking systems, and instant quoting tools for tradesmen. Get more jobs, secure faster payments, and stop spending your weekends chasing paperwork."
-        primary={{ label: "See My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
+        primary={{ label: "Get My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
         secondary={{ label: "See How It Works", note: "A short video call once your preview is ready" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />

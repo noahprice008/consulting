@@ -12,6 +12,14 @@ import {
   Layers,
   Pencil,
   ChevronUp,
+  ArrowLeft,
+  X,
+  Facebook,
+  Instagram,
+  Youtube,
+  Linkedin,
+  Twitter,
+  Music,
   type LucideIcon,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -105,7 +113,30 @@ const yesNoOptions: { id: YesNo; title: string }[] = [
   { id: "unsure", title: "Not sure" },
 ];
 
-const platformOptions = ["Facebook", "Instagram", "TikTok", "LinkedIn", "X", "YouTube", "I do not have any yet"];
+const platformOptions: { label: string; icon?: LucideIcon }[] = [
+  { label: "Facebook", icon: Facebook },
+  { label: "Instagram", icon: Instagram },
+  { label: "TikTok", icon: Music },
+  { label: "LinkedIn", icon: Linkedin },
+  { label: "X", icon: Twitter },
+  { label: "YouTube", icon: Youtube },
+  { label: "I do not have any yet" },
+];
+
+const yesNoIcons: Record<YesNo, LucideIcon> = { yes: Check, no: X, unsure: HelpCircle };
+const yesNoLabel = (value: YesNo | ""): string =>
+  value === "yes" ? "Yes" : value === "no" ? "No" : value === "unsure" ? "Not sure" : "Skipped";
+const frequencyLabel = (value: Frequency | ""): string =>
+  frequencyOptions.find((o) => o.id === value)?.title ?? "Skipped";
+
+/** The questions, in order, for a given answer to "what do you need?". One question per screen. */
+function buildSteps(need: Need | ""): StepId[] {
+  const list: StepId[] = ["need"];
+  if (need === "app" || need === "both") list.push("purpose", "signin", "payments");
+  if (need === "social" || need === "both") list.push("platforms", "frequency");
+  if (need) list.push("plans", "details", "review");
+  return list;
+}
 
 const frequencyOptions: { id: Frequency; title: string; copy: string }[] = [
   { id: "monthly", title: "A few times a month", copy: "Enough to look active." },
@@ -150,40 +181,63 @@ function BigChoice({
   selected,
   onClick,
   icon: Icon,
+  compact = false,
 }: {
   title: string;
   copy?: string;
   selected: boolean;
   onClick: () => void;
   icon?: LucideIcon;
+  /** Short answers (Yes / No): a big centred tile instead of a row. */
+  compact?: boolean;
 }) {
+  const state = selected
+    ? "border-primary bg-primary/[0.08] shadow-md ring-2 ring-primary/25"
+    : "border-border bg-background hover:border-primary/50 active:scale-[0.99]";
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={onClick}
+        className={`flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 p-4 text-center transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${state}`}
+      >
+        {Icon && (
+          <span
+            className={`flex size-10 items-center justify-center rounded-full ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
+          >
+            <Icon className="size-5" strokeWidth={2.5} aria-hidden="true" />
+          </span>
+        )}
+        <strong className="block text-lg font-extrabold leading-tight">{title}</strong>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex min-h-16 w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-5 ${
-        selected
-          ? "border-primary bg-primary/[0.06] shadow-sm"
-          : "border-border bg-background hover:border-primary/50"
-      }`}
+      className={`flex min-h-[4.75rem] w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-5 ${state}`}
     >
       {Icon && (
         <span
-          className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
+          className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
         >
-          <Icon className="size-5" aria-hidden="true" />
+          <Icon className="size-6" aria-hidden="true" />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <strong className="block text-base font-extrabold leading-snug md:text-lg">{title}</strong>
-        {copy && <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{copy}</span>}
+        <strong className="block text-lg font-extrabold leading-snug md:text-xl">{title}</strong>
+        {copy && <span className="mt-0.5 block text-base leading-snug text-muted-foreground">{copy}</span>}
       </span>
       <span
-        className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+        className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
         aria-hidden="true"
       >
-        {selected && <Check className="size-3.5" strokeWidth={3} />}
+        {selected && <Check className="size-4" strokeWidth={3} />}
       </span>
     </button>
   );
@@ -192,8 +246,8 @@ function BigChoice({
 function StepHeading({ title, copy }: { title: string; copy?: string }) {
   return (
     <div className="mb-7">
-      <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">{title}</h3>
-      {copy && <p className="mt-2 text-base text-muted-foreground">{copy}</p>}
+      <h3 className="text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
+      {copy && <p className="mt-3 text-lg leading-snug text-muted-foreground">{copy}</p>}
     </div>
   );
 }
@@ -244,39 +298,70 @@ function Field({
 }
 
 /** One plan, with its price. Tapping it changes the estimate. */
-function PlanCard({ plan, selected, onClick }: { plan: Plan; selected: boolean; onClick: () => void }) {
+function PlanCard({
+  plan,
+  selected,
+  onClick,
+  badge,
+}: {
+  plan: Plan;
+  selected: boolean;
+  onClick: () => void;
+  badge?: string | undefined;
+}) {
   const { money } = useLocalizedPrice();
+  const founding = foundingOfferActive();
+  const est = calculateEstimate({
+    ...(plan.id.startsWith("app-") ? { appPlanId: plan.id as AppPlanId } : { socialPlanId: plan.id as SocialPlanId }),
+    isFounding: founding,
+  });
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
       className={`flex w-full flex-col rounded-2xl border-2 p-5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-        selected ? "border-primary bg-primary/[0.06] shadow-sm" : "border-border bg-background hover:border-primary/50"
+        selected
+          ? "border-primary bg-primary/[0.08] shadow-md ring-2 ring-primary/25"
+          : "border-border bg-background hover:border-primary/50"
       }`}
     >
+      {badge && (
+        <span className="mb-3 inline-flex self-start rounded-full bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-primary-foreground">
+          {badge}
+        </span>
+      )}
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0">
-          <strong className="block text-lg font-extrabold">{plan.name}</strong>
-          <span className="mt-0.5 block text-sm text-muted-foreground">{plan.tagline}</span>
+          <strong className="block text-xl font-extrabold">{plan.name}</strong>
+          <span className="mt-0.5 block text-base text-muted-foreground">{plan.tagline}</span>
         </span>
         <span
-          className={`mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+          className={`mt-1 flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
           aria-hidden="true"
         >
-          {selected && <Check className="size-3.5" strokeWidth={3} />}
+          {selected && <Check className="size-4" strokeWidth={3} />}
         </span>
       </span>
       <span className="mt-4 block border-t pt-4">
-        <span className="block text-2xl font-extrabold">{money(plan.monthly)}<span className="text-base font-bold text-muted-foreground"> a month</span></span>
-        <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">
-          after {money(plan.build)} to build it, which includes your first month
+        <span className="block text-3xl font-extrabold">
+          {money(est.monthly)}
+          <span className="text-base font-bold text-muted-foreground"> a month</span>
         </span>
+        {founding ? (
+          <span className="mt-1 block text-sm font-semibold text-muted-foreground">
+            <s>{money(plan.monthly)}</s> normal price. Founding price, kept for as long as you stay. No build fee.
+          </span>
+        ) : (
+          <span className="mt-1 block text-sm font-semibold text-muted-foreground">
+            Plus {money(plan.build)} once to build it, which includes your first month.
+          </span>
+        )}
       </span>
-      <span className="mt-4 block space-y-2 text-sm">
+      <span className="mt-4 block space-y-2 text-base">
         {plan.features.map((f) => (
           <span key={f} className="flex gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
+            <Check className="mt-1 size-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
             <span className="text-muted-foreground">{f}</span>
           </span>
         ))}
@@ -290,11 +375,9 @@ function PlanCard({ plan, selected, onClick }: { plan: Plan; selected: boolean; 
 function PriceBox({
   appPlanId,
   socialPlanId,
-  compact = false,
 }: {
   appPlanId: AppPlanId | "";
   socialPlanId: SocialPlanId | "";
-  compact?: boolean;
 }) {
   const { money } = useLocalizedPrice();
   const isFounding = foundingOfferActive();
@@ -306,33 +389,15 @@ function PriceBox({
 
   if (!appPlanId && !socialPlanId) return null;
 
-  if (compact) {
-    return (
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">To get started</p>
-          <p className="text-lg font-extrabold leading-tight">{money(estimate.payNow)}</p>
-        </div>
-        <div className="min-w-0 text-right">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Then every month</p>
-          <p className="text-lg font-extrabold leading-tight">{money(estimate.monthly)}</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="rounded-2xl border-2 border-primary/30 bg-primary/[0.04] p-5 md:p-6">
-      <p className="text-3xl font-extrabold leading-tight">
-        To get started: {money(estimate.payNow)}
-      </p>
-      <p className="mt-1 text-sm font-semibold text-muted-foreground">{estimate.payNowReason}</p>
-
-      <p className="mt-5 text-3xl font-extrabold leading-tight">
-        Then every month: {money(estimate.monthly)}
+      <p className="text-sm font-extrabold uppercase tracking-widest text-primary dark:text-electric">Your price</p>
+      <p className="mt-2 text-4xl font-extrabold leading-tight">
+        {money(estimate.monthly)}
+        <span className="text-lg font-bold text-muted-foreground"> a month</span>
       </p>
       {estimate.monthlySaving.usd > 0 && (
-        <p className="mt-1 text-sm font-bold text-primary dark:text-electric">
+        <p className="mt-1 text-base font-bold text-primary dark:text-electric">
           You save {money(estimate.monthlySaving)} every month
           {estimate.hasBundle && isFounding
             ? " (10% for taking both, plus your founding discount)"
@@ -342,10 +407,24 @@ function PriceBox({
           .
         </p>
       )}
+      <p className="mt-1 text-base text-muted-foreground">No contract. Cancel any time.</p>
 
-      <p className="mt-5 border-t border-primary/20 pt-4 text-sm font-semibold">
-        Nothing is taken today and we never ask for card details. You pay only once you have seen your free preview
-        on our call and said yes.
+      <div className="mt-5 rounded-xl bg-background p-4">
+        <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
+          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment (one-off build fee)"}
+        </p>
+        <p className="mt-1 text-2xl font-extrabold">{money(estimate.payNow)}</p>
+        <p className="mt-1 text-base text-muted-foreground">
+          {isFounding
+            ? `That is your first ${FOUNDING_OFFER.monthsUpFront} months, paid up front. `
+            : "Your first month is included. "}
+          You pay it only after you have seen your free preview on a video call and said yes.
+        </p>
+      </div>
+
+      <p className="mt-4 flex items-start gap-2.5 text-lg font-extrabold">
+        <Check className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
+        <span>To pay today: {money({ usd: 0, gbp: 0 })}. We never ask for card details.</span>
       </p>
     </div>
   );
@@ -353,7 +432,7 @@ function PriceBox({
 
 /* ---------------------------------- flow ---------------------------------- */
 
-type StepId = "need" | "app" | "social" | "plans" | "details" | "review";
+type StepId = "need" | "purpose" | "signin" | "payments" | "platforms" | "frequency" | "plans" | "details" | "review";
 
 /** A plain-English row for the "check your answers" screen. */
 function ReviewRow({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
@@ -393,6 +472,7 @@ export function ConsultationFlow({
   const topRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isFounding = foundingOfferActive();
   const queue = queueStatus(CAPACITY.inProgressNow);
@@ -411,13 +491,7 @@ export function ConsultationFlow({
   const toggleInList = (key: "platforms", value: string) =>
     setData((current) => ({ ...current, [key]: toggle(current[key], value) }));
 
-  const steps = useMemo<StepId[]>(() => {
-    const list: StepId[] = ["need"];
-    if (data.need === "app" || data.need === "both") list.push("app");
-    if (data.need === "social" || data.need === "both") list.push("social");
-    if (data.need) list.push("plans", "details", "review");
-    return list;
-  }, [data.need]);
+  const steps = useMemo<StepId[]>(() => buildSteps(data.need), [data.need]);
 
   const step = steps[index] ?? "need";
   /**
@@ -426,7 +500,7 @@ export function ConsultationFlow({
    * journey instead: this question, one about it, your plans, your details, and
    * a last look at your answers.
    */
-  const total = data.need ? steps.length : 5;
+  const total = data.need ? steps.length : 7;
 
   // Only the plans that match what they asked for count. Switching from "both"
   // to one thing must not leave the other plan quietly in the price.
@@ -481,21 +555,33 @@ export function ConsultationFlow({
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
   }, [index, complete]);
 
-  /** Fill in the suggested plans the moment we have enough to suggest them. */
-  const goNext = () => {
-    if (step === "need" && !data.need) {
+  const clearAdvance = () => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+  };
+  useEffect(() => clearAdvance, []);
+
+  /**
+   * Go on to the next question. `override` carries an answer that was only just
+   * tapped, because state has not caught up yet when we move on straight away.
+   */
+  const goNext = (override: Partial<FormData> = {}) => {
+    clearAdvance();
+    const d: FormData = { ...data, ...override };
+    const nextSteps = buildSteps(d.need);
+
+    if (step === "need" && !d.need) {
       setError("Please choose one to carry on.");
       return;
     }
-    if (step === "app" && !data.appPurpose) {
+    if (step === "purpose" && !d.appPurpose) {
       setError("Please choose what your app is for.");
       return;
     }
-    if (step === "social" && data.platforms.length === 0) {
+    if (step === "platforms" && d.platforms.length === 0) {
       setError("Please choose at least one, or 'I do not have any yet'.");
       return;
     }
-
     if (step === "details" && !validateDetails()) {
       setError("Please fill in the highlighted boxes.");
       return;
@@ -505,8 +591,8 @@ export function ConsultationFlow({
 
     // They came here from "Change" or a chip: send them straight back to where
     // they were, with everything they had already answered still in place.
-    if (returnTo && step !== "need" && steps.includes(returnTo)) {
-      const back = steps.indexOf(returnTo);
+    if (returnTo && step !== "need" && nextSteps.includes(returnTo)) {
+      const back = nextSteps.indexOf(returnTo);
       setReturnTo(null);
       setIndex(back);
       return;
@@ -517,7 +603,7 @@ export function ConsultationFlow({
 
     // Suggest plans as we arrive at the plans step, without overwriting a choice
     // the visitor has already made by hand.
-    if (steps[next] === "plans") {
+    if (nextSteps[next] === "plans") {
       setData((current) => ({
         ...current,
         appPlanId:
@@ -527,10 +613,22 @@ export function ConsultationFlow({
           (current.need === "social" || current.need === "both" ? suggestSocialPlan(current) : ""),
       }));
     }
-    setIndex(Math.min(steps.length - 1, next));
+    setIndex(Math.min(nextSteps.length - 1, next));
+  };
+
+  /**
+   * Tapping one answer out of several: save it, show it as picked for a moment,
+   * then move on. Nobody has to hunt for a Continue button after every question.
+   */
+  const choose = <K extends keyof FormData>(key: K, value: FormData[K]) => {
+    update(key, value);
+    setError("");
+    clearAdvance();
+    advanceTimer.current = setTimeout(() => goNext({ [key]: value } as Partial<FormData>), 280);
   };
 
   const goBack = () => {
+    clearAdvance();
     setError("");
     setReturnTo(null);
     setIndex((current) => Math.max(0, current - 1));
@@ -540,6 +638,7 @@ export function ConsultationFlow({
   const jumpTo = (target: StepId) => {
     const at = steps.indexOf(target);
     if (at < 0) return;
+    clearAdvance();
     setError("");
     // Changing "what do you need" can change the whole journey, so that one
     // carries on forward as normal instead of returning.
@@ -651,11 +750,11 @@ export function ConsultationFlow({
   const chips: { id: StepId; label: string }[] = [];
   if (data.need && index > 0) {
     chips.push({ id: "need", label: needOptions.find((o) => o.id === data.need)?.title ?? "" });
-    if (appChosen && data.appPurpose && steps.indexOf("app") < index)
-      chips.push({ id: "app", label: purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? "" });
-    if (socialChosen && data.platforms.length > 0 && steps.indexOf("social") < index)
+    if (appChosen && data.appPurpose && steps.indexOf("purpose") < index)
+      chips.push({ id: "purpose", label: purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? "" });
+    if (socialChosen && data.platforms.length > 0 && steps.indexOf("platforms") < index)
       chips.push({
-        id: "social",
+        id: "platforms",
         label: data.platforms.length === 1 ? (data.platforms[0] ?? "") : `${data.platforms.length} places to post`,
       });
     if (hasPrice && steps.indexOf("plans") < index)
@@ -667,10 +766,18 @@ export function ConsultationFlow({
       });
   }
 
-  const nextLabel = step === "details" ? "Check my answers →" : "Continue →";
+  // Questions you may leave blank say "Skip" until you have answered them.
+  const optionalUnanswered =
+    (step === "signin" && !data.appSignIn) ||
+    (step === "payments" && !data.appPayments) ||
+    (step === "frequency" && !data.postFrequency);
+  const suggestedApp = suggestAppPlan(data);
+  const suggestedSocial = suggestSocialPlan(data);
+
+  const nextLabel = step === "details" ? "Review →" : optionalUnanswered ? "Skip →" : "Continue →";
 
   return (
-    <div ref={topRef} className={`relative ${barOn ? "pb-28 md:pb-0" : ""}`}>
+    <div ref={topRef} className={`relative ${barOn ? "pb-32 md:pb-0" : ""}`}>
       <div
         ref={cardRef}
         className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-2xl border bg-background/60 p-5 shadow-sm backdrop-blur md:p-9"
@@ -724,7 +831,7 @@ export function ConsultationFlow({
           <StepShell>
             <StepHeading
               title="What do you need?"
-              copy="Pick the one that sounds most like you. You can change your mind later."
+              copy="Tap the one that sounds most like you. You can change your mind at any point."
             />
             <div className="grid gap-3">
               {needOptions.map((option) => (
@@ -734,19 +841,16 @@ export function ConsultationFlow({
                   copy={option.copy}
                   icon={option.icon}
                   selected={data.need === option.id}
-                  onClick={() => {
-                    update("need", option.id);
-                    setError("");
-                  }}
+                  onClick={() => choose("need", option.id)}
                 />
               ))}
             </div>
           </StepShell>
         )}
 
-        {step === "app" && (
+        {step === "purpose" && (
           <StepShell>
-            <StepHeading title="What is your app for?" copy="Just the closest answer is fine." />
+            <StepHeading title="What will your app do?" copy="Tap the closest one. It does not need to be perfect." />
             <div className="grid gap-3">
               {purposeOptions.map((option) => (
                 <BigChoice
@@ -754,89 +858,103 @@ export function ConsultationFlow({
                   title={option.title}
                   icon={option.icon}
                   selected={data.appPurpose === option.id}
-                  onClick={() => {
-                    update("appPurpose", option.id);
-                    setError("");
-                  }}
+                  onClick={() => choose("appPurpose", option.id)}
                 />
               ))}
             </div>
+          </StepShell>
+        )}
 
-            <fieldset className="mt-9">
-              <legend className="mb-3 text-lg font-extrabold">
-                Do your customers need to sign in with their own password?
-              </legend>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {yesNoOptions.map((option) => (
-                  <BigChoice
-                    key={option.id}
-                    title={option.title}
-                    selected={data.appSignIn === option.id}
-                    onClick={() => update("appSignIn", option.id)}
-                  />
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="mt-9">
-              <legend className="mb-3 text-lg font-extrabold">Do you need to take money in the app?</legend>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {yesNoOptions.map((option) => (
-                  <BigChoice
-                    key={option.id}
-                    title={option.title}
-                    selected={data.appPayments === option.id}
-                    onClick={() => update("appPayments", option.id)}
-                  />
-                ))}
-              </div>
-            </fieldset>
-
-            <p className="mt-7 rounded-xl bg-secondary p-4 text-sm text-muted-foreground">
+        {step === "signin" && (
+          <StepShell>
+            <StepHeading
+              title="Will your customers need to log in?"
+              copy="For example, with their own email and password, so they can see their own bookings or orders."
+            />
+            <div className="grid grid-cols-3 gap-3">
+              {yesNoOptions.map((option) => (
+                <BigChoice
+                  key={option.id}
+                  compact
+                  title={option.title}
+                  icon={yesNoIcons[option.id]}
+                  selected={data.appSignIn === option.id}
+                  onClick={() => choose("appSignIn", option.id)}
+                />
+              ))}
+            </div>
+            <p className="mt-6 rounded-xl bg-secondary p-4 text-base text-muted-foreground">
               "Not sure" is a perfectly good answer. We work it out together on the call.
             </p>
           </StepShell>
         )}
 
-        {step === "social" && (
+        {step === "payments" && (
           <StepShell>
-            <StepHeading title="Where should we post?" copy="Tap every one you use." />
+            <StepHeading
+              title="Will people pay you through the app?"
+              copy="For example, paying for a booking, or buying something from you."
+            />
+            <div className="grid grid-cols-3 gap-3">
+              {yesNoOptions.map((option) => (
+                <BigChoice
+                  key={option.id}
+                  compact
+                  title={option.title}
+                  icon={yesNoIcons[option.id]}
+                  selected={data.appPayments === option.id}
+                  onClick={() => choose("appPayments", option.id)}
+                />
+              ))}
+            </div>
+            <p className="mt-6 rounded-xl bg-secondary p-4 text-base text-muted-foreground">
+              "Not sure" is a perfectly good answer. We work it out together on the call.
+            </p>
+          </StepShell>
+        )}
+
+        {step === "platforms" && (
+          <StepShell>
+            <StepHeading title="Where should we post for you?" copy="Tap every one you use, then press Continue." />
             <div className="grid gap-3 sm:grid-cols-2">
               {platformOptions.map((platform) => (
                 <BigChoice
-                  key={platform}
-                  title={platform}
-                  selected={data.platforms.includes(platform)}
+                  key={platform.label}
+                  title={platform.label}
+                  {...(platform.icon ? { icon: platform.icon } : {})}
+                  selected={data.platforms.includes(platform.label)}
                   onClick={() => {
-                    toggleInList("platforms", platform);
+                    toggleInList("platforms", platform.label);
                     setError("");
                   }}
                 />
               ))}
             </div>
+          </StepShell>
+        )}
 
-            <fieldset className="mt-9">
-              <legend className="mb-3 text-lg font-extrabold">How often would you like us to post?</legend>
-              <div className="grid gap-3">
-                {frequencyOptions.map((option) => (
-                  <BigChoice
-                    key={option.id}
-                    title={option.title}
-                    copy={option.copy}
-                    selected={data.postFrequency === option.id}
-                    onClick={() => update("postFrequency", option.id)}
-                  />
-                ))}
-              </div>
-            </fieldset>
+        {step === "frequency" && (
+          <StepShell>
+            <StepHeading title="How often should we post?" copy="You can change this later, any time." />
+            <div className="grid gap-3">
+              {frequencyOptions.map((option) => (
+                <BigChoice
+                  key={option.id}
+                  title={option.title}
+                  copy={option.copy}
+                  selected={data.postFrequency === option.id}
+                  onClick={() => choose("postFrequency", option.id)}
+                />
+              ))}
+            </div>
           </StepShell>
         )}
 
         {step === "plans" && (
           <StepShell>
             <StepHeading
-              title="Here is what we think you need"
-              copy="We have picked what fits your answers. Change it if you want something bigger or smaller — the price changes with it."
+              title="Here is what we suggest"
+              copy="We picked what fits your answers. Tap a different one if you want more or less. Your price updates as you go."
             />
 
             {appChosen && (
@@ -848,6 +966,7 @@ export function ConsultationFlow({
                       key={plan.id}
                       plan={plan}
                       selected={data.appPlanId === plan.id}
+                      badge={plan.id === suggestedApp ? "Best fit for you" : undefined}
                       onClick={() => update("appPlanId", plan.id as AppPlanId)}
                     />
                   ))}
@@ -881,6 +1000,7 @@ export function ConsultationFlow({
                       key={plan.id}
                       plan={plan}
                       selected={data.socialPlanId === plan.id}
+                      badge={plan.id === suggestedSocial ? "Best fit for you" : undefined}
                       onClick={() => update("socialPlanId", plan.id as SocialPlanId)}
                     />
                   ))}
@@ -981,18 +1101,37 @@ export function ConsultationFlow({
                 onEdit={() => jumpTo("need")}
               />
               {appChosen && (
-                <ReviewRow
-                  label="Your app is for"
-                  value={purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? ""}
-                  onEdit={() => jumpTo("app")}
-                />
+                <>
+                  <ReviewRow
+                    label="Your app is for"
+                    value={purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? ""}
+                    onEdit={() => jumpTo("purpose")}
+                  />
+                  <ReviewRow
+                    label="Customers log in"
+                    value={yesNoLabel(data.appSignIn)}
+                    onEdit={() => jumpTo("signin")}
+                  />
+                  <ReviewRow
+                    label="Paying in the app"
+                    value={yesNoLabel(data.appPayments)}
+                    onEdit={() => jumpTo("payments")}
+                  />
+                </>
               )}
               {socialChosen && (
-                <ReviewRow
-                  label="Where we post"
-                  value={data.platforms.join(", ")}
-                  onEdit={() => jumpTo("social")}
-                />
+                <>
+                  <ReviewRow
+                    label="Where we post"
+                    value={data.platforms.join(", ")}
+                    onEdit={() => jumpTo("platforms")}
+                  />
+                  <ReviewRow
+                    label="How often"
+                    value={frequencyLabel(data.postFrequency)}
+                    onEdit={() => jumpTo("frequency")}
+                  />
+                </>
               )}
               <ReviewRow
                 label="Your plan"
@@ -1027,16 +1166,27 @@ export function ConsultationFlow({
         <div className="mt-9 border-t pt-6">
           <div className="hidden flex-wrap items-center gap-3 md:flex">
             {index > 0 && (
-              <Button type="button" variant="ghost" size="lg" onClick={goBack}>
-                ← Back
+              <Button type="button" variant="ghost" size="lg" className="h-16 px-6 text-lg font-bold [&_svg]:size-5" onClick={goBack}>
+                <ArrowLeft aria-hidden="true" /> Back
               </Button>
             )}
             {!isLast ? (
-              <Button type="button" size="lg" className="min-h-14" onClick={goNext}>
+              <Button
+                type="button"
+                size="lg"
+                className="h-16 min-w-64 px-10 text-xl font-extrabold"
+                onClick={() => goNext()}
+              >
                 {nextLabel}
               </Button>
             ) : (
-              <Button type="button" size="lg" className="min-h-14" onClick={submit} disabled={submitting}>
+              <Button
+                type="button"
+                size="lg"
+                className="h-16 min-w-64 px-10 text-xl font-extrabold"
+                onClick={submit}
+                disabled={submitting}
+              >
                 {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
               </Button>
             )}
@@ -1068,20 +1218,31 @@ export function ConsultationFlow({
                 type="button"
                 onClick={goBack}
                 aria-label="Go back one step"
-                className="flex min-h-14 shrink-0 items-center justify-center rounded-xl border-2 px-4 text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="flex size-16 shrink-0 items-center justify-center rounded-2xl border-2 bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                ←
+                <ArrowLeft className="size-6" aria-hidden="true" />
               </button>
             )}
             {showPrice && !isLast && (
               <BarPrice appPlanId={appPlanId} socialPlanId={socialPlanId} onOpen={() => setBreakdownOpen(true)} />
             )}
             {!isLast ? (
-              <Button type="button" size="lg" className="min-h-14 flex-1" onClick={goNext}>
+              <Button
+                type="button"
+                size="lg"
+                className="h-16 min-w-0 flex-1 px-4 text-xl font-extrabold"
+                onClick={() => goNext()}
+              >
                 {nextLabel}
               </Button>
             ) : (
-              <Button type="button" size="lg" className="min-h-14 flex-1" onClick={submit} disabled={submitting}>
+              <Button
+                type="button"
+                size="lg"
+                className="h-16 min-w-0 flex-1 px-4 text-lg font-extrabold"
+                onClick={submit}
+                disabled={submitting}
+              >
                 {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
               </Button>
             )}
@@ -1103,7 +1264,7 @@ export function ConsultationFlow({
               type="button"
               variant="outline"
               size="lg"
-              className="mt-4 min-h-14 w-full"
+              className="mt-4 h-16 w-full border-2 border-primary text-lg font-extrabold text-foreground"
               onClick={() => {
                 setBreakdownOpen(false);
                 jumpTo("plans");
@@ -1141,12 +1302,13 @@ function BarPrice({
       aria-label="See how your price adds up"
       className="min-w-0 flex-1 rounded-xl py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <span className="flex items-center gap-1 text-lg font-extrabold leading-tight">
-        {money(estimate.payNow)}
+      <span className="flex items-center gap-1 text-xl font-extrabold leading-tight">
+        {money(estimate.monthly)}
+        <span className="text-sm font-bold text-muted-foreground">/month</span>
         <ChevronUp className="size-4 text-primary" aria-hidden="true" />
       </span>
-      <span className="block text-[11px] font-bold leading-tight text-muted-foreground">
-        to start, then {money(estimate.monthly)}/mo
+      <span className="block text-xs font-bold leading-tight text-primary dark:text-electric">
+        {money({ usd: 0, gbp: 0 })} to pay today. Tap for details.
       </span>
     </button>
   );

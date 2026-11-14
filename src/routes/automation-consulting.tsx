@@ -40,7 +40,7 @@ function AutomationConsultingPage() {
         eyebrow: "Automation Strategy & Implementation",
         title: "Find Out What to Automate First — Then We Build It for You",
         subtitle: "A fixed-price Automation Audit that pays for itself: credited in full against your build if you go ahead.",
-        primary: "See My Price",
+        primary: "Get My Price",
         secondary: "See The Process",
       }}
       explanation={{

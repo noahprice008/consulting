@@ -31,7 +31,7 @@ function HowItWorksPage() {
         eyebrow="HOW IT WORKS"
         title="No Mystery. Here Is Every Step From First Click to Launch."
         subtitle="You know what happens, when it happens and what it costs before you commit. You see your price on the page, and we show you a free preview on a call before any money changes hands — and if what we launch doesn't do what we agreed, you get your build fee back."
-        primary={{ label: "See My Price →", note: "Takes about a minute. No payment details." }}
+        primary={{ label: "Get My Price →", note: "Takes about a minute. No payment details." }}
         badge="Your price up front • Free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
 

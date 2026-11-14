@@ -22,7 +22,7 @@ function WellnessPage() {
         eyebrow="WELLNESS STUDIOS & CLINICS"
         title="Bookings, Reminders, and Client Management. Running Beautifully on Autopilot."
         subtitle="Stop wrestling with clunky booking software and chasing class packages. ELEVEX builds custom, high-converting digital systems that handle your scheduling, reminders, and client intake in the background—so you can focus on the people in your studio."
-        primary={{ label: "See My Price →", note: "No obligation, no commitment" }}
+        primary={{ label: "Get My Price →", note: "No obligation, no commitment" }}
         secondary={{ label: "See How It Works" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />

@@ -22,7 +22,7 @@ function SecurityPage() {
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="The Digital Backbone for Modern Security & Facilities Operations."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
-        primary={{ label: "See My Price →" }}
+        primary={{ label: "Get My Price →" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <IndustryDemo projectId="abc-security" />

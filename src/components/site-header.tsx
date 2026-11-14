@@ -169,7 +169,7 @@ export function SiteHeader() {
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
 
           <Button asChild size="sm">
-            <a href="/#consultation"><span className="sm:hidden">My price</span><span className="hidden sm:inline">See My Price</span></a>
+            <a href="/#consultation"><span className="sm:hidden">Get price</span><span className="hidden sm:inline">Get My Price</span></a>
           </Button>
         </div>
       </div>

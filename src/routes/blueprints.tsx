@@ -58,7 +58,7 @@ function BlueprintsPage() {
         eyebrow="AUTOMATION BLUEPRINT GALLERY"
         title="See Exactly What Runs in the Background of Your Business."
         subtitle="Automation is not an abstract idea. Each blueprint below is a live system we build, install and support — mapped step by step so you can see precisely where your time comes back."
-        primary={{ label: "See My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
+        primary={{ label: "Get My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
         badge="Grow includes up to 3 automations and Scale up to 6 — no per-automation billing."
       />
 

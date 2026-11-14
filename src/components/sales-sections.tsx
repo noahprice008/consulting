@@ -137,24 +137,30 @@ export function FoundingOfferSection() {
 export function ProofStrip() {
   const shown = projects.filter((p) => p.status !== "soon");
   return (
-    <section aria-label="Platforms we've built" className="border-b bg-background py-8">
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 md:flex-row md:justify-between lg:px-8">
-        <p className="eyebrow text-muted-foreground">
-          Live platforms we built and run
-        </p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+    <section aria-label="Platforms we've built" className="border-b bg-background py-6 md:py-7">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:px-8">
+        <p className="shrink-0 px-5 text-sm font-bold text-muted-foreground lg:px-0">Apps we built and run</p>
+        {/* One tidy row. On a phone it scrolls sideways instead of stacking. */}
+        <ul className="snap-row flex gap-2.5 overflow-x-auto px-5 pb-1 lg:px-0 xl:justify-between xl:overflow-visible xl:pb-0">
           {shown.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="shrink-0">
               <a
                 href={`/work#${p.id}`}
-                className="inline-flex items-center gap-2 text-sm font-extrabold text-foreground/75 transition-colors hover:text-primary"
+                className="group flex h-11 items-center gap-2.5 rounded-xl border bg-card pl-1.5 pr-3.5 text-sm font-bold text-foreground/85 transition-colors hover:border-primary/50 hover:text-primary"
               >
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ background: p.accent }}
-                  aria-hidden="true"
-                />
-                {p.name}
+                {p.icon ? (
+                  <img
+                    src={p.icon}
+                    alt=""
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    className="size-8 rounded-lg object-contain"
+                  />
+                ) : (
+                  <span className="size-8 rounded-lg" style={{ background: p.accent }} aria-hidden="true" />
+                )}
+                <span className="whitespace-nowrap">{p.name}</span>
               </a>
             </li>
           ))}
@@ -493,7 +499,7 @@ function ExplorerChip({
   index: number;
   onPick: () => void;
 }) {
-  const thumb = p.slides?.[0]?.src ?? p.image;
+  const thumb = p.icon ?? p.slides?.[0]?.src ?? p.image;
   return (
     <button
       type="button"

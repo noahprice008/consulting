@@ -12,6 +12,8 @@ export type Project = {
   url?: string;
   /** Deep link into an interactive demo, if there is one. */
   demoUrl?: string;
+  /** The app's own icon, square. Lives in /public/work/icons. */
+  icon?: string;
   image?: string;
   /** "desktop" screenshots are wide; "phone" screenshots are tall. */
   imageShape?: "desktop" | "phone";
@@ -40,6 +42,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "travel-safety-watch",
+    icon: "/work/icons/travel-safety-watch.webp",
     name: "Travel Safety Watch",
     kind: "Live consumer app · same engine",
     status: "live",
@@ -63,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     id: "magen-alert",
+    icon: "/work/icons/magen-alert.webp",
     name: "Magen Alert",
     kind: "Live data platform · 24/7 automation",
     status: "live",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     id: "abc-security",
+    icon: "/work/icons/abc-security.webp",
     name: "ABC Security",
     kind: "Complete business platform · live demo",
     status: "demo",
@@ -113,6 +118,7 @@ export const projects: Project[] = [
   },
   {
     id: "wellness",
+    icon: "/work/icons/wellness.webp",
     name: "Abc Spa",
     kind: "Booking platform for wellness · live demo",
     status: "demo",
@@ -144,6 +150,7 @@ export const projects: Project[] = [
   },
   {
     id: "travelplay",
+    icon: "/work/icons/travelplay.webp",
     name: "TravelPlay",
     kind: "Offline games app · free",
     status: "live",
@@ -169,6 +176,7 @@ export const projects: Project[] = [
   },
   {
     id: "daywall",
+    icon: "/work/icons/daywall.webp",
     name: "Daywall",
     kind: "Mobile web app · free",
     status: "live",
@@ -197,6 +205,7 @@ export const projects: Project[] = [
   },
   {
     id: "ikigai",
+    icon: "/work/icons/ikigai.webp",
     name: "My Ikigai Map",
     kind: "Interactive tool · free",
     status: "live",

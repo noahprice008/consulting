@@ -441,6 +441,36 @@ export function HeroScene({ className = "" }: { className?: string }) {
       };
       window.addEventListener("pointermove", onPointer, { passive: true });
 
+      // Phones: a finger moving over the scene turns it, and so does tilting the
+      // phone. Listeners are passive, so scrolling is never held up.
+      let touching = false;
+      const onTouch = (event: TouchEvent) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        const rect = host.getBoundingClientRect();
+        if (touch.clientY < rect.top - 40 || touch.clientY > rect.bottom + 40) return;
+        touching = true;
+        target.x = Math.max(-1, Math.min(1, ((touch.clientX - rect.left) / rect.width - 0.5) * 2.4));
+        target.y = Math.max(-1, Math.min(1, ((touch.clientY - rect.top) / rect.height - 0.5) * 1.6));
+      };
+      const onTouchEnd = () => {
+        touching = false;
+        target.x = 0;
+        target.y = 0;
+      };
+      let tiltBase: number | null = null;
+      const onTilt = (event: DeviceOrientationEvent) => {
+        if (touching || event.gamma == null || event.beta == null) return;
+        if (tiltBase === null) tiltBase = event.beta;
+        target.x = Math.max(-1, Math.min(1, event.gamma / 28));
+        target.y = Math.max(-1, Math.min(1, (event.beta - tiltBase) / 32));
+      };
+      window.addEventListener("touchstart", onTouch, { passive: true });
+      window.addEventListener("touchmove", onTouch, { passive: true });
+      window.addEventListener("touchend", onTouchEnd, { passive: true });
+      window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+      window.addEventListener("deviceorientation", onTilt, { passive: true });
+
       let scrollProgress = 0;
       const onScroll = () => {
         const rect = host.getBoundingClientRect();
@@ -457,7 +487,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
           current.y += (target.y - current.y) * 0.06;
         }
         const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
-        root.rotation.y = current.x * 0.35 + sway + scrollProgress * 0.9;
+        root.rotation.y = current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9;
         root.rotation.x = current.y * 0.18 - scrollProgress * 0.25;
         phone.position.y = still ? 0 : Math.sin(t * 0.9) * 0.09;
         cards.forEach((c) => {
@@ -532,6 +562,11 @@ export function HeroScene({ className = "" }: { className?: string }) {
         resizeObserver.disconnect();
         document.removeEventListener("visibilitychange", sync);
         window.removeEventListener("pointermove", onPointer);
+        window.removeEventListener("touchstart", onTouch);
+        window.removeEventListener("touchmove", onTouch);
+        window.removeEventListener("touchend", onTouchEnd);
+        window.removeEventListener("touchcancel", onTouchEnd);
+        window.removeEventListener("deviceorientation", onTilt);
         window.removeEventListener("scroll", onScroll);
         canvas.removeEventListener("webglcontextlost", onLost);
         disposables.forEach((d) => d.dispose());

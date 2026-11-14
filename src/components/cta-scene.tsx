@@ -2,34 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { whenNearViewport } from "@/lib/lazy-visible";
 
 /**
- * The closing call to action's 3D moment: the ELEVEX "X" as a glossy,
+ * The closing call to action's 3D moment: the real ELEVEX mark, with depth,
  * slowly turning object inside a pair of orbit rings.
  * Same safety rules as the hero scene: loads on demand, draws only while
  * visible, one still frame for reduced motion, and quietly nothing if WebGL fails.
  */
 type ThreeNS = typeof import("three");
-
-function bar(THREE: ThreeNS, length: number, thick: number, depth: number) {
-  const r = thick / 2;
-  const s = new THREE.Shape();
-  const x = -length / 2;
-  const y = -thick / 2;
-  s.moveTo(x + r, y);
-  s.lineTo(x + length - r, y);
-  s.absarc(x + length - r, 0, r, -Math.PI / 2, Math.PI / 2, false);
-  s.lineTo(x + r, y + thick);
-  s.absarc(x + r, 0, r, Math.PI / 2, (Math.PI * 3) / 2, false);
-  const geo = new THREE.ExtrudeGeometry(s, {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: 0.06,
-    bevelSize: 0.06,
-    bevelSegments: 6,
-    curveSegments: 28,
-  });
-  geo.translate(0, 0, -depth / 2);
-  return geo;
-}
 
 export function CtaScene({ className = "" }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -99,37 +77,55 @@ export function CtaScene({ className = "" }: { className?: string }) {
       const root = new THREE.Group();
       scene.add(root);
 
-      // The X: one deep-blue bar, one electric bar, crossing.
-      const blueMat = track(
+      // The ELEVEX mark itself. The logo artwork is stacked in thin layers to give
+      // it real thickness: the true logo on the front and back, darker blue between.
+      let logo: import("three").Texture;
+      try {
+        logo = track(await new THREE.TextureLoader().loadAsync("/elevex-x.png"));
+      } catch {
+        disposables.forEach((d) => d.dispose());
+        renderer.dispose();
+        canvas.remove();
+        if (!disposed) setFailed(true);
+        return;
+      }
+      if (disposed) {
+        disposables.forEach((d) => d.dispose());
+        renderer.dispose();
+        canvas.remove();
+        return;
+      }
+      logo.colorSpace = THREE.SRGBColorSpace;
+      logo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      const markW = 3.9;
+      const markH = (markW * 873) / 986;
+      const plane = track(new THREE.PlaneGeometry(markW, markH));
+      const faceMat = track(
         new THREE.MeshPhysicalMaterial({
-          color: 0x1d4ed8,
-          metalness: 0.55,
-          roughness: 0.22,
+          map: logo,
+          alphaTest: 0.5,
+          side: THREE.DoubleSide,
+          metalness: 0.25,
+          roughness: 0.28,
           clearcoat: 1,
-          clearcoatRoughness: 0.12,
-          emissive: 0x0b2a7a,
-          emissiveIntensity: 0.5,
+          clearcoatRoughness: 0.15,
+          emissive: 0xffffff,
+          emissiveMap: logo,
+          emissiveIntensity: small ? 0.26 : 0.36,
         }),
       );
-      const cyanMat = track(
-        new THREE.MeshPhysicalMaterial({
-          color: 0x38bdf8,
-          metalness: 0.45,
-          roughness: 0.2,
-          clearcoat: 1,
-          clearcoatRoughness: 0.1,
-          emissive: 0x0a6a96,
-          emissiveIntensity: 0.55,
-        }),
+      const edgeMat = track(
+        new THREE.MeshBasicMaterial({ map: logo, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x3a5fc4 }),
       );
-      const a = new THREE.Mesh(track(bar(THREE, 3.7, 0.78, 0.5)), blueMat);
-      a.rotation.z = Math.PI / 4;
-      a.position.z = -0.12;
-      const b = new THREE.Mesh(track(bar(THREE, 3.7, 0.78, 0.5)), cyanMat);
-      b.rotation.z = -Math.PI / 4;
-      b.position.z = 0.12;
       const mark = new THREE.Group();
-      mark.add(a, b);
+      const depth = 0.46;
+      const layers = small ? 18 : 26;
+      for (let i = 0; i <= layers; i++) {
+        const face = i === 0 || i === layers;
+        const layer = new THREE.Mesh(plane, face ? faceMat : edgeMat);
+        layer.position.z = -depth / 2 + (depth * i) / layers;
+        mark.add(layer);
+      }
       root.add(mark);
 
       const ringMat = track(new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.4 }));
@@ -192,6 +188,36 @@ export function CtaScene({ className = "" }: { className?: string }) {
         target.y = Math.max(-1.2, Math.min(1.2, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
       };
       window.addEventListener("pointermove", onPointer, { passive: true });
+
+      // Phones: a finger moving over the scene turns it, and so does tilting the
+      // phone. Listeners are passive, so scrolling is never held up.
+      let touching = false;
+      const onTouch = (event: TouchEvent) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        const rect = host.getBoundingClientRect();
+        if (touch.clientY < rect.top - 40 || touch.clientY > rect.bottom + 40) return;
+        touching = true;
+        target.x = Math.max(-1, Math.min(1, ((touch.clientX - rect.left) / rect.width - 0.5) * 2.4));
+        target.y = Math.max(-1, Math.min(1, ((touch.clientY - rect.top) / rect.height - 0.5) * 1.6));
+      };
+      const onTouchEnd = () => {
+        touching = false;
+        target.x = 0;
+        target.y = 0;
+      };
+      let tiltBase: number | null = null;
+      const onTilt = (event: DeviceOrientationEvent) => {
+        if (touching || event.gamma == null || event.beta == null) return;
+        if (tiltBase === null) tiltBase = event.beta;
+        target.x = Math.max(-1, Math.min(1, event.gamma / 28));
+        target.y = Math.max(-1, Math.min(1, (event.beta - tiltBase) / 32));
+      };
+      window.addEventListener("touchstart", onTouch, { passive: true });
+      window.addEventListener("touchmove", onTouch, { passive: true });
+      window.addEventListener("touchend", onTouchEnd, { passive: true });
+      window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+      window.addEventListener("deviceorientation", onTilt, { passive: true });
 
       const render = (time: number) => {
         const t = time / 1000;
@@ -260,6 +286,11 @@ export function CtaScene({ className = "" }: { className?: string }) {
         resizeObserver.disconnect();
         document.removeEventListener("visibilitychange", sync);
         window.removeEventListener("pointermove", onPointer);
+        window.removeEventListener("touchstart", onTouch);
+        window.removeEventListener("touchmove", onTouch);
+        window.removeEventListener("touchend", onTouchEnd);
+        window.removeEventListener("touchcancel", onTouchEnd);
+        window.removeEventListener("deviceorientation", onTilt);
         canvas.removeEventListener("webglcontextlost", onLost);
         disposables.forEach((d) => d.dispose());
         renderer.dispose();

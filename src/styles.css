@@ -256,3 +256,9 @@ html.a11y-reduce-motion *::after {
 .animate-check-fade {
   animation: check-fade 250ms ease-out both;
 }
+
+/* While the intake form's bottom bar is up on a phone, the back-to-top button
+   steps aside so nothing sits on top of "Continue". */
+@media (max-width: 767px) {
+  html[data-intake-bar] .back-to-top { display: none; }
+}

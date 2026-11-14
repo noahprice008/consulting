@@ -10,8 +10,11 @@ import {
   Smartphone,
   Megaphone,
   Layers,
+  Pencil,
+  ChevronUp,
   type LucideIcon,
 } from "lucide-react";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import {
   appPlans,
@@ -350,7 +353,28 @@ function PriceBox({
 
 /* ---------------------------------- flow ---------------------------------- */
 
-type StepId = "need" | "app" | "social" | "plans" | "details";
+type StepId = "need" | "app" | "social" | "plans" | "details" | "review";
+
+/** A plain-English row for the "check your answers" screen. */
+function ReviewRow({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
+  return (
+    <div className="flex items-start justify-between gap-4 border-b py-4 last:border-b-0">
+      <div className="min-w-0">
+        <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="mt-0.5 break-words text-base font-bold">{value || "—"}</p>
+      </div>
+      <button
+        type="button"
+        onClick={onEdit}
+        aria-label={`Change: ${label}`}
+        className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-extrabold text-primary hover:bg-primary/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Pencil className="size-4" aria-hidden="true" />
+        Change
+      </button>
+    </div>
+  );
+}
 
 export function ConsultationFlow({
   serviceFocus,
@@ -362,7 +386,12 @@ export function ConsultationFlow({
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [complete, setComplete] = useState(false);
+  /** Where to go after a quick edit, so changing one answer never means re-walking the form. */
+  const [returnTo, setReturnTo] = useState<StepId | null>(null);
+  const [inView, setInView] = useState(false);
+  const [breakdownOpen, setBreakdownOpen] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
   const isFounding = foundingOfferActive();
@@ -386,7 +415,7 @@ export function ConsultationFlow({
     const list: StepId[] = ["need"];
     if (data.need === "app" || data.need === "both") list.push("app");
     if (data.need === "social" || data.need === "both") list.push("social");
-    if (data.need) list.push("plans", "details");
+    if (data.need) list.push("plans", "details", "review");
     return list;
   }, [data.need]);
 
@@ -394,9 +423,43 @@ export function ConsultationFlow({
   /**
    * Before a need is chosen we only know about one step, and "Step 1 of 1" with a
    * full bar reads as finished before you have started. Show the shortest honest
-   * journey instead: this question, one about it, your plans, your details.
+   * journey instead: this question, one about it, your plans, your details, and
+   * a last look at your answers.
    */
-  const total = data.need ? steps.length : 4;
+  const total = data.need ? steps.length : 5;
+
+  // Only the plans that match what they asked for count. Switching from "both"
+  // to one thing must not leave the other plan quietly in the price.
+  const appChosen = data.need === "app" || data.need === "both";
+  const socialChosen = data.need === "social" || data.need === "both";
+  const appPlanId: AppPlanId | "" = appChosen ? data.appPlanId : "";
+  const socialPlanId: SocialPlanId | "" = socialChosen ? data.socialPlanId : "";
+
+  // Is the form on screen? The bottom bar only exists while it is, so it never
+  // follows people down the rest of the page.
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+    // No observer (very old browsers): keep the bar up so the buttons are never lost.
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setInView(Boolean(entry?.isIntersecting)), {
+      threshold: 0.05,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [complete]);
+
+  // Tell the page the bar is up, so the back-to-top button steps aside on phones.
+  const barOn = inView && !complete;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (barOn) root.setAttribute("data-intake-bar", "");
+    else root.removeAttribute("data-intake-bar");
+    return () => root.removeAttribute("data-intake-bar");
+  }, [barOn]);
 
   // Going back and changing "both" to just one thing makes the journey shorter,
   // so make sure we are never pointing past the end of it.
@@ -433,7 +496,23 @@ export function ConsultationFlow({
       return;
     }
 
+    if (step === "details" && !validateDetails()) {
+      setError("Please fill in the highlighted boxes.");
+      return;
+    }
+
     setError("");
+
+    // They came here from "Change" or a chip: send them straight back to where
+    // they were, with everything they had already answered still in place.
+    if (returnTo && step !== "need" && steps.includes(returnTo)) {
+      const back = steps.indexOf(returnTo);
+      setReturnTo(null);
+      setIndex(back);
+      return;
+    }
+    setReturnTo(null);
+
     const next = index + 1;
 
     // Suggest plans as we arrive at the plans step, without overwriting a choice
@@ -453,7 +532,19 @@ export function ConsultationFlow({
 
   const goBack = () => {
     setError("");
+    setReturnTo(null);
     setIndex((current) => Math.max(0, current - 1));
+  };
+
+  /** Jump to an earlier answer to change it. Everything else is kept. */
+  const jumpTo = (target: StepId) => {
+    const at = steps.indexOf(target);
+    if (at < 0) return;
+    setError("");
+    // Changing "what do you need" can change the whole journey, so that one
+    // carries on forward as normal instead of returning.
+    setReturnTo(target === "need" ? null : (returnTo ?? step));
+    setIndex(at);
   };
 
   const validateDetails = () => {
@@ -474,17 +565,20 @@ export function ConsultationFlow({
     setSubmitting(true);
 
     const estimate = calculateEstimate({
-      ...(data.appPlanId ? { appPlanId: data.appPlanId } : {}),
-      ...(data.socialPlanId ? { socialPlanId: data.socialPlanId } : {}),
+      ...(appPlanId ? { appPlanId } : {}),
+      ...(socialPlanId ? { socialPlanId } : {}),
       isFounding,
     });
 
     const payload = {
       ...data,
+      appPlanId,
+      socialPlanId,
+      wantsStorePublishing: appChosen && data.wantsStorePublishing,
       serviceFocus: serviceFocus ?? "",
       industry: industry ?? "",
-      appPlanName: data.appPlanId ? getPlan(data.appPlanId).name : "",
-      socialPlanName: data.socialPlanId ? getPlan(data.socialPlanId).name : "",
+      appPlanName: appPlanId ? getPlan(appPlanId).name : "",
+      socialPlanName: socialPlanId ? getPlan(socialPlanId).name : "",
       customerType: isFounding ? "Founding" : "Regular",
       payNowUsd: estimate.payNow.usd,
       payNowGbp: estimate.payNow.gbp,
@@ -549,15 +643,38 @@ export function ConsultationFlow({
 
   /* --------------------------------- form --------------------------------- */
 
-  const showPrice = step === "plans" || step === "details";
-  const appChosen = data.need === "app" || data.need === "both";
-  const socialChosen = data.need === "social" || data.need === "both";
+  const hasPrice = Boolean(appPlanId || socialPlanId);
+  const showPrice = (step === "plans" || step === "details" || step === "review") && hasPrice;
+  const isLast = step === "review";
 
-  const barShowing = showPrice && Boolean(data.appPlanId || data.socialPlanId);
+  /** Short, plain labels for what they have answered so far. Tap one to change it. */
+  const chips: { id: StepId; label: string }[] = [];
+  if (data.need && index > 0) {
+    chips.push({ id: "need", label: needOptions.find((o) => o.id === data.need)?.title ?? "" });
+    if (appChosen && data.appPurpose && steps.indexOf("app") < index)
+      chips.push({ id: "app", label: purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? "" });
+    if (socialChosen && data.platforms.length > 0 && steps.indexOf("social") < index)
+      chips.push({
+        id: "social",
+        label: data.platforms.length === 1 ? (data.platforms[0] ?? "") : `${data.platforms.length} places to post`,
+      });
+    if (hasPrice && steps.indexOf("plans") < index)
+      chips.push({
+        id: "plans",
+        label: [appPlanId && getPlan(appPlanId).name, socialPlanId && getPlan(socialPlanId).name]
+          .filter(Boolean)
+          .join(" + "),
+      });
+  }
+
+  const nextLabel = step === "details" ? "Check my answers →" : "Continue →";
 
   return (
-    <div ref={topRef} className={`relative ${barShowing ? "pb-24 md:pb-0" : ""}`}>
-      <div className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-2xl border bg-background/60 p-5 shadow-sm backdrop-blur md:p-9">
+    <div ref={topRef} className={`relative ${barOn ? "pb-28 md:pb-0" : ""}`}>
+      <div
+        ref={cardRef}
+        className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-2xl border bg-background/60 p-5 shadow-sm backdrop-blur md:p-9"
+      >
         {/* Where am I? */}
         <div className="mb-7">
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
@@ -583,6 +700,24 @@ export function ConsultationFlow({
               style={{ width: `${((index + 1) / total) * 100}%` }}
             />
           </div>
+
+          {/* What you have picked so far. Tap one to change it. */}
+          {chips.length > 0 && !isLast && (
+            <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1" aria-label="Your answers so far">
+              {chips.map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => jumpTo(chip.id)}
+                  aria-label={`Change: ${chip.label}`}
+                  className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border bg-secondary px-3.5 text-sm font-bold hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {chip.label}
+                  <Pencil className="size-3.5 text-primary" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {step === "need" && (
@@ -754,7 +889,7 @@ export function ConsultationFlow({
             )}
 
             <div className="mt-8">
-              <PriceBox appPlanId={data.appPlanId} socialPlanId={data.socialPlanId} />
+              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
             </div>
           </StepShell>
         )}
@@ -830,8 +965,55 @@ export function ConsultationFlow({
               </label>
             </div>
 
+          </StepShell>
+        )}
+
+        {step === "review" && (
+          <StepShell>
+            <StepHeading
+              title="Check your answers"
+              copy="Look right? Tap Change next to anything you want to fix. Your other answers are kept."
+            />
+            <div className="rounded-2xl border bg-background px-4 md:px-6">
+              <ReviewRow
+                label="What you need"
+                value={needOptions.find((o) => o.id === data.need)?.title ?? ""}
+                onEdit={() => jumpTo("need")}
+              />
+              {appChosen && (
+                <ReviewRow
+                  label="Your app is for"
+                  value={purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? ""}
+                  onEdit={() => jumpTo("app")}
+                />
+              )}
+              {socialChosen && (
+                <ReviewRow
+                  label="Where we post"
+                  value={data.platforms.join(", ")}
+                  onEdit={() => jumpTo("social")}
+                />
+              )}
+              <ReviewRow
+                label="Your plan"
+                value={[
+                  appPlanId && `App: ${getPlan(appPlanId).name}`,
+                  socialPlanId && `Social media: ${getPlan(socialPlanId).name}`,
+                  appChosen && data.wantsStorePublishing && "Also in Google Play and the App Store",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+                onEdit={() => jumpTo("plans")}
+              />
+              <ReviewRow
+                label="How we reach you"
+                value={[data.fullName, data.businessName, data.email].filter(Boolean).join(" · ")}
+                onEdit={() => jumpTo("details")}
+              />
+            </div>
+
             <div className="mt-8">
-              <PriceBox appPlanId={data.appPlanId} socialPlanId={data.socialPlanId} />
+              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
             </div>
 
             <p className="mt-5 text-sm text-muted-foreground">
@@ -840,50 +1022,133 @@ export function ConsultationFlow({
           </StepShell>
         )}
 
-        {/* Back / forward */}
+        {/* Back / forward. On a computer it sits here; on a phone the same
+            buttons live in the bar fixed to the bottom of the screen. */}
         <div className="mt-9 border-t pt-6">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="hidden flex-wrap items-center gap-3 md:flex">
             {index > 0 && (
               <Button type="button" variant="ghost" size="lg" onClick={goBack}>
                 ← Back
               </Button>
             )}
-            {step !== "details" ? (
-              <Button type="button" size="lg" className="min-h-14 flex-1 sm:flex-none" onClick={goNext}>
-                Continue →
+            {!isLast ? (
+              <Button type="button" size="lg" className="min-h-14" onClick={goNext}>
+                {nextLabel}
               </Button>
             ) : (
-              <Button
-                type="button"
-                size="lg"
-                className="min-h-14 flex-1 sm:flex-none"
-                onClick={submit}
-                disabled={submitting}
-              >
+              <Button type="button" size="lg" className="min-h-14" onClick={submit} disabled={submitting}>
                 {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
               </Button>
             )}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground md:mt-3">
             Takes about a minute • No payment details • Nothing to pay today
           </p>
           {error && (
-            <p role="alert" className="mt-3 text-sm font-semibold text-destructive">
+            <p role="alert" className="mt-3 text-sm font-semibold text-destructive max-md:hidden">
               {error}
             </p>
           )}
         </div>
       </div>
 
-      {/* The price stays at the bottom of the screen on a phone, so it is always
-          visible while they change their mind. pr-20 keeps the monthly figure
-          clear of the floating back-to-top button. */}
-      {barShowing && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-5 pr-20 pt-3 shadow-[0_-8px_24px_-12px_rgba(10,20,60,0.35)] backdrop-blur md:hidden">
-          <PriceBox appPlanId={data.appPlanId} socialPlanId={data.socialPlanId} compact />
+      {/* Phone only. One bar, always in the same place: your price on the left
+          (tap it to see how it adds up), the one button that moves you on at the
+          right. It only shows while the form is on screen. */}
+      {barOn && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(10,20,60,0.35)] backdrop-blur md:hidden">
+          {error && (
+            <p role="alert" className="px-4 pb-2 text-sm font-semibold text-destructive">
+              {error}
+            </p>
+          )}
+          <div className="flex items-center gap-3 px-4">
+            {index > 0 && (
+              <button
+                type="button"
+                onClick={goBack}
+                aria-label="Go back one step"
+                className="flex min-h-14 shrink-0 items-center justify-center rounded-xl border-2 px-4 text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                ←
+              </button>
+            )}
+            {showPrice && !isLast && (
+              <BarPrice appPlanId={appPlanId} socialPlanId={socialPlanId} onOpen={() => setBreakdownOpen(true)} />
+            )}
+            {!isLast ? (
+              <Button type="button" size="lg" className="min-h-14 flex-1" onClick={goNext}>
+                {nextLabel}
+              </Button>
+            ) : (
+              <Button type="button" size="lg" className="min-h-14 flex-1" onClick={submit} disabled={submitting}>
+                {submitting ? "Sending…" : "Accept. Pay Nothing Today →"}
+              </Button>
+            )}
+          </div>
         </div>
       )}
+
+      <Sheet open={breakdownOpen} onOpenChange={setBreakdownOpen}>
+        <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-2xl">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-xl font-extrabold">How your price adds up</SheetTitle>
+            <SheetDescription>Change your plan any time and this updates.</SheetDescription>
+          </SheetHeader>
+          <div className="mt-4">
+            <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
+          </div>
+          {step !== "plans" && !isLast && (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="mt-4 min-h-14 w-full"
+              onClick={() => {
+                setBreakdownOpen(false);
+                jumpTo("plans");
+              }}
+            >
+              Change my plan
+            </Button>
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
+  );
+}
+
+/** The price in the phone bar. A tap opens the full breakdown. */
+function BarPrice({
+  appPlanId,
+  socialPlanId,
+  onOpen,
+}: {
+  appPlanId: AppPlanId | "";
+  socialPlanId: SocialPlanId | "";
+  onOpen: () => void;
+}) {
+  const { money } = useLocalizedPrice();
+  const estimate = calculateEstimate({
+    ...(appPlanId ? { appPlanId } : {}),
+    ...(socialPlanId ? { socialPlanId } : {}),
+    isFounding: foundingOfferActive(),
+  });
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label="See how your price adds up"
+      className="min-w-0 flex-1 rounded-xl py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <span className="flex items-center gap-1 text-lg font-extrabold leading-tight">
+        {money(estimate.payNow)}
+        <ChevronUp className="size-4 text-primary" aria-hidden="true" />
+      </span>
+      <span className="block text-[11px] font-bold leading-tight text-muted-foreground">
+        to start, then {money(estimate.monthly)}/mo
+      </span>
+    </button>
   );
 }
 

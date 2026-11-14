@@ -40,7 +40,7 @@ export function BackToTop() {
       type="button"
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-4 right-4 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full border border-electric/40 bg-navy text-electric shadow-lg transition-colors hover:bg-navy/90 hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+      className="back-to-top fixed bottom-4 right-4 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full border border-electric/40 bg-navy text-electric shadow-lg transition-colors hover:bg-navy/90 hover:text-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
     >
       <ArrowUp className="size-5" aria-hidden="true" />
     </button>

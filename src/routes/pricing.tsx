@@ -5,7 +5,6 @@ import { PageHero, ConsultationSection } from "@/components/page-blocks";
 import { PricingSection } from "@/components/pricing-section";
 import { FaqSection } from "@/components/faq-section";
 import { RoiCalculator } from "@/components/roi-calculator";
-import { SavingsPill } from "@/components/savings-pill";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { packages, terms } from "@/lib/pricing";
 
@@ -102,7 +101,6 @@ function PricingPage() {
 
       <ConsultationSection heading="Book your free demo call." />
       <FaqSection />
-      <SavingsPill />
     </AudienceLayout>
   );
 }

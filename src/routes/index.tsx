@@ -7,7 +7,6 @@ import { FaqSection } from "@/components/faq-section";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { SavingsPill } from "@/components/savings-pill";
 import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
 import { PricingSection } from "@/components/pricing-section";
 import { PlansSection } from "@/components/plans-section";
@@ -209,7 +208,6 @@ function Index() {
 
       <SiteFooter />
       <BackToTop />
-      <SavingsPill />
     </main>
   );
 }

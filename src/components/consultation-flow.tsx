@@ -469,6 +469,8 @@ export function ConsultationFlow({
   const [returnTo, setReturnTo] = useState<StepId | null>(null);
   const [inView, setInView] = useState(false);
   const [breakdownOpen, setBreakdownOpen] = useState(false);
+  /** The problem picked in "Fix this one for me", sent along with the answers. */
+  const [problem, setProblem] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
@@ -501,8 +503,18 @@ export function ConsultationFlow({
       // Land on the question itself, not the heading above it.
       window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
     };
+    const onProblem = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail !== "string") return;
+      setProblem(detail.slice(0, 120));
+      window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
+    };
     window.addEventListener("elevex:need", onNeed);
-    return () => window.removeEventListener("elevex:need", onNeed);
+    window.addEventListener("elevex:problem", onProblem);
+    return () => {
+      window.removeEventListener("elevex:need", onNeed);
+      window.removeEventListener("elevex:problem", onProblem);
+    };
   }, []);
 
   const steps = useMemo<StepId[]>(() => buildSteps(data.need), [data.need]);
@@ -690,6 +702,7 @@ export function ConsultationFlow({
       wantsStorePublishing: appChosen && data.wantsStorePublishing,
       serviceFocus: serviceFocus ?? "",
       industry: industry ?? "",
+      problemToFix: problem,
       appPlanName: appPlanId ? getPlan(appPlanId).name : "",
       socialPlanName: socialPlanId ? getPlan(socialPlanId).name : "",
       customerType: isFounding ? "Founding" : "Regular",
@@ -794,7 +807,7 @@ export function ConsultationFlow({
     <div ref={topRef} className={`relative ${barOn ? "pb-32 md:pb-0" : ""}`}>
       <div
         ref={cardRef}
-        className="mx-auto w-full max-w-3xl scroll-mt-24 rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
+        className="mx-auto w-full max-w-3xl scroll-mt-36 rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
       >
         {/* Where am I? */}
         <div className="mb-7">
@@ -817,6 +830,23 @@ export function ConsultationFlow({
               style={{ width: `${((index + 1) / total) * 100}%` }}
             />
           </div>
+
+          {problem && (
+            <p className="mt-4 flex items-start gap-2 rounded-xl bg-secondary px-3.5 py-2.5 text-sm">
+              <span className="min-w-0 flex-1">
+                <span className="font-bold">We'll fix: </span>
+                <span className="text-muted-foreground">{problem}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setProblem("")}
+                aria-label="Remove this note"
+                className="-my-1.5 -mr-2 flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </p>
+          )}
 
           {/* What you have picked so far. Tap one to change it. */}
           {chips.length > 0 && !isLast && (

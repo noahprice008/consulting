@@ -8,13 +8,14 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
+import { ProblemsSection } from "@/components/problems-section";
 import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
 import { HeroScene } from "@/components/hero-scene";
 import { CtaScene } from "@/components/cta-scene";
 import { ArrowRight } from "lucide-react";
-import { BOOK_HREF, BOOK_LABEL, FoundingOfferSection, ProofStrip, WorkShowcase, startIntake } from "@/components/sales-sections";
+import { BOOK_HREF, BOOK_LABEL, FoundingOfferSection, WorkShowcase, startIntake } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
 const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about a minute, and get a free preview before you pay anything.";
@@ -36,41 +37,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const solutions = [
-  {
-    n: "01",
-    title: "A website that wins the job",
-    before: "People find you, see a dated page and call the next business on the list.",
-    after: "A fast, phone-friendly site that shows your best work and reviews, with a one-tap way to ask for a quote — day or night.",
-    change: "More enquiries, and evenings that stay yours.",
-    tags: ["Websites", "Landing pages", "Google profile"],
-  },
-  {
-    n: "02",
-    title: "No more typing things twice",
-    before: "One enquiry means re-typing the same details into a quote, a CRM and a calendar.",
-    after: "One enquiry updates your calendar, your CRM and your inbox on its own — the tools you already pay for, finally talking to each other.",
-    change: "Hours of admin back every week.",
-    tags: ["Automations", "CRM", "Your existing tools"],
-  },
-  {
-    n: "03",
-    title: "Answers at 9pm, not 9am",
-    before: "An enquiry lands after hours and waits until morning. By then they've booked someone else.",
-    after: "An AI assistant answers common questions instantly, sorts serious leads from time-wasters and leaves you a short summary.",
-    change: "You stop losing work to whoever replies first.",
-    tags: ["AI assistant", "Instant replies", "Lead sorting"],
-  },
-  {
-    n: "04",
-    title: "A diary that fills itself",
-    before: "Phone tag to book people in, quotes that go quiet and no-shows that cost you a slot.",
-    after: "Customers book into your real availability, get reminders automatically, and quiet quotes get a polite follow-up.",
-    change: "A full diary without chasing anyone.",
-    tags: ["Online booking", "Reminders", "Follow-ups"],
-  },
-];
 
 function Index() {
   const { smallCoin } = useLocalizedPrice();
@@ -127,42 +93,11 @@ function Index() {
         </div>
       </section>
 
-      {/* 2. Proof */}
-      <ProofStrip />
-
-      {/* 3. What we fix: the problem first, then what changes */}
-      <section id="solutions" className="scroll-mt-20 bg-background py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
-            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Four everyday problems we fix for good.</h2>
-            <p className="max-w-xl text-lg text-muted-foreground">We don't sell technology for its own sake. We find what's costing you time and money, then fix it with the simplest thing that works.</p>
-          </div>
-          <div className="mt-12 border-b">
-            <div className="hidden grid-cols-[1fr_1.15fr_1.35fr] gap-10 pb-3 text-sm font-bold text-muted-foreground lg:grid">
-              <span>The problem</span><span>Today</span><span>Once we've fixed it</span>
-            </div>
-            {solutions.map((item) => (
-              <article key={item.n} className="grid gap-3 border-t py-7 lg:grid-cols-[1fr_1.15fr_1.35fr] lg:gap-10 lg:py-8">
-                <h3 className="text-xl font-extrabold leading-snug md:text-2xl">{item.title}</h3>
-                <p className="text-muted-foreground"><span className="font-bold text-foreground/70 lg:hidden">Today: </span>{item.before}</p>
-                <div>
-                  <p><span className="font-bold text-primary lg:hidden">Once we've fixed it: </span>{item.after}</p>
-                  <p className="mt-2 font-extrabold text-primary">{item.change}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mt-8 text-lg">
-            <span className="text-muted-foreground">Recognise one of these?</span>{" "}
-            <a href={BOOK_HREF} className="inline-flex items-center gap-1.5 font-bold text-primary underline-offset-4 hover:underline">
-              Tell us which, and we'll show you the fix <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </p>
-        </div>
-      </section>
-
-      {/* 4. Our work */}
+      {/* 2. Our work: proof first */}
       <WorkShowcase />
+
+      {/* 3. What we fix */}
+      <ProblemsSection />
 
       {/* 5. How it works */}
       <StepFlow

@@ -32,6 +32,11 @@ export function startIntake(need: "app" | "social" | "both") {
   window.dispatchEvent(new CustomEvent("elevex:need", { detail: need }));
 }
 
+/** Open the intake form with a note of the problem the visitor picked. */
+export function startWithProblem(problem: string) {
+  window.dispatchEvent(new CustomEvent("elevex:problem", { detail: problem }));
+}
+
 /* ------------------------------------------------------------------ */
 /* Founding-client offer                                               */
 /* ------------------------------------------------------------------ */
@@ -134,45 +139,7 @@ export function FoundingOfferSection() {
 /* ------------------------------------------------------------------ */
 /* Proof strip                                                         */
 /* ------------------------------------------------------------------ */
-export function ProofStrip() {
-  const shown = projects.filter((p) => p.status !== "soon");
-  return (
-    <section aria-label="Platforms we've built" className="border-b bg-background py-6 md:py-7">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:px-8">
-        <p className="shrink-0 px-5 text-sm font-bold text-muted-foreground lg:px-0">Apps we built and run</p>
-        {/* One tidy row. On a phone it scrolls sideways instead of stacking. */}
-        <ul className="snap-row flex gap-2.5 overflow-x-auto px-5 pb-1 lg:px-0 xl:justify-between xl:overflow-visible xl:pb-0">
-          {shown.map((p) => (
-            <li key={p.id} className="shrink-0">
-              <a
-                href={`/work#${p.id}`}
-                className="group flex h-11 items-center gap-2.5 rounded-xl border bg-card pl-1.5 pr-3.5 text-sm font-bold text-foreground/85 transition-colors hover:border-primary/50 hover:text-primary"
-              >
-                {p.icon ? (
-                  <img
-                    src={p.icon}
-                    alt=""
-                    width={32}
-                    height={32}
-                    loading="lazy"
-                    className="size-8 rounded-lg object-contain"
-                  />
-                ) : (
-                  <span className="size-8 rounded-lg" style={{ background: p.accent }} aria-hidden="true" />
-                )}
-                <span className="whitespace-nowrap">{p.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
-/* ------------------------------------------------------------------ */
-/* Work showcase                                                       */
-/* ------------------------------------------------------------------ */
 function StatusPill({ status }: { status: Project["status"] }) {
   const map = {
     live: [
@@ -555,7 +522,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
   const count = projects.length;
   const go = (n: number) => setIdx((n + count) % count);
 
-  // /work#travel-safety-watch (from the proof strip) opens that app.
+  // /work#travel-safety-watch opens that app.
   useEffect(() => {
     const pick = () => {
       const i = projects.findIndex((x) => x.id === window.location.hash.slice(1));
@@ -591,6 +558,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
   }));
   const next = projects[(idx + 1) % count]!;
   const features = full ? p.features : p.features.slice(0, 4);
+  const [more, setMore] = useState(false);
 
   return (
     <div id="work-explorer" className="scroll-mt-24">
@@ -647,7 +615,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
             {p.group === "next" ? <NextVisual /> : <ProjectVisual p={p} compact />}
             <StoreSticker p={p} />
           </div>
-          <div className="flex min-w-0 flex-col p-6 md:p-9">
+          <div className="flex min-w-0 flex-col p-5 md:p-9">
             <div className="flex flex-wrap items-center gap-2">
               {p.group !== "next" && <StatusPill status={p.status} />}
               <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -655,8 +623,18 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
               </span>
             </div>
             <h3 className="mt-3 text-2xl font-extrabold md:text-3xl">{p.name}</h3>
-            <p className="mt-3 text-muted-foreground">{p.summary}</p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+            <p className={`mt-3 text-muted-foreground ${full || more ? "" : "max-md:line-clamp-3"}`}>{p.summary}</p>
+            {!full && (
+              <button
+                type="button"
+                onClick={() => setMore((v) => !v)}
+                aria-expanded={more}
+                className="mt-2 inline-flex min-h-10 items-center self-start text-sm font-bold text-primary md:hidden"
+              >
+                {more ? "Show less" : "Read more"}
+              </button>
+            )}
+            <ul className={`mt-5 gap-2 sm:grid-cols-2 ${full || more ? "grid" : "hidden md:grid"}`}>
               {features.map((f) => (
                 <li key={f} className="flex gap-2 text-sm">
                   <Check
@@ -723,19 +701,19 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
 /** Home page "Our work": the compact explorer. */
 export function WorkShowcase() {
   return (
-    <section id="work" className="scroll-mt-20 bg-secondary py-20 md:py-28">
+    <section id="work" className="scroll-mt-20 border-b bg-secondary py-14 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <p className="eyebrow text-primary">Our work</p>
-        <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:items-end">
-          <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
+        <div className="mt-3 grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-6">
+          <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
             Real apps you can open and try.
           </h2>
-          <p className="max-w-xl text-lg text-muted-foreground">
+          <p className="max-w-xl text-base text-muted-foreground md:text-lg">
             We built and run every one of these. Open a demo and click around. Yours would be
             made the same way, around how you work.
           </p>
         </div>
-        <div className="mt-10">
+        <div className="mt-7 md:mt-10">
           <WorkExplorer />
         </div>
         <div className="mt-8 text-center">

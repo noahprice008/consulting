@@ -108,13 +108,13 @@ function Index() {
       />
 
       {/* 6. Intake form → n8n workflow */}
-      <section id="consultation" className="scroll-mt-20 bg-background py-20 md:py-28">
+      <section id="consultation" className="scroll-mt-16 bg-background pb-20 pt-4 md:scroll-mt-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
             <p className="mt-2 text-sm text-muted-foreground sm:mt-4 sm:text-base">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
           </div>
-          <div className="mt-5 md:mt-10"><ConsultationFlow /></div>
+          <div className="mt-4 md:mt-10"><ConsultationFlow /></div>
         </div>
       </section>
 

@@ -222,13 +222,13 @@ export const BOOKING_NOTE =
 
 export function ConsultationSection({ industry, heading = "Tell us what you need. We'll show you what we'd build." }: { industry?: string; heading?: string }) {
   return (
-    <section id="consultation" className="scroll-mt-20 bg-secondary py-20 md:py-28">
+    <section id="consultation" className="scroll-mt-16 bg-secondary pb-20 pt-4 md:scroll-mt-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <h2 className="max-w-3xl text-2xl font-extrabold sm:text-3xl leading-tight md:text-5xl">{heading}</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:mt-4 sm:text-base">
           {BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a>
         </p>
-        <div className="mt-5 md:mt-12"><ConsultationFlow industry={industry} /></div>
+        <div className="mt-4 md:mt-12"><ConsultationFlow industry={industry} /></div>
       </div>
     </section>
   );

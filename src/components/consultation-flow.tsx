@@ -245,9 +245,9 @@ function BigChoice({
 
 function StepHeading({ title, copy }: { title: string; copy?: string }) {
   return (
-    <div className="mb-7">
-      <h3 className="text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
-      {copy && <p className="mt-3 text-lg leading-snug text-muted-foreground">{copy}</p>}
+    <div className="mb-4 md:mb-7">
+      <h3 className="text-2xl md:text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
+      {copy && <p className="mt-2 text-base md:mt-3 md:text-lg leading-snug text-muted-foreground">{copy}</p>}
     </div>
   );
 }
@@ -810,7 +810,7 @@ export function ConsultationFlow({
         className="mx-auto w-full max-w-3xl scroll-mt-36 rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
       >
         {/* Where am I? */}
-        <div className="mb-7">
+        <div className="mb-4 md:mb-7">
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
             <p className="text-sm font-bold text-primary">
               Step {index + 1} of {total}

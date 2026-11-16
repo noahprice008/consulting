@@ -49,7 +49,7 @@ function Index() {
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
-          <div className="animate-reveal">
+          <div>
             <p className="eyebrow text-electric">Apps and social media, done for you</p>
             <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
               You tell us what you need. We build it. You stop worrying about it.
@@ -108,13 +108,13 @@ function Index() {
       />
 
       {/* 6. Intake form → n8n workflow */}
-      <section id="consultation" className="scroll-mt-20 bg-background py-20 md:py-28">
+      <section id="consultation" className="scroll-mt-16 bg-background pb-20 pt-4 md:scroll-mt-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
-            <p className="mt-4 text-base text-muted-foreground">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
+            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
+            <p className="mt-2 text-sm text-muted-foreground sm:mt-4 sm:text-base">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
           </div>
-          <div className="mt-10"><ConsultationFlow /></div>
+          <div className="mt-4 md:mt-10"><ConsultationFlow /></div>
         </div>
       </section>
 

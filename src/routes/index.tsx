@@ -49,7 +49,7 @@ function Index() {
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full" forceDark intensity={1.4} />
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
-          <div >
+          <div>
             <p className="eyebrow text-electric">Apps and social media, done for you</p>
             <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
               You tell us what you need. We build it. You stop worrying about it.

@@ -55,7 +55,7 @@ export function PageHero({ eyebrow, title, subtitle, primary, badge }: {
         <Link to="/" className="inline-flex items-center gap-1 text-sm font-semibold text-cloud/55 hover:text-electric">
           <ChevronLeft className="h-4 w-4" aria-hidden="true" /> ELEVEX home
         </Link>
-        <div className="mt-8 max-w-4xl animate-reveal">
+        <div className="mt-8 max-w-4xl">
           <Eyebrow dark>{eyebrow}</Eyebrow>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] md:text-5xl lg:text-6xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-cloud/75 md:text-xl">{subtitle}</p>
@@ -224,11 +224,11 @@ export function ConsultationSection({ industry, heading = "Tell us what you need
   return (
     <section id="consultation" className="scroll-mt-20 bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <h2 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">{heading}</h2>
-        <p className="mt-4 max-w-2xl text-base text-muted-foreground">
+        <h2 className="max-w-3xl text-2xl font-extrabold sm:text-3xl leading-tight md:text-5xl">{heading}</h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:mt-4 sm:text-base">
           {BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="text-primary hover:text-electric">sales@elevex.digital</a>
         </p>
-        <div className="mt-12"><ConsultationFlow industry={industry} /></div>
+        <div className="mt-5 md:mt-12"><ConsultationFlow industry={industry} /></div>
       </div>
     </section>
   );

@@ -83,7 +83,8 @@ export function SiteHeader() {
   return (
     <>
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cloud/10 bg-navy/95 backdrop-blur">
-      <PromoBar />
+      {/* On phones the bar scrolls away with the page; only the header stays fixed. */}
+      <PromoBar className="relative z-10 hidden sm:block" />
       <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
         <a
           href="/"
@@ -175,6 +176,7 @@ export function SiteHeader() {
       </div>
           <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary via-electric to-cloud" />
     </header>
+    <PromoBar className="absolute inset-x-0 top-[4.5rem] z-40 bg-navy sm:hidden" />
     </>
   );
 }

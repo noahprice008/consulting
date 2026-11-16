@@ -37,7 +37,7 @@ export function ServiceHero({ eyebrow, title, subtitle, breadcrumb }: {
     <DarkSurface className="pt-28">
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-12 lg:px-8 lg:pb-24 lg:pt-20">
         <Breadcrumbs label={breadcrumb} />
-        <div className="mt-8 max-w-4xl animate-reveal">
+        <div className="mt-8 max-w-4xl">
           <p className="eyebrow text-electric">{sentence(eyebrow)}</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-cloud/75 md:text-xl">{subtitle}</p>

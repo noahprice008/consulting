@@ -773,7 +773,7 @@ function offerLine(days: number | null) {
 }
 
 /** Slim announcement bar shown above the header on every page. */
-export function PromoBar() {
+export function PromoBar({ className = "relative z-10" }: { className?: string }) {
   const [open, setOpen] = useState(true);
   useEffect(() => {
     try {
@@ -784,7 +784,7 @@ export function PromoBar() {
   }, []);
   if (!foundingOfferActive() || !open) return null;
   return (
-    <div className="relative z-10 border-b border-cloud/10 bg-primary/25 text-cloud">
+    <div className={`${className} border-b border-cloud/10 bg-primary/25 text-cloud`}>
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-x-3 gap-y-1 px-10 py-2 text-center text-[13px] font-semibold sm:flex-row">
         <Gift className="hidden h-4 w-4 shrink-0 text-electric sm:block" aria-hidden="true" />
         <p>

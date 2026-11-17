@@ -352,7 +352,8 @@ export type Estimate = {
 const monthlyForPlan = (p: { monthly: Money }, bundle: boolean, founding: boolean): Money =>
   roundMoney(times(p.monthly, (bundle ? 1 - BUNDLE_DISCOUNT : 1) * (founding ? 1 - FOUNDING_OFFER.monthlyDiscount : 1)));
 
-const zero: Money = { usd: 0, gbp: 0 };
+export const FREE_PRICE: Money = { usd: 0, gbp: 0 };
+const zero = FREE_PRICE;
 const add = (a: Money, b: Money): Money => ({ usd: a.usd + b.usd, gbp: a.gbp + b.gbp });
 const times = (m: Money, n: number): Money => ({ usd: m.usd * n, gbp: m.gbp * n });
 const minus = (a: Money, b: Money): Money => ({ usd: a.usd - b.usd, gbp: a.gbp - b.gbp });

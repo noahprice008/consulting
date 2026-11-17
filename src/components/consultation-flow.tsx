@@ -35,6 +35,7 @@ import {
   CAPACITY,
   FOUNDING_OFFER,
   extras,
+  FREE_PRICE,
   type AppPlanId,
   type SocialPlanId,
   type Plan,
@@ -424,7 +425,7 @@ function PriceBox({
 
       <p className="mt-4 flex items-start gap-2.5 text-lg font-extrabold">
         <Check className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
-        <span>To pay today: {money({ usd: 0, gbp: 0 })}. We never ask for card details.</span>
+        <span>To pay today: {money(FREE_PRICE)}. We never ask for card details.</span>
       </p>
     </div>
   );
@@ -1348,7 +1349,7 @@ function BarPrice({
         <ChevronUp className="size-4 text-primary" aria-hidden="true" />
       </span>
       <span className="block text-xs font-bold leading-tight text-primary dark:text-electric">
-        {money({ usd: 0, gbp: 0 })} to pay today. Tap for details.
+        {money(FREE_PRICE)} to pay today. Tap for details.
       </span>
     </button>
   );

@@ -1,5 +1,5 @@
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { appPlans, socialPlans, packages, extras, terms, FOUNDING_OFFER, SOCIAL_PAYMENT_NOTE } from "@/lib/pricing";
+import { appPlans, socialPlans, packages, extras, terms, FOUNDING_OFFER, SOCIAL_PAYMENT_NOTE, getPackage } from "@/lib/pricing";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 type QA = { q: string; a: React.ReactNode };
@@ -35,7 +35,7 @@ const groups: { category: string; items: QA[] }[] = [
     category: "How it works & our guarantee",
     items: [
       { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build a real, working version of what you asked for, and we show it to you on a short video call. You don't pay anything — and we don't ask for payment details — until you've seen it and want to go ahead." },
-      { q: "How long does it take to go live?", a: "It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: a Rise Website takes about 2 weeks, Climb Website 3–4 weeks and Summit Website 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way." },
+      { q: "How long does it take to go live?", a: `It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: ${getPackage("launch").name} takes about 2 weeks, ${getPackage("grow").name} 3–4 weeks and ${getPackage("scale").name} 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way.` },
       { q: "When do I pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
       { q: "What's the launch guarantee?", a: GUARANTEE },
       { q: "What happens in the first 30 days after launch?", a: "That's your settle-in period. Ask for as many small changes as you like — wording, photos, a form field, a reminder time — and we'll show you and your team how everything works." },

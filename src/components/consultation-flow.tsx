@@ -9,7 +9,7 @@ import {
   HelpCircle,
   Smartphone,
   Megaphone,
-  Layers,
+  Globe,
   Pencil,
   ChevronUp,
   ArrowLeft,
@@ -27,7 +27,9 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 import {
   appPlans,
   socialPlans,
+  packages,
   getPlan,
+  getPackage,
   calculateEstimate,
   foundingOfferActive,
   foundingSpotsLeft,
@@ -38,7 +40,8 @@ import {
   FREE_PRICE,
   type AppPlanId,
   type SocialPlanId,
-  type Plan,
+  type PackageId,
+  type Money,
 } from "@/lib/pricing";
 import {
   formSubmissionTestWebhook,
@@ -48,13 +51,16 @@ import {
 
 /* --------------------------------- types --------------------------------- */
 
-type Need = "app" | "social" | "both";
+type Product = "app" | "social" | "website";
+/** What other parts of the page may ask the form to open with. */
+type Need = Product | "both";
 type AppPurpose = "bookings" | "selling" | "information" | "staff" | "other";
 type YesNo = "yes" | "no" | "unsure";
 type Frequency = "monthly" | "weekly" | "daily";
 
 type FormData = {
-  need: Need | "";
+  /** Everything they asked for. One, two or all three. */
+  needs: Product[];
   appPurpose: AppPurpose | "";
   appSignIn: YesNo | "";
   appPayments: YesNo | "";
@@ -62,6 +68,7 @@ type FormData = {
   postFrequency: Frequency | "";
   appPlanId: AppPlanId | "";
   socialPlanId: SocialPlanId | "";
+  websitePlanId: PackageId | "";
   wantsStorePublishing: boolean;
   fullName: string;
   businessName: string;
@@ -74,7 +81,7 @@ type FormData = {
 };
 
 const initialData: FormData = {
-  need: "",
+  needs: [],
   appPurpose: "",
   appSignIn: "",
   appPayments: "",
@@ -82,6 +89,7 @@ const initialData: FormData = {
   postFrequency: "",
   appPlanId: "",
   socialPlanId: "",
+  websitePlanId: "",
   wantsStorePublishing: false,
   fullName: "",
   businessName: "",
@@ -94,11 +102,37 @@ const initialData: FormData = {
 
 /* --------------------------------- options -------------------------------- */
 
-const needOptions: { id: Need; title: string; copy: string; icon: LucideIcon }[] = [
-  { id: "app", title: "An app", copy: "Something your customers open on their phone.", icon: Smartphone },
-  { id: "social", title: "My social media handled", copy: "We write and post for you, every week.", icon: Megaphone },
-  { id: "both", title: "Both", copy: "An app and your social media, with 10% off every month.", icon: Layers },
+const needOptions: { id: Product; title: string; short: string; copy: string; icon: LucideIcon }[] = [
+  { id: "app", title: "An app", short: "App", copy: "Something your customers open on their phone.", icon: Smartphone },
+  { id: "social", title: "My social media handled", short: "Social media", copy: "We write and post for you, every week.", icon: Megaphone },
+  { id: "website", title: "A website", short: "Website", copy: "A site that brings in enquiries.", icon: Globe },
 ];
+/** Always app, social, website, whatever order they were tapped in. */
+const orderNeeds = (needs: Product[]): Product[] => needOptions.map((o) => o.id).filter((id) => needs.includes(id));
+const needsLabel = (needs: Product[], key: "title" | "short" = "title") =>
+  needOptions.filter((o) => needs.includes(o.id)).map((o) => o[key]).join(" + ");
+
+/** One question decides the website plan. The plan can still be changed on the next screen. */
+const websiteOptions: { id: PackageId; title: string }[] = [
+  { id: "launch", title: "Show my business and bring in enquiries" },
+  { id: "grow", title: "Take bookings and follow up for me" },
+  { id: "scale", title: "Answer customers day and night" },
+];
+const websitePurposeLabel = (id: PackageId | "") => websiteOptions.find((o) => o.id === id)?.title ?? "";
+
+/** A plan card can show an app plan, a social plan or a website package. */
+type CardPlan = {
+  id: string;
+  kind: "app" | "social" | "website";
+  name: string;
+  tagline: string;
+  build: Money;
+  monthly: Money;
+  features: string[];
+};
+const websitePlans: CardPlan[] = packages.map((p) => ({
+  id: p.id, kind: "website", name: p.name, tagline: p.tagline, build: p.setup, monthly: p.monthly, features: p.features,
+}));
 
 const purposeOptions: { id: AppPurpose; title: string; icon: LucideIcon }[] = [
   { id: "bookings", title: "Taking bookings", icon: CalendarCheck },
@@ -131,11 +165,12 @@ const frequencyLabel = (value: Frequency | ""): string =>
   frequencyOptions.find((o) => o.id === value)?.title ?? "Skipped";
 
 /** The questions, in order, for a given answer to "what do you need?". One question per screen. */
-function buildSteps(need: Need | ""): StepId[] {
+function buildSteps(needs: Product[]): StepId[] {
   const list: StepId[] = ["need"];
-  if (need === "app" || need === "both") list.push("purpose", "signin", "payments");
-  if (need === "social" || need === "both") list.push("platforms", "frequency");
-  if (need) list.push("plans", "details", "review");
+  if (needs.includes("app")) list.push("purpose", "signin", "payments");
+  if (needs.includes("social")) list.push("platforms", "frequency");
+  if (needs.includes("website")) list.push("website");
+  if (needs.length > 0) list.push("plans", "details", "review");
   return list;
 }
 
@@ -305,7 +340,7 @@ function PlanCard({
   onClick,
   badge,
 }: {
-  plan: Plan;
+  plan: CardPlan;
   selected: boolean;
   onClick: () => void;
   badge?: string | undefined;
@@ -313,7 +348,11 @@ function PlanCard({
   const { money } = useLocalizedPrice();
   const founding = foundingOfferActive();
   const est = calculateEstimate({
-    ...(plan.id.startsWith("app-") ? { appPlanId: plan.id as AppPlanId } : { socialPlanId: plan.id as SocialPlanId }),
+    ...(plan.kind === "app"
+      ? { appPlanId: plan.id as AppPlanId }
+      : plan.kind === "social"
+        ? { socialPlanId: plan.id as SocialPlanId }
+        : { websitePlanId: plan.id as PackageId }),
     isFounding: founding,
   });
   return (
@@ -376,19 +415,22 @@ function PlanCard({
 function PriceBox({
   appPlanId,
   socialPlanId,
+  websitePlanId,
 }: {
   appPlanId: AppPlanId | "";
   socialPlanId: SocialPlanId | "";
+  websitePlanId: PackageId | "";
 }) {
   const { money } = useLocalizedPrice();
   const isFounding = foundingOfferActive();
   const estimate = calculateEstimate({
     ...(appPlanId ? { appPlanId } : {}),
     ...(socialPlanId ? { socialPlanId } : {}),
+    ...(websitePlanId ? { websitePlanId } : {}),
     isFounding,
   });
 
-  if (!appPlanId && !socialPlanId) return null;
+  if (!appPlanId && !socialPlanId && !websitePlanId) return null;
 
   return (
     <div className="rounded-2xl border-2 border-primary/30 bg-primary/[0.04] p-5 md:p-6">
@@ -401,9 +443,9 @@ function PriceBox({
         <p className="mt-1 text-base font-bold text-primary dark:text-electric">
           You save {money(estimate.monthlySaving)} every month
           {estimate.hasBundle && isFounding
-            ? " (10% for taking both, plus your founding discount)"
+            ? " (10% for taking more than one, plus your founding discount)"
             : estimate.hasBundle
-              ? " for taking both"
+              ? " for taking more than one"
               : " as a founding client"}
           .
         </p>
@@ -433,7 +475,7 @@ function PriceBox({
 
 /* ---------------------------------- flow ---------------------------------- */
 
-type StepId = "need" | "purpose" | "signin" | "payments" | "platforms" | "frequency" | "plans" | "details" | "review";
+type StepId = "need" | "purpose" | "signin" | "payments" | "platforms" | "frequency" | "website" | "plans" | "details" | "review";
 
 /** A plain-English row for the "check your answers" screen. */
 function ReviewRow({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) {
@@ -479,6 +521,8 @@ export function ConsultationFlow({
 
   const isFounding = foundingOfferActive();
   const queue = queueStatus(CAPACITY.inProgressNow);
+  /** The currency this visitor is shown, sent along so our emails match the site. */
+  const { currency } = useLocalizedPrice();
 
   const update = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((current) => ({ ...current, [key]: value }));
@@ -498,8 +542,9 @@ export function ConsultationFlow({
   useEffect(() => {
     const onNeed = (event: Event) => {
       const need = (event as CustomEvent<Need>).detail;
-      if (need !== "app" && need !== "social" && need !== "both") return;
-      setData((current) => (current.need ? current : { ...current, need }));
+      if (need !== "app" && need !== "social" && need !== "website" && need !== "both") return;
+      const needs: Product[] = need === "both" ? ["app", "social"] : [need];
+      setData((current) => (current.needs.length > 0 ? current : { ...current, needs }));
       setIndex((current) => (current === 0 ? 1 : current));
       // Land on the question itself, not the heading above it.
       window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
@@ -518,7 +563,7 @@ export function ConsultationFlow({
     };
   }, []);
 
-  const steps = useMemo<StepId[]>(() => buildSteps(data.need), [data.need]);
+  const steps = useMemo<StepId[]>(() => buildSteps(data.needs), [data.needs]);
 
   const step = steps[index] ?? "need";
   /**
@@ -527,14 +572,16 @@ export function ConsultationFlow({
    * journey instead: this question, one about it, your plans, your details, and
    * a last look at your answers.
    */
-  const total = data.need ? steps.length : 7;
+  const total = data.needs.length > 0 ? steps.length : 7;
 
   // Only the plans that match what they asked for count. Switching from "both"
   // to one thing must not leave the other plan quietly in the price.
-  const appChosen = data.need === "app" || data.need === "both";
-  const socialChosen = data.need === "social" || data.need === "both";
+  const appChosen = data.needs.includes("app");
+  const socialChosen = data.needs.includes("social");
+  const websiteChosen = data.needs.includes("website");
   const appPlanId: AppPlanId | "" = appChosen ? data.appPlanId : "";
   const socialPlanId: SocialPlanId | "" = socialChosen ? data.socialPlanId : "";
+  const websitePlanId: PackageId | "" = websiteChosen ? data.websitePlanId : "";
 
   // Is the form on screen? The bottom bar only exists while it is, so it never
   // follows people down the rest of the page.
@@ -595,10 +642,14 @@ export function ConsultationFlow({
   const goNext = (override: Partial<FormData> = {}) => {
     clearAdvance();
     const d: FormData = { ...data, ...override };
-    const nextSteps = buildSteps(d.need);
+    const nextSteps = buildSteps(d.needs);
 
-    if (step === "need" && !d.need) {
-      setError("Please choose one to carry on.");
+    if (step === "need" && d.needs.length === 0) {
+      setError("Please choose at least one to carry on.");
+      return;
+    }
+    if (step === "website" && !d.websitePlanId) {
+      setError("Please choose what your website should do.");
       return;
     }
     if (step === "purpose" && !d.appPurpose) {
@@ -634,10 +685,10 @@ export function ConsultationFlow({
       setData((current) => ({
         ...current,
         appPlanId:
-          current.appPlanId || (current.need === "app" || current.need === "both" ? suggestAppPlan(current) : ""),
+          current.appPlanId || (current.needs.includes("app") ? suggestAppPlan(current) : ""),
         socialPlanId:
           current.socialPlanId ||
-          (current.need === "social" || current.need === "both" ? suggestSocialPlan(current) : ""),
+          (current.needs.includes("social") ? suggestSocialPlan(current) : ""),
       }));
     }
     setIndex(Math.min(nextSteps.length - 1, next));
@@ -693,13 +744,20 @@ export function ConsultationFlow({
     const estimate = calculateEstimate({
       ...(appPlanId ? { appPlanId } : {}),
       ...(socialPlanId ? { socialPlanId } : {}),
+      ...(websitePlanId ? { websitePlanId } : {}),
       isFounding,
     });
 
     const payload = {
       ...data,
+      // The workflow reads `need` as plain words, e.g. "App + Website".
+      need: needsLabel(data.needs, "short"),
       appPlanId,
       socialPlanId,
+      websitePlanId,
+      websitePlanName: websitePlanId ? getPackage(websitePlanId).name : "",
+      websitePurpose: websitePurposeLabel(websitePlanId),
+      currency,
       wantsStorePublishing: appChosen && data.wantsStorePublishing,
       serviceFocus: serviceFocus ?? "",
       industry: industry ?? "",
@@ -746,9 +804,11 @@ export function ConsultationFlow({
         <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">{queue.message}</p>
         <ul className="mx-auto mt-7 grid max-w-md gap-3 text-left text-base">
           {[
-            data.appPlanId
+            appPlanId
               ? "We build your free preview — a real, working version of your app."
-              : "We write you a free sample of the posts we would put out for you.",
+              : websitePlanId
+                ? "We build your free preview — a real, working version of your website."
+                : "We write you a free sample of the posts we would put out for you.",
             "Then we email you to book a short video call, and show it to you on screen.",
             "You decide on the call. Nothing to pay until you do.",
           ].map((item) => (
@@ -770,14 +830,14 @@ export function ConsultationFlow({
 
   /* --------------------------------- form --------------------------------- */
 
-  const hasPrice = Boolean(appPlanId || socialPlanId);
+  const hasPrice = Boolean(appPlanId || socialPlanId || websitePlanId);
   const showPrice = (step === "plans" || step === "details" || step === "review") && hasPrice;
   const isLast = step === "review";
 
   /** Short, plain labels for what they have answered so far. Tap one to change it. */
   const chips: { id: StepId; label: string }[] = [];
-  if (data.need && index > 0) {
-    chips.push({ id: "need", label: needOptions.find((o) => o.id === data.need)?.title ?? "" });
+  if (data.needs.length > 0 && index > 0) {
+    chips.push({ id: "need", label: needsLabel(data.needs, "short") });
     if (appChosen && data.appPurpose && steps.indexOf("purpose") < index)
       chips.push({ id: "purpose", label: purposeOptions.find((o) => o.id === data.appPurpose)?.title ?? "" });
     if (socialChosen && data.platforms.length > 0 && steps.indexOf("platforms") < index)
@@ -788,7 +848,11 @@ export function ConsultationFlow({
     if (hasPrice && steps.indexOf("plans") < index)
       chips.push({
         id: "plans",
-        label: [appPlanId && getPlan(appPlanId).name, socialPlanId && getPlan(socialPlanId).name]
+        label: [
+          appPlanId && getPlan(appPlanId).name,
+          socialPlanId && getPlan(socialPlanId).name,
+          websitePlanId && getPackage(websitePlanId).name,
+        ]
           .filter(Boolean)
           .join(" + "),
       });
@@ -872,7 +936,7 @@ export function ConsultationFlow({
           <StepShell>
             <StepHeading
               title="What do you need?"
-              copy="Tap the one that sounds most like you. You can change your mind at any point."
+              copy="Tap all that fit, then press Continue. You can change your mind at any point."
             />
             <div className="grid gap-3">
               {needOptions.map((option) => (
@@ -881,11 +945,22 @@ export function ConsultationFlow({
                   title={option.title}
                   copy={option.copy}
                   icon={option.icon}
-                  selected={data.need === option.id}
-                  onClick={() => choose("need", option.id)}
+                  selected={data.needs.includes(option.id)}
+                  onClick={() => {
+                    setData((current) => ({
+                      ...current,
+                      needs: orderNeeds(toggle(current.needs, option.id) as Product[]),
+                    }));
+                    setError("");
+                  }}
                 />
               ))}
             </div>
+            {data.needs.length >= 2 && (
+              <p className="mt-4 rounded-xl bg-secondary px-4 py-3 text-base font-bold" role="status">
+                10% off every month for taking more than one.
+              </p>
+            )}
           </StepShell>
         )}
 
@@ -991,6 +1066,23 @@ export function ConsultationFlow({
           </StepShell>
         )}
 
+        {step === "website" && (
+          <StepShell>
+            <StepHeading title="What should your website do?" copy="Tap the closest one. You can change it on the next screen." />
+            <div className="grid gap-3">
+              {websiteOptions.map((option) => (
+                <BigChoice
+                  key={option.id}
+                  title={option.title}
+                  copy={getPackage(option.id).name}
+                  selected={data.websitePlanId === option.id}
+                  onClick={() => choose("websitePlanId", option.id)}
+                />
+              ))}
+            </div>
+          </StepShell>
+        )}
+
         {step === "plans" && (
           <StepShell>
             <StepHeading
@@ -1049,8 +1141,24 @@ export function ConsultationFlow({
               </fieldset>
             )}
 
+            {websiteChosen && (
+              <fieldset className={appChosen || socialChosen ? "mt-10" : ""}>
+                <legend className="mb-4 text-lg font-extrabold">Your website</legend>
+                <div className="grid gap-3">
+                  {websitePlans.map((plan) => (
+                    <PlanCard
+                      key={plan.id}
+                      plan={plan}
+                      selected={data.websitePlanId === plan.id}
+                      onClick={() => update("websitePlanId", plan.id as PackageId)}
+                    />
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
             <div className="mt-8">
-              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
+              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} />
             </div>
           </StepShell>
         )}
@@ -1138,7 +1246,7 @@ export function ConsultationFlow({
             <div className="rounded-2xl border bg-background px-4 md:px-6">
               <ReviewRow
                 label="What you need"
-                value={needOptions.find((o) => o.id === data.need)?.title ?? ""}
+                value={needsLabel(data.needs)}
                 onEdit={() => jumpTo("need")}
               />
               {appChosen && (
@@ -1174,11 +1282,19 @@ export function ConsultationFlow({
                   />
                 </>
               )}
+              {websiteChosen && (
+                <ReviewRow
+                  label="Your website should"
+                  value={websitePurposeLabel(data.websitePlanId)}
+                  onEdit={() => jumpTo("website")}
+                />
+              )}
               <ReviewRow
                 label="Your plan"
                 value={[
                   appPlanId && `App: ${getPlan(appPlanId).name}`,
                   socialPlanId && `Social media: ${getPlan(socialPlanId).name}`,
+                  websitePlanId && `Website: ${getPackage(websitePlanId).name}`,
                   appChosen && data.wantsStorePublishing && "Also in Google Play and the App Store",
                 ]
                   .filter(Boolean)
@@ -1193,7 +1309,7 @@ export function ConsultationFlow({
             </div>
 
             <div className="mt-8">
-              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
+              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} />
             </div>
 
             <p className="mt-5 text-sm text-muted-foreground">
@@ -1265,7 +1381,7 @@ export function ConsultationFlow({
               </button>
             )}
             {showPrice && !isLast && (
-              <BarPrice appPlanId={appPlanId} socialPlanId={socialPlanId} onOpen={() => setBreakdownOpen(true)} />
+              <BarPrice appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} onOpen={() => setBreakdownOpen(true)} />
             )}
             {!isLast ? (
               <Button
@@ -1298,7 +1414,7 @@ export function ConsultationFlow({
             <SheetDescription>Change your plan any time and this updates.</SheetDescription>
           </SheetHeader>
           <div className="mt-4">
-            <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} />
+            <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} />
           </div>
           {step !== "plans" && !isLast && (
             <Button
@@ -1324,16 +1440,19 @@ export function ConsultationFlow({
 function BarPrice({
   appPlanId,
   socialPlanId,
+  websitePlanId,
   onOpen,
 }: {
   appPlanId: AppPlanId | "";
   socialPlanId: SocialPlanId | "";
+  websitePlanId: PackageId | "";
   onOpen: () => void;
 }) {
   const { money } = useLocalizedPrice();
   const estimate = calculateEstimate({
     ...(appPlanId ? { appPlanId } : {}),
     ...(socialPlanId ? { socialPlanId } : {}),
+    ...(websitePlanId ? { websitePlanId } : {}),
     isFounding: foundingOfferActive(),
   });
   return (

@@ -28,7 +28,7 @@ export const BOOK_HREF = "#consultation";
 export const BOOK_LABEL = "Start my free preview";
 
 /** Open the intake form with the first answer already filled in. */
-export function startIntake(need: "app" | "social" | "both") {
+export function startIntake(need: "app" | "social" | "website" | "both") {
   window.dispatchEvent(new CustomEvent("elevex:need", { detail: need }));
 }
 

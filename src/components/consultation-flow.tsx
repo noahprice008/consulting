@@ -354,7 +354,7 @@ function PlanCard({
           </span>
         ) : (
           <span className="mt-1 block text-sm font-semibold text-muted-foreground">
-            Plus {money(plan.build)} once to build it, which includes your first month.
+            {plan.kind === "social" ? "No build fee. Your first month is paid before we start." : <>Plus {money(plan.build)} once to build it, which includes your first month.</>}
           </span>
         )}
       </span>
@@ -411,7 +411,7 @@ function PriceBox({
 
       <div className="mt-5 rounded-xl bg-background p-4">
         <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
-          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment (one-off build fee)"}
+          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment"}
         </p>
         <p className="mt-1 text-2xl font-extrabold">{money(estimate.payNow)}</p>
         <p className="mt-1 text-base text-muted-foreground">

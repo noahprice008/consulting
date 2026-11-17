@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, Send, X } from "lucide-react";
 import { useChat } from "@/components/chat-provider";
+import { appPlans, socialPlans, packages, SOCIAL_PAYMENT_NOTE } from "@/lib/pricing";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import {
   chatbotContactTestWebhook,
@@ -51,7 +52,7 @@ const KB: Entry[] = [
   {
     keys: ["price", "pricing", "cost", "how much", "plan", "monthly", "fee", "package"],
     answer:
-      "Apps: Simple £390 / $490 to build + £65 / $79 a month. Standard £1,030 / $1,290 + £119 / $149 a month. Complete £1,990 / $2,490 + £239 / $299 a month. Social media: Basic £150 / $190 + £159 / $199 a month. Plus £230 / $290 + £279 / $349 a month. Full £390 / $490 + £439 / $549 a month. Websites: Launch £395 / $495 + £119 / $149 a month. Grow £995 / $1,245 + £279 / $349 a month. Scale £1,950 / $2,450 + £549 / $690 a month. Every build fee includes your first month. Prices exclude any applicable taxes.",
+      "{{pricing}}",
     link: { label: "See pricing →", href: "/pricing" },
   },
   {
@@ -92,7 +93,8 @@ function findAnswer(input: string): Msg {
 
 export function AiChatWidget() {
   const { open, setOpen } = useChat();
-  const { text } = useLocalizedPrice();
+  const { text, money } = useLocalizedPrice();
+  const pricingAnswer = [...appPlans.map((p) => `${p.name}: ${money(p.build)} to build + ${money(p.monthly)}/month.`), ...socialPlans.map((p) => `${p.name}: ${money(p.monthly)}/month. ${SOCIAL_PAYMENT_NOTE}`), ...packages.map((p) => `${p.name}: ${money(p.setup)} to build + ${money(p.monthly)}/month.`)].join(" ");
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"chat" | "lead">("chat");
@@ -177,7 +179,7 @@ export function AiChatWidget() {
             {messages.map((msg, index) => (
               <div key={index} className={msg.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${msg.role === "user" ? "bg-electric font-semibold text-navy" : "bg-cloud/8 text-cloud/85 ring-1 ring-cloud/10"}`}>
-                  <p>{text(msg.text)}</p>
+                  <p>{text(msg.text.replace("{{pricing}}", pricingAnswer))}</p>
                   {msg.link && (
                     <a href={msg.link.href} onClick={() => setOpen(false)} className="mt-2 inline-block text-xs font-extrabold text-electric hover:underline">
                       {msg.link.label}

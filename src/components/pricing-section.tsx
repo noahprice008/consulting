@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { TiltCard } from "@/components/tilt-card";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { packages, extras, terms, type PackageId } from "@/lib/pricing";
+import { packages, appPlans, extras, terms, BUNDLE_LINE, WEBSITE_NOTE, type PackageId } from "@/lib/pricing";
 import { BOOK_HREF, BOOK_LABEL } from "@/components/sales-sections";
 import { Check, ShieldCheck } from "lucide-react";
 
@@ -29,8 +29,9 @@ export function GuaranteeBand({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function PricingSection({ recommend, title, intro }: { recommend?: PackageId | undefined; title?: string; intro?: string }) {
+export function PricingSection({ recommend, title, intro, product = "websites" }: { recommend?: PackageId | undefined; title?: string; intro?: string; product?: "apps" | "websites" | "automation" }) {
   const { money } = useLocalizedPrice();
+  const cards = product === "apps" ? appPlans.map((p) => ({ ...p, setup: p.build, from: false, launchTime: "" })) : product === "automation" ? packages.filter((p) => p.id !== "launch") : packages;
   return (
     <section id="pricing" className="scroll-mt-20 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -41,7 +42,8 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
         </p>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {packages.map((p) => {
+          {product === "automation" && <AuditCard />}
+          {cards.map((p) => {
             const highlighted = recommend ? recommend === p.id : p.popular;
             const badge = recommend === p.id ? "Recommended for you" : p.popular && !recommend ? "Most popular" : null;
             return (
@@ -59,7 +61,7 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
                   <p className="mt-1 text-sm font-semibold text-muted-foreground">
                     after {p.from ? "from " : ""}{money(p.setup)} to build it, which includes your first month
                   </p>
-                  <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold text-foreground">{p.launchTime}</p>
+                  {p.launchTime && <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold text-foreground">{p.launchTime}</p>}
                 </div>
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
                   {p.features.map((f) => (
@@ -77,18 +79,15 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
           })}
         </div>
 
+        {product === "websites" && <p className="mt-6 text-sm text-muted-foreground">{WEBSITE_NOTE}</p>}
         <div className="mt-6">
-          <article className="flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 sm:flex-row sm:items-center md:p-7">
-            <div className="max-w-md">
-              <h3 className="text-lg font-extrabold">{extras.audit.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{extras.audit.copy}</p>
-            </div>
-            <div className="shrink-0 sm:text-right">
-              <p className="text-2xl font-extrabold">{money(extras.audit.price)}</p>
-              <p className="text-xs font-semibold text-muted-foreground">{extras.audit.note}</p>
-            </div>
+          {product !== "automation" && <AuditCard />}
+          <article className="mt-6 rounded-2xl border bg-secondary p-6">
+            <h3 className="text-lg font-extrabold">{extras.storePublishing.name}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{extras.storePublishing.copy} An extra, from {money(extras.storePublishing.price)}. {extras.storePublishing.note}</p>
           </article>
         </div>
+        <p className="mt-6 text-sm text-muted-foreground">{BUNDLE_LINE}</p>
 
         <div className="mt-10"><GuaranteeBand /></div>
 
@@ -103,4 +102,12 @@ export function PricingSection({ recommend, title, intro }: { recommend?: Packag
       </div>
     </section>
   );
+}
+
+function AuditCard() {
+  const { money } = useLocalizedPrice();
+  return <article className="flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 md:p-7">
+    <div className="max-w-md"><h3 className="text-lg font-extrabold">{extras.audit.name}</h3><p className="mt-1 text-sm text-muted-foreground">{extras.audit.copy}</p></div>
+    <div><p className="text-2xl font-extrabold">{money(extras.audit.price)}</p><p className="text-xs font-semibold text-muted-foreground">{extras.audit.note}</p></div>
+  </article>;
 }

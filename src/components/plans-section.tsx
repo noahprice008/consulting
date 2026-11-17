@@ -8,7 +8,9 @@ import {
   packages,
   extras,
   terms,
-  BUNDLE_DISCOUNT,
+  BUNDLE_LINE,
+  WEBSITE_NOTE,
+  SOCIAL_PAYMENT_NOTE,
   foundingOfferActive,
   FOUNDING_OFFER,
   type Money,
@@ -83,8 +85,7 @@ function PlanCard({ card, tab }: { card: Card; tab: TabId }) {
           <span className="ml-1 text-base font-semibold text-muted-foreground">a month</span>
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          after {card.from ? "from " : ""}
-          {money(card.build)} to build it, which includes your first month
+          {tab === "social" ? SOCIAL_PAYMENT_NOTE : <>after {card.from ? "from " : ""}{money(card.build)} to build it, which includes your first month</>}
         </p>
         {card.note && (
           <p className="mt-3 inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold">{card.note}</p>
@@ -125,7 +126,7 @@ export function PlansSection({ title, intro }: { title?: string; intro?: string 
   const founding = foundingOfferActive();
   const [tab, setTab] = useState<TabId>("apps");
   const sectionRef = useRef<HTMLElement>(null);
-  const active = tabs.find((t) => t.id === tab)!;
+  const active = tabs.find((t) => t.id === tab) ?? tabs[0];
 
   // Links such as /#social or /#pricing open the matching tab.
   useEffect(() => {
@@ -141,12 +142,15 @@ export function PlansSection({ title, intro }: { title?: string; intro?: string 
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
+  if (!active) return null;
+
   const onKey = (event: React.KeyboardEvent) => {
     const i = tabs.findIndex((t) => t.id === tab);
     const move = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!move) return;
     event.preventDefault();
-    const next = tabs[(i + move + tabs.length) % tabs.length]!;
+    const next = tabs[(i + move + tabs.length) % tabs.length];
+    if (!next) return;
     setTab(next.id);
     document.getElementById(`plans-tab-${next.id}`)?.focus();
   };
@@ -201,9 +205,10 @@ export function PlansSection({ title, intro }: { title?: string; intro?: string 
               <PlanCard key={card.id} card={card} tab={tab} />
             ))}
           </div>
+          {tab === "websites" && <p className="mt-6 text-sm text-muted-foreground">{WEBSITE_NOTE}</p>}
           <p className="text-xs font-semibold text-muted-foreground lg:hidden">Swipe to see all three.</p>
 
-          {tab === "apps" && (
+          {(
             <div className="mt-6 rounded-2xl border bg-secondary p-6">
               <h4 className="text-base font-extrabold">{extras.storePublishing.name}</h4>
               <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
@@ -212,7 +217,7 @@ export function PlansSection({ title, intro }: { title?: string; intro?: string 
               </p>
             </div>
           )}
-          {tab === "websites" && (
+          {(
             <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border bg-secondary p-6 sm:flex-row sm:items-center">
               <div className="max-w-xl">
                 <h4 className="text-base font-extrabold">{extras.audit.name}</h4>
@@ -224,10 +229,9 @@ export function PlansSection({ title, intro }: { title?: string; intro?: string 
               </div>
             </div>
           )}
-          {tab !== "websites" && (
+          {(
             <p className="mt-6 text-sm text-muted-foreground">
-              <span className="font-bold text-foreground">Need an app and social media?</span> Take both and we take{" "}
-              {Math.round(BUNDLE_DISCOUNT * 100)}% off your monthly payment, for as long as you stay.
+              {BUNDLE_LINE}
               {founding && (
                 <>
                   {" "}

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep product prices, display tier names and discount arithmetic in src/lib/pricing.ts; consumers use explicit Money values so fixed GBP prices remain consistent without changing intake identifiers.

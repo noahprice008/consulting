@@ -8,7 +8,7 @@ import { RoiCalculator } from "@/components/roi-calculator";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { packages, terms } from "@/lib/pricing";
 
-const title = "Pricing — Websites, Automation & AI | ELEVEX";
+const title = "Pricing: Apps, Social Media & Websites | ELEVEX";
 const description = "Clear prices for small businesses: apps, social media and websites. One build fee that includes your first month, one monthly price, a free preview first, no contract and a launch guarantee.";
 const url = "https://elevex.digital/pricing";
 

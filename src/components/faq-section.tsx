@@ -1,5 +1,5 @@
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { appPlans, socialPlans, packages, extras, terms, FOUNDING_OFFER } from "@/lib/pricing";
+import { appPlans, socialPlans, packages, extras, terms, FOUNDING_OFFER, SOCIAL_PAYMENT_NOTE, getPackage } from "@/lib/pricing";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 type QA = { q: string; a: React.ReactNode };
@@ -13,7 +13,7 @@ function PriceList() {
       <ul className="space-y-2">
         {[...appPlans, ...socialPlans].map((p) => (
           <li key={p.id} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span>
-            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {money(p.build)} to build it, which includes your first month, then {money(p.monthly)}/month. {p.tagline}.</span>
+            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {p.kind === "social" ? `${SOCIAL_PAYMENT_NOTE} ` : <>{money(p.build)} to build it, which includes your first month, then </>}{money(p.monthly)}/month. {p.tagline}.</span>
           </li>
         ))}
         {packages.map((p) => (
@@ -35,7 +35,7 @@ const groups: { category: string; items: QA[] }[] = [
     category: "How it works & our guarantee",
     items: [
       { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build a real, working version of what you asked for, and we show it to you on a short video call. You don't pay anything — and we don't ask for payment details — until you've seen it and want to go ahead." },
-      { q: "How long does it take to go live?", a: "It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: a Launch website takes about 2 weeks, Grow 3–4 weeks and Scale 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way." },
+      { q: "How long does it take to go live?", a: `It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: ${getPackage("launch").name} takes about 2 weeks, ${getPackage("grow").name} 3–4 weeks and ${getPackage("scale").name} 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way.` },
       { q: "When do I pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
       { q: "What's the launch guarantee?", a: GUARANTEE },
       { q: "What happens in the first 30 days after launch?", a: "That's your settle-in period. Ask for as many small changes as you like — wording, photos, a form field, a reminder time — and we'll show you and your team how everything works." },
@@ -47,7 +47,7 @@ const groups: { category: string; items: QA[] }[] = [
       { q: "How much does it cost?", a: <PriceList /> },
       { q: "Why is there a build fee?", a: "Because building your system properly takes real work — design, setup, connecting your tools and testing. A fair build fee keeps the monthly price low and means every client gets proper attention, rather than rushed free builds that nobody looks after. Your first month is included in it." },
       { q: "Is there a contract?", a: "No. Once your first month is paid you can stop whenever you like, and you won't be charged again. Many website plans lock you in for 12–36 months; we'd rather keep you because it's working." },
-      { q: "What's different for founding clients?", a: `${terms.founding} In return we ask for ${FOUNDING_OFFER.ask}. It applies to apps and social media, not the website packages.` },
+      { q: "What's different for founding clients?", a: `${terms.founding} In return we ask for ${FOUNDING_OFFER.ask}. It applies to apps, social media and websites.` },
       {
         q: "What does the monthly plan cover?",
         a: (

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
 import { PageHero, Eyebrow, FinalCta } from "@/components/page-blocks";
 import { NodeFlow } from "@/components/node-flow";
+import { getPackage } from "@/lib/pricing";
 
 const title = "Automation Blueprint Gallery | ELEVEX";
 const description = "See exactly how ELEVEX automations run in your business — step-by-step blueprints for booking, reminders, reviews and instant lead response.";
@@ -59,7 +60,7 @@ function BlueprintsPage() {
         title="See exactly what would run in the background of your business."
         subtitle="Automation is not an abstract idea. Each blueprint below is a live system we build, install and support — mapped step by step so you can see precisely where your time comes back."
         primary={{ label: "Get My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
-        badge="Grow includes up to 3 automations and Scale up to 6 — no per-automation billing."
+        badge={`${getPackage("grow").name} includes up to 3 automations and ${getPackage("scale").name} up to 6 — no per-automation billing.`}
       />
 
       <section className="bg-background py-24 md:py-32">

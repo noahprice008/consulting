@@ -35,6 +35,7 @@ import {
   CAPACITY,
   FOUNDING_OFFER,
   extras,
+  FREE_PRICE,
   type AppPlanId,
   type SocialPlanId,
   type Plan,
@@ -354,7 +355,7 @@ function PlanCard({
           </span>
         ) : (
           <span className="mt-1 block text-sm font-semibold text-muted-foreground">
-            Plus {money(plan.build)} once to build it, which includes your first month.
+            {plan.kind === "social" ? "No build fee. Your first month is paid before we start." : <>Plus {money(plan.build)} once to build it, which includes your first month.</>}
           </span>
         )}
       </span>
@@ -411,7 +412,7 @@ function PriceBox({
 
       <div className="mt-5 rounded-xl bg-background p-4">
         <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
-          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment (one-off build fee)"}
+          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment"}
         </p>
         <p className="mt-1 text-2xl font-extrabold">{money(estimate.payNow)}</p>
         <p className="mt-1 text-base text-muted-foreground">
@@ -424,7 +425,7 @@ function PriceBox({
 
       <p className="mt-4 flex items-start gap-2.5 text-lg font-extrabold">
         <Check className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
-        <span>To pay today: {money({ usd: 0, gbp: 0 })}. We never ask for card details.</span>
+        <span>To pay today: {money(FREE_PRICE)}. We never ask for card details.</span>
       </p>
     </div>
   );
@@ -1348,7 +1349,7 @@ function BarPrice({
         <ChevronUp className="size-4 text-primary" aria-hidden="true" />
       </span>
       <span className="block text-xs font-bold leading-tight text-primary dark:text-electric">
-        {money({ usd: 0, gbp: 0 })} to pay today. Tap for details.
+        {money(FREE_PRICE)} to pay today. Tap for details.
       </span>
     </button>
   );

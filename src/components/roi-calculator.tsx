@@ -3,20 +3,21 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { packages, type PackageId } from "@/lib/pricing";
+import { packages, ROI_DEFAULT_RATE, type PackageId } from "@/lib/pricing";
 
 const WEEKS_PER_MONTH = 4.3;
-const DEFAULT_RATE_USD = 30;
+const DEFAULT_RATE_USD = ROI_DEFAULT_RATE.usd;
 
 export function RoiCalculator() {
   const { price, convert, toUsd, symbol, money: fmt, isUK } = useLocalizedPrice();
   // All maths stays in USD; conversion happens at display time only.
-  const money = (usdValue: number) => price(Math.round(usdValue));
+  const money = (usdValue: number) => price(usdValue);
 
   const [hours, setHours] = useState(8);
   const [rate, setRate] = useState(DEFAULT_RATE_USD);
   const [planId, setPlanId] = useState<PackageId>("grow");
-  const plan = packages.find((p) => p.id === planId)!;
+  const plan = packages.find((p) => p.id === planId);
+  if (!plan) return null;
   // Plan prices are explicit per currency; normalise to USD for the maths.
   const monthlyUsd = isUK ? toUsd(plan.monthly.gbp) : plan.monthly.usd;
   const setupUsd = isUK ? toUsd(plan.setup.gbp) : plan.setup.usd;
@@ -57,7 +58,7 @@ export function RoiCalculator() {
 
             <div className="mt-8 border-t border-cloud/12 pt-6">
               <label htmlFor="roi-rate" className="text-sm font-bold text-cloud/80">What's an hour of your time worth?</label>
-              <p className="mt-1 text-xs leading-relaxed text-cloud/45">Set to a basic admin rate of {money(DEFAULT_RATE_USD)}/hr. If you charge customers more than that per hour, use your own rate.</p>
+              <p className="mt-1 text-xs leading-relaxed text-cloud/45">Set to a basic admin rate of {fmt(ROI_DEFAULT_RATE)}/hr. If you charge customers more than that per hour, use your own rate.</p>
               <div className="mt-3 flex items-center gap-3">
                 <span className="text-lg font-extrabold text-cloud/70">{symbol}</span>
                 <Input
@@ -112,7 +113,7 @@ export function RoiCalculator() {
               </div>
             </div>
             <p className="mt-6 text-lg font-extrabold">
-              {payback ? <>The {plan.name} setup pays for itself in about <span className="text-electric">{payback} month{payback === 1 ? "" : "s"}</span>.</> : <>At these numbers, start smaller — Launch may be the better fit.</>}
+              {payback ? <>The {plan.name} setup pays for itself in about <span className="text-electric">{payback} month{payback === 1 ? "" : "s"}</span>.</> : <>At these numbers, start smaller — {packages[0]?.name} may be the better fit.</>}
             </p>
 
             <div className="mt-8 space-y-4">

@@ -105,7 +105,7 @@ export function ServicePage({ hero, explanation, serviceFocus, ctaLabel, path, r
         steps={serviceSteps}
         callout={processCallout}
       />
-      <PricingSection recommend={recommend} />
+      <PricingSection recommend={recommend} product={path === "/app-development" ? "apps" : path === "/website-design" ? "websites" : "automation"} />
       <section id="consultation" className="scroll-mt-20 bg-secondary py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <h2 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">{ctaLabel}</h2>

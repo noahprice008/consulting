@@ -3,12 +3,12 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 /**
  * Display-only currency localization.
  * All prices are authored in USD; UK visitors see the GBP equivalent.
- * Package prices come from src/lib/pricing.ts with explicit USD and GBP amounts; UK clients are billed in GBP.
+ * Package prices come from src/lib/pricing.ts with explicit USD and GBP amounts; billing is unchanged.
  */
-import type { Money } from "@/lib/pricing";
+import { ESTIMATE_CURRENCY_RATE, type Money } from "@/lib/pricing";
 
 /** Only used for free-form estimates (e.g. hourly rates in the ROI calculator). Package prices are explicit in pricing.ts. */
-export const USD_TO_GBP = 0.8;
+export const USD_TO_GBP = ESTIMATE_CURRENCY_RATE;
 
 type CurrencyCode = "USD" | "GBP";
 

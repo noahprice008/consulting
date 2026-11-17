@@ -13,7 +13,7 @@ function PriceList() {
       <ul className="space-y-2">
         {[...appPlans, ...socialPlans].map((p) => (
           <li key={p.id} className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span>
-            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {p.kind === "social" ? SOCIAL_PAYMENT_NOTE : <>{money(p.build)} to build it, which includes your first month, then </>}{money(p.monthly)}/month. {p.tagline}.</span>
+            <span><strong className="font-extrabold text-foreground">{p.name}</strong> — {p.kind === "social" ? `${SOCIAL_PAYMENT_NOTE} ` : <>{money(p.build)} to build it, which includes your first month, then </>}{money(p.monthly)}/month. {p.tagline}.</span>
           </li>
         ))}
         {packages.map((p) => (

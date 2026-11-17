@@ -11,7 +11,7 @@ const DEFAULT_RATE_USD = ROI_DEFAULT_RATE.usd;
 export function RoiCalculator() {
   const { price, convert, toUsd, symbol, money: fmt, isUK } = useLocalizedPrice();
   // All maths stays in USD; conversion happens at display time only.
-  const money = (usdValue: number) => price(Math.round(usdValue));
+  const money = (usdValue: number) => price(usdValue);
 
   const [hours, setHours] = useState(8);
   const [rate, setRate] = useState(DEFAULT_RATE_USD);

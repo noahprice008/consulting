@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep product prices, display tier names and discount arithmetic in src/lib/pricing.ts; consumers use explicit Money values so fixed GBP prices remain consistent without changing intake identifiers.
+- Run pricing tests with the standalone vitest.config.ts to isolate pure price arithmetic from the application SSR plugins.

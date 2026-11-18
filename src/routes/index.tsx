@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
 import { ProblemsSection } from "@/components/problems-section";
+import { CalculatorTeaser } from "@/components/calculator-teaser";
 import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
@@ -98,6 +99,9 @@ function Index() {
 
       {/* 3. What we fix */}
       <ProblemsSection />
+
+      {/* 4. Savings calculator teaser → /pricing#roi-calculator */}
+      <CalculatorTeaser />
 
       {/* 5. How it works */}
       <StepFlow

@@ -18,6 +18,7 @@ const groups: Group[] = [
       ["What we fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
+      ["Savings calculator", "/pricing#roi-calculator"],
       ["About", "/#about"],
       ["FAQ", "/#faq"],
       ["Start a free preview", "/#consultation"],

@@ -78,6 +78,12 @@ type FormData = {
   /** Kept in the same shape the n8n workflow already parses: names + data URLs. */
   logoNames: string[];
   logoBase64: string[];
+  /** Just starting out: no website, no logo yet. */
+  isNewBusiness: boolean;
+  /** They want us to design a logo for them. */
+  needsLogo: boolean;
+  /** Anything else they want us to know, in their own words. */
+  notes: string;
 };
 
 const initialData: FormData = {
@@ -98,6 +104,9 @@ const initialData: FormData = {
   website: "",
   logoNames: [],
   logoBase64: [],
+  isNewBusiness: false,
+  needsLogo: false,
+  notes: "",
 };
 
 /* --------------------------------- options -------------------------------- */
@@ -762,6 +771,7 @@ export function ConsultationFlow({
       serviceFocus: serviceFocus ?? "",
       industry: industry ?? "",
       problemToFix: problem,
+      notes: data.notes.trim().slice(0, 1500),
       appPlanName: appPlanId ? getPlan(appPlanId).name : "",
       socialPlanName: socialPlanId ? getPlan(socialPlanId).name : "",
       customerType: isFounding ? "Founding" : "Regular",
@@ -1197,6 +1207,18 @@ export function ConsultationFlow({
                 value={data.phone}
                 onChange={(value) => update("phone", value)}
               />
+              <label className="flex min-h-16 w-full cursor-pointer items-start gap-4 rounded-2xl border-2 border-dashed border-border p-4 text-left transition-colors hover:border-primary/50">
+                <input
+                  type="checkbox"
+                  checked={data.isNewBusiness}
+                  onChange={(event) => update("isNewBusiness", event.target.checked)}
+                  className="mt-0.5 size-6 shrink-0 accent-[var(--primary)]"
+                />
+                <span className="min-w-0 flex-1">
+                  <strong className="block text-base font-extrabold">We are a new business</strong>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">Tick this if you are just starting out and do not have a website or logo yet. That is fine — we can help.</span>
+                </span>
+              </label>
               <Field
                 label="Your website"
                 required={false}
@@ -1231,6 +1253,35 @@ export function ConsultationFlow({
                     Got it ({data.logoNames.length}/5): {data.logoNames.join(", ")}
                   </span>
                 )}
+              </label>
+
+              <label className="flex min-h-16 w-full cursor-pointer items-start gap-4 rounded-2xl border-2 border-dashed border-border p-4 text-left transition-colors hover:border-primary/50">
+                <input
+                  type="checkbox"
+                  checked={data.needsLogo}
+                  onChange={(event) => update("needsLogo", event.target.checked)}
+                  className="mt-0.5 size-6 shrink-0 accent-[var(--primary)]"
+                />
+                <span className="min-w-0 flex-1">
+                  <strong className="block text-base font-extrabold">Please design a logo for us</strong>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">No logo yet, or want a new one? Tick this and we will design one for you. We talk about it on the call.</span>
+                </span>
+              </label>
+
+              <label className="block text-base font-bold">
+                Anything else we should know?{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
+                <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
+                  Write it in your own words. For example: "We need it in English and Spanish", or "We open next
+                  month".
+                </span>
+                <textarea
+                  rows={4}
+                  maxLength={1500}
+                  value={data.notes}
+                  onChange={(event) => update("notes", event.target.value)}
+                  className="mt-2 w-full rounded-xl border-2 border-border bg-background px-4 py-3 text-base font-normal transition-colors focus:border-primary focus:outline-none"
+                />
               </label>
             </div>
 
@@ -1306,6 +1357,19 @@ export function ConsultationFlow({
                 value={[data.fullName, data.businessName, data.email].filter(Boolean).join(" · ")}
                 onEdit={() => jumpTo("details")}
               />
+              {(data.isNewBusiness || data.needsLogo || data.notes.trim()) && (
+                <ReviewRow
+                  label="Your notes"
+                  value={[
+                    data.isNewBusiness && "New business",
+                    data.needsLogo && "Please design a logo",
+                    data.notes.trim(),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  onEdit={() => jumpTo("details")}
+                />
+              )}
             </div>
 
             <div className="mt-8">

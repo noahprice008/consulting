@@ -42,7 +42,7 @@ const KB: Entry[] = [
     keys: ["guarantee", "risk", "refund", "money back", "trial", "free"],
     answer:
       "The preview and the call are both free. We show you the preview on the call, you decide afterwards. If what we launch doesn't do what we agreed in writing, and we can't fix it within 14 days, we refund your build fee.",
-    link: { label: "Start a free preview →", href: "/#consultation" },
+    link: { label: "Get Started →", href: "/#consultation" },
   },
   {
     keys: ["cancel", "contract", "minimum", "leave", "export", "own", "ownership"],
@@ -59,13 +59,13 @@ const KB: Entry[] = [
     keys: ["contact", "email", "phone", "call", "reach", "sales", "support"],
     answer:
       "Sales: sales@elevex.digital • Info: info@elevex.digital • Support: support@elevex.digital",
-    link: { label: "Start a free preview →", href: "/#consultation" },
+    link: { label: "Get Started →", href: "/#consultation" },
   },
   {
     keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],
     answer:
       "Start with the short form — it takes about a minute and there's no sales pressure. You'll see your price as you answer. Then we build your free preview and email you to book a short video call, where we show it to you.",
-    link: { label: "Open the form →", href: "/#consultation" },
+    link: { label: "Get Started →", href: "/#consultation" },
   },
 ];
 

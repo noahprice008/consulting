@@ -59,7 +59,7 @@ function BlueprintsPage() {
         eyebrow="AUTOMATION BLUEPRINT GALLERY"
         title="See exactly what would run in the background of your business."
         subtitle="Automation is not an abstract idea. Each blueprint below is a live system we build, install and support — mapped step by step so you can see precisely where your time comes back."
-        primary={{ label: "Get My Price →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
+        primary={{ label: "Get Started →", note: "Your price in about a minute. Then a free preview, shown to you on a call." }}
         badge={`${getPackage("grow").name} includes up to 3 automations and ${getPackage("scale").name} up to 6 — no per-automation billing.`}
       />
 
@@ -86,7 +86,7 @@ function BlueprintsPage() {
 
       <FinalCta
         title="Want one of these mapped to your business?"
-        button="Start my free preview"
+        button="Get Started"
         subtext="A short online video call. No credit card, no obligation — just a clear picture of what we would automate first."
         email="sales@elevex.digital"
       />

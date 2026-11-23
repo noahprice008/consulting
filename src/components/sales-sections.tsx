@@ -25,7 +25,7 @@ import { projects, type Project } from "@/lib/work";
 
 /** Every call-to-action goes to the intake form, which feeds the n8n workflow. */
 export const BOOK_HREF = "#consultation";
-export const BOOK_LABEL = "Start my free preview";
+export const BOOK_LABEL = "Get Started";
 
 /** Open the intake form with the first answer already filled in. */
 export function startIntake(need: "app" | "social" | "website" | "both") {
@@ -856,7 +856,7 @@ export function FloatingOffer() {
           No build fee · {left} spot{left === 1 ? "" : "s"} left
         </span>
         <span className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-extrabold text-primary-foreground">
-          Get my price
+          Get Started
         </span>
       </a>
       <aside

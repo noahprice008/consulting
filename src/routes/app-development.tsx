@@ -39,7 +39,7 @@ function AppDevelopmentPage() {
         eyebrow: "Custom Application Development",
         title: "Software built around how your business actually works",
         subtitle: "We show you a free preview on a call first. Then a fixed quote, a clear timeline and a guarantee — no open-ended invoices.",
-        primary: "Build My Free App Demo",
+        primary: "Get Started",
         secondary: "See What's Possible",
       }}
       explanation={{

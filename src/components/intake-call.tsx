@@ -265,10 +265,6 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
             />
           )}
           <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true" />
-          {/* Play badge over the picture */}
-          <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg transition-transform group-hover:scale-110 motion-safe:animate-pulse" aria-hidden="true">
-            <Play className="ml-1 size-7 fill-current" />
-          </span>
           {/* Get Started at the bottom of the frame */}
           <span className="absolute inset-x-3 bottom-3 flex flex-col items-center gap-1.5">
             <span className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-lg font-extrabold text-primary-foreground shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--primary)_80%,transparent)] transition-transform group-hover:-translate-y-0.5 group-active:translate-y-0">

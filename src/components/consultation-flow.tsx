@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { IntakeCall, IntakeLobby, IntakeWelcome } from "@/components/intake-call";
+import { IntakeCall, IntakeLobby, IntakeWelcome, playGuideClip } from "@/components/intake-call";
 import {
   appPlans,
   socialPlans,
@@ -562,6 +562,9 @@ export function ConsultationFlow({
       setIndex((current) => (current === 0 ? 1 : current));
       // They already said what they need, so skip the greeting and ask the next question.
       setWelcoming(false);
+      // This runs inside the tap on the "I need an app" link, so the clip can start with sound right now.
+      const first = buildSteps(needs)[1];
+      if (first) playGuideClip(first);
       setMode((current) => (current === "form" ? current : "call"));
       // Land on the question itself, not the heading above it.
       window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
@@ -929,6 +932,7 @@ export function ConsultationFlow({
             type="button"
             onClick={() => {
               setWelcoming(false);
+              playGuideClip(step);
               setMode("call");
             }}
             className="mb-4 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
+import { getGuideVideo, startGuideClip } from "@/lib/guide-video";
 
 /**
  * The intake as a guided, full-screen window.
@@ -33,7 +34,7 @@ export function IntakeCall({
   children: ReactNode;
 }) {
   const clip = intakeVideos[videoKey];
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const onEndRef = useRef(onVideoEnd);
   onEndRef.current = onVideoEnd;
@@ -68,27 +69,69 @@ export function IntakeCall({
     return () => window.clearInterval(timer);
   }, []);
 
+  // Adopt the shared video element (it may already be playing from the tap) and listen to it.
+  useLayoutEffect(() => {
+    const video = getGuideVideo();
+    const stage = stageRef.current;
+    if (!video || !stage) return;
+    video.className = "size-full";
+    stage.prepend(video);
+    const onTime = () => setProgress(video.duration ? video.currentTime / video.duration : 0);
+    const onEnd = () => {
+      setEnded(true);
+      onEndRef.current?.();
+    };
+    const onPlay = () => {
+      setEnded(false);
+      setNeedsTap(false);
+    };
+    video.addEventListener("timeupdate", onTime);
+    video.addEventListener("ended", onEnd);
+    video.addEventListener("playing", onPlay);
+    return () => {
+      video.removeEventListener("timeupdate", onTime);
+      video.removeEventListener("ended", onEnd);
+      video.removeEventListener("playing", onPlay);
+      video.pause();
+      video.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = getGuideVideo();
+    if (!video) return;
+    video.className = `size-full ${typing ? "object-cover object-[50%_30%]" : "object-contain md:object-cover md:object-[50%_22%]"}`;
+  }, [typing]);
+
   // New screen: new clip, starting by itself.
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
-    const video = videoRef.current;
+    const video = getGuideVideo();
     if (!video || !clip) return;
     setEnded(false);
     setProgress(0);
     const reduce = document.documentElement.classList.contains("a11y-reduce-motion");
-    video.muted = mutedRef.current;
-    video.src = clip.src;
-    if (clip.poster) video.poster = clip.poster;
     if (reduce) {
+      video.pause();
       setNeedsTap(true);
       return;
     }
+    // Already started by the tap on Get Started: leave it playing.
+    const alreadyPlaying = video.src.endsWith(clip.src) && !video.paused && !video.ended;
+    if (alreadyPlaying) {
+      video.muted = mutedRef.current;
+      setNeedsTap(false);
+      return;
+    }
+    video.muted = mutedRef.current;
+    if (!video.src.endsWith(clip.src)) video.src = clip.src;
+    if (clip.poster) video.poster = clip.poster;
     const started = video.play();
     if (started) {
       started
         .then(() => setNeedsTap(false))
         .catch(() => {
-          // No sound allowed yet: start silent so the call still moves, and offer the sound.
+          // No sound allowed: start silent so the call still moves, and offer the sound.
           video.muted = true;
           video.play().catch(() => undefined);
           setNeedsTap(true);
@@ -97,14 +140,14 @@ export function IntakeCall({
   }, [clip?.src, stepKey]);
 
   const toggleMute = () => {
-    const video = videoRef.current;
+    const video = getGuideVideo();
     mutedRef.current = !mutedRef.current;
     setMuted(mutedRef.current);
     if (video) video.muted = mutedRef.current;
   };
 
   const tapToPlay = () => {
-    const video = videoRef.current;
+    const video = getGuideVideo();
     if (!video) return;
     mutedRef.current = false;
     setMuted(false);
@@ -134,21 +177,7 @@ export function IntakeCall({
             typing ? "h-24" : "h-[44dvh] max-h-[26rem]"
           }`}
         >
-          <video
-            ref={videoRef}
-            playsInline
-            preload="auto"
-            className={`size-full ${typing ? "object-cover object-[50%_30%]" : "object-contain md:object-cover md:object-[50%_22%]"}`}
-            onTimeUpdate={(event) => {
-              const v = event.currentTarget;
-              setProgress(v.duration ? v.currentTime / v.duration : 0);
-            }}
-            onEnded={() => {
-              setEnded(true);
-              onEndRef.current?.();
-            }}
-            onPlay={() => setEnded(false)}
-          />
+          <div ref={stageRef} className="size-full" />
 
           {/* Call bar */}
           <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/70 to-transparent px-3 pb-6 pt-3 text-white">
@@ -205,6 +234,12 @@ export function IntakeCall({
 }
 
 /** What the visitor sees on the page before they join: one big, obvious button. */
+/** Start a step's clip with sound. Must run inside a tap. */
+export function playGuideClip(key: IntakeVideoKey) {
+  const clip = intakeVideos[key];
+  if (clip) startGuideClip(clip.src, clip.poster);
+}
+
 export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: () => void }) {
   const welcome = intakeVideos.welcome;
   return (
@@ -220,7 +255,11 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
         <p className="mt-3 text-base leading-snug text-muted-foreground">
           Your guide asks a few simple questions. Just tap your answers. It takes about two minutes, and there is nothing to pay.
         </p>
-        <Button type="button" size="lg" className="mt-6 h-16 w-full px-8 text-xl font-extrabold" onClick={onJoin}>
+        <Button type="button" size="lg" className="mt-6 h-16 w-full px-8 text-xl font-extrabold" onClick={() => {
+            playGuideClip("welcome");
+            onJoin();
+          }}
+        >
           Get Started
         </Button>
         <p className="mt-2 text-sm text-muted-foreground">Sound on for the best experience.</p>

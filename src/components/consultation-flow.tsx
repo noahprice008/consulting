@@ -25,6 +25,7 @@ import {
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
+import { IntakeGuideVideo } from "@/components/intake-guide-video";
 import {
   appPlans,
   socialPlans,
@@ -302,25 +303,7 @@ function StepHeading({ title, copy }: { title: string; copy?: string }) {
 function StepVideo({ id }: { id: IntakeVideoKey }) {
   const clip = intakeVideos[id];
   if (!clip) return null;
-  return (
-    <figure className="mb-5 overflow-hidden rounded-2xl border bg-secondary/40 md:mb-7">
-      <video
-        key={clip.src}
-        className="mx-auto aspect-[4/5] max-h-[min(60vh,28rem)] w-full bg-black object-cover sm:aspect-video sm:max-h-80"
-        controls
-        playsInline
-        preload="metadata"
-        poster={clip.poster}
-        aria-label="Short video guide for this step"
-      >
-        <source src={clip.src} type="video/mp4" />
-        {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" default />}
-      </video>
-      <figcaption className="px-4 py-2 text-sm text-muted-foreground">
-        Prefer to read? Skip the video, everything is written below.
-      </figcaption>
-    </figure>
-  );
+  return <IntakeGuideVideo clip={clip} />;
 }
 
 function StepShell({ children }: { children: ReactNode }) {

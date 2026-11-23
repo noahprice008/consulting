@@ -243,12 +243,14 @@ export function playGuideClip(key: IntakeVideoKey) {
 export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: () => void }) {
   const welcome = intakeVideos.welcome;
   return (
-    <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[260px_1fr]">
-      <div className="relative aspect-[16/10] bg-neutral-950 md:aspect-auto">
-        {welcome?.poster && (
-          <img src={welcome.poster} alt="" className="size-full object-cover object-[50%_22%]" loading="lazy" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
+    <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[270px_1fr] md:items-center">
+      {/* Thumbnail: true 9:16 frame, full picture, no zoom or crop. */}
+      <div className="flex justify-center bg-neutral-950 p-4 md:h-full md:items-center md:p-5">
+        <div className="relative aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded-2xl bg-neutral-900 md:max-w-none">
+          {welcome?.poster && (
+            <img src={welcome.poster} alt="" className="size-full object-contain object-center" loading="lazy" />
+          )}
+        </div>
       </div>
       <div className="p-6 md:p-9">
         <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Tell us what you need. It takes about two minutes.</h3>

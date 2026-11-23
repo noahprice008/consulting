@@ -7,7 +7,7 @@
  * into /public/intake-videos/ and add a line below. Keys match the intake step ids.
  */
 export type IntakeVideoKey =
-  | "need" | "purpose" | "signin" | "payments" | "platforms" | "frequency"
+  | "welcome" | "need" | "purpose" | "signin" | "payments" | "platforms" | "frequency"
   | "website" | "plans" | "details" | "review" | "done";
 
 export type IntakeVideo = { src: string; poster?: string; captions?: string; seconds?: number };
@@ -19,7 +19,7 @@ const clip = (id: string, seconds: number): IntakeVideo => ({
 });
 
 export const intakeVideos: Partial<Record<IntakeVideoKey, IntakeVideo>> = {
-  // INT-01-welcome is the spare opener (use it on the intake landing, before step 1).
+  welcome: clip("INT-01-welcome", 12),
   need: clip("INT-02-need", 11),
   purpose: clip("INT-03-purpose", 9),
   signin: clip("INT-04-signin", 8),

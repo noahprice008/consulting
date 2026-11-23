@@ -24,8 +24,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
-import { IntakeGuideVideo } from "@/components/intake-guide-video";
+import { IntakeCall, IntakeLobby, IntakeWelcome } from "@/components/intake-call";
 import {
   appPlans,
   socialPlans,
@@ -299,13 +298,6 @@ function StepHeading({ title, copy }: { title: string; copy?: string }) {
   );
 }
 
-/** Optional guide clip for a step. Renders nothing until a clip is registered in lib/intake-videos. */
-function StepVideo({ id }: { id: IntakeVideoKey }) {
-  const clip = intakeVideos[id];
-  if (!clip) return null;
-  return <IntakeGuideVideo clip={clip} />;
-}
-
 function StepShell({ children }: { children: ReactNode }) {
   return <div className="animate-step-in">{children}</div>;
 }
@@ -530,6 +522,10 @@ export function ConsultationFlow({
   const [returnTo, setReturnTo] = useState<StepId | null>(null);
   const [inView, setInView] = useState(false);
   const [breakdownOpen, setBreakdownOpen] = useState(false);
+  /** lobby: the invitation on the page. call: the full-screen video call. form: plain questions, no video. */
+  const [mode, setMode] = useState<"lobby" | "call" | "form">("lobby");
+  /** The greeting clip plays once, right after joining. */
+  const [welcoming, setWelcoming] = useState(false);
   /** The problem picked in "Fix this one for me", sent along with the answers. */
   const [problem, setProblem] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
@@ -564,6 +560,9 @@ export function ConsultationFlow({
       const needs: Product[] = need === "both" ? ["app", "social"] : [need];
       setData((current) => (current.needs.length > 0 ? current : { ...current, needs }));
       setIndex((current) => (current === 0 ? 1 : current));
+      // They already said what they need, so skip the greeting and ask the next question.
+      setWelcoming(false);
+      setMode((current) => (current === "form" ? current : "call"));
       // Land on the question itself, not the heading above it.
       window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
     };
@@ -619,7 +618,8 @@ export function ConsultationFlow({
   }, [complete]);
 
   // Tell the page the bar is up, so the back-to-top button steps aside on phones.
-  const barOn = inView && !complete;
+  const inCall = mode === "call";
+  const barOn = (inView || inCall) && !complete;
   useEffect(() => {
     const root = document.documentElement;
     if (barOn) root.setAttribute("data-intake-bar", "");
@@ -641,7 +641,7 @@ export function ConsultationFlow({
       return;
     }
     const node = topRef.current;
-    if (!node) return;
+    if (!node || inCall) return;
     const reduce = document.documentElement.classList.contains("a11y-reduce-motion");
     const top = node.getBoundingClientRect().top + window.scrollY - 88;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
@@ -659,6 +659,7 @@ export function ConsultationFlow({
    */
   const goNext = (override: Partial<FormData> = {}) => {
     clearAdvance();
+    idleAdvance.current = false;
     const d: FormData = { ...data, ...override };
     const nextSteps = buildSteps(d.needs);
 
@@ -722,6 +723,20 @@ export function ConsultationFlow({
     clearAdvance();
     advanceTimer.current = setTimeout(() => goNext({ [key]: value } as Partial<FormData>), 280);
   };
+
+  /** Lists you tap several of (what you need, where to post): in the call we move on a moment after the last tap. */
+  const idleAdvance = useRef(false);
+  useEffect(() => {
+    if (!inCall || !idleAdvance.current) return;
+    const list = step === "need" ? data.needs : step === "platforms" ? data.platforms : [];
+    if (list.length === 0) return;
+    const timer = setTimeout(() => {
+      idleAdvance.current = false;
+      goNext();
+    }, 2200);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.needs, data.platforms, step, inCall]);
 
   const goBack = () => {
     clearAdvance();
@@ -811,7 +826,7 @@ export function ConsultationFlow({
   /* ------------------------------- complete ------------------------------- */
 
   if (complete) {
-    return (
+    const doneUi = (
       <div
         ref={topRef}
         className="mx-auto max-w-2xl animate-step-in rounded-2xl border bg-background/70 p-7 text-center shadow-sm backdrop-blur md:p-10"
@@ -819,7 +834,6 @@ export function ConsultationFlow({
         <span className="mb-5 inline-flex size-14 items-center justify-center rounded-full bg-secondary text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <div className="mb-6 text-left"><StepVideo id="done" /></div>
         <h3 className="text-3xl font-extrabold md:text-4xl">Thank you. We have your answers.</h3>
         <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">{queue.message}</p>
         <ul className="mx-auto mt-7 grid max-w-md gap-3 text-left text-base">
@@ -845,6 +859,18 @@ export function ConsultationFlow({
           </Button>
         </div>
       </div>
+    );
+    return inCall ? (
+      <IntakeCall
+        videoKey="done"
+        stepKey="done"
+        stepLabel="All done"
+        onLeave={() => setMode("form")}
+      >
+        {doneUi}
+      </IntakeCall>
+    ) : (
+      doneUi
     );
   }
 
@@ -888,12 +914,29 @@ export function ConsultationFlow({
 
   const nextLabel = step === "details" ? "Check my answers" : optionalUnanswered ? "Skip this one" : "Continue";
 
-  return (
-    <div ref={topRef} className={`relative ${barOn ? "pb-32 md:pb-0" : ""}`}>
+  const formUi = (
+    <div ref={topRef} className={`relative ${barOn && !inCall ? "pb-32 md:pb-0" : ""}`}>
       <div
         ref={cardRef}
-        className="mx-auto w-full max-w-3xl scroll-mt-36 rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
+        className={`mx-auto w-full max-w-3xl scroll-mt-36 ${
+          inCall
+            ? ""
+            : "rounded-3xl border bg-card p-5 shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:p-10"
+        }`}
       >
+        {mode === "form" && (
+          <button
+            type="button"
+            onClick={() => {
+              setWelcoming(false);
+              setMode("call");
+            }}
+            className="mb-4 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Prefer a quick video call? Join it
+          </button>
+        )}
+
         {/* Where am I? */}
         <div className="mb-4 md:mb-7">
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
@@ -954,10 +997,9 @@ export function ConsultationFlow({
 
         {step === "need" && (
           <StepShell>
-            <StepVideo id="need" />
             <StepHeading
               title="What do you need?"
-              copy="Tap all that fit, then press Continue. You can change your mind at any point."
+              copy={inCall ? "Tap all that fit. We move on by ourselves in a moment." : "Tap all that fit, then press Continue. You can change your mind at any point."}
             />
             <div className="grid gap-3">
               {needOptions.map((option) => (
@@ -968,6 +1010,7 @@ export function ConsultationFlow({
                   icon={option.icon}
                   selected={data.needs.includes(option.id)}
                   onClick={() => {
+                    idleAdvance.current = true;
                     setData((current) => ({
                       ...current,
                       needs: orderNeeds(toggle(current.needs, option.id) as Product[]),
@@ -987,7 +1030,6 @@ export function ConsultationFlow({
 
         {step === "purpose" && (
           <StepShell>
-            <StepVideo id="purpose" />
             <StepHeading title="What will your app do?" copy="Tap the closest one. It does not need to be perfect." />
             <div className="grid gap-3">
               {purposeOptions.map((option) => (
@@ -1005,7 +1047,6 @@ export function ConsultationFlow({
 
         {step === "signin" && (
           <StepShell>
-            <StepVideo id="signin" />
             <StepHeading
               title="Will your customers need to log in?"
               copy="For example, with their own email and password, so they can see their own bookings or orders."
@@ -1030,7 +1071,6 @@ export function ConsultationFlow({
 
         {step === "payments" && (
           <StepShell>
-            <StepVideo id="payments" />
             <StepHeading
               title="Will people pay you through the app?"
               copy="For example, paying for a booking, or buying something from you."
@@ -1055,8 +1095,7 @@ export function ConsultationFlow({
 
         {step === "platforms" && (
           <StepShell>
-            <StepVideo id="platforms" />
-            <StepHeading title="Where should we post for you?" copy="Tap every one you use, then press Continue." />
+            <StepHeading title="Where should we post for you?" copy={inCall ? "Tap every one you use. We move on by ourselves in a moment." : "Tap every one you use, then press Continue."} />
             <div className="grid gap-3 sm:grid-cols-2">
               {platformOptions.map((platform) => (
                 <BigChoice
@@ -1065,6 +1104,7 @@ export function ConsultationFlow({
                   {...(platform.icon ? { icon: platform.icon } : {})}
                   selected={data.platforms.includes(platform.label)}
                   onClick={() => {
+                    idleAdvance.current = true;
                     toggleInList("platforms", platform.label);
                     setError("");
                   }}
@@ -1076,7 +1116,6 @@ export function ConsultationFlow({
 
         {step === "frequency" && (
           <StepShell>
-            <StepVideo id="frequency" />
             <StepHeading title="How often should we post?" copy="You can change this later, any time." />
             <div className="grid gap-3">
               {frequencyOptions.map((option) => (
@@ -1094,7 +1133,6 @@ export function ConsultationFlow({
 
         {step === "website" && (
           <StepShell>
-            <StepVideo id="website" />
             <StepHeading title="What should your website do?" copy="Tap the closest one. You can change it on the next screen." />
             <div className="grid gap-3">
               {websiteOptions.map((option) => (
@@ -1112,7 +1150,6 @@ export function ConsultationFlow({
 
         {step === "plans" && (
           <StepShell>
-            <StepVideo id="plans" />
             <StepHeading
               title="Here is what we suggest"
               copy="We picked what fits your answers. Tap a different one if you want more or less. Your price updates as you go."
@@ -1193,7 +1230,6 @@ export function ConsultationFlow({
 
         {step === "details" && (
           <StepShell>
-            <StepVideo id="details" />
             <StepHeading
               title="How do we reach you?"
               copy="We email you to arrange a short video call. That is all we need — no payment details."
@@ -1309,7 +1345,6 @@ export function ConsultationFlow({
 
         {step === "review" && (
           <StepShell>
-            <StepVideo id="review" />
             <StepHeading
               title="Check your answers"
               copy="Look right? Tap Change next to anything you want to fix. Your other answers are kept."
@@ -1447,7 +1482,7 @@ export function ConsultationFlow({
           (tap it to see how it adds up), the one button that moves you on at the
           right. It only shows while the form is on screen. */}
       {barOn && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(10,20,60,0.35)] backdrop-blur md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-[60] border-t bg-background/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(10,20,60,0.35)] backdrop-blur md:hidden">
           {error && (
             <p role="alert" className="px-4 pb-2 text-sm font-semibold text-destructive">
               {error}
@@ -1518,6 +1553,39 @@ export function ConsultationFlow({
       </Sheet>
     </div>
   );
+
+  if (mode === "lobby") {
+    return (
+      <IntakeLobby
+        onJoin={() => {
+          setWelcoming(index === 0 && data.needs.length === 0);
+          setMode("call");
+        }}
+        onForm={() => setMode("form")}
+      />
+    );
+  }
+
+  if (mode === "call") {
+    return (
+      <IntakeCall
+        videoKey={welcoming ? "welcome" : step}
+        stepKey={welcoming ? "welcome" : step}
+        stepLabel={welcoming ? "Hello" : `Step ${index + 1} of ${total}`}
+        onVideoEnd={() => {
+          if (welcoming) setWelcoming(false);
+        }}
+        onLeave={() => {
+          setWelcoming(false);
+          setMode("form");
+        }}
+      >
+        {welcoming ? <IntakeWelcome onSkip={() => setWelcoming(false)} /> : formUi}
+      </IntakeCall>
+    );
+  }
+
+  return formUi;
 }
 
 /** The price in the phone bar. A tap opens the full breakdown. */

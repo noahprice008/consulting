@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
 import { getGuideVideo, startGuideClip } from "@/lib/guide-video";
@@ -242,33 +242,60 @@ export function playGuideClip(key: IntakeVideoKey) {
 
 export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: () => void }) {
   const welcome = intakeVideos.welcome;
+  const join = () => {
+    playGuideClip("welcome");
+    onJoin();
+  };
   return (
-    <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[270px_1fr] md:items-center">
-      {/* Thumbnail: true 9:16 frame, full picture, no zoom or crop. */}
+    <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[300px_1fr] md:items-center">
+      {/* The picture is the button: tap it and your guide starts talking. Full 9:16, no zoom or crop. */}
       <div className="flex justify-center bg-neutral-950 p-4 md:h-full md:items-center md:p-5">
-        <div className="relative aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded-2xl bg-neutral-900 md:max-w-none">
+        <button
+          type="button"
+          onClick={join}
+          aria-label="Get Started: meet your guide and start the two-minute questions"
+          className="group relative block aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-2xl bg-neutral-900 text-left shadow-xl ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:max-w-none"
+        >
           {welcome?.poster && (
-            <img src={welcome.poster} alt="" className="size-full object-contain object-center" loading="lazy" />
+            <img
+              src={welcome.poster}
+              alt=""
+              className="size-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
           )}
-        </div>
+          <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" aria-hidden="true" />
+          {/* Play badge over the picture */}
+          <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg transition-transform group-hover:scale-110 motion-safe:animate-pulse" aria-hidden="true">
+            <Play className="ml-1 size-7 fill-current" />
+          </span>
+          {/* Get Started at the bottom of the frame */}
+          <span className="absolute inset-x-3 bottom-3 flex flex-col items-center gap-1.5">
+            <span className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-lg font-extrabold text-primary-foreground shadow-[0_10px_30px_-8px_color-mix(in_oklab,var(--primary)_80%,transparent)] transition-transform group-hover:-translate-y-0.5 group-active:translate-y-0">
+              <Play className="size-5 fill-current" aria-hidden="true" />
+              Get Started
+            </span>
+            <span className="text-xs font-semibold text-white/85">Sound on for the best experience</span>
+          </span>
+        </button>
       </div>
       <div className="p-6 md:p-9">
         <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Tell us what you need. It takes about two minutes.</h3>
         <p className="mt-3 text-base leading-snug text-muted-foreground">
-          Your guide asks a few simple questions. Just tap your answers. It takes about two minutes, and there is nothing to pay.
+          Meet your guide, answer a few simple questions, and we will show you what we would build.
         </p>
-        <Button type="button" size="lg" className="mt-6 h-16 w-full px-8 text-xl font-extrabold" onClick={() => {
-            playGuideClip("welcome");
-            onJoin();
-          }}
-        >
-          Get Started
-        </Button>
-        <p className="mt-2 text-sm text-muted-foreground">Sound on for the best experience.</p>
+        <ul className="mt-5 space-y-2 text-base font-semibold">
+          {["Just tap your answers", "About two minutes", "Nothing to pay"].map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <Check className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
         <button
           type="button"
           onClick={onForm}
-          className="mt-4 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mt-5 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           I would rather type my answers
         </button>

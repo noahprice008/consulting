@@ -131,14 +131,14 @@ export function IntakeCall({
         {/* The guide */}
         <div
           className={`relative shrink-0 overflow-hidden bg-neutral-950 transition-[height] duration-300 md:h-full md:w-[380px] ${
-            typing ? "h-24" : "h-[36dvh]"
+            typing ? "h-24" : "h-[44dvh] max-h-[26rem]"
           }`}
         >
           <video
             ref={videoRef}
             playsInline
             preload="auto"
-            className={`size-full object-cover ${typing ? "object-[50%_38%]" : "object-[50%_22%]"}`}
+            className={`size-full ${typing ? "object-cover object-[50%_30%]" : "object-contain md:object-cover md:object-[50%_22%]"}`}
             onTimeUpdate={(event) => {
               const v = event.currentTarget;
               setProgress(v.duration ? v.currentTime / v.duration : 0);

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
+import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
 import {
   appPlans,
   socialPlans,
@@ -294,6 +295,31 @@ function StepHeading({ title, copy }: { title: string; copy?: string }) {
       <h3 className="text-2xl md:text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
       {copy && <p className="mt-2 text-base md:mt-3 md:text-lg leading-snug text-muted-foreground">{copy}</p>}
     </div>
+  );
+}
+
+/** Optional guide clip for a step. Renders nothing until a clip is registered in lib/intake-videos. */
+function StepVideo({ id }: { id: IntakeVideoKey }) {
+  const clip = intakeVideos[id];
+  if (!clip) return null;
+  return (
+    <figure className="mb-5 overflow-hidden rounded-2xl border bg-secondary/40 md:mb-7">
+      <video
+        key={clip.src}
+        className="mx-auto aspect-[4/5] max-h-[min(60vh,28rem)] w-full bg-black object-cover sm:aspect-video sm:max-h-80"
+        controls
+        playsInline
+        preload="metadata"
+        poster={clip.poster}
+        aria-label="Short video guide for this step"
+      >
+        <source src={clip.src} type="video/mp4" />
+        {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" default />}
+      </video>
+      <figcaption className="px-4 py-2 text-sm text-muted-foreground">
+        Prefer to read? Skip the video, everything is written below.
+      </figcaption>
+    </figure>
   );
 }
 
@@ -810,6 +836,7 @@ export function ConsultationFlow({
         <span className="mb-5 inline-flex size-14 items-center justify-center rounded-full bg-secondary text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
+        <div className="mb-6 text-left"><StepVideo id="done" /></div>
         <h3 className="text-3xl font-extrabold md:text-4xl">Thank you. We have your answers.</h3>
         <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground">{queue.message}</p>
         <ul className="mx-auto mt-7 grid max-w-md gap-3 text-left text-base">
@@ -944,6 +971,7 @@ export function ConsultationFlow({
 
         {step === "need" && (
           <StepShell>
+            <StepVideo id="need" />
             <StepHeading
               title="What do you need?"
               copy="Tap all that fit, then press Continue. You can change your mind at any point."
@@ -976,6 +1004,7 @@ export function ConsultationFlow({
 
         {step === "purpose" && (
           <StepShell>
+            <StepVideo id="purpose" />
             <StepHeading title="What will your app do?" copy="Tap the closest one. It does not need to be perfect." />
             <div className="grid gap-3">
               {purposeOptions.map((option) => (
@@ -993,6 +1022,7 @@ export function ConsultationFlow({
 
         {step === "signin" && (
           <StepShell>
+            <StepVideo id="signin" />
             <StepHeading
               title="Will your customers need to log in?"
               copy="For example, with their own email and password, so they can see their own bookings or orders."
@@ -1017,6 +1047,7 @@ export function ConsultationFlow({
 
         {step === "payments" && (
           <StepShell>
+            <StepVideo id="payments" />
             <StepHeading
               title="Will people pay you through the app?"
               copy="For example, paying for a booking, or buying something from you."
@@ -1041,6 +1072,7 @@ export function ConsultationFlow({
 
         {step === "platforms" && (
           <StepShell>
+            <StepVideo id="platforms" />
             <StepHeading title="Where should we post for you?" copy="Tap every one you use, then press Continue." />
             <div className="grid gap-3 sm:grid-cols-2">
               {platformOptions.map((platform) => (
@@ -1061,6 +1093,7 @@ export function ConsultationFlow({
 
         {step === "frequency" && (
           <StepShell>
+            <StepVideo id="frequency" />
             <StepHeading title="How often should we post?" copy="You can change this later, any time." />
             <div className="grid gap-3">
               {frequencyOptions.map((option) => (
@@ -1078,6 +1111,7 @@ export function ConsultationFlow({
 
         {step === "website" && (
           <StepShell>
+            <StepVideo id="website" />
             <StepHeading title="What should your website do?" copy="Tap the closest one. You can change it on the next screen." />
             <div className="grid gap-3">
               {websiteOptions.map((option) => (
@@ -1095,6 +1129,7 @@ export function ConsultationFlow({
 
         {step === "plans" && (
           <StepShell>
+            <StepVideo id="plans" />
             <StepHeading
               title="Here is what we suggest"
               copy="We picked what fits your answers. Tap a different one if you want more or less. Your price updates as you go."
@@ -1175,6 +1210,7 @@ export function ConsultationFlow({
 
         {step === "details" && (
           <StepShell>
+            <StepVideo id="details" />
             <StepHeading
               title="How do we reach you?"
               copy="We email you to arrange a short video call. That is all we need — no payment details."
@@ -1290,6 +1326,7 @@ export function ConsultationFlow({
 
         {step === "review" && (
           <StepShell>
+            <StepVideo id="review" />
             <StepHeading
               title="Check your answers"
               copy="Look right? Tap Change next to anything you want to fix. Your other answers are kept."

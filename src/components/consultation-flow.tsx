@@ -522,7 +522,7 @@ export function ConsultationFlow({
   const [returnTo, setReturnTo] = useState<StepId | null>(null);
   const [inView, setInView] = useState(false);
   const [breakdownOpen, setBreakdownOpen] = useState(false);
-  /** lobby: the invitation on the page. call: the full-screen video call. form: plain questions, no video. */
+  /** lobby: the invitation on the page. call: the full-screen guided window. form: plain questions, no video. */
   const [mode, setMode] = useState<"lobby" | "call" | "form">("lobby");
   /** The greeting clip plays once, right after joining. */
   const [welcoming, setWelcoming] = useState(false);
@@ -933,7 +933,7 @@ export function ConsultationFlow({
             }}
             className="mb-4 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Prefer a quick video call? Join it
+            Prefer your guide to walk you through it? Get Started
           </button>
         )}
 

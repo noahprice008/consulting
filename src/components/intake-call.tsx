@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
 
 /**
- * The intake as a video call.
+ * The intake as a guided, full-screen window.
  *
  * One full-screen window with the guide on one side (the top on a phone) and the
  * question on the other. The guide's clip starts by itself on every screen, so the
@@ -119,7 +119,7 @@ export function IntakeCall({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Video call with your ELEVEX guide"
+      aria-label="Your ELEVEX guide"
       className="fixed inset-0 z-50 flex bg-background md:items-center md:justify-center md:bg-black/70 md:p-6"
       onFocusCapture={(event) => {
         const tag = (event.target as HTMLElement).tagName;
@@ -216,12 +216,12 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
       </div>
       <div className="p-6 md:p-9">
-        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Tell us what you need on a quick video call.</h3>
+        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Tell us what you need. It takes about two minutes.</h3>
         <p className="mt-3 text-base leading-snug text-muted-foreground">
           Your guide asks a few simple questions. Just tap your answers. It takes about two minutes, and there is nothing to pay.
         </p>
         <Button type="button" size="lg" className="mt-6 h-16 w-full px-8 text-xl font-extrabold" onClick={onJoin}>
-          Join the video call
+          Get Started
         </Button>
         <p className="mt-2 text-sm text-muted-foreground">Sound on for the best experience.</p>
         <button

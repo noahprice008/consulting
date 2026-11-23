@@ -40,7 +40,7 @@ function AiAutomationPage() {
         eyebrow: "AI Automation Systems",
         title: "The AI big companies use, set up for a business your size",
         subtitle: "It answers customers, chases leads and does the admin — day and night. We set it up, run it and explain it in plain English.",
-        primary: "Build My Free AI Demo",
+        primary: "Get Started",
         secondary: "See How It Works",
       }}
       explanation={{

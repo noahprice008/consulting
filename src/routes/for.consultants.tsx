@@ -21,7 +21,7 @@ function ConsultantsPage() {
         eyebrow="CONSULTANTS & PROFESSIONAL SERVICES"
         title="Spend your time on clients, not on chasing them."
         subtitle="Your expertise is high-value, but your client acquisition shouldn't require manual chasing. ELEVEX builds premium digital presences and automated qualification systems for consultants and professional service providers—giving you back your time and bringing you highly qualified clients."
-        primary={{ label: "Get My Price →" }}
+        primary={{ label: "Get Started →" }}
         secondary={{ label: "See How It Works" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
@@ -56,7 +56,7 @@ function ConsultantsPage() {
       <FinalCta
         title="Ready to get your calendar back?"
         body="Your next high-ticket client is out there. Stop losing them to clunky web pages, manual back-and-forths, or slow responses. Let ELEVEX build a digital foundation that works as hard as you do."
-        button="Start my free preview"
+        button="Get Started"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

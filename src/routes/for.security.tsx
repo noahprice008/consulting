@@ -22,7 +22,7 @@ function SecurityPage() {
         eyebrow="SECURITY & FACILITIES FIRMS"
         title="Rosters, reports and client updates, handled in one place."
         subtitle="Connect your scheduling, automate incident reporting, and give clients real-time transparency—without the administrative headache. See a free preview before you pay anything."
-        primary={{ label: "Get My Price →" }}
+        primary={{ label: "Get Started →" }}
         badge="Your price up front • A free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
       <IndustryDemo projectId="abc-security" />
@@ -65,7 +65,7 @@ function SecurityPage() {
       <FinalCta
         title="Ready to run a tighter operation?"
         body="Stop chasing rosters and chasing down paper incident reports. Let us build a modern digital foundation that scales alongside your business."
-        button="Start my free preview"
+        button="Get Started"
         email="sales@elevex.digital"
       />
     </AudienceLayout>

@@ -21,7 +21,7 @@ const groups: Group[] = [
       ["Savings calculator", "/pricing#roi-calculator"],
       ["About", "/#about"],
       ["FAQ", "/#faq"],
-      ["Start a free preview", "/#consultation"],
+      ["Get Started", "/#consultation"],
     ],
   },
   {
@@ -171,7 +171,7 @@ export function SiteHeader() {
           <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
 
           <Button asChild size="sm">
-            <a href="/#consultation"><span className="sm:hidden">Free preview</span><span className="hidden sm:inline">{BOOK_LABEL}</span></a>
+            <a href="/#consultation"><span className="sm:hidden">Get Started</span><span className="hidden sm:inline">{BOOK_LABEL}</span></a>
           </Button>
         </div>
       </div>

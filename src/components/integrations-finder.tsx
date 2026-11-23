@@ -129,7 +129,7 @@ export function IntegrationsFinder() {
             <p className="mt-3 text-cloud/70">
               If it has an API, we can wire it in — so a new enquiry books itself, lands in your CRM and pings your phone without anyone touching a keyboard. (Under the hood: direct APIs, Zapier, Make and n8n.)
             </p>
-            <Button asChild className="mt-6"><a href="#consultation">Ask about my tool</a></Button>
+            <Button asChild className="mt-6"><a href="#consultation">Get Started</a></Button>
           </div>
         )}
       </div>

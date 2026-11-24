@@ -15,6 +15,7 @@ const groups: Group[] = [
     items: [
       ["Home", "/"],
       ["Our Work", "/work"],
+      ["ELEVEX Apps", "https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
       ["What we fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
@@ -165,6 +166,7 @@ export function SiteHeader() {
           </div>
 
           <a href="/work" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/work" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Our Work</a>
+          <a href="https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu" className="hidden rounded-full px-3 py-1.5 text-sm font-semibold text-cloud/75 transition-colors hover:text-electric md:inline-flex">Apps</a>
           <a href="/pricing" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/pricing" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Pricing</a>
           <span className="hidden min-[420px]:contents"><ThemeToggle /></span>
           <AccessibilityMenu />

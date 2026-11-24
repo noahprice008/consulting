@@ -69,6 +69,27 @@ function WorkPage() {
         </div>
       </section>
 
+      <section className="bg-navy py-14 text-cloud md:py-20" id="testers">
+        <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
+          <p className="eyebrow text-electric">ELEVEX Apps</p>
+          <h2 className="mt-4 text-3xl font-extrabold md:text-4xl">
+            These are some of the apps we're building.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-cloud/75">
+            Feel free to try them and let us know what you think. Want to be a tester on Google
+            Play? Send us your email and we'll be in touch.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg">
+              <a href="https://elevexapps.elevex.digital/#tester">Become a tester</a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href="https://elevexapps.elevex.digital">Browse all ELEVEX Apps</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <ConsultationSection heading="Want one of these for your business? Tell us what you need." />
     </AudienceLayout>
   );

@@ -424,7 +424,7 @@ function StoreBadges({ p }: { p: Project }) {
 const GROUP_LABEL: Record<Project["group"], string> = {
   live: "Live apps",
   demo: "Industry demos",
-  free: "Free apps",
+  free: "More apps",
   next: "Coming next",
 };
 

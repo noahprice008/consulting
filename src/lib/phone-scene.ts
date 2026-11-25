@@ -6,7 +6,7 @@ import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
 /**
  * The 3D phone scene, for every ELEVEX site: a floating phone whose screen plays a
  * slideshow of screens (no video), glass tabs orbiting it (each with its own little animated
- * graphic), rings, glow and particles.
+ * graphic), rings, comet orbits, glow and particles.
  *
  * Built to be safe on a real phone and in a real browser:
  *  - three.js and the slide images only load when the scene is about to be seen
@@ -162,65 +162,102 @@ export function mountPhoneScene(
     );
     stillTex.colorSpace = THREE.SRGBColorSpace;
     stillTex.anisotropy = 4;
-    const screenMat = track(new THREE.MeshBasicMaterial({ map: stillTex, toneMapped: false }));
+    // One shader draws the screen: slide A, slide B pushing up from below it, and a pan down tall slides,
+    // so a slide change reads like a thumb swipe on a real phone. No extra meshes, no video.
+    const uni = {
+      tA: { value: stillTex as import("three").Texture },
+      tB: { value: stillTex as import("three").Texture },
+      push: { value: 0 },
+      fA: { value: 1 },
+      fB: { value: 1 },
+      panA: { value: 0 },
+      panB: { value: 0 },
+    };
+    const screenMat = track(
+      new THREE.ShaderMaterial({
+        uniforms: uni,
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          uniform sampler2D tA; uniform sampler2D tB;
+          uniform float push; uniform float fA; uniform float fB; uniform float panA; uniform float panB;
+          varying vec2 vUv;
+          vec2 win(float x, float y, float f, float pan){ return vec2(x, (1.0 - (1.0 - f) * pan) - (1.0 - y) * f); }
+          void main(){
+            float y = vUv.y - push;
+            vec4 c = y >= 0.0 ? texture2D(tA, win(vUv.x, y, fA, panA)) : texture2D(tB, win(vUv.x, y + 1.0, fB, panB));
+            gl_FragColor = c;
+            #include <colorspace_fragment>
+          }`,
+      }),
+    );
     const screen = new THREE.Mesh(screenGeo, screenMat);
     screen.position.z = 0.125;
     phone.add(screen);
     phone.rotation.set(0.06, -0.38, 0.03);
     root.add(phone);
 
-    // --- The screen slideshow: a few still screens that cross-fade, one texture upload each (no video).
+    // --- The screen slideshow: still screens that push up like a swipe; tall ones scroll down first.
     // The still painted above shows until the first slide is ready, and stays for reduced motion.
-    const slideSecs = (config.slideMs ?? 3600) / 1000;
-    const fadeSecs = 0.8;
-    const slideTextures: import("three").Texture[] = [];
-    const fadeMat = track(
-      new THREE.MeshBasicMaterial({
-        map: stillTex,
-        toneMapped: false,
-        transparent: true,
-        opacity: 0,
-        depthWrite: false,
-      }),
-    );
-    const fadeScreen = new THREE.Mesh(screenGeo, fadeMat);
-    fadeScreen.position.z = 0.126;
-    fadeScreen.visible = false;
-    phone.add(fadeScreen);
-    let slideIndex = -1;
+    const slideTextures: { tex: import("three").Texture; f: number }[] = [];
+    const screenAspect = screenW / screenH;
+    const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
+    const PUSH_SECS = 0.85;
+    const HOLD_TOP = 0.9;
+    const HOLD_END = 1.1;
+    const dwellFor = (f: number) => (f >= 0.999 ? 2.8 : HOLD_TOP + scrollSecs(f) + HOLD_END);
+    const scrollSecs = (f: number) => 1.4 + (1 - f) * 3;
+    let cur = { tex: stillTex as import("three").Texture, f: 1 };
+    let slideIndex = -1; // index into slideTextures of what is on screen (-1 = the still)
+    let nextIndex = 0;
     let slideClock = 0;
-    let fading = false;
-    const showSlide = (index: number) => {
-      const tex = slideTextures[index];
-      if (!tex) return;
-      slideIndex = index;
+    let pushing = false;
+    const panOf = (f: number, clock: number) =>
+      f >= 0.999 ? 0 : easeInOut(Math.min(1, Math.max(0, (clock - HOLD_TOP) / scrollSecs(f))));
+    const beginPush = () => {
+      const next = slideTextures[nextIndex];
+      if (!next) return;
+      uni.tB.value = next.tex;
+      uni.fB.value = next.f;
+      uni.panB.value = 0;
+      pushing = true;
       slideClock = 0;
-      fadeMat.map = tex;
-      fadeMat.opacity = 0;
-      fadeMat.needsUpdate = true;
-      fadeScreen.visible = true;
-      fading = true;
     };
     const advanceSlides = (dt: number) => {
-      if (fading) {
-        fadeMat.opacity = Math.min(1, fadeMat.opacity + dt / fadeSecs);
-        if (fadeMat.opacity >= 1) {
-          screenMat.map = fadeMat.map;
-          fadeScreen.visible = false;
-          fading = false;
+      slideClock += dt;
+      if (pushing) {
+        const k = Math.min(1, slideClock / PUSH_SECS);
+        uni.push.value = easeOut(k);
+        if (k >= 1) {
+          const next = slideTextures[nextIndex]!;
+          cur = next;
+          slideIndex = nextIndex;
+          nextIndex = (slideIndex + 1) % slideTextures.length;
+          uni.tA.value = next.tex;
+          uni.fA.value = next.f;
+          uni.panA.value = 0;
+          uni.push.value = 0;
+          pushing = false;
+          slideClock = 0;
         }
         return;
       }
-      if (slideTextures.length < 2 && slideIndex >= 0) return;
-      slideClock += dt;
-      if (slideClock >= slideSecs) showSlide((slideIndex + 1) % slideTextures.length);
+      if (slideTextures.length === 0) return;
+      uni.panA.value = panOf(cur.f, slideClock);
+      if (slideClock >= dwellFor(cur.f) && (slideTextures.length > 1 || slideIndex < 0))
+        beginPush();
     };
     const resetSlides = () => {
-      fading = false;
-      fadeScreen.visible = false;
-      screenMat.map = stillTex;
+      pushing = false;
       slideIndex = -1;
+      nextIndex = 0;
       slideClock = 0;
+      cur = { tex: stillTex, f: 1 };
+      uni.tA.value = stillTex;
+      uni.tB.value = stillTex;
+      uni.fA.value = 1;
+      uni.panA.value = 0;
+      uni.push.value = 0;
     };
     if (!reducedMotion() && config.slides?.length) {
       const slides = config.slides;
@@ -244,13 +281,15 @@ export function mountPhoneScene(
               );
             }
             tex.colorSpace = THREE.SRGBColorSpace;
-            tex.generateMipmaps = false;
-            tex.minFilter = THREE.LinearFilter;
-            tex.anisotropy = 4;
+            tex.generateMipmaps = true; // slides are static, so mipmaps are built once and keep text crisp in motion
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
             tex.needsUpdate = true;
             renderer.initTexture(tex); // upload now, off the animation path, so a slide never hitches
-            slideTextures.push(tex);
-            if (slideTextures.length === 1 && !reducedMotion()) showSlide(0);
+            const image = tex.image as { width: number; height: number };
+            const f = Math.min(1, image.width / image.height / screenAspect);
+            slideTextures.push({ tex, f });
+            if (slideTextures.length === 1 && !reducedMotion()) beginPush();
           } catch {
             /* a slide that fails to load is simply skipped; the still stays if none load */
           }
@@ -423,6 +462,81 @@ export function mountPhoneScene(
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
+    // --- Comet orbits: bright points with a fading tail, each on its own tilted path round the phone.
+    const dotTex = track(
+      new THREE.CanvasTexture(
+        makeCanvas(128, 128, 0, (ctx) => {
+          const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+          g.addColorStop(0, "rgba(255,255,255,1)");
+          g.addColorStop(0.25, "rgba(255,255,255,0.55)");
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+        }),
+      ),
+    );
+    dotTex.colorSpace = THREE.SRGBColorSpace;
+    const cometSpecs = [
+      { r: 3.15, tilt: [1.15, 0.2, 0.35], speed: 0.5, color: 0x7dd3fc, phase: 0.4 },
+      { r: 3.7, tilt: [0.55, -0.3, -0.8], speed: -0.36, color: 0xa5b4fc, phase: 2.3 },
+      { r: 2.75, tilt: [1.42, 0.1, 0.95], speed: 0.68, color: 0x5eead4, phase: 4.1 },
+    ].slice(0, small ? 2 : 3);
+    const TAIL = small ? 7 : 11;
+    const cometGroup = new THREE.Group();
+    root.add(cometGroup);
+    const comets = cometSpecs.map((spec) => {
+      const holder = new THREE.Group();
+      holder.rotation.set(spec.tilt[0]!, spec.tilt[1]!, spec.tilt[2]!);
+      cometGroup.add(holder);
+      // The path itself, drawn as a very faint hairline so the orbit reads as an orbit.
+      const pts: import("three").Vector3[] = [];
+      for (let i = 0; i <= 96; i++) {
+        const a = (i / 96) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * spec.r, 0, Math.sin(a) * spec.r * 0.82));
+      }
+      holder.add(
+        new THREE.Line(
+          track(new THREE.BufferGeometry().setFromPoints(pts)),
+          track(
+            new THREE.LineBasicMaterial({
+              color: spec.color,
+              transparent: true,
+              opacity: 0.1,
+              depthWrite: false,
+            }),
+          ),
+        ),
+      );
+      const sprites = Array.from({ length: TAIL }, (_, i) => {
+        const mat = track(
+          new THREE.SpriteMaterial({
+            map: dotTex,
+            color: spec.color,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            opacity: 0.9 * Math.pow(1 - i / TAIL, 1.6),
+            toneMapped: false,
+          }),
+        );
+        const sprite = new THREE.Sprite(mat);
+        const size = (i === 0 ? 0.34 : 0.26) * (1 - (i / TAIL) * 0.7);
+        sprite.scale.set(size, size, 1);
+        holder.add(sprite);
+        return sprite;
+      });
+      return { spec, sprites };
+    });
+    const placeComets = (t: number) => {
+      comets.forEach(({ spec, sprites }) => {
+        sprites.forEach((sprite, i) => {
+          const a = spec.phase + t * spec.speed - Math.sign(spec.speed) * i * 0.075;
+          sprite.position.set(Math.cos(a) * spec.r, 0, Math.sin(a) * spec.r * 0.82);
+        });
+      });
+    };
+    placeComets(0);
+
     // --- Sizing
     const fit = () => {
       const w = host.clientWidth || 1;
@@ -577,6 +691,7 @@ export function mountPhoneScene(
       ring.rotation.z = still ? 0.3 : t * 0.12 + 0.3;
       ring2.rotation.z = still ? -0.4 : -t * 0.09 - 0.4;
       particles.rotation.y = still ? 0 : t * 0.025;
+      if (!still && cometGroup.visible) placeComets(t);
       renderer.render(scene, camera);
     };
 
@@ -595,6 +710,7 @@ export function mountPhoneScene(
         renderer.setPixelRatio(0.85);
         frameGap = 1 / 15;
         particles.visible = false;
+        cometGroup.visible = false;
       },
       () => {
         renderer.setPixelRatio(0.7);

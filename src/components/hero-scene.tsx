@@ -12,11 +12,7 @@ import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
  * so the other ELEVEX sites can use the very same scene.
  */
 const config: PhoneSceneConfig = {
-  slides: [
-    "/phone/elevex-slide-1.webp",
-    "/phone/elevex-slide-2.webp",
-    "/phone/elevex-slide-3.webp",
-  ],
+  slides: Array.from({ length: 9 }, (_, i) => `/phone/elevex-slide-${i + 1}.webp`),
   paintScreen,
   tabs: elevexTabs,
   chips: elevexChips,

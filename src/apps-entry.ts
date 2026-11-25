@@ -1,5 +1,5 @@
 import { mountPhoneScene } from "@/lib/phone-scene";
-import { paintScreen, appsSlides } from "@/lib/phone-screen-apps";
+import { paintScreen } from "@/lib/phone-screen-apps";
 import { appsTabs } from "@/lib/phone-tabs-apps";
 import { appsChips } from "@/lib/phone-chips";
 
@@ -8,7 +8,7 @@ if (host) {
   mountPhoneScene(
     host,
     {
-      slides: appsSlides,
+      slides: Array.from({ length: 10 }, (_, i) => `phone/apps-slide-${i + 1}.webp`),
       paintScreen,
       tabs: appsTabs,
       chips: appsChips,

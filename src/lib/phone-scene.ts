@@ -228,12 +228,21 @@ export function mountPhoneScene(
         for (const src of slides) {
           if (disposed) return;
           try {
-            const img = new Image();
-            img.decoding = "async";
-            img.src = src;
-            await img.decode();
-            if (disposed) return;
-            const tex = track(new THREE.Texture(img));
+            let tex: import("three").Texture;
+            if (typeof src === "string") {
+              const img = new Image();
+              img.decoding = "async";
+              img.src = src;
+              await img.decode();
+              if (disposed) return;
+              tex = track(new THREE.Texture(img));
+            } else {
+              tex = track(
+                new THREE.CanvasTexture(
+                  makeCanvas(screenW, screenH, 0, (ctx) => src(ctx, screenW, screenH)),
+                ),
+              );
+            }
             tex.colorSpace = THREE.SRGBColorSpace;
             tex.generateMipmaps = false;
             tex.minFilter = THREE.LinearFilter;

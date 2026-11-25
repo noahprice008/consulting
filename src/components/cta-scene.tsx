@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createToySpin } from "@/lib/toy-spin";
 import { whenNearViewport } from "@/lib/lazy-visible";
 import { X_MARK_ARMS, X_MARK_ASPECT } from "@/lib/x-mark-shape";
 
@@ -207,6 +208,8 @@ export function CtaScene({ className = "" }: { className?: string }) {
       });
       resizeObserver.observe(host);
 
+      const toy = createToySpin(THREE, host, host, reducedMotion);
+      let lastTime = 0;
       const target = { x: 0, y: 0 };
       const current = { x: 0, y: 0 };
       const onPointer = (event: PointerEvent) => {
@@ -222,7 +225,7 @@ export function CtaScene({ className = "" }: { className?: string }) {
       let touching = false;
       const onTouch = (event: TouchEvent) => {
         const touch = event.touches[0];
-        if (!touch) return;
+        if (!touch || toy.dragging) return;
         const rect = host.getBoundingClientRect();
         if (touch.clientY < rect.top - 40 || touch.clientY > rect.bottom + 40) return;
         touching = true;
@@ -236,7 +239,7 @@ export function CtaScene({ className = "" }: { className?: string }) {
       };
       let tiltBase: number | null = null;
       const onTilt = (event: DeviceOrientationEvent) => {
-        if (touching || event.gamma == null || event.beta == null) return;
+        if (touching || toy.dragging || event.gamma == null || event.beta == null) return;
         if (tiltBase === null) tiltBase = event.beta;
         target.x = Math.max(-1, Math.min(1, event.gamma / 28));
         target.y = Math.max(-1, Math.min(1, (event.beta - tiltBase) / 32));
@@ -256,6 +259,9 @@ export function CtaScene({ className = "" }: { className?: string }) {
         }
         mark.rotation.y = still ? -0.35 : Math.sin(t * 0.55) * 0.55 + current.x * 0.5;
         mark.rotation.x = still ? 0.12 : Math.sin(t * 0.4) * 0.12 + current.y * 0.3;
+        toy.update(lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016);
+        lastTime = time === 0 ? 0 : time;
+        mark.quaternion.premultiply(toy.quaternion);
         mark.position.y = still ? 0 : Math.sin(t * 0.9) * 0.1;
         ring.rotation.z = still ? 0 : t * 0.14;
         ring2.rotation.z = still ? 0.5 : -t * 0.1 + 0.5;
@@ -313,6 +319,7 @@ export function CtaScene({ className = "" }: { className?: string }) {
         motionWatcher.disconnect();
         resizeObserver.disconnect();
         document.removeEventListener("visibilitychange", sync);
+        toy.dispose();
         window.removeEventListener("pointermove", onPointer);
         window.removeEventListener("touchstart", onTouch);
         window.removeEventListener("touchmove", onTouch);
@@ -334,5 +341,5 @@ export function CtaScene({ className = "" }: { className?: string }) {
   }, []);
 
   if (failed) return null;
-  return <div ref={hostRef} aria-hidden="true" className={`pointer-events-none ${className}`} />;
+  return <div ref={hostRef} aria-hidden="true" className={`touch-none select-none ${className}`} />;
 }

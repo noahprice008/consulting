@@ -1,3 +1,4 @@
+import { createToySpin } from "@/lib/toy-spin";
 import { useEffect, useRef, useState } from "react";
 import { whenNearViewport } from "@/lib/lazy-visible";
 
@@ -431,6 +432,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
       resizeObserver.observe(host);
 
       // --- Pointer and scroll
+      // Drag, flick or tap the scene to spin it in any direction.
+      const toy = createToySpin(THREE, host.parentElement ?? host, host, reducedMotion);
+      let lastTime = 0;
       const target = { x: 0, y: 0 };
       const current = { x: 0, y: 0 };
       const onPointer = (event: PointerEvent) => {
@@ -446,7 +450,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
       let touching = false;
       const onTouch = (event: TouchEvent) => {
         const touch = event.touches[0];
-        if (!touch) return;
+        if (!touch || toy.dragging) return;
         const rect = host.getBoundingClientRect();
         if (touch.clientY < rect.top - 40 || touch.clientY > rect.bottom + 40) return;
         touching = true;
@@ -460,7 +464,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
       };
       let tiltBase: number | null = null;
       const onTilt = (event: DeviceOrientationEvent) => {
-        if (touching || event.gamma == null || event.beta == null) return;
+        if (touching || toy.dragging || event.gamma == null || event.beta == null) return;
         if (tiltBase === null) tiltBase = event.beta;
         target.x = Math.max(-1, Math.min(1, event.gamma / 28));
         target.y = Math.max(-1, Math.min(1, (event.beta - tiltBase) / 32));
@@ -489,6 +493,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
         const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
         root.rotation.y = current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9;
         root.rotation.x = current.y * 0.18 - scrollProgress * 0.25;
+        toy.update(lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016);
+        lastTime = time === 0 ? 0 : time;
+        root.quaternion.premultiply(toy.quaternion);
         phone.position.y = still ? 0 : Math.sin(t * 0.9) * 0.09;
         cards.forEach((c) => {
           c.mesh.position.y = c.base.y + (still ? 0 : Math.sin(t * 0.8 + c.phase) * 0.12);
@@ -561,6 +568,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
         motionWatcher.disconnect();
         resizeObserver.disconnect();
         document.removeEventListener("visibilitychange", sync);
+        toy.dispose();
         window.removeEventListener("pointermove", onPointer);
         window.removeEventListener("touchstart", onTouch);
         window.removeEventListener("touchmove", onTouch);

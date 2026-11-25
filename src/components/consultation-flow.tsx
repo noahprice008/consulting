@@ -529,6 +529,7 @@ export function ConsultationFlow({
   const [welcoming, setWelcoming] = useState(false);
   const modeRef = useRef(mode);
   modeRef.current = mode;
+  const completeRef = useRef(false);
   /** The problem picked in "Fix this one for me", sent along with the answers. */
   const [problem, setProblem] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
@@ -564,7 +565,8 @@ export function ConsultationFlow({
       const href = link?.getAttribute("href") ?? "";
       if (!href.endsWith("#consultation")) return;
       if (href !== "#consultation" && window.location.pathname !== "/") return;
-      if (modeRef.current !== "lobby" || intakeJustHandled()) return;
+      // Lobby or typed form: either way, Get Started brings the guide back and picks up where they were.
+      if (modeRef.current === "call" || completeRef.current || intakeJustHandled()) return;
       event.preventDefault();
       const fresh = indexRef.current === 0 && needsRef.current === 0;
       setWelcoming(fresh);
@@ -609,6 +611,7 @@ export function ConsultationFlow({
   const steps = useMemo<StepId[]>(() => buildSteps(data.needs), [data.needs]);
 
   const step = steps[index] ?? "need";
+  completeRef.current = complete;
   const indexRef = useRef(index);
   indexRef.current = index;
   const needsRef = useRef(data.needs.length);

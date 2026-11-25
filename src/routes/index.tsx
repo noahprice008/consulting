@@ -90,7 +90,7 @@ function Index() {
               ))}
             </div>
           </div>
-          <div className="relative -mt-2 h-[330px] sm:h-[430px] lg:mt-0 lg:sticky lg:top-24 lg:h-[620px] lg:self-start">
+          <div className="relative -mt-2 touch-none select-none h-[330px] sm:h-[430px] lg:mt-0 lg:sticky lg:top-24 lg:h-[620px] lg:self-start">
             <HeroScene className="absolute inset-y-0 -inset-x-6 lg:-inset-x-16" />
             <HeroActivity compact />
           </div>

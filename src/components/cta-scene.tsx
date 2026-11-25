@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { whenNearViewport } from "@/lib/lazy-visible";
+import { X_MARK_ARMS, X_MARK_ASPECT } from "@/lib/x-mark-shape";
 
 /**
  * The closing call to action's 3D moment: the real ELEVEX mark, with depth,
@@ -40,16 +41,16 @@ export function CtaScene({ className = "" }: { className?: string }) {
       const small = window.matchMedia("(max-width: 1023px)").matches;
       let renderer: import("three").WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
       } catch {
         setFailed(true);
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.2;
+      renderer.toneMappingExposure = 1.05;
       const canvas = renderer.domElement;
       canvas.style.cssText = "width:100%;height:100%;display:block";
       host.appendChild(canvas);
@@ -77,11 +78,12 @@ export function CtaScene({ className = "" }: { className?: string }) {
       const root = new THREE.Group();
       scene.add(root);
 
-      // The ELEVEX mark itself. The logo artwork is stacked in thin layers to give
-      // it real thickness: the true logo on the front and back, darker blue between.
+      // The ELEVEX mark itself: the logo's four arms traced as vector outlines and
+      // extruded into solid geometry with a fine bevel, so every edge stays razor
+      // sharp at any size. The faces are painted with the logo's own colours.
       let logo: import("three").Texture;
       try {
-        logo = track(await new THREE.TextureLoader().loadAsync("/elevex-x.png"));
+        logo = track(await new THREE.TextureLoader().loadAsync("/elevex-x-3d.webp"));
       } catch {
         disposables.forEach((d) => d.dispose());
         renderer.dispose();
@@ -96,36 +98,62 @@ export function CtaScene({ className = "" }: { className?: string }) {
         return;
       }
       logo.colorSpace = THREE.SRGBColorSpace;
-      logo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      logo.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      logo.generateMipmaps = true;
+      logo.minFilter = THREE.LinearMipmapLinearFilter;
+      logo.magFilter = THREE.LinearFilter;
+
       const markW = 3.9;
-      const markH = (markW * 873) / 986;
-      const plane = track(new THREE.PlaneGeometry(markW, markH));
+      const depth = 0.46 / markW;
+      const shapes = X_MARK_ARMS.map((arm) => {
+        const shape = new THREE.Shape();
+        arm.forEach(([x, y], i) => (i === 0 ? shape.moveTo(x ?? 0, y ?? 0) : shape.lineTo(x ?? 0, y ?? 0)));
+        shape.closePath();
+        return shape;
+      });
+      const geometry = track(
+        new THREE.ExtrudeGeometry(shapes, {
+          depth,
+          bevelEnabled: true,
+          bevelThickness: 0.0045,
+          bevelSize: 0.0032,
+          bevelOffset: -0.0032,
+          bevelSegments: 3,
+          curveSegments: 1,
+        }),
+      );
+      // Paint with the logo: texture coordinates follow the flat position on the logo.
+      const pos = geometry.attributes["position"];
+      const uv = geometry.attributes["uv"];
+      if (pos && uv) {
+        for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i), pos.getY(i) / X_MARK_ASPECT);
+        uv.needsUpdate = true;
+      }
+      geometry.translate(-0.5, -X_MARK_ASPECT / 2, -depth / 2);
+      geometry.scale(markW, markW, markW);
       const faceMat = track(
         new THREE.MeshPhysicalMaterial({
           map: logo,
-          alphaTest: 0.5,
-          side: THREE.DoubleSide,
-          metalness: 0.25,
-          roughness: 0.28,
+          metalness: 0.2,
+          roughness: 0.3,
           clearcoat: 1,
-          clearcoatRoughness: 0.15,
+          clearcoatRoughness: 0.12,
           emissive: 0xffffff,
           emissiveMap: logo,
-          emissiveIntensity: small ? 0.26 : 0.36,
+          emissiveIntensity: small ? 0.2 : 0.24,
         }),
       );
-      const edgeMat = track(
-        new THREE.MeshBasicMaterial({ map: logo, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x3a5fc4 }),
+      const sideMat = track(
+        new THREE.MeshStandardMaterial({
+          color: 0x1f56d6,
+          metalness: 0.45,
+          roughness: 0.3,
+          emissive: 0x0d2f8f,
+          emissiveIntensity: 0.55,
+        }),
       );
       const mark = new THREE.Group();
-      const depth = 0.46;
-      const layers = small ? 18 : 26;
-      for (let i = 0; i <= layers; i++) {
-        const face = i === 0 || i === layers;
-        const layer = new THREE.Mesh(plane, face ? faceMat : edgeMat);
-        layer.position.z = -depth / 2 + (depth * i) / layers;
-        mark.add(layer);
-      }
+      mark.add(new THREE.Mesh(geometry, [faceMat, sideMat]));
       root.add(mark);
 
       const ringMat = track(new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.4 }));

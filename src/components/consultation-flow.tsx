@@ -207,6 +207,10 @@ function suggestSocialPlan(data: FormData): SocialPlanId {
 }
 
 const emailValid = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+/** How long we wait after an answer before moving on by ourselves. */
+const SINGLE_PAUSE_MS = 1600;
+const MULTI_PAUSE_MS = 5500;
+
 const toggle = (list: string[], value: string) =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
@@ -536,6 +540,29 @@ export function ConsultationFlow({
   const cardRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** The pause before we move on by ourselves. `id` restarts the countdown bar on every tap. */
+  const [pending, setPending] = useState<{ ms: number; id: number } | null>(null);
+  const [autoMove, setAutoMove] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("elevex-automove") === "off") setAutoMove(false);
+    } catch {
+      /* private mode: keep the default */
+    }
+  }, []);
+  const changeAutoMove = (on: boolean) => {
+    setAutoMove(on);
+    try {
+      localStorage.setItem("elevex-automove", on ? "on" : "off");
+    } catch {
+      /* ignore */
+    }
+    if (!on) {
+      if (advanceTimer.current) clearTimeout(advanceTimer.current);
+      advanceTimer.current = null;
+      setPending(null);
+    }
+  };
 
   const isFounding = foundingOfferActive();
   const queue = queueStatus(CAPACITY.inProgressNow);
@@ -553,9 +580,6 @@ export function ConsultationFlow({
    * stale list, so the second one wiped the first: tapping Facebook then
    * Instagram saved Instagram alone.
    */
-  const toggleInList = (key: "platforms", value: string) =>
-    setData((current) => ({ ...current, [key]: toggle(current[key], value) }));
-
   // Every "Get Started" link on the page starts the guide straight away (no scrolling to the
   // lobby and a second tap). The tap itself lets the clip play with sound.
   useEffect(() => {
@@ -686,8 +710,29 @@ export function ConsultationFlow({
   const clearAdvance = () => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     advanceTimer.current = null;
+    setPending(null);
   };
-  useEffect(() => clearAdvance, []);
+  useEffect(
+    () => () => {
+      if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    },
+    [],
+  );
+
+  /**
+   * After an answer, wait a moment (so there is time to change your mind or tap another),
+   * then move on by ourselves. Pressing Continue just does it sooner. Every tap restarts the wait.
+   */
+  const armAdvance = (ms: number, override: Partial<FormData> = {}) => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+    if (!autoMove) {
+      setPending(null);
+      return;
+    }
+    setPending({ ms, id: Date.now() });
+    advanceTimer.current = setTimeout(() => goNext(override), ms);
+  };
 
   /**
    * Go on to the next question. `override` carries an answer that was only just
@@ -695,7 +740,6 @@ export function ConsultationFlow({
    */
   const goNext = (override: Partial<FormData> = {}) => {
     clearAdvance();
-    idleAdvance.current = false;
     const d: FormData = { ...data, ...override };
     const nextSteps = buildSteps(d.needs);
 
@@ -756,23 +800,8 @@ export function ConsultationFlow({
   const choose = <K extends keyof FormData>(key: K, value: FormData[K]) => {
     update(key, value);
     setError("");
-    clearAdvance();
-    advanceTimer.current = setTimeout(() => goNext({ [key]: value } as Partial<FormData>), 280);
+    armAdvance(SINGLE_PAUSE_MS, { [key]: value } as Partial<FormData>);
   };
-
-  /** Lists you tap several of (what you need, where to post): in the call we move on a moment after the last tap. */
-  const idleAdvance = useRef(false);
-  useEffect(() => {
-    if (!inCall || !idleAdvance.current) return;
-    const list = step === "need" ? data.needs : step === "platforms" ? data.platforms : [];
-    if (list.length === 0) return;
-    const timer = setTimeout(() => {
-      idleAdvance.current = false;
-      goNext();
-    }, 6500);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.needs, data.platforms, step, inCall]);
 
   const goBack = () => {
     clearAdvance();
@@ -950,6 +979,39 @@ export function ConsultationFlow({
 
   const nextLabel = step === "details" ? "Check answers" : optionalUnanswered ? "Skip this one" : "Continue";
 
+  const autoStep = ["need", "purpose", "signin", "payments", "platforms", "frequency", "website"].includes(step);
+  const hintButton =
+    "min-h-9 px-1 font-bold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  const autoHint = autoStep ? (
+    pending ? (
+      <p role="status" className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+        <span>Moving on in a moment.</span>
+        <button type="button" className={hintButton} onClick={clearAdvance}>
+          Stay here
+        </button>
+        <button type="button" className={hintButton} onClick={() => changeAutoMove(false)}>
+          Turn off
+        </button>
+      </p>
+    ) : !autoMove ? (
+      <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+        <span>Auto-move is off.</span>
+        <button type="button" className={hintButton} onClick={() => changeAutoMove(true)}>
+          Turn on
+        </button>
+      </p>
+    ) : null
+  ) : null;
+  const advanceFill =
+    pending && !isLast ? (
+      <span
+        key={pending.id}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 bg-white/25 motion-reduce:hidden"
+        style={{ animation: `advance-fill ${pending.ms}ms linear forwards` }}
+      />
+    ) : null;
+
   const formUi = (
     <div ref={topRef} className={`relative ${barOn && !inCall ? "pb-32 md:pb-0" : ""}`}>
       <div
@@ -1036,7 +1098,7 @@ export function ConsultationFlow({
           <StepShell>
             <StepHeading
               title="What do you need?"
-              copy={inCall ? "Tap all that fit. Take your time. We move on once you pause." : "Tap all that fit, then press Continue. You can change your mind at any point."}
+              copy="Tap all that fit. We move on after a few seconds, or press Continue."
             />
             <div className="grid gap-2">
               {needOptions.map((option) => (
@@ -1047,12 +1109,11 @@ export function ConsultationFlow({
                   icon={option.icon}
                   selected={data.needs.includes(option.id)}
                   onClick={() => {
-                    idleAdvance.current = true;
-                    setData((current) => ({
-                      ...current,
-                      needs: orderNeeds(toggle(current.needs, option.id) as Product[]),
-                    }));
+                    const needs = orderNeeds(toggle(data.needs, option.id) as Product[]);
+                    setData((current) => ({ ...current, needs }));
                     setError("");
+                    if (needs.length === 0) clearAdvance();
+                    else armAdvance(MULTI_PAUSE_MS, { needs });
                   }}
                 />
               ))}
@@ -1132,7 +1193,7 @@ export function ConsultationFlow({
 
         {step === "platforms" && (
           <StepShell>
-            <StepHeading title="Where should we post for you?" copy={inCall ? "Tap every one you use. Take your time. We move on once you pause." : "Tap every one you use, then press Continue."} />
+            <StepHeading title="Where should we post for you?" copy="Tap every one you use. We move on after a few seconds, or press Continue." />
             <div className="grid gap-2 sm:grid-cols-2">
               {platformOptions.map((platform) => (
                 <BigChoice
@@ -1141,9 +1202,11 @@ export function ConsultationFlow({
                   {...(platform.icon ? { icon: platform.icon } : {})}
                   selected={data.platforms.includes(platform.label)}
                   onClick={() => {
-                    idleAdvance.current = true;
-                    toggleInList("platforms", platform.label);
+                    const platforms = toggle(data.platforms, platform.label);
+                    setData((current) => ({ ...current, platforms }));
                     setError("");
+                    if (platforms.length === 0) clearAdvance();
+                    else armAdvance(MULTI_PAUSE_MS, { platforms });
                   }}
                 />
               ))}
@@ -1477,6 +1540,7 @@ export function ConsultationFlow({
         {/* Back / forward. On a computer it sits here; on a phone the same
             buttons live in the bar fixed to the bottom of the screen. */}
         <div className="mt-9 border-t pt-6">
+          {autoHint && <div className="mb-3 max-md:hidden">{autoHint}</div>}
           <div className="hidden flex-wrap items-center gap-3 md:flex">
             {index > 0 && (
               <Button type="button" variant="ghost" size="lg" className="h-16 px-6 text-lg font-bold [&_svg]:size-5" onClick={goBack}>
@@ -1487,10 +1551,11 @@ export function ConsultationFlow({
               <Button
                 type="button"
                 size="lg"
-                className="h-16 min-w-64 px-10 text-xl font-extrabold"
+                className="relative h-16 min-w-64 overflow-hidden px-10 text-xl font-extrabold"
                 onClick={() => goNext()}
               >
-                {nextLabel}
+                {advanceFill}
+                <span className="relative">{nextLabel}</span>
               </Button>
             ) : (
               <Button
@@ -1525,6 +1590,7 @@ export function ConsultationFlow({
               {error}
             </p>
           )}
+          {autoHint && <div className="px-4 pb-2 md:hidden">{autoHint}</div>}
           <div className="flex items-center gap-3 px-4">
             {index > 0 && (
               <button
@@ -1543,10 +1609,11 @@ export function ConsultationFlow({
               <Button
                 type="button"
                 size="lg"
-                className="h-16 min-w-0 flex-1 px-3 text-lg font-extrabold whitespace-nowrap"
+                className="relative h-16 min-w-0 flex-1 overflow-hidden px-3 text-lg font-extrabold whitespace-nowrap"
                 onClick={() => goNext()}
               >
-                {nextLabel}
+                {advanceFill}
+                <span className="relative">{nextLabel}</span>
               </Button>
             ) : (
               <Button

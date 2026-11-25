@@ -1,0 +1,508 @@
+import { createToySpin } from "@/lib/toy-spin";
+import { whenNearViewport } from "@/lib/lazy-visible";
+import { makeCanvas } from "@/lib/phone-draw";
+import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
+
+/**
+ * The 3D phone scene, for every ELEVEX site: a floating phone whose screen plays a
+ * silent looping video, glass tabs orbiting it (each with its own little animated
+ * graphic), rings, glow and particles.
+ *
+ * Built to be safe on a real phone and in a real browser:
+ *  - three.js and the video only load when the scene is about to be seen
+ *  - it only draws while it is on screen and the tab is open
+ *  - reduced motion (system setting or the site's own switch) gets one still frame
+ *  - if WebGL is missing or fails, it quietly renders nothing and calls onFail
+ */
+
+type ThreeNS = typeof import("three");
+
+function roundedRectShape(THREE: ThreeNS, w: number, h: number, r: number) {
+  const s = new THREE.Shape();
+  const x = -w / 2;
+  const y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y);
+  s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r);
+  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h);
+  s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r);
+  s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+
+const smooth = (a: number, b: number, v: number) => {
+  const x = Math.max(0, Math.min(1, (v - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+};
+
+export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onFail: () => void): () => void {
+  let disposed = false;
+  let cleanup: (() => void) | null = null;
+
+  const reducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.classList.contains("a11y-reduce-motion");
+
+  const near = whenNearViewport(host);
+
+  (async () => {
+    await near.promise;
+    if (disposed) return;
+    let THREE: ThreeNS;
+    try {
+      THREE = await import("three");
+      if (document.fonts?.ready) await document.fonts.ready;
+    } catch {
+      if (!disposed) onFail();
+      return;
+    }
+    if (disposed) return;
+
+    const small = window.matchMedia("(max-width: 1023px)").matches;
+
+    let renderer: import("three").WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      onFail();
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    const canvas = renderer.domElement;
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
+    host.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+
+    // Lights: cool key from the upper left, electric rim from behind.
+    scene.add(new THREE.AmbientLight(0x6b8cff, 0.55));
+    const key = new THREE.DirectionalLight(0xdbeafe, 2.2);
+    key.position.set(-4, 5, 6);
+    scene.add(key);
+    const rim = new THREE.PointLight(0x38bdf8, 38, 18, 1.6);
+    rim.position.set(3.5, 1.5, -3);
+    scene.add(rim);
+    const fill = new THREE.PointLight(0x4f46e5, 18, 16, 1.8);
+    fill.position.set(-3, -2.5, 2.5);
+    scene.add(fill);
+
+    const disposables: { dispose: () => void }[] = [];
+    const track = <T extends { dispose: () => void }>(item: T): T => {
+      disposables.push(item);
+      return item;
+    };
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // --- The phone
+    const phone = new THREE.Group();
+    const bodyW = 2.2;
+    const bodyH = 4.5;
+    const bodyGeo = track(
+      new THREE.ExtrudeGeometry(roundedRectShape(THREE, bodyW, bodyH, 0.34), {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelThickness: 0.045,
+        bevelSize: 0.045,
+        bevelSegments: 5,
+        curveSegments: small ? 12 : 28,
+      }),
+    );
+    bodyGeo.translate(0, 0, -0.07);
+    const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0x0a1226, metalness: 0.85, roughness: 0.28 }));
+    phone.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+    // The screen is a rounded rectangle, so a video (which has no see-through corners) still fits the glass.
+    const screenW = 1010;
+    const screenH = 2150;
+    const sw = bodyW - 0.2;
+    const sh = sw * (screenH / screenW);
+    const screenGeo = track(new THREE.ShapeGeometry(roundedRectShape(THREE, sw, sh, 0.26), small ? 10 : 24));
+    {
+      const pos = screenGeo.getAttribute("position");
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uv[i * 2] = pos.getX(i) / sw + 0.5;
+        uv[i * 2 + 1] = pos.getY(i) / sh + 0.5;
+      }
+      screenGeo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    }
+    const stillTex = track(
+      new THREE.CanvasTexture(makeCanvas(screenW, screenH, 0, (ctx) => config.paintScreen(ctx, screenW, screenH))),
+    );
+    stillTex.colorSpace = THREE.SRGBColorSpace;
+    stillTex.anisotropy = 4;
+    const screenMat = track(new THREE.MeshBasicMaterial({ map: stillTex, toneMapped: false }));
+    const screen = new THREE.Mesh(screenGeo, screenMat);
+    screen.position.z = 0.125;
+    phone.add(screen);
+    phone.rotation.set(0.06, -0.38, 0.03);
+    root.add(phone);
+
+    // --- The screen video: starts loading once the scene is up, swaps in when it can play.
+    let video: HTMLVideoElement | null = null;
+    let videoReady = false;
+    if (!reducedMotion()) {
+      video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("muted", "");
+      video.preload = "auto";
+      video.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
+      host.appendChild(video);
+      const pick = config.video.find((v) => video!.canPlayType(v.type) !== "") ?? config.video[config.video.length - 1];
+      const videoTex = track(new THREE.VideoTexture(video));
+      videoTex.colorSpace = THREE.SRGBColorSpace;
+      videoTex.generateMipmaps = false;
+      videoTex.minFilter = THREE.LinearFilter;
+      const onCanPlay = () => {
+        if (disposed || videoReady) return;
+        videoReady = true;
+        screenMat.map = videoTex;
+        screenMat.needsUpdate = true;
+        sync();
+      };
+      video.addEventListener("loadeddata", onCanPlay);
+      // Give the first paint a head start before the video competes for the network.
+      const startLoad = () => {
+        if (!video || disposed || !pick) return;
+        video.src = pick.src;
+        video.load();
+      };
+      const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+        .requestIdleCallback;
+      if (idle) idle(startLoad, { timeout: 1200 });
+      else window.setTimeout(startLoad, 400);
+    }
+
+    // A soft glow behind the phone lifts it off the page.
+    const glowTex = track(
+      new THREE.CanvasTexture(
+        makeCanvas(256, 256, 0, (ctx) => {
+          const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 128);
+          g.addColorStop(0, "rgba(56,189,248,0.6)");
+          g.addColorStop(0.4, "rgba(37,99,235,0.22)");
+          g.addColorStop(1, "rgba(37,99,235,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 256);
+        }),
+      ),
+    );
+    glowTex.colorSpace = THREE.SRGBColorSpace;
+    const glow = new THREE.Mesh(
+      track(new THREE.PlaneGeometry(8.5, 8.5)),
+      track(
+        new THREE.MeshBasicMaterial({
+          map: glowTex,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          toneMapped: false,
+        }),
+      ),
+    );
+    glow.position.set(0.2, 0, -1.4);
+    root.add(glow);
+
+    // --- Orbiting tabs, each with its own looping graphic
+    const tabDefs = config.tabs.slice(0, small ? config.smallTabs : config.tabs.length);
+    const cw = 640;
+    const ch = 300;
+    const tabW = small ? 1.6 : 2.2;
+    const rx = small ? 2.0 : 2.4;
+    const rz = small ? 1.5 : 1.9;
+    const tabs = tabDefs.map((def, i) => {
+      const cvs = document.createElement("canvas");
+      cvs.width = cw;
+      cvs.height = ch;
+      const ctx = cvs.getContext("2d")!;
+      def.draw(ctx, cw, ch, 0);
+      const tex = track(new THREE.CanvasTexture(cvs));
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      const mat = track(
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
+      );
+      const mesh = new THREE.Mesh(track(new THREE.PlaneGeometry(tabW, tabW * (ch / cw))), mat);
+      root.add(mesh);
+      // Spread evenly around the phone; heights alternate so tabs never line up.
+      const phase = (i / tabDefs.length) * Math.PI * 2 + 0.6;
+      const lane = [1.2, -0.3, 1.85, -1.4, 0.5][i % 5]! * (small ? 0.8 : 1);
+      return { def, ctx, tex, mat, mesh, phase, lane, clock: i * 1.1, lastDraw: -1 };
+    });
+
+    // --- Orbit rings
+    const ringMat = track(new THREE.MeshBasicMaterial({ color: config.ring ?? 0x38bdf8, transparent: true, opacity: 0.32 }));
+    const ring = new THREE.Mesh(track(new THREE.TorusGeometry(3.05, 0.008, 8, small ? 96 : 200)), ringMat);
+    ring.rotation.set(1.25, 0.2, 0.3);
+    root.add(ring);
+    const ring2Mat = track(new THREE.MeshBasicMaterial({ color: config.ring2 ?? 0x818cf8, transparent: true, opacity: 0.22 }));
+    const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(3.7, 0.006, 8, small ? 96 : 200)), ring2Mat);
+    ring2.rotation.set(1.05, -0.5, -0.4);
+    root.add(ring2);
+
+    // --- Particles
+    const count = small ? 160 : 420;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 2.6 + Math.random() * 5.5;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+      positions[i * 3 + 2] = r * Math.cos(phi) - 1.5;
+    }
+    const pGeo = track(new THREE.BufferGeometry());
+    pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const pMat = track(
+      new THREE.PointsMaterial({
+        color: 0x7dd3fc,
+        size: small ? 0.045 : 0.035,
+        transparent: true,
+        opacity: 0.75,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true,
+      }),
+    );
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // --- Sizing
+    const fit = () => {
+      const w = host.clientWidth || 1;
+      const h = host.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      // Stand far enough back that the phone fits the height and the orbit fits the width.
+      const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+      const compact = window.innerWidth < 1024;
+      const needWidth = (compact ? 6.4 : 7.9) / (2 * Math.tan(halfFov) * camera.aspect);
+      camera.position.set(0, compact ? 0.05 : 0.15, Math.max(compact ? 7.6 : 8.6, needWidth));
+      root.scale.setScalar(1);
+      // On a wide screen the activity feed sits along the bottom, so lift the scene clear of it.
+      root.position.y = (host.clientWidth || 0) >= 560 && window.innerWidth >= 1024 ? 0.7 : 0;
+      camera.updateProjectionMatrix();
+    };
+    fit();
+    const resizeObserver = new ResizeObserver(() => {
+      fit();
+      if (!running) render(0);
+    });
+    resizeObserver.observe(host);
+
+    // --- Pointer and scroll
+    // Drag, flick or tap the scene to spin it in any direction.
+    const toy = createToySpin(THREE, host.parentElement ?? host, host, reducedMotion);
+    let lastTime = 0;
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    const onPointer = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = host.getBoundingClientRect();
+      target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      target.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+    window.addEventListener("pointermove", onPointer, { passive: true });
+
+    // Phones: a finger moving over the scene turns it, and so does tilting the
+    // phone. Listeners are passive, so scrolling is never held up.
+    let touching = false;
+    const onTouch = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch || toy.dragging) return;
+      const rect = host.getBoundingClientRect();
+      if (touch.clientY < rect.top - 40 || touch.clientY > rect.bottom + 40) return;
+      touching = true;
+      target.x = Math.max(-1, Math.min(1, ((touch.clientX - rect.left) / rect.width - 0.5) * 2.4));
+      target.y = Math.max(-1, Math.min(1, ((touch.clientY - rect.top) / rect.height - 0.5) * 1.6));
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      target.x = 0;
+      target.y = 0;
+    };
+    let tiltBase: number | null = null;
+    const onTilt = (event: DeviceOrientationEvent) => {
+      if (touching || toy.dragging || event.gamma == null || event.beta == null) return;
+      if (tiltBase === null) tiltBase = event.beta;
+      target.x = Math.max(-1, Math.min(1, event.gamma / 28));
+      target.y = Math.max(-1, Math.min(1, (event.beta - tiltBase) / 32));
+    };
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("deviceorientation", onTilt, { passive: true });
+
+    let scrollProgress = 0;
+    const onScroll = () => {
+      const rect = host.getBoundingClientRect();
+      scrollProgress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // --- Draw
+    let orbit = 0; // how far the tabs have travelled around the phone
+    let orbitSpeed = 1;
+    const frameGap = small ? 1 / 12 : 1 / 15; // tab graphics redraw this often, not every frame
+    const render = (time: number) => {
+      const t = time / 1000;
+      const still = reducedMotion();
+      const dt = lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016;
+      if (!still) {
+        current.x += (target.x - current.x) * 0.06;
+        current.y += (target.y - current.y) * 0.06;
+      }
+      const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
+      // Set all three angles every frame: the toy spin below is applied on top of them,
+      // and would otherwise leave a stray roll behind in the leftover angles.
+      root.rotation.set(current.y * 0.18 - scrollProgress * 0.25, current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9, 0);
+      toy.update(dt);
+      lastTime = time === 0 ? 0 : time;
+      root.quaternion.premultiply(toy.quaternion);
+      phone.position.y = still ? 0 : Math.sin(t * 0.9) * 0.09;
+
+      // The tabs glide round the phone, and slow right down while someone is spinning it by hand.
+      orbitSpeed += ((toy.dragging ? 0.2 : 1) - orbitSpeed) * Math.min(1, dt * 3);
+      if (!still) orbit += dt * 0.2 * orbitSpeed;
+      tabs.forEach((tab) => {
+        const a = tab.phase + orbit;
+        const x = Math.cos(a) * rx;
+        const z = Math.sin(a) * rz + 0.2;
+        const y = tab.lane + (still ? 0 : Math.sin(t * 0.8 + tab.phase) * 0.1);
+        tab.mesh.position.set(x + current.x * z * 0.12, y, z);
+        // Turn the tab a little towards the way it is travelling, so it feels like it is circling.
+        tab.mesh.rotation.y = -Math.cos(a) * 0.35;
+        // Passing in front of the phone, a tab fades back so the screen is never hidden for long.
+        const covering = smooth(1.9, 1.1, Math.abs(x)) * smooth(0.1, 0.7, z);
+        const depth = 0.72 + 0.28 * smooth(-1.9, 1.9, z);
+        tab.mat.opacity = (1 - covering * 0.78) * (0.7 + 0.3 * smooth(-1.9, 1.0, z));
+        tab.mesh.scale.setScalar(depth + 0.08);
+        // Redraw its graphic a few times a second, never when it is out of sight.
+        if (!still && t - tab.lastDraw > frameGap) {
+          tab.lastDraw = t;
+          tab.def.draw(tab.ctx, cw, ch, t + tab.clock);
+          tab.tex.needsUpdate = true;
+        }
+      });
+
+      if (!still) {
+        // A slow sweep of light across the metal edge of the phone, and a gentle glow pulse.
+        rim.position.set(Math.cos(t * 0.5) * 3.8, 1.5 + Math.sin(t * 0.4) * 1.2, -3);
+        glow.scale.setScalar(1 + Math.sin(t * 0.7) * 0.04);
+      }
+      ring.rotation.z = still ? 0.3 : t * 0.12 + 0.3;
+      ring2.rotation.z = still ? -0.4 : -t * 0.09 - 0.4;
+      particles.rotation.y = still ? 0 : t * 0.025;
+      renderer.render(scene, camera);
+    };
+
+    let running = false;
+    let frame = 0;
+    const loop = (time: number) => {
+      if (!running) return;
+      render(time);
+      frame = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (running || reducedMotion()) return;
+      running = true;
+      frame = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    let onScreen = true;
+    function sync() {
+      const go = onScreen && !document.hidden;
+      if (go) start();
+      else stop();
+      if (video && videoReady) {
+        if (go && !reducedMotion()) void video.play().catch(() => undefined);
+        else video.pause();
+      }
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = Boolean(entry?.isIntersecting);
+        sync();
+      },
+      { threshold: 0 },
+    );
+    observer.observe(host);
+    document.addEventListener("visibilitychange", sync);
+
+    // Honour the site's own "reduce motion" switch the moment it is flipped.
+    const motionWatcher = new MutationObserver(() => {
+      if (reducedMotion()) {
+        stop();
+        video?.pause();
+        if (videoReady) {
+          screenMat.map = stillTex;
+          screenMat.needsUpdate = true;
+        }
+        render(0);
+      } else sync();
+    });
+    motionWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    render(0);
+    sync();
+
+    // If the graphics card drops us, say nothing and let the page carry on.
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      stop();
+      onFail();
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+
+    cleanup = () => {
+      stop();
+      observer.disconnect();
+      motionWatcher.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      toy.dispose();
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("deviceorientation", onTilt);
+      window.removeEventListener("scroll", onScroll);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.remove();
+      }
+      disposables.forEach((d) => d.dispose());
+      renderer.dispose();
+      canvas.remove();
+    };
+  })();
+
+  return () => {
+    disposed = true;
+    near.cancel();
+    cleanup?.();
+  };
+}

@@ -1,0 +1,20 @@
+export type SceneTab = {
+  id: string;
+  /** Redraws the whole card for time `t` (seconds). Loops on its own. */
+  draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
+};
+
+export type PhoneSceneConfig = {
+  /** Silent looping video for the phone's screen, best format first. */
+  video: { src: string; type: string }[];
+  /** Drawn once, shown until the video is ready and for people who want less motion. */
+  paintScreen: (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
+  /** Floating tabs. The first few are used on small screens. */
+  tabs: SceneTab[];
+  /** How many tabs to show on a phone-sized screen. */
+  smallTabs: number;
+  /** Colours: the glow and rings around the phone. */
+  glow?: string;
+  ring?: number;
+  ring2?: number;
+};

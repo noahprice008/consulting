@@ -27,8 +27,19 @@ import { projects, type Project } from "@/lib/work";
 export const BOOK_HREF = "#consultation";
 export const BOOK_LABEL = "Get Started";
 
+/**
+ * Set when a button has already opened the intake itself, so the page-wide
+ * "Get Started" handler in the intake does not open it a second time.
+ */
+let intakeHandledAt = 0;
+export const markIntakeHandled = () => {
+  intakeHandledAt = Date.now();
+};
+export const intakeJustHandled = () => Date.now() - intakeHandledAt < 100;
+
 /** Open the intake form with the first answer already filled in. */
 export function startIntake(need: "app" | "social" | "website" | "both") {
+  markIntakeHandled();
   window.dispatchEvent(new CustomEvent("elevex:need", { detail: need }));
 }
 

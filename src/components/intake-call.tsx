@@ -205,17 +205,30 @@ export function IntakeCall({
             </button>
           </div>
 
-          {(needsTap || ended) && !typing && (
+          {/* Sound blocked: a clear pill at the bottom, so the guide's face stays visible. */}
+          {needsTap && !ended && !typing && (
             <button
               type="button"
               onClick={tapToPlay}
-              className="absolute inset-0 flex items-center justify-center bg-black/35 text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
-              aria-label={ended ? "Play this message again" : "Play the message with sound"}
+              className="absolute inset-0 flex items-end justify-center pb-6 text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+              aria-label="Play the message with sound"
             >
-              <span className="flex items-center gap-2 rounded-full bg-black/65 px-5 py-3 text-base font-extrabold backdrop-blur">
-                {ended ? <RotateCcw className="size-5" aria-hidden="true" /> : <Play className="size-5" aria-hidden="true" />}
-                {ended ? "Play again" : "Tap to hear me"}
+              <span className="flex min-h-11 items-center gap-2 rounded-full bg-black/65 px-5 text-base font-extrabold backdrop-blur">
+                <Play className="size-5" aria-hidden="true" />
+                Tap to hear me
               </span>
+            </button>
+          )}
+
+          {/* Clip finished: it rests on the last frame, with a small replay icon in the corner. */}
+          {ended && !typing && (
+            <button
+              type="button"
+              onClick={tapToPlay}
+              aria-label="Play this message again"
+              className="absolute bottom-4 right-3 flex size-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <RotateCcw className="size-5" aria-hidden="true" />
             </button>
           )}
 
@@ -291,7 +304,7 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
         <button
           type="button"
           onClick={onForm}
-          className="mt-5 min-h-11 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mt-4 min-h-11 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           I would rather type my answers
         </button>

@@ -25,6 +25,7 @@ import {
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { IntakeCall, IntakeLobby, IntakeWelcome, playGuideClip } from "@/components/intake-call";
+import { intakeJustHandled } from "@/components/sales-sections";
 import {
   appPlans,
   socialPlans,
@@ -526,6 +527,8 @@ export function ConsultationFlow({
   const [mode, setMode] = useState<"lobby" | "call" | "form">("lobby");
   /** The greeting clip plays once, right after joining. */
   const [welcoming, setWelcoming] = useState(false);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   /** The problem picked in "Fix this one for me", sent along with the answers. */
   const [problem, setProblem] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
@@ -551,6 +554,26 @@ export function ConsultationFlow({
    */
   const toggleInList = (key: "platforms", value: string) =>
     setData((current) => ({ ...current, [key]: toggle(current[key], value) }));
+
+  // Every "Get Started" link on the page starts the guide straight away (no scrolling to the
+  // lobby and a second tap). The tap itself lets the clip play with sound.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = (event.target as HTMLElement | null)?.closest?.("a[href]");
+      const href = link?.getAttribute("href") ?? "";
+      if (!href.endsWith("#consultation")) return;
+      if (href !== "#consultation" && window.location.pathname !== "/") return;
+      if (modeRef.current !== "lobby" || intakeJustHandled()) return;
+      event.preventDefault();
+      const fresh = indexRef.current === 0 && needsRef.current === 0;
+      setWelcoming(fresh);
+      playGuideClip(fresh ? "welcome" : stepRef.current);
+      setMode("call");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   // "I need an app" links elsewhere on the page open the form one step in.
   useEffect(() => {
@@ -586,6 +609,12 @@ export function ConsultationFlow({
   const steps = useMemo<StepId[]>(() => buildSteps(data.needs), [data.needs]);
 
   const step = steps[index] ?? "need";
+  const indexRef = useRef(index);
+  indexRef.current = index;
+  const needsRef = useRef(data.needs.length);
+  needsRef.current = data.needs.length;
+  const stepRef = useRef(step);
+  stepRef.current = step;
   /**
    * Before a need is chosen we only know about one step, and "Step 1 of 1" with a
    * full bar reads as finished before you have started. Show the shortest honest
@@ -1582,6 +1611,7 @@ export function ConsultationFlow({
         onLeave={() => {
           setWelcoming(false);
           setMode("form");
+          window.setTimeout(() => cardRef.current?.scrollIntoView({ block: "start" }), 80);
         }}
       >
         {welcoming ? <IntakeWelcome onSkip={() => setWelcoming(false)} /> : formUi}

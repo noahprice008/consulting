@@ -248,16 +248,16 @@ function BigChoice({
         type="button"
         aria-pressed={selected}
         onClick={onClick}
-        className={`flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 p-4 text-center transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${state}`}
+        className={`flex min-h-20 w-full flex-col items-center justify-center gap-1.5 rounded-xl border-2 p-3 text-center transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${state}`}
       >
         {Icon && (
           <span
-            className={`flex size-10 items-center justify-center rounded-full ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
+            className={`flex size-9 items-center justify-center rounded-full ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
           >
-            <Icon className="size-5" strokeWidth={2.5} aria-hidden="true" />
+            <Icon className="size-4" strokeWidth={2.5} aria-hidden="true" />
           </span>
         )}
-        <strong className="block text-lg font-extrabold leading-tight">{title}</strong>
+        <strong className="block text-base font-bold leading-tight">{title}</strong>
       </button>
     );
   }
@@ -267,21 +267,21 @@ function BigChoice({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex min-h-[4.75rem] w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:p-5 ${state}`}
+      className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${state}`}
     >
       {Icon && (
         <span
-          className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
         >
-          <Icon className="size-6" aria-hidden="true" />
+          <Icon className="size-5" aria-hidden="true" />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <strong className="block text-lg font-extrabold leading-snug md:text-xl">{title}</strong>
-        {copy && <span className="mt-0.5 block text-base leading-snug text-muted-foreground">{copy}</span>}
+        <strong className="block text-base font-bold leading-snug">{title}</strong>
+        {copy && <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{copy}</span>}
       </span>
       <span
-        className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+        className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
         aria-hidden="true"
       >
         {selected && <Check className="size-4" strokeWidth={3} />}
@@ -292,9 +292,9 @@ function BigChoice({
 
 function StepHeading({ title, copy }: { title: string; copy?: string }) {
   return (
-    <div className="mb-4 md:mb-7">
-      <h3 className="text-2xl md:text-3xl font-extrabold leading-tight md:text-4xl">{title}</h3>
-      {copy && <p className="mt-2 text-base md:mt-3 md:text-lg leading-snug text-muted-foreground">{copy}</p>}
+    <div className="mb-3 md:mb-5">
+      <h3 className="text-xl font-extrabold leading-tight md:text-2xl">{title}</h3>
+      {copy && <p className="mt-1.5 text-sm leading-snug text-muted-foreground md:text-base">{copy}</p>}
     </div>
   );
 }
@@ -768,7 +768,7 @@ export function ConsultationFlow({
     const timer = setTimeout(() => {
       idleAdvance.current = false;
       goNext();
-    }, 2200);
+    }, 6500);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.needs, data.platforms, step, inCall]);
@@ -1035,9 +1035,9 @@ export function ConsultationFlow({
           <StepShell>
             <StepHeading
               title="What do you need?"
-              copy={inCall ? "Tap all that fit. We move on by ourselves in a moment." : "Tap all that fit, then press Continue. You can change your mind at any point."}
+              copy={inCall ? "Tap all that fit. Take your time. We move on once you pause." : "Tap all that fit, then press Continue. You can change your mind at any point."}
             />
-            <div className="grid gap-3">
+            <div className="grid gap-2">
               {needOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1067,7 +1067,7 @@ export function ConsultationFlow({
         {step === "purpose" && (
           <StepShell>
             <StepHeading title="What will your app do?" copy="Tap the closest one. It does not need to be perfect." />
-            <div className="grid gap-3">
+            <div className="grid gap-2">
               {purposeOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1087,7 +1087,7 @@ export function ConsultationFlow({
               title="Will your customers need to log in?"
               copy="For example, with their own email and password, so they can see their own bookings or orders."
             />
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2">
               {yesNoOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1111,7 +1111,7 @@ export function ConsultationFlow({
               title="Will people pay you through the app?"
               copy="For example, paying for a booking, or buying something from you."
             />
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2">
               {yesNoOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1131,8 +1131,8 @@ export function ConsultationFlow({
 
         {step === "platforms" && (
           <StepShell>
-            <StepHeading title="Where should we post for you?" copy={inCall ? "Tap every one you use. We move on by ourselves in a moment." : "Tap every one you use, then press Continue."} />
-            <div className="grid gap-3 sm:grid-cols-2">
+            <StepHeading title="Where should we post for you?" copy={inCall ? "Tap every one you use. Take your time. We move on once you pause." : "Tap every one you use, then press Continue."} />
+            <div className="grid gap-2 sm:grid-cols-2">
               {platformOptions.map((platform) => (
                 <BigChoice
                   key={platform.label}
@@ -1153,7 +1153,7 @@ export function ConsultationFlow({
         {step === "frequency" && (
           <StepShell>
             <StepHeading title="How often should we post?" copy="You can change this later, any time." />
-            <div className="grid gap-3">
+            <div className="grid gap-2">
               {frequencyOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1170,7 +1170,7 @@ export function ConsultationFlow({
         {step === "website" && (
           <StepShell>
             <StepHeading title="What should your website do?" copy="Tap the closest one. You can change it on the next screen." />
-            <div className="grid gap-3">
+            <div className="grid gap-2">
               {websiteOptions.map((option) => (
                 <BigChoice
                   key={option.id}
@@ -1194,7 +1194,7 @@ export function ConsultationFlow({
             {appChosen && (
               <fieldset>
                 <legend className="mb-4 text-lg font-extrabold">Your app</legend>
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   {appPlans.map((plan) => (
                     <PlanCard
                       key={plan.id}
@@ -1228,7 +1228,7 @@ export function ConsultationFlow({
             {socialChosen && (
               <fieldset className={appChosen ? "mt-10" : ""}>
                 <legend className="mb-4 text-lg font-extrabold">Your social media</legend>
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   {socialPlans.map((plan) => (
                     <PlanCard
                       key={plan.id}
@@ -1245,7 +1245,7 @@ export function ConsultationFlow({
             {websiteChosen && (
               <fieldset className={appChosen || socialChosen ? "mt-10" : ""}>
                 <legend className="mb-4 text-lg font-extrabold">Your website</legend>
-                <div className="grid gap-3">
+                <div className="grid gap-2">
                   {websitePlans.map((plan) => (
                     <PlanCard
                       key={plan.id}

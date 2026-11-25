@@ -74,7 +74,7 @@ export function IntakeCall({
     const video = getGuideVideo();
     const stage = stageRef.current;
     if (!video || !stage) return;
-    video.className = "size-full";
+    video.className = "size-full object-cover object-[50%_30%]";
     stage.prepend(video);
     const onTime = () => setProgress(video.duration ? video.currentTime / video.duration : 0);
     const onEnd = () => {
@@ -100,7 +100,7 @@ export function IntakeCall({
   useEffect(() => {
     const video = getGuideVideo();
     if (!video) return;
-    video.className = `size-full ${typing ? "object-cover object-[50%_30%]" : "object-contain md:object-cover md:object-[50%_22%]"}`;
+    video.className = "size-full object-cover object-[50%_30%]";
   }, [typing]);
 
   // New screen: new clip, starting by itself.
@@ -158,6 +158,9 @@ export function IntakeCall({
     setEnded(false);
   };
 
+  const iconButton =
+    "flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
   return (
     <div
       role="dialog"
@@ -170,28 +173,30 @@ export function IntakeCall({
       }}
       onBlurCapture={() => setTyping(false)}
     >
-      <div className="flex h-full w-full flex-col overflow-hidden bg-background md:h-[min(92dvh,880px)] md:max-w-5xl md:flex-row md:rounded-3xl md:shadow-2xl">
-        {/* The guide */}
+      <div className="flex h-full w-full flex-col overflow-hidden bg-background md:h-[min(92dvh,780px)] md:max-w-4xl md:flex-row md:rounded-3xl md:shadow-2xl">
+        {/* The guide, on a phone: you are on a video call with them */}
         <div
-          className={`relative shrink-0 overflow-hidden bg-neutral-950 transition-[height] duration-300 md:h-full md:w-[380px] ${
-            typing ? "h-24" : "h-[44dvh] max-h-[26rem]"
+          className={`relative flex shrink-0 items-center justify-center bg-gradient-to-b from-neutral-900 to-neutral-950 transition-[height] duration-300 md:h-full md:max-h-none md:w-[340px] ${
+            typing ? "h-24" : "h-[38dvh] max-h-[22rem]"
           }`}
         >
-          <div ref={stageRef} className="size-full" />
-
-          {/* Call bar */}
-          <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/70 to-transparent px-3 pb-6 pt-3 text-white">
-            <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-sm font-extrabold">ELEVEX · Your guide</p>
-              <p className="text-xs font-semibold text-white/75">
+          {/* Call bar: who, which step, how long, sound, leave */}
+          <div className="absolute inset-x-0 top-0 z-20 flex items-start gap-2 px-3 pt-3 text-white">
+            <div className={`min-w-0 flex-1 leading-tight ${typing ? "hidden" : ""}`}>
+              <p className="flex items-center gap-1.5 truncate text-sm font-extrabold">
+                <span className="size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                ELEVEX · Video call
+              </p>
+              <p className="mt-0.5 text-xs font-semibold text-white/70">
                 {stepLabel} · {formatTime(elapsed)}
               </p>
             </div>
+            {typing && <div className="flex-1" />}
             <button
               type="button"
               onClick={toggleMute}
               aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
-              className="flex size-10 items-center justify-center rounded-full bg-black/40 backdrop-blur hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className={iconButton}
             >
               {muted ? <VolumeX className="size-5" aria-hidden="true" /> : <Volume2 className="size-5" aria-hidden="true" />}
             </button>
@@ -199,47 +204,71 @@ export function IntakeCall({
               type="button"
               onClick={onLeave}
               aria-label="Leave the call and fill in the form instead"
-              className="flex size-10 items-center justify-center rounded-full bg-black/40 backdrop-blur hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className={iconButton}
             >
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Sound blocked: a clear pill at the bottom, so the guide's face stays visible. */}
-          {needsTap && !ended && !typing && (
-            <button
-              type="button"
-              onClick={tapToPlay}
-              className="absolute inset-0 flex items-end justify-center pb-6 text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
-              aria-label="Play the message with sound"
-            >
-              <span className="flex min-h-11 items-center gap-2 rounded-full bg-black/65 px-5 text-base font-extrabold backdrop-blur">
-                <Play className="size-5" aria-hidden="true" />
-                Tap to hear me
-              </span>
-            </button>
-          )}
+          {/* The phone */}
+          <div
+            className={`relative aspect-[9/16] overflow-hidden rounded-[1.9rem] border-[6px] border-neutral-700 bg-black shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] ring-1 ring-white/15 transition-[height,margin] duration-300 md:h-auto md:w-[min(268px,calc((92dvh_-_150px)*0.5625))] ${
+              typing ? "mt-0 h-[4.5rem] rounded-2xl border-4" : "mt-9 h-[calc(100%-3.25rem)] md:mt-8"
+            }`}
+          >
+            <div ref={stageRef} className="size-full" />
+            {!typing && (
+              <span
+                className="pointer-events-none absolute left-1/2 top-1.5 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black"
+                aria-hidden="true"
+              />
+            )}
 
-          {/* Clip finished: it rests on the last frame, with a small replay icon in the corner. */}
-          {ended && !typing && (
-            <button
-              type="button"
-              onClick={tapToPlay}
-              aria-label="Play this message again"
-              className="absolute bottom-4 right-3 flex size-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <RotateCcw className="size-5" aria-hidden="true" />
-            </button>
-          )}
+            {/* Sound blocked: a clear pill at the bottom, so the guide's face stays visible. */}
+            {needsTap && !ended && !typing && (
+              <button
+                type="button"
+                onClick={tapToPlay}
+                className="absolute inset-0 z-10 flex items-end justify-center pb-5 text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+                aria-label="Play the message with sound"
+              >
+                <span className="flex min-h-11 items-center gap-2 rounded-full bg-black/65 px-4 text-sm font-extrabold backdrop-blur">
+                  <Play className="size-4" aria-hidden="true" />
+                  Tap to hear me
+                </span>
+              </button>
+            )}
 
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20" aria-hidden="true">
-            <div className="h-full bg-primary transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
+            {/* Clip finished: it rests on the last frame, with a small replay icon in the corner. */}
+            {ended && !typing && (
+              <button
+                type="button"
+                onClick={tapToPlay}
+                aria-label="Play this message again"
+                className="absolute bottom-3 right-2.5 z-10 flex size-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <RotateCcw className="size-5" aria-hidden="true" />
+              </button>
+            )}
+
+            <div className="absolute inset-x-0 bottom-0 z-10 h-1 bg-white/20" aria-hidden="true">
+              <div className="h-full bg-primary transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
+            </div>
           </div>
         </div>
 
-        {/* The question */}
-        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-44 pt-5 md:px-8 md:pb-8 md:pt-8">
-          {children}
+        {/* The question, on a simple form card */}
+        <div
+          ref={scrollRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-muted/40 px-3 pb-44 pt-3 md:px-6 md:pb-6 md:pt-6"
+        >
+          <div className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-sm">
+            <div className="flex items-center justify-between gap-3 border-b bg-secondary/60 px-4 py-2 text-xs font-bold text-muted-foreground">
+              <span>Quick form</span>
+              <span>Takes about a minute</span>
+            </div>
+            <div className="p-4 md:p-6">{children}</div>
+          </div>
         </div>
       </div>
     </div>

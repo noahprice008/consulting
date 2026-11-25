@@ -96,3 +96,22 @@ export const text = (
   ctx.font = `${weight} ${size}px ${FONT}`;
   ctx.fillText(value, x, y);
 };
+
+/** A small frosted pill for the little chips that drift round the phone. */
+export function pill(ctx: CanvasRenderingContext2D, w: number, h: number, accent: string) {
+  ctx.clearRect(0, 0, w, h);
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "rgba(18,34,62,0.94)");
+  g.addColorStop(1, "rgba(8,18,38,0.94)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, w, h, h / 2);
+  ctx.fill();
+  ctx.strokeStyle = accent;
+  ctx.globalAlpha = 0.5;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(1.5, 1.5, w - 3, h - 3, h / 2 - 1.5);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}

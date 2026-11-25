@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { mountPhoneScene } from "@/lib/phone-scene";
 import { paintScreen } from "@/lib/phone-screen-elevex";
 import { elevexTabs } from "@/lib/phone-tabs-elevex";
+import { elevexChips } from "@/lib/phone-chips";
 import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
 
 /**
@@ -17,6 +18,7 @@ const config: PhoneSceneConfig = {
   ],
   paintScreen,
   tabs: elevexTabs,
+  chips: elevexChips,
   smallTabs: 3,
 };
 

@@ -251,6 +251,29 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       return { def, ctx, tex, mat, mesh, phase, lane, clock: i * 1.1, lastDraw: -1 + i * 0.013 };
     });
 
+    // --- Small chips on a wider orbit going the other way: a few little touches, never a crowd
+    const chipDefs = (config.chips ?? []).slice(0, small ? 2 : 4);
+    const kw = 360;
+    const kh = 120;
+    const chipW = small ? 1.0 : 1.25;
+    const chipLanes = [-1.0, 1.55, 0.2, -1.75];
+    const chips = chipDefs.map((def, i) => {
+      const cvs = document.createElement("canvas");
+      cvs.width = kw;
+      cvs.height = kh;
+      const ctx = cvs.getContext("2d")!;
+      def.draw(ctx, kw, kh, 0);
+      const tex = track(new THREE.CanvasTexture(cvs));
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      const mat = track(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }));
+      const mesh = new THREE.Mesh(track(new THREE.PlaneGeometry(chipW, chipW * (kh / kw))), mat);
+      root.add(mesh);
+      const phase = (i / chipDefs.length) * Math.PI * 2 + 2.2;
+      return { def, ctx, tex, mat, mesh, phase, lane: chipLanes[i % 4]! * (small ? 0.8 : 1), lastDraw: -1 };
+    });
+
     // --- Orbit rings
     const ringMat = track(new THREE.MeshBasicMaterial({ color: config.ring ?? 0x38bdf8, transparent: true, opacity: 0.32 }));
     const ring = new THREE.Mesh(track(new THREE.TorusGeometry(3.05, 0.008, 8, small ? 96 : 200)), ringMat);
@@ -365,7 +388,7 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
     // --- Draw
     let orbit = 0; // how far the tabs have travelled around the phone
     let orbitSpeed = 1;
-    const frameGap = small ? 1 / 12 : 1 / 15; // tab graphics redraw this often, not every frame
+    const frameGap = 1 / 24; // tab graphics redraw this often, not every frame
     const render = (time: number) => {
       const t = time / 1000;
       const still = reducedMotion();
@@ -385,8 +408,8 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
 
       // The tabs glide round the phone, and slow right down while someone is spinning it by hand.
       orbitSpeed += ((toy.dragging ? 0.2 : 1) - orbitSpeed) * Math.min(1, dt * 3);
-      if (!still) orbit += dt * 0.2 * orbitSpeed;
-      let drawn = false;
+      if (!still) orbit += dt * 0.26 * orbitSpeed;
+      let drawn = 0;
       tabs.forEach((tab) => {
         const a = tab.phase + orbit;
         const x = Math.cos(a) * rx;
@@ -401,13 +424,31 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
         tab.mat.opacity = (1 - covering * 0.78) * (0.7 + 0.3 * smooth(-1.9, 1.0, z));
         tab.mesh.scale.setScalar(depth + 0.08);
         // Redraw its graphic a few times a second, never when it is out of sight.
-        // At most one tab per frame, so the redraws never pile up into one long frame.
-        if (!still && !drawn && tab.mat.opacity > 0.12 && t - tab.lastDraw > frameGap) {
-          drawn = true;
+        // At most two per frame, so the redraws never pile up into one long frame.
+        if (!still && drawn < 2 && tab.mat.opacity > 0.12 && t - tab.lastDraw > frameGap) {
+          drawn++;
           tab.lastDraw = t;
 
           tab.def.draw(tab.ctx, cw, ch, t + tab.clock);
           tab.tex.needsUpdate = true;
+        }
+      });
+
+      chips.forEach((chip) => {
+        const a = chip.phase - orbit * 0.7;
+        const cx = Math.cos(a) * rx * (small ? 1.25 : 1.3);
+        const cz = Math.sin(a) * rz * 1.3 - 0.3;
+        const cy = chip.lane + (still ? 0 : Math.sin(t * 0.6 + chip.phase * 2) * 0.12);
+        chip.mesh.position.set(cx + current.x * cz * 0.12, cy, cz);
+        chip.mesh.rotation.y = Math.cos(a) * 0.3;
+        const behind = smooth(-2.6, 1.2, cz);
+        chip.mat.opacity = 0.35 + 0.55 * behind;
+        chip.mesh.scale.setScalar(0.7 + 0.3 * behind);
+        if (!still && drawn < 2 && t - chip.lastDraw > 0.12) {
+          drawn++;
+          chip.lastDraw = t;
+          chip.def.draw(chip.ctx, kw, kh, t);
+          chip.tex.needsUpdate = true;
         }
       });
 
@@ -425,7 +466,7 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
     let running = false;
     let frame = 0;
     let lastPaint = 0;
-    const minGap = small ? 1000 / 40 : 0; // phones: about 30-40 frames a second is plenty and saves battery
+    const minGap = 0; // phones: about 30-40 frames a second is plenty and saves battery
     const loop = (time: number) => {
       if (!running) return;
       frame = requestAnimationFrame(loop);

@@ -532,9 +532,10 @@ export function mountPhoneScene(
     let level = 0;
     let sampleStart = 0;
     let sampleFrames = 0;
-    let warm = false; // the first stretch includes shader set-up, so it never counts
+    let warmups = 0;
+    let slow = 0;
     const steps = [
-      () => renderer.setPixelRatio(1),
+      () => renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1)),
       () => {
         renderer.setPixelRatio(0.85);
         frameGap = 1 / 15;
@@ -549,13 +550,16 @@ export function mountPhoneScene(
     const adapt = (time: number) => {
       if (!sampleStart) sampleStart = time;
       sampleFrames++;
-      if (sampleFrames < 40) return;
+      if (sampleFrames < 60) return;
       const avg = (time - sampleStart) / sampleFrames;
       sampleStart = time;
       sampleFrames = 0;
-      const counts = warm;
-      warm = true;
-      if (counts && avg > 24 && level < steps.length) {
+      // The first two stretches include shader set-up and the video starting, so they never count;
+      // after that it takes two slow stretches in a row to step down.
+      warmups++;
+      slow = avg > 28 ? slow + 1 : 0;
+      if (warmups > 2 && slow >= 2 && level < steps.length) {
+        slow = 0;
         steps[level++]!();
         fit();
       }

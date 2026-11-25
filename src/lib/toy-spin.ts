@@ -10,10 +10,13 @@
  */
 type ThreeNS = typeof import("three");
 
-const RAD_PER_PIXEL = 0.012;
-const MAX_SPIN = 30; // radians per second
-const DAMPING = 1.9; // how quickly a flick slows down
-const RETURN_RATE = 1.3; // how quickly it glides home once it has nearly stopped
+// Tuned so it feels like a heavy, real object: the picture stays readable while it turns.
+const RAD_PER_PIXEL = 0.0065;
+const MAX_SPIN = 6.5; // radians per second, a little over one turn a second at the very fastest
+const DAMPING = 1.35; // how quickly a flick slows down
+const RETURN_RATE = 1.1; // how quickly it glides home once it has nearly stopped
+const MAX_PITCH_DESKTOP = 1.1; // about 63 degrees with a mouse
+const MAX_PITCH = 0.85; // about 49 degrees: how far a phone can tip up or down
 
 export type ToySpin = {
   quaternion: import("three").Quaternion;
@@ -30,6 +33,14 @@ export function createToySpin(
   isDisabled: () => boolean,
 ): ToySpin {
   const quaternion = new THREE.Quaternion();
+  // Phones and tablets: sideways spin plus a limited tip up or down, never upside down.
+  const limited = typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+  let yaw = 0;
+  let pitch = 0;
+  const eulerQ = new THREE.Quaternion();
+  const yawQ = new THREE.Quaternion();
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  const xAxis = new THREE.Vector3(1, 0, 0);
   const identity = new THREE.Quaternion();
   const step = new THREE.Quaternion();
   const axis = new THREE.Vector3();
@@ -40,6 +51,8 @@ export function createToySpin(
   let pendingY = 0;
   let travel = 0;
   let downAt = 0;
+  let lastX = 0;
+  let lastY = 0;
   scope.style.cursor = "grab";
 
   const rotate = (rx: number, ry: number) => {
@@ -61,15 +74,21 @@ export function createToySpin(
     pendingX = 0;
     pendingY = 0;
     travel = 0;
+    lastX = event.clientX;
+    lastY = event.clientY;
     downAt = performance.now();
     spin.set(0, 0, 0);
     scope.style.cursor = "grabbing";
   };
   const onMove = (event: PointerEvent) => {
     if (event.pointerId !== activeId) return;
-    pendingX += event.movementX || 0;
-    pendingY += event.movementY || 0;
-    travel += Math.abs(event.movementX || 0) + Math.abs(event.movementY || 0);
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    pendingX += dx;
+    pendingY += dy;
+    travel += Math.abs(dx) + Math.abs(dy);
   };
   const onUp = (event: PointerEvent) => {
     if (event.pointerId !== activeId) return;
@@ -79,7 +98,7 @@ export function createToySpin(
     // A tap (no real movement) gives it a spin, like flicking a toy.
     if (travel < 6 && performance.now() - downAt < 350 && event.type === "pointerup") {
       const dir = Math.random() < 0.5 ? -1 : 1;
-      spin.set((Math.random() - 0.5) * 5, dir * (8 + Math.random() * 4), 0);
+      spin.set(limited ? 0 : (Math.random() - 0.5) * 2, dir * (3 + Math.random() * 1.5), 0);
     }
   };
 
@@ -97,27 +116,40 @@ export function createToySpin(
       if (isDisabled()) {
         quaternion.copy(identity);
         spin.set(0, 0, 0);
+        yaw = 0;
+        pitch = 0;
         return;
       }
       if (dt <= 0) return;
+      // Turn sideways without limit; tip up or down within a limit (never upside down),
+      // so the picture never rolls over and stays recognisable while it moves.
+      const maxPitch = limited ? MAX_PITCH : MAX_PITCH_DESKTOP;
       if (dragging) {
-        // Finger down: follow it exactly, and remember how fast it was moving.
-        const rx = pendingY * RAD_PER_PIXEL;
         const ry = pendingX * RAD_PER_PIXEL;
-        rotate(rx, ry);
-        const fresh = new THREE.Vector3(rx / dt, ry / dt, 0);
-        spin.lerp(fresh, 0.45);
+        const rx = pendingY * RAD_PER_PIXEL;
+        yaw += ry;
+        pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch + rx));
+        spin.y += (ry / dt - spin.y) * 0.45;
+        spin.x += (rx / dt - spin.x) * 0.45;
         pendingX = 0;
         pendingY = 0;
-        return;
+      } else {
+        spin.y = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, spin.y));
+        spin.x = Math.max(-MAX_SPIN / 2, Math.min(MAX_SPIN / 2, spin.x));
+        yaw += spin.y * dt;
+        pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch + spin.x * dt));
+        spin.y *= Math.exp(-DAMPING * dt);
+        spin.x *= Math.exp(-DAMPING * 1.4 * dt);
+        // The tip eases back level; once the turn has nearly stopped it eases home.
+        pitch *= Math.exp(-1.2 * dt);
+        if (Math.abs(spin.y) < 0.7) {
+          const home = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2;
+          yaw += (home - yaw) * (1 - Math.exp(-RETURN_RATE * dt));
+        }
       }
-      const speed = spin.length();
-      if (speed > MAX_SPIN) spin.multiplyScalar(MAX_SPIN / speed);
-      rotate(spin.x * dt, spin.y * dt);
-      spin.multiplyScalar(Math.exp(-DAMPING * dt));
-      if (spin.length() < 0.8) {
-        quaternion.slerp(identity, 1 - Math.exp(-RETURN_RATE * dt));
-      }
+      eulerQ.setFromAxisAngle(xAxis, pitch);
+      yawQ.setFromAxisAngle(yAxis, yaw);
+      quaternion.copy(eulerQ).multiply(yawQ);
     },
     dispose() {
       window.removeEventListener("pointerdown", onDown);

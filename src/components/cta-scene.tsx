@@ -257,8 +257,11 @@ export function CtaScene({ className = "" }: { className?: string }) {
           current.x += (target.x - current.x) * 0.06;
           current.y += (target.y - current.y) * 0.06;
         }
-        mark.rotation.y = still ? -0.35 : Math.sin(t * 0.55) * 0.55 + current.x * 0.5;
-        mark.rotation.x = still ? 0.12 : Math.sin(t * 0.4) * 0.12 + current.y * 0.3;
+        mark.rotation.set(
+          still ? 0.12 : Math.sin(t * 0.4) * 0.12 + current.y * 0.3,
+          still ? -0.35 : Math.sin(t * 0.55) * 0.55 + current.x * 0.5,
+          0,
+        );
         toy.update(lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016);
         lastTime = time === 0 ? 0 : time;
         mark.quaternion.premultiply(toy.quaternion);

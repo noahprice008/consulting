@@ -491,8 +491,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
           current.y += (target.y - current.y) * 0.06;
         }
         const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
-        root.rotation.y = current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9;
-        root.rotation.x = current.y * 0.18 - scrollProgress * 0.25;
+        // Set all three angles every frame: the toy spin below is applied on top of them,
+        // and would otherwise leave a stray roll behind in the leftover angles.
+        root.rotation.set(current.y * 0.18 - scrollProgress * 0.25, current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9, 0);
         toy.update(lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016);
         lastTime = time === 0 ? 0 : time;
         root.quaternion.premultiply(toy.quaternion);

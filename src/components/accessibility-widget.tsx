@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Accessibility, Minus, Plus, RotateCcw } from "lucide-react";
+import { Accessibility, ChevronDown, Minus, Plus, RotateCcw } from "lucide-react";
 
 const STORAGE_KEY = "elevex-a11y";
 
@@ -39,8 +39,21 @@ function apply(settings: Settings) {
   window.dispatchEvent(new CustomEvent("elevex-a11y-change", { detail: settings }));
 }
 
-/** Compact, header-mounted accessibility control. */
-export function AccessibilityMenu() {
+/** Applies saved accessibility settings on every page load. Mount once, always (renders nothing). */
+export function AccessibilityApplier() {
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) apply({ ...DEFAULTS, ...(JSON.parse(stored) as Partial<Settings>) });
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+  return null;
+}
+
+/** Accessibility control. `inline` renders it as a row that opens in place, for use inside the menu. */
+export function AccessibilityMenu({ inline = false }: { inline?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -122,13 +135,19 @@ export function AccessibilityMenu() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((value) => !value)}
-        className={`flex size-9 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
+        className={inline ? `flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-cloud/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${open ? "text-electric" : "text-cloud/70 hover:text-cloud"}` : `flex size-9 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
           open
             ? "border-electric/40 bg-electric/10 text-electric"
             : "border-cloud/15 bg-cloud/5 text-cloud/70 hover:border-electric/40 hover:text-electric"
         }`}
       >
         <Accessibility className="size-4" strokeWidth={1.9} aria-hidden="true" />
+        {inline && (
+          <>
+            <span className="flex-1 text-left">Accessibility</span>
+            <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+          </>
+        )}
       </button>
 
       {open && (
@@ -137,7 +156,7 @@ export function AccessibilityMenu() {
           role="dialog"
           aria-label="Accessibility options"
           aria-modal="false"
-          className="absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[17.5rem] origin-top-right animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 rounded-xl border border-cloud/12 bg-navy/95 p-4 text-cloud shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl duration-150"
+          className={`${inline ? "mt-1 w-full rounded-lg border border-cloud/10 bg-cloud/[0.03] p-3 text-cloud" : "absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[17.5rem] origin-top-right"} animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 ${inline ? "" : "rounded-xl border border-cloud/12 bg-navy/95 p-4 text-cloud shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl"} duration-150`}
         >
           <span className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-cloud/45">Text size</span>
           <div className="mt-2 flex items-center gap-2">

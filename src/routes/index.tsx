@@ -68,18 +68,18 @@ function Index() {
             {/* The three paths: each one opens the questions with the first answer filled in. */}
             <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
               {([
-                { need: "app", title: "I need an app", short: "An app", copy: "Bookings, sign-in, a place that is yours." },
-                { need: "social", title: "I need social media handled", short: "Social media", copy: "We write and post for you, every week." },
-                { need: "website", title: "I need a website", short: "A website", copy: "A clear site that brings in customers." },
+                { need: "app", title: "A custom app for my business", short: "Custom app", copy: "Bookings, sign-in, a place that is yours." },
+                { need: "social", title: "Social media done for me", short: "Social media", copy: "We write and post for you, every week." },
+                { need: "website", title: "A website for my business", short: "Website", copy: "A clear site that brings in customers." },
               ] as const).map((path) => (
                 <a
                   key={path.need}
                   href={BOOK_HREF}
                   onClick={() => startIntake(path.need)}
-                  className="group flex min-h-[44px] flex-col justify-center rounded-xl border border-cloud/15 bg-cloud/[0.04] px-3 py-3 transition-colors hover:border-electric/50 hover:bg-cloud/[0.07] sm:rounded-2xl sm:p-5"
+                  className="group flex min-h-[44px] flex-col justify-center rounded-xl border border-cloud/15 bg-cloud/[0.04] px-2.5 py-3 sm:px-3 transition-colors hover:border-electric/50 hover:bg-cloud/[0.07] sm:rounded-2xl sm:p-5"
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <strong className="text-sm font-extrabold leading-tight text-cloud sm:text-base md:text-lg">
+                    <strong className="whitespace-nowrap text-[0.8125rem] font-extrabold leading-tight text-cloud sm:whitespace-normal sm:text-base md:text-lg">
                       <span className="sm:hidden">{path.short}</span>
                       <span className="hidden sm:inline">{path.title}</span>
                     </strong>

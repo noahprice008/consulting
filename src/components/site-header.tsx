@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ElevexLogo } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { AccessibilityMenu } from "@/components/accessibility-widget";
+import { AccessibilityApplier, AccessibilityMenu } from "@/components/accessibility-widget";
 import { BOOK_LABEL, PromoBar } from "@/components/sales-sections";
 
 type Group = { title: string; items: [string, string][] };
@@ -84,6 +84,7 @@ export function SiteHeader() {
 
   return (
     <>
+    <AccessibilityApplier />
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cloud/10 bg-navy/95 backdrop-blur">
       {/* On phones the bar scrolls away with the page; only the header stays fixed. */}
       <PromoBar className="relative z-10 hidden sm:block" />
@@ -96,7 +97,29 @@ export function SiteHeader() {
           <ElevexLogo />
         </a>
 
-        <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Main" className="mr-2 hidden items-center gap-1 md:flex">
+            {([
+              ["Our Work", "/work"],
+              ["How it works", "/how-it-works"],
+              ["Pricing", "/pricing"],
+              ["Apps", "https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
+            ] as const).map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${pathname === href ? "text-electric" : "text-cloud/75 hover:text-electric"}`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <Button asChild size="sm" className="h-9 px-4 text-[0.8125rem] sm:text-sm">
+            <a href="/#consultation">{BOOK_LABEL}</a>
+          </Button>
+
           <div className="relative">
             <button
               ref={triggerRef}
@@ -105,18 +128,11 @@ export function SiteHeader() {
               aria-expanded={menuOpen}
               aria-haspopup="menu"
               onClick={() => setMenuOpen((value) => !value)}
-              className={`flex h-9 cursor-pointer items-center gap-2 rounded-full border px-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric sm:px-3 ${
-                menuOpen
-                  ? "border-electric/40 bg-electric/10 text-electric"
-                  : "border-cloud/15 bg-cloud/5 text-cloud/75 hover:border-electric/40 hover:text-electric"
+              className={`flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
+                menuOpen ? "bg-electric/10 text-electric" : "text-cloud/80 hover:bg-cloud/8 hover:text-electric"
               }`}
             >
-              {menuOpen ? (
-                <X className="size-4" strokeWidth={1.9} aria-hidden="true" />
-              ) : (
-                <Menu className="size-4" strokeWidth={1.9} aria-hidden="true" />
-              )}
-              <span className="hidden sm:inline">Menu</span>
+              {menuOpen ? <X className="size-5" strokeWidth={1.9} aria-hidden="true" /> : <Menu className="size-5" strokeWidth={1.9} aria-hidden="true" />}
             </button>
 
             {menuOpen && (
@@ -124,7 +140,7 @@ export function SiteHeader() {
                 ref={panelRef}
                 role="menu"
                 aria-label="Site navigation"
-                className="absolute left-0 top-[calc(100%+0.75rem)] z-50 max-h-[75vh] w-[min(20rem,calc(100vw-2.5rem))] origin-top-left animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 overflow-y-auto rounded-xl border border-cloud/12 bg-navy/95 p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl duration-150 sm:left-auto sm:right-0 sm:origin-top-right md:w-[34rem]"
+                className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[75vh] w-[min(20rem,calc(100vw-2.5rem))] origin-top-right animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 overflow-y-auto rounded-xl border border-cloud/12 bg-navy/95 p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl duration-150 md:w-[34rem]"
               >
                 <div className="grid gap-5 md:grid-cols-2">
                   {groups.map((group) => (
@@ -161,20 +177,16 @@ export function SiteHeader() {
                     </div>
                   ))}
                 </div>
+                <div className="mt-4 border-t border-cloud/10 pt-3">
+                  <p className="px-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-cloud/40">Display and accessibility</p>
+                  <div className="mt-1.5 grid gap-0.5">
+                    <ThemeToggle inline />
+                    <AccessibilityMenu inline />
+                  </div>
+                </div>
               </div>
             )}
           </div>
-
-          <a href="/work" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/work" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Our Work</a>
-          <a href="https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu" className="hidden rounded-full px-3 py-1.5 text-sm font-semibold text-cloud/75 transition-colors hover:text-electric md:inline-flex">Apps</a>
-          <a href="/pricing" className={`hidden rounded-full px-3 py-1.5 text-sm font-semibold transition-colors md:inline-flex ${pathname === "/pricing" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}>Pricing</a>
-          <span className="hidden min-[420px]:contents"><ThemeToggle /></span>
-          <AccessibilityMenu />
-          <span aria-hidden="true" className="mx-0.5 hidden h-6 w-px bg-cloud/12 sm:block" />
-
-          <Button asChild size="sm">
-            <a href="/#consultation"><span className="sm:hidden">Get Started</span><span className="hidden sm:inline">{BOOK_LABEL}</span></a>
-          </Button>
         </div>
       </div>
           <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary via-electric to-cloud" />

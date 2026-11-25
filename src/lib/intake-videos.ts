@@ -19,7 +19,7 @@ const clip = (id: string, seconds: number): IntakeVideo => ({
 });
 
 export const intakeVideos: Partial<Record<IntakeVideoKey, IntakeVideo>> = {
-  welcome: clip("INT-01-welcome", 12),
+  welcome: clip("INT-01-welcome", 11),
   need: clip("INT-02-need", 11),
   purpose: clip("INT-03-purpose", 9),
   signin: clip("INT-04-signin", 8),

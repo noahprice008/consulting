@@ -62,27 +62,30 @@ function Index() {
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
-              <Button asChild size="lg" variant="outline"><a href="#work">See our work</a></Button>
             </div>
-            <p className="mt-4 text-sm font-semibold text-cloud/60">Takes about a minute. You see your price as you answer. No call and no card needed.</p>
+            <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about a minute. You see your price as you answer. No call and no card needed.</p>
 
-            {/* The two paths: each one opens the questions with the first answer filled in. */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {/* The three paths: each one opens the questions with the first answer filled in. */}
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
               {([
-                { need: "app", title: "I need an app", copy: "Something your customers open on their phone. Bookings, sign-in, a place that is yours." },
-                { need: "social", title: "I need my social media handled", copy: "We write and post for you, every week, so your pages stay busy without you." },
+                { need: "app", title: "I need an app", short: "An app", copy: "Bookings, sign-in, a place that is yours." },
+                { need: "social", title: "I need social media handled", short: "Social media", copy: "We write and post for you, every week." },
+                { need: "website", title: "I need a website", short: "A website", copy: "A clear site that brings in customers." },
               ] as const).map((path) => (
                 <a
                   key={path.need}
                   href={BOOK_HREF}
                   onClick={() => startIntake(path.need)}
-                  className="group rounded-2xl border border-cloud/15 bg-cloud/[0.04] p-5 transition-colors hover:border-electric/50 hover:bg-cloud/[0.07]"
+                  className="group flex min-h-[44px] flex-col justify-center rounded-xl border border-cloud/15 bg-cloud/[0.04] px-3 py-3 transition-colors hover:border-electric/50 hover:bg-cloud/[0.07] sm:rounded-2xl sm:p-5"
                 >
-                  <span className="flex items-center justify-between gap-3">
-                    <strong className="text-base font-extrabold text-cloud md:text-lg">{path.title}</strong>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-electric transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  <span className="flex items-center justify-between gap-2">
+                    <strong className="text-sm font-extrabold leading-tight text-cloud sm:text-base md:text-lg">
+                      <span className="sm:hidden">{path.short}</span>
+                      <span className="hidden sm:inline">{path.title}</span>
+                    </strong>
+                    <ArrowRight className="hidden h-4 w-4 shrink-0 text-electric transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden="true" />
                   </span>
-                  <span className="mt-1.5 block text-sm leading-snug text-cloud/65">{path.copy}</span>
+                  <span className="mt-1.5 hidden text-sm leading-snug text-cloud/65 sm:block">{path.copy}</span>
                 </a>
               ))}
             </div>

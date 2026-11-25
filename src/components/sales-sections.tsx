@@ -719,7 +719,7 @@ export function WorkShowcase() {
         <div className="mt-8 text-center">
           <Button asChild size="lg" variant="outline">
             <a href="/work">
-              See every project <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              See all projects <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </a>
           </Button>
         </div>

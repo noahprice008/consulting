@@ -263,7 +263,7 @@ export const BUNDLE_DISCOUNT = 0.1;
  */
 export const FOUNDING_OFFER = {
   total: 5,
-  taken: 0,
+  taken: 1,
   /** No build fee for founding clients. */
   buildFeeWaived: true,
   /** 30% off the monthly price, locked for as long as they stay. */

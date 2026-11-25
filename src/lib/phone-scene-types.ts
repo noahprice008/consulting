@@ -5,9 +5,11 @@ export type SceneTab = {
 };
 
 export type PhoneSceneConfig = {
-  /** Silent looping video for the phone's screen, best format first. */
-  video: { src: string; type: string }[];
-  /** Drawn once, shown until the video is ready and for people who want less motion. */
+  /** Still images for the phone's screen, shown one after another with a soft cross-fade. */
+  slides?: string[];
+  /** How long each slide stays up, in milliseconds. Defaults to 3600. */
+  slideMs?: number;
+  /** Drawn once, shown until the first slide is ready and for people who want less motion. */
   paintScreen: (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
   /** Floating tabs. The first few are used on small screens. */
   tabs: SceneTab[];

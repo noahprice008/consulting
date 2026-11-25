@@ -1,6 +1,6 @@
 import { FONT } from "@/lib/phone-draw";
 
-/** Static first frame for the apps phone: shown until the video is ready. */
+/** Static first frame for the apps phone: shown until the first slide is ready. */
 export function paintScreen(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const bg = ctx.createLinearGradient(0, 0, 0, h);
   bg.addColorStop(0, "#0d2a4a");

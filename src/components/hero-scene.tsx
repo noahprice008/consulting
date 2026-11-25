@@ -6,15 +6,16 @@ import { elevexChips } from "@/lib/phone-chips";
 import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
 
 /**
- * The hero's 3D scene: a floating phone playing a short silent loop of what we build
+ * The hero's 3D scene: a floating phone showing a slideshow of what we build
  * (a booking, a social post, a website), five tabs orbiting it with their own little
  * animated graphics, and a field of particles. The engine lives in `phone-scene.ts`
  * so the other ELEVEX sites can use the very same scene.
  */
 const config: PhoneSceneConfig = {
-  video: [
-    { src: "/phone/elevex-screen.webm", type: 'video/webm; codecs="vp9"' },
-    { src: "/phone/elevex-screen.mp4", type: 'video/mp4; codecs="avc1.42E01E"' },
+  slides: [
+    "/phone/elevex-slide-1.webp",
+    "/phone/elevex-slide-2.webp",
+    "/phone/elevex-slide-3.webp",
   ],
   paintScreen,
   tabs: elevexTabs,

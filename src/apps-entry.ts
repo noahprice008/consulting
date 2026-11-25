@@ -8,9 +8,12 @@ if (host) {
   mountPhoneScene(
     host,
     {
-      video: [
-        { src: "phone/apps-screen.webm", type: 'video/webm; codecs="vp9"' },
-        { src: "phone/apps-screen.mp4", type: 'video/mp4; codecs="avc1.42E01E"' },
+      slides: [
+        "phone/apps-slide-1.webp",
+        "phone/apps-slide-2.webp",
+        "phone/apps-slide-3.webp",
+        "phone/apps-slide-4.webp",
+        "phone/apps-slide-5.webp",
       ],
       paintScreen,
       tabs: appsTabs,

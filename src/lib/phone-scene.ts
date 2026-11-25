@@ -5,11 +5,11 @@ import type { PhoneSceneConfig } from "@/lib/phone-scene-types";
 
 /**
  * The 3D phone scene, for every ELEVEX site: a floating phone whose screen plays a
- * silent looping video, glass tabs orbiting it (each with its own little animated
+ * slideshow of screens (no video), glass tabs orbiting it (each with its own little animated
  * graphic), rings, glow and particles.
  *
  * Built to be safe on a real phone and in a real browser:
- *  - three.js and the video only load when the scene is about to be seen
+ *  - three.js and the slide images only load when the scene is about to be seen
  *  - it only draws while it is on screen and the tab is open
  *  - reduced motion (system setting or the site's own switch) gets one still frame
  *  - if WebGL is missing or fails, it quietly renders nothing and calls onFail
@@ -169,47 +169,92 @@ export function mountPhoneScene(
     phone.rotation.set(0.06, -0.38, 0.03);
     root.add(phone);
 
-    // --- The screen video: starts loading once the scene is up, swaps in when it can play.
-    let video: HTMLVideoElement | null = null;
-    let videoReady = false;
-    if (!reducedMotion()) {
-      video = document.createElement("video");
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("muted", "");
-      video.preload = "auto";
-      video.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
-      host.appendChild(video);
-      const sources = small ? [...config.video].reverse() : config.video; // phones: H.264 decodes in hardware
-      const pick =
-        sources.find((v) => video!.canPlayType(v.type) !== "") ?? sources[sources.length - 1];
-      const videoTex = track(new THREE.VideoTexture(video));
-      videoTex.colorSpace = THREE.SRGBColorSpace;
-      videoTex.generateMipmaps = false;
-      videoTex.minFilter = THREE.LinearFilter;
-      const onCanPlay = () => {
-        if (disposed || videoReady) return;
-        videoReady = true;
-        screenMat.map = videoTex;
-        screenMat.needsUpdate = true;
-        sync();
+    // --- The screen slideshow: a few still screens that cross-fade, one texture upload each (no video).
+    // The still painted above shows until the first slide is ready, and stays for reduced motion.
+    const slideSecs = (config.slideMs ?? 3600) / 1000;
+    const fadeSecs = 0.8;
+    const slideTextures: import("three").Texture[] = [];
+    const fadeMat = track(
+      new THREE.MeshBasicMaterial({
+        map: stillTex,
+        toneMapped: false,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    );
+    const fadeScreen = new THREE.Mesh(screenGeo, fadeMat);
+    fadeScreen.position.z = 0.126;
+    fadeScreen.visible = false;
+    phone.add(fadeScreen);
+    let slideIndex = -1;
+    let slideClock = 0;
+    let fading = false;
+    const showSlide = (index: number) => {
+      const tex = slideTextures[index];
+      if (!tex) return;
+      slideIndex = index;
+      slideClock = 0;
+      fadeMat.map = tex;
+      fadeMat.opacity = 0;
+      fadeMat.needsUpdate = true;
+      fadeScreen.visible = true;
+      fading = true;
+    };
+    const advanceSlides = (dt: number) => {
+      if (fading) {
+        fadeMat.opacity = Math.min(1, fadeMat.opacity + dt / fadeSecs);
+        if (fadeMat.opacity >= 1) {
+          screenMat.map = fadeMat.map;
+          fadeScreen.visible = false;
+          fading = false;
+        }
+        return;
+      }
+      if (slideTextures.length < 2 && slideIndex >= 0) return;
+      slideClock += dt;
+      if (slideClock >= slideSecs) showSlide((slideIndex + 1) % slideTextures.length);
+    };
+    const resetSlides = () => {
+      fading = false;
+      fadeScreen.visible = false;
+      screenMat.map = stillTex;
+      slideIndex = -1;
+      slideClock = 0;
+    };
+    if (!reducedMotion() && config.slides?.length) {
+      const slides = config.slides;
+      const loadSlides = async () => {
+        for (const src of slides) {
+          if (disposed) return;
+          try {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = src;
+            await img.decode();
+            if (disposed) return;
+            const tex = track(new THREE.Texture(img));
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.generateMipmaps = false;
+            tex.minFilter = THREE.LinearFilter;
+            tex.anisotropy = 4;
+            tex.needsUpdate = true;
+            renderer.initTexture(tex); // upload now, off the animation path, so a slide never hitches
+            slideTextures.push(tex);
+            if (slideTextures.length === 1 && !reducedMotion()) showSlide(0);
+          } catch {
+            /* a slide that fails to load is simply skipped; the still stays if none load */
+          }
+        }
       };
-      video.addEventListener("loadeddata", onCanPlay);
-      // Give the first paint a head start before the video competes for the network.
-      const startLoad = () => {
-        if (!video || disposed || !pick) return;
-        video.src = pick.src;
-        video.load();
-      };
+      // Give the first paint a head start before the slides compete for the network.
       const idle = (
         window as unknown as {
           requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
         }
       ).requestIdleCallback;
-      if (idle) idle(startLoad, { timeout: 1200 });
-      else window.setTimeout(startLoad, 400);
+      if (idle) idle(() => void loadSlides(), { timeout: 1200 });
+      else window.setTimeout(() => void loadSlides(), 400);
     }
 
     // A soft glow behind the phone lifts it off the page.
@@ -451,6 +496,7 @@ export function mountPhoneScene(
       const t = time / 1000;
       const still = reducedMotion();
       const dt = lastTime ? Math.min(0.05, (time - lastTime) / 1000) : 0.016;
+      if (!still) advanceSlides(dt);
       if (!still) {
         current.x += (target.x - current.x) * 0.06;
         current.y += (target.y - current.y) * 0.06;
@@ -554,7 +600,7 @@ export function mountPhoneScene(
       const avg = (time - sampleStart) / sampleFrames;
       sampleStart = time;
       sampleFrames = 0;
-      // The first two stretches include shader set-up and the video starting, so they never count;
+      // The first two stretches include shader set-up and the first slide uploading, so they never count;
       // after that it takes two slow stretches in a row to step down.
       warmups++;
       slow = avg > 28 ? slow + 1 : 0;
@@ -587,10 +633,6 @@ export function mountPhoneScene(
       const go = onScreen && !document.hidden;
       if (go) start();
       else stop();
-      if (video && videoReady) {
-        if (go && !reducedMotion()) void video.play().catch(() => undefined);
-        else video.pause();
-      }
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -606,11 +648,7 @@ export function mountPhoneScene(
     const motionWatcher = new MutationObserver(() => {
       if (reducedMotion()) {
         stop();
-        video?.pause();
-        if (videoReady) {
-          screenMat.map = stillTex;
-          screenMat.needsUpdate = true;
-        }
+        resetSlides();
         render(0);
       } else sync();
     });
@@ -645,12 +683,6 @@ export function mountPhoneScene(
       window.removeEventListener("deviceorientation", onTilt);
       window.removeEventListener("scroll", onScroll);
       canvas.removeEventListener("webglcontextlost", onLost);
-      if (video) {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-        video.remove();
-      }
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
       canvas.remove();

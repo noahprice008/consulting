@@ -38,7 +38,11 @@ const smooth = (a: number, b: number, v: number) => {
   return x * x * (3 - 2 * x);
 };
 
-export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onFail: () => void): () => void {
+export function mountPhoneScene(
+  host: HTMLElement,
+  config: PhoneSceneConfig,
+  onFail: () => void,
+): () => void {
   let disposed = false;
   let cleanup: (() => void) | null = null;
 
@@ -70,12 +74,16 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
 
     let renderer: import("three").WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({
+        antialias: !small,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
     } catch {
       onFail();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 2));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -125,7 +133,9 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       }),
     );
     bodyGeo.translate(0, 0, -0.07);
-    const bodyMat = track(new THREE.MeshStandardMaterial({ color: 0x0a1226, metalness: 0.85, roughness: 0.28 }));
+    const bodyMat = track(
+      new THREE.MeshStandardMaterial({ color: 0x0a1226, metalness: 0.85, roughness: 0.28 }),
+    );
     phone.add(new THREE.Mesh(bodyGeo, bodyMat));
 
     // The screen is a rounded rectangle, so a video (which has no see-through corners) still fits the glass.
@@ -133,7 +143,9 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
     const screenH = 2150;
     const sw = bodyW - 0.2;
     const sh = sw * (screenH / screenW);
-    const screenGeo = track(new THREE.ShapeGeometry(roundedRectShape(THREE, sw, sh, 0.26), small ? 10 : 24));
+    const screenGeo = track(
+      new THREE.ShapeGeometry(roundedRectShape(THREE, sw, sh, 0.26), small ? 10 : 24),
+    );
     {
       const pos = screenGeo.getAttribute("position");
       const uv = new Float32Array(pos.count * 2);
@@ -144,7 +156,9 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       screenGeo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     }
     const stillTex = track(
-      new THREE.CanvasTexture(makeCanvas(screenW, screenH, 0, (ctx) => config.paintScreen(ctx, screenW, screenH))),
+      new THREE.CanvasTexture(
+        makeCanvas(screenW, screenH, 0, (ctx) => config.paintScreen(ctx, screenW, screenH)),
+      ),
     );
     stillTex.colorSpace = THREE.SRGBColorSpace;
     stillTex.anisotropy = 4;
@@ -168,7 +182,9 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       video.preload = "auto";
       video.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
       host.appendChild(video);
-      const pick = config.video.find((v) => video!.canPlayType(v.type) !== "") ?? config.video[config.video.length - 1];
+      const sources = small ? [...config.video].reverse() : config.video; // phones: H.264 decodes in hardware
+      const pick =
+        sources.find((v) => video!.canPlayType(v.type) !== "") ?? sources[sources.length - 1];
       const videoTex = track(new THREE.VideoTexture(video));
       videoTex.colorSpace = THREE.SRGBColorSpace;
       videoTex.generateMipmaps = false;
@@ -187,8 +203,11 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
         video.src = pick.src;
         video.load();
       };
-      const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
-        .requestIdleCallback;
+      const idle = (
+        window as unknown as {
+          requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+        }
+      ).requestIdleCallback;
       if (idle) idle(startLoad, { timeout: 1200 });
       else window.setTimeout(startLoad, 400);
     }
@@ -241,7 +260,12 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
       const mat = track(
-        new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
+        new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          toneMapped: false,
+          side: THREE.DoubleSide,
+        }),
       );
       const mesh = new THREE.Mesh(track(new THREE.PlaneGeometry(tabW, tabW * (ch / cw))), mat);
       root.add(mesh);
@@ -267,20 +291,54 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
-      const mat = track(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }));
+      const mat = track(
+        new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          toneMapped: false,
+          side: THREE.DoubleSide,
+        }),
+      );
       const mesh = new THREE.Mesh(track(new THREE.PlaneGeometry(chipW, chipW * (kh / kw))), mat);
       root.add(mesh);
       const phase = (i / chipDefs.length) * Math.PI * 2 + 2.2;
-      return { def, ctx, tex, mat, mesh, phase, lane: chipLanes[i % 4]! * (small ? 0.8 : 1), lastDraw: -1 };
+      return {
+        def,
+        ctx,
+        tex,
+        mat,
+        mesh,
+        phase,
+        lane: chipLanes[i % 4]! * (small ? 0.8 : 1),
+        lastDraw: -1,
+      };
     });
 
     // --- Orbit rings
-    const ringMat = track(new THREE.MeshBasicMaterial({ color: config.ring ?? 0x38bdf8, transparent: true, opacity: 0.32 }));
-    const ring = new THREE.Mesh(track(new THREE.TorusGeometry(3.05, 0.008, 8, small ? 96 : 200)), ringMat);
+    const ringMat = track(
+      new THREE.MeshBasicMaterial({
+        color: config.ring ?? 0x38bdf8,
+        transparent: true,
+        opacity: 0.32,
+      }),
+    );
+    const ring = new THREE.Mesh(
+      track(new THREE.TorusGeometry(3.05, 0.008, 8, small ? 96 : 200)),
+      ringMat,
+    );
     ring.rotation.set(1.25, 0.2, 0.3);
     root.add(ring);
-    const ring2Mat = track(new THREE.MeshBasicMaterial({ color: config.ring2 ?? 0x818cf8, transparent: true, opacity: 0.22 }));
-    const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(3.7, 0.006, 8, small ? 96 : 200)), ring2Mat);
+    const ring2Mat = track(
+      new THREE.MeshBasicMaterial({
+        color: config.ring2 ?? 0x818cf8,
+        transparent: true,
+        opacity: 0.22,
+      }),
+    );
+    const ring2 = new THREE.Mesh(
+      track(new THREE.TorusGeometry(3.7, 0.006, 8, small ? 96 : 200)),
+      ring2Mat,
+    );
     ring2.rotation.set(1.05, -0.5, -0.4);
     root.add(ring2);
 
@@ -388,7 +446,7 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
     // --- Draw
     let orbit = 0; // how far the tabs have travelled around the phone
     let orbitSpeed = 1;
-    const frameGap = 1 / 24; // tab graphics redraw this often, not every frame
+    let frameGap = 1 / 24; // tab graphics redraw this often, not every frame
     const render = (time: number) => {
       const t = time / 1000;
       const still = reducedMotion();
@@ -400,7 +458,11 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       const sway = still ? 0 : Math.sin(t * 0.45) * (small ? 0.16 : 0.07);
       // Set all three angles every frame: the toy spin below is applied on top of them,
       // and would otherwise leave a stray roll behind in the leftover angles.
-      root.rotation.set(current.y * 0.18 - scrollProgress * 0.25, current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9, 0);
+      root.rotation.set(
+        current.y * 0.18 - scrollProgress * 0.25,
+        current.x * (small ? 0.6 : 0.35) + sway + scrollProgress * 0.9,
+        0,
+      );
       toy.update(dt);
       lastTime = time === 0 ? 0 : time;
       root.quaternion.premultiply(toy.quaternion);
@@ -465,18 +527,50 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
 
     let running = false;
     let frame = 0;
-    let lastPaint = 0;
-    const minGap = 0; // phones: about 30-40 frames a second is plenty and saves battery
+    // Slower phones: if frames keep taking too long, step the quality down a notch (sharpness first,
+    // then the extra sparkle), so it always stays responsive.
+    let level = 0;
+    let sampleStart = 0;
+    let sampleFrames = 0;
+    let warm = false; // the first stretch includes shader set-up, so it never counts
+    const steps = [
+      () => renderer.setPixelRatio(1),
+      () => {
+        renderer.setPixelRatio(0.85);
+        frameGap = 1 / 15;
+        particles.visible = false;
+      },
+      () => {
+        renderer.setPixelRatio(0.7);
+        frameGap = 1 / 10;
+        ring2.visible = false;
+      },
+    ];
+    const adapt = (time: number) => {
+      if (!sampleStart) sampleStart = time;
+      sampleFrames++;
+      if (sampleFrames < 40) return;
+      const avg = (time - sampleStart) / sampleFrames;
+      sampleStart = time;
+      sampleFrames = 0;
+      const counts = warm;
+      warm = true;
+      if (counts && avg > 24 && level < steps.length) {
+        steps[level++]!();
+        fit();
+      }
+    };
     const loop = (time: number) => {
       if (!running) return;
       frame = requestAnimationFrame(loop);
-      if (time - lastPaint < minGap) return;
-      lastPaint = time;
+      adapt(time);
       render(time);
     };
     const start = () => {
       if (running || reducedMotion()) return;
       running = true;
+      sampleStart = 0;
+      sampleFrames = 0;
       frame = requestAnimationFrame(loop);
     };
     const stop = () => {
@@ -516,7 +610,10 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
         render(0);
       } else sync();
     });
-    motionWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    motionWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     render(0);
     sync();

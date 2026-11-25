@@ -14,6 +14,17 @@ export default defineConfig({
     viteReact(),
     tailwindcss(),
     nitro({
+      // Pre-compress every text asset (gzip + brotli) at build time, so it's served small with no CPU cost.
+      compressPublicAssets: { gzip: true, brotli: true },
+      // Images and videos in /public have fixed names: let browsers keep them for a week.
+      routeRules: {
+        "/phone/**": { headers: { "cache-control": "public, max-age=604800" } },
+        "/work/**": { headers: { "cache-control": "public, max-age=604800" } },
+        "/intake-videos/**": { headers: { "cache-control": "public, max-age=604800" } },
+        "/*.webp": { headers: { "cache-control": "public, max-age=604800" } },
+        "/*.png": { headers: { "cache-control": "public, max-age=604800" } },
+        "/*.svg": { headers: { "cache-control": "public, max-age=604800" } },
+      },
       output: {
         dir: "dist",
         serverDir: "dist/server",

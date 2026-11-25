@@ -19,7 +19,7 @@ const safety: SceneTab = {
     const i = Math.floor(t / 2) % 3;
     const l = (t % 2) / 2;
     ctx.globalAlpha = clamp01(l * 5) * clamp01((1 - l) * 6);
-    text(ctx, countries[i], 34, 140, 56);
+    text(ctx, countries[i] ?? "", 34, 140, 56);
     ctx.globalAlpha = 1;
     const s = pop((l - 0.2) / 0.3);
     ctx.save();

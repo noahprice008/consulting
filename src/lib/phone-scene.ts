@@ -62,6 +62,11 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
     if (disposed) return;
 
     const small = window.matchMedia("(max-width: 1023px)").matches;
+    // People who asked their phone to save data get the lighter page without the 3D scene.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+      onFail();
+      return;
+    }
 
     let renderer: import("three").WebGLRenderer;
     try {
@@ -232,7 +237,9 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       def.draw(ctx, cw, ch, 0);
       const tex = track(new THREE.CanvasTexture(cvs));
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
+      // Redrawn many times a second: skip mipmaps, which would be rebuilt on every upload.
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
       const mat = track(
         new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
       );
@@ -241,7 +248,7 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       // Spread evenly around the phone; heights alternate so tabs never line up.
       const phase = (i / tabDefs.length) * Math.PI * 2 + 0.6;
       const lane = [1.2, -0.3, 1.85, -1.4, 0.5][i % 5]! * (small ? 0.8 : 1);
-      return { def, ctx, tex, mat, mesh, phase, lane, clock: i * 1.1, lastDraw: -1 };
+      return { def, ctx, tex, mat, mesh, phase, lane, clock: i * 1.1, lastDraw: -1 + i * 0.013 };
     });
 
     // --- Orbit rings
@@ -379,6 +386,7 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
       // The tabs glide round the phone, and slow right down while someone is spinning it by hand.
       orbitSpeed += ((toy.dragging ? 0.2 : 1) - orbitSpeed) * Math.min(1, dt * 3);
       if (!still) orbit += dt * 0.2 * orbitSpeed;
+      let drawn = false;
       tabs.forEach((tab) => {
         const a = tab.phase + orbit;
         const x = Math.cos(a) * rx;
@@ -393,8 +401,11 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
         tab.mat.opacity = (1 - covering * 0.78) * (0.7 + 0.3 * smooth(-1.9, 1.0, z));
         tab.mesh.scale.setScalar(depth + 0.08);
         // Redraw its graphic a few times a second, never when it is out of sight.
-        if (!still && t - tab.lastDraw > frameGap) {
+        // At most one tab per frame, so the redraws never pile up into one long frame.
+        if (!still && !drawn && tab.mat.opacity > 0.12 && t - tab.lastDraw > frameGap) {
+          drawn = true;
           tab.lastDraw = t;
+
           tab.def.draw(tab.ctx, cw, ch, t + tab.clock);
           tab.tex.needsUpdate = true;
         }
@@ -413,10 +424,14 @@ export function mountPhoneScene(host: HTMLElement, config: PhoneSceneConfig, onF
 
     let running = false;
     let frame = 0;
+    let lastPaint = 0;
+    const minGap = small ? 1000 / 40 : 0; // phones: about 30-40 frames a second is plenty and saves battery
     const loop = (time: number) => {
       if (!running) return;
-      render(time);
       frame = requestAnimationFrame(loop);
+      if (time - lastPaint < minGap) return;
+      lastPaint = time;
+      render(time);
     };
     const start = () => {
       if (running || reducedMotion()) return;

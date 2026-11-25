@@ -10,10 +10,10 @@ export function ElevexLogo({
   if (compact) {
     return (
       <img
-        src="/elevex-x-small.webp"
+        src="/elevex-x.svg"
         alt="ELEVEX"
-        width={256}
-        height={227}
+        width={986}
+        height={873}
         decoding="async"
         className="h-8 w-auto object-contain"
       />
@@ -22,10 +22,10 @@ export function ElevexLogo({
   return (
     <span className="inline-flex flex-col" aria-label="ELEVEX">
       <img
-        src={dark ? "/elevex-wordmark-dark.webp" : "/elevex-wordmark-light.webp"}
+        src={dark ? "/elevex-wordmark-dark.svg" : "/elevex-wordmark-light.svg"}
         alt="ELEVEX"
-        width={830}
-        height={146}
+        width={1652}
+        height={290}
         fetchPriority="high"
         decoding="async"
         className="h-7 w-auto object-contain sm:h-8 md:h-9"

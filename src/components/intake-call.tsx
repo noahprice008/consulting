@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Check, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
-import { getGuideVideo, startGuideClip } from "@/lib/guide-video";
+import { getGuideVideo, startGuideClip, stopGuideClip } from "@/lib/guide-video";
 
 /**
  * The intake as a guided, full-screen window.
@@ -92,7 +92,7 @@ export function IntakeCall({
       video.removeEventListener("timeupdate", onTime);
       video.removeEventListener("ended", onEnd);
       video.removeEventListener("playing", onPlay);
-      video.pause();
+      stopGuideClip();
       video.remove();
     };
   }, []);
@@ -126,17 +126,24 @@ export function IntakeCall({
     video.muted = mutedRef.current;
     if (!video.src.endsWith(clip.src)) video.src = clip.src;
     if (clip.poster) video.poster = clip.poster;
+    let cancelled = false;
     const started = video.play();
     if (started) {
       started
-        .then(() => setNeedsTap(false))
+        .then(() => {
+          if (!cancelled) setNeedsTap(false);
+        })
         .catch(() => {
+          if (cancelled) return;
           // No sound allowed: start silent so the call still moves, and offer the sound.
           video.muted = true;
           video.play().catch(() => undefined);
           setNeedsTap(true);
         });
     }
+    return () => {
+      cancelled = true;
+    };
   }, [clip?.src, stepKey]);
 
   const toggleMute = () => {

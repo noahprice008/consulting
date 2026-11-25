@@ -650,7 +650,8 @@ export function ConsultationFlow({
     });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [complete]);
+    // The form is drawn again when the call opens or closes, so watch the new one.
+  }, [complete, mode]);
 
   // Tell the page the bar is up, so the back-to-top button steps aside on phones.
   const inCall = mode === "call";
@@ -947,7 +948,7 @@ export function ConsultationFlow({
   const suggestedApp = suggestAppPlan(data);
   const suggestedSocial = suggestSocialPlan(data);
 
-  const nextLabel = step === "details" ? "Check my answers" : optionalUnanswered ? "Skip this one" : "Continue";
+  const nextLabel = step === "details" ? "Check answers" : optionalUnanswered ? "Skip this one" : "Continue";
 
   const formUi = (
     <div ref={topRef} className={`relative ${barOn && !inCall ? "pb-32 md:pb-0" : ""}`}>
@@ -1542,7 +1543,7 @@ export function ConsultationFlow({
               <Button
                 type="button"
                 size="lg"
-                className="h-16 min-w-0 flex-1 px-4 text-xl font-extrabold"
+                className="h-16 min-w-0 flex-1 px-3 text-lg font-extrabold whitespace-nowrap"
                 onClick={() => goNext()}
               >
                 {nextLabel}

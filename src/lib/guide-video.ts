@@ -33,3 +33,10 @@ export function startGuideClip(src: string, poster?: string): Promise<void> | un
   started?.catch(() => undefined);
   return started;
 }
+
+/** Stop the guide completely: no picture, no sound, nothing left to start by itself. */
+export function stopGuideClip() {
+  if (!element) return;
+  element.pause();
+  element.muted = true;
+}

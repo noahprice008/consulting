@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 /**
  * Featured app: Travel Safety Watch.
  * Shown near the top of the home page and the Our work page.
- * Videos live in /public/work/videos (9:16, ~13s each, with a poster .jpg).
+ * Videos live in /public/work/videos (9:16, ~13s each, with a poster .webp).
  */
 const CLIPS = [
   { id: "tsw01_italy", label: "Italy trip", alt: "Travel Safety Watch: checking a trip to Italy" },
@@ -72,7 +72,7 @@ export function FeaturedApp({ id = "featured-app" }: { id?: string }) {
                 controls
                 playsInline
                 preload="none"
-                poster={`/work/videos/${c.id}.jpg`}
+                poster={`/work/videos/${c.id}.webp`}
                 aria-label={c.alt}
               >
                 <source src={`/work/videos/${c.id}.mp4`} type="video/mp4" />

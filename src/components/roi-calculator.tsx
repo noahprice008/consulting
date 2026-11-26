@@ -126,17 +126,17 @@ export function RoiCalculator() {
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wide text-cloud/50">Hours back</p>
                 <p className="mt-2 text-3xl font-extrabold transition-all duration-300">{Math.round(reclaimed)}<span className="text-sm font-bold text-cloud/60">/mo</span></p>
-                <p className="mt-2 text-[11px] leading-relaxed text-cloud/45">{workdays > 0 ? `About ${workdays} working day${workdays === 1 ? "" : "s"} a month.` : "Move the slider to see."}</p>
+                <p className="mt-2 text-xs leading-relaxed text-cloud/60">{workdays > 0 ? `About ${workdays} working day${workdays === 1 ? "" : "s"} a month.` : "Move the slider to see."}</p>
               </div>
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wide text-cloud/50">Value of that time</p>
                 <p className="mt-2 text-3xl font-extrabold text-electric transition-all duration-300">{money(value)}<span className="text-sm font-bold text-cloud/60">/mo</span></p>
-                <p className="mt-2 text-[11px] leading-relaxed text-cloud/45">Time you can spend on paid work — or at home.</p>
+                <p className="mt-2 text-xs leading-relaxed text-cloud/60">Time you can spend on paid work — or at home.</p>
               </div>
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wide text-cloud/50">After your plan</p>
                 <p className="mt-2 text-3xl font-extrabold transition-all duration-300">{net >= 0 ? money(net) : `-${money(Math.abs(net))}`}<span className="text-sm font-bold text-cloud/60">/mo</span></p>
-                <p className="mt-2 text-[11px] leading-relaxed text-cloud/45">Value minus your monthly price{estimate.hasBundle ? `, with ${Math.round(BUNDLE_DISCOUNT * 100)}% off for taking ${chosen.length}` : ""}.</p>
+                <p className="mt-2 text-xs leading-relaxed text-cloud/60">Value minus your monthly price{estimate.hasBundle ? `, with ${Math.round(BUNDLE_DISCOUNT * 100)}% off for taking ${chosen.length}` : ""}.</p>
               </div>
             </div>
             <p className="mt-6 text-lg font-extrabold">
@@ -204,7 +204,7 @@ function TierRow<T extends string>({
         {plans.map((p) => (
           <button key={p.id} type="button" role="radio" aria-checked={value === p.id} aria-label={`${p.name}, ${fmt(p.monthly)} a month`} onClick={() => onChange(p.id as T)} className={btn(value === p.id)}>
             <span className="block text-xs font-extrabold">{p.name.split(" ")[0]}</span>
-            <span className="block text-[10px] text-cloud/60">{fmt(p.monthly)}/mo</span>
+            <span className="block text-xs text-cloud/60">{fmt(p.monthly)}/mo</span>
           </button>
         ))}
       </div>

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ElevexLogo } from "@/components/elevex-logo";
-import { Calculator } from "lucide-react";
+import { Calculator, ChevronDown } from "lucide-react";
 import { CompanyLine } from "@/components/trust-sections";
 
 /** Fill these in once you have them — they show in the footer bar. */
@@ -9,13 +9,50 @@ const COMPANY = {
   registration: "", // e.g. "Registered in Israel, no. 000000000"
 };
 
-function FooterColumn({ title, items }: { title: string; items: [string, string][] }) {
+const footerLink =
+  "block py-2.5 text-sm text-cloud/60 hover:text-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric md:py-1";
+
+type FooterItem = [label: string, href: string, external?: boolean];
+
+function FooterLinks({ items }: { items: FooterItem[] }) {
+  return (
+    <ul className="md:mt-3 md:space-y-1">
+      {items.map(([label, href, external]) => (
+        <li key={label}>
+          <a
+            href={href}
+            className={footerLink}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {label}
+            {external ? " ↗" : ""}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * On a phone each group folds into one tap-to-open row, so the footer is a short
+ * list instead of two screens of links. On a computer every group is open.
+ */
+function FooterColumn({ title, items }: { title: string; items: FooterItem[] }) {
   return (
     <div>
-      <h3 className="text-sm font-extrabold">{title}</h3>
-      <ul className="mt-4 space-y-2">
-        {items.map(([label, href]) => <li key={label}><a href={href} className="text-sm text-cloud/60 hover:text-electric">{label}</a></li>)}
-      </ul>
+      <details className="group border-b border-cloud/10 md:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-extrabold [&::-webkit-details-marker]:hidden">
+          {title}
+          <ChevronDown className="size-4 text-cloud/50 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="pb-3">
+          <FooterLinks items={items} />
+        </div>
+      </details>
+      <div className="hidden md:block">
+        <h3 className="text-sm font-extrabold">{title}</h3>
+        <FooterLinks items={items} />
+      </div>
     </div>
   );
 }
@@ -23,9 +60,9 @@ function FooterColumn({ title, items }: { title: string; items: [string, string]
 export function SiteFooter() {
   return (
     <footer id="contact" className="relative overflow-hidden bg-navy text-cloud">
-      <div className="relative z-10 mx-auto max-w-7xl border-t border-cloud/10 px-5 py-16 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
-          <div>
+      <div className="relative z-10 mx-auto max-w-7xl border-t border-cloud/10 px-5 py-12 md:py-16 lg:px-8">
+        <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">
+          <div className="mb-6 md:mb-0">
             <div className="text-2xl"><ElevexLogo /></div>
             <p className="mt-2 text-xs text-cloud/45">Digital solutions development</p>
             <p className="mt-5 max-w-xs text-sm text-cloud/60">The latest AI and automation, set up and looked after for you — explained in plain English.</p>
@@ -34,15 +71,18 @@ export function SiteFooter() {
           <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["ELEVEX Apps", "https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
           <FooterColumn title="Services" items={[["AI Automation", "/ai-automation"], ["Automation Consulting", "/automation-consulting"], ["Website Design", "/website-design"], ["App Development", "/app-development"]]} />
           <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "/for/tradesmen"], ["Consultants & Professional Services", "/for/consultants"], ["Security & Facilities Firms", "/for/security"], ["Wellness Studios & Clinics", "/for/wellness"], ["Property Managers & Realtors", "/for/property-managers"]]} />
-          <div>
+          <FooterColumn title="Our platforms" items={[["Magen Alert", "https://magenalert.com", true], ["Travel Safety Watch", "https://travelsafetywatch.com", true], ["TravelPlay", "https://travelplay.fun", true]]} />
+          <div className="mt-6 md:mt-0">
             <h3 className="text-sm font-extrabold">Contact</h3>
-            <a href="mailto:sales@elevex.digital" className="mt-4 block text-sm text-cloud/60 hover:text-electric">sales@elevex.digital</a>
-            <a href="mailto:info@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">info@elevex.digital</a>
-            <a href="mailto:support@elevex.digital" className="mt-1 block text-sm text-cloud/60 hover:text-electric">support@elevex.digital</a>
-            <h3 className="mt-6 text-sm font-extrabold">Our platforms</h3>
-            <a href="https://magenalert.com" target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-cloud/60 hover:text-electric">Magen Alert ↗</a>
-            <a href="https://travelsafetywatch.com" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">Travel Safety Watch ↗</a>
-            <a href="https://travelplay.fun" target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-cloud/60 hover:text-electric">TravelPlay ↗</a>
+            <ul className="mt-1 md:mt-3 md:space-y-1">
+              {["sales@elevex.digital", "info@elevex.digital", "support@elevex.digital"].map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className={footerLink}>
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 flex flex-col items-start gap-3">
               <Button asChild><a href="/#consultation">Get Started</a></Button>
               <a
@@ -57,9 +97,9 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-cloud/10 pb-14 pt-6 text-xs text-cloud/45 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-14 pt-6 text-xs text-cloud/45 sm:flex-row">
           <p>© {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.{COMPANY.registration ? ` ${COMPANY.registration}.` : ""}</p>
-          <div className="flex gap-5"><a href="/privacy" className="hover:text-electric">Privacy Policy</a><a href="/terms" className="hover:text-electric">Terms of Service</a></div>
+          <div className="flex gap-5"><a href="/privacy" className="py-2 hover:text-electric">Privacy Policy</a><a href="/terms" className="py-2 hover:text-electric">Terms of Service</a></div>
         </div>
 
       </div>

@@ -56,7 +56,7 @@ export function HeroActivity({ compact = false }: { compact?: boolean } = {}) {
             </li>
           ))}
         </ul>
-        <p className={`mt-4 px-1 text-[11px] text-cloud/40 ${compact ? "hidden" : ""}`}>Example activity. Your setup is designed around your business.</p>
+        <p className={`mt-4 px-1 text-xs text-cloud/55 ${compact ? "hidden" : ""}`}>Example activity. Your setup is designed around your business.</p>
       </div>
     </div>
   );

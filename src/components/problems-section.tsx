@@ -94,7 +94,7 @@ export function ProblemsSection() {
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-md shadow-primary/25 transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-primary/25 bg-primary/5 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-primary">
+                    <span className="rounded-full border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-primary">
                       {p.tag}
                     </span>
                   </div>

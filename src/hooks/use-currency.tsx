@@ -35,11 +35,33 @@ async function detectCountry(signal: AbortSignal): Promise<string | null> {
   return null;
 }
 
+/** Time zones that mean "in the UK". Read from the phone or computer itself: instant, no network. */
+const UK_TIME_ZONES = new Set(["Europe/London", "Europe/Belfast", "Europe/Jersey", "Europe/Guernsey", "Europe/Isle_of_Man", "GB", "GB-Eire"]);
+
+function inUkTimeZone(): boolean {
+  try {
+    return UK_TIME_ZONES.has(Intl.DateTimeFormat().resolvedOptions().timeZone ?? "");
+  } catch {
+    return false;
+  }
+}
+
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [code, setCode] = useState<CurrencyCode>("USD");
 
   useEffect(() => {
     let cancelled = false;
+
+    // UK time zone: show pounds straight away, without waiting on an outside lookup.
+    if (inUkTimeZone()) {
+      try {
+        window.sessionStorage.setItem(STORAGE_KEY, "GBP");
+      } catch {
+        /* storage unavailable */
+      }
+      setCode("GBP");
+      return;
+    }
 
     const cached = typeof window !== "undefined" ? window.sessionStorage.getItem(STORAGE_KEY) : null;
     if (cached === "GBP" || cached === "USD") {

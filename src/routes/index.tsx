@@ -3,21 +3,19 @@ import { Button } from "@/components/ui/button";
 import { NetworkVisual } from "@/components/network-visual";
 import { ConsultationFlow } from "@/components/consultation-flow";
 import { BackToTop } from "@/components/back-to-top";
-import { FeaturedApp } from "@/components/featured-app";
 import { FaqSection } from "@/components/faq-section";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { StepFlow, processSteps, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
+import { StepFlow, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
+import { FoundingStrip, PricingSummary, homeSteps } from "@/components/home-sections";
 import { ProblemsSection } from "@/components/problems-section";
-import { CalculatorTeaser } from "@/components/calculator-teaser";
-import { PlansSection } from "@/components/plans-section";
 import { FounderSection } from "@/components/trust-sections";
 import { HeroActivity } from "@/components/hero-activity";
 import { HeroScene } from "@/components/hero-scene";
 import { CtaScene } from "@/components/cta-scene";
 import { ArrowRight } from "lucide-react";
-import { BOOK_HREF, BOOK_LABEL, FoundingOfferSection, WorkShowcase, startIntake } from "@/components/sales-sections";
+import { BOOK_HREF, BOOK_LABEL, WorkShowcase, startIntake } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
 const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about two minutes, and get a free preview before you pay anything.";
@@ -57,14 +55,14 @@ function Index() {
               You tell us what you need. We build it. You stop worrying about it.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
-              Most people who come to us don't want to learn software. They want the thing to work. Answer a few
+              Most business owners don't want to learn software. They want the thing to work. Answer a few
               simple questions and we'll build you a free preview
               <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
             </div>
-            <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about two minutes. You see your price as you answer. No call and no card needed.</p>
+            <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about two minutes. You see your price as you answer. No card needed. Nothing to pay until you've seen it.</p>
 
             {/* The three paths: each one opens the questions with the first answer filled in. */}
             <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
@@ -99,48 +97,51 @@ function Index() {
       </section>
 
 
-      {/* 2. Our work: proof first */}
-      <WorkShowcase />
-
-      {/* 3. What we fix */}
-      <ProblemsSection />
-
-      {/* 4. Savings calculator teaser → /pricing#roi-calculator */}
-      <CalculatorTeaser />
-
-      {/* 5. How it works */}
-      <StepFlow
-        title="You see it working before you pay for it."
-        sub="Every job follows the same path, whether it's an app, your social media, or both."
-        steps={processSteps}
-        callout={processCallout}
-      />
-
-      {/* 6. Founding clients: the offer the ads talk about, right before the questions */}
-      <FoundingOfferSection />
-
-      {/* 7. Intake form → n8n workflow */}
-      <section id="consultation" className="scroll-mt-16 bg-background pb-20 pt-4 md:scroll-mt-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
-            <p className="mt-2 text-sm text-muted-foreground max-sm:hidden sm:mt-4 sm:text-base">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
-          </div>
-          <div className="mt-4 md:mt-10"><ConsultationFlow /></div>
+      {/* The page after the hero. Light sections alternate white and tinted, with a hairline
+          where two meet, so each one reads as its own block (see .home-flow in styles.css). */}
+      <div className="home-flow">
+        {/* 2. How it works, in three steps (all five on /how-it-works) */}
+        <div data-tone="tint">
+          <StepFlow
+            title="You see it working before you pay for it."
+            steps={homeSteps}
+            callout={processCallout}
+            more={{ label: "See every step", href: "/how-it-works" }}
+          />
         </div>
-      </section>
 
-      {/* 8. Every price, one tab each */}
-      <div className="border-t"><PlansSection /></div>
+        {/* 3. Founding offer, one slim band right above the questions */}
+        <FoundingStrip />
 
-      {/* 9. Featured app: our own live product, after the business story */}
-      <FeaturedApp />
+        {/* 4. The questions with your guide → n8n workflow */}
+        <div data-tone="white" data-pad="own">
+          <section id="consultation" className="scroll-mt-16 bg-background pb-16 pt-8 md:scroll-mt-20 md:py-24">
+            <div className="mx-auto max-w-7xl px-5 lg:px-8">
+              <div className="mx-auto max-w-3xl">
+                <p className="eyebrow text-primary">Start here</p>
+                <h2 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl md:text-5xl">Tell us what you need. We'll show you what we'd build.</h2>
+                <p className="mt-2 text-sm text-muted-foreground max-sm:hidden sm:mt-4 sm:text-base">{BOOKING_NOTE} Prefer email? <a href="mailto:sales@elevex.digital" className="font-semibold text-primary underline-offset-4 hover:underline">sales@elevex.digital</a></p>
+              </div>
+              <div className="mt-5 md:mt-10"><ConsultationFlow /></div>
+            </div>
+          </section>
+        </div>
 
-      {/* 10. About */}
-      <FounderSection />
+        {/* 5. What we fix: each card opens the questions with that problem noted */}
+        <div data-tone="tint"><ProblemsSection /></div>
 
-      {/* 11. FAQ */}
-      <FaqSection />
+        {/* 6. Our work: proof */}
+        <div data-tone="white"><WorkShowcase /></div>
+
+        {/* 7. Prices at a glance (every plan on /pricing) */}
+        <div data-tone="tint"><PricingSummary /></div>
+
+        {/* 8. About */}
+        <div data-tone="white"><FounderSection compact /></div>
+
+        {/* 9. The six questions people ask first (all of them on /pricing) */}
+        <div data-tone="tint"><FaqSection short /></div>
+      </div>
 
       <section className="grain relative overflow-hidden bg-navy py-20 text-cloud md:py-28">
         <NetworkVisual className="pointer-events-none absolute inset-0 h-full w-full opacity-60" forceDark intensity={0.9} />

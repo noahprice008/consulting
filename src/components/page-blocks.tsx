@@ -130,10 +130,12 @@ export function Pillars({ title, sub, items }: {
 type Step = { n: string; title: string; copy: string; highlight?: boolean; badge?: string; tag?: string; paid?: boolean };
 
 /** The path from first question to launch, drawn as one line you can follow. */
-export function StepFlow({ title, sub, steps, callout }: {
+export function StepFlow({ title, sub, steps, callout, more }: {
   title: string; sub?: string; steps: Step[]; callout?: string;
+  /** A link under the steps, e.g. to the full process on /how-it-works. */
+  more?: { label: string; href: string };
 }) {
-  const cols = steps.length === 4 ? "lg:grid-cols-4" : steps.length === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5";
+  const cols = steps.length === 3 ? "lg:grid-cols-3" : steps.length === 4 ? "lg:grid-cols-4" : steps.length === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5";
   const { text } = useLocalizedPrice();
   return (
     <section id="how-we-deliver" className="scroll-mt-20 border-y bg-secondary py-20 md:py-28">
@@ -173,6 +175,11 @@ export function StepFlow({ title, sub, steps, callout }: {
             <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-primary md:mt-0" strokeWidth={1.8} aria-hidden="true" />
             {callout}
           </p>
+        )}
+        {more && (
+          <a href={more.href} className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
+            {more.label} <span aria-hidden="true">→</span>
+          </a>
         )}
       </div>
     </section>

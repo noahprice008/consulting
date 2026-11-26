@@ -362,7 +362,7 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
       <div className="p-6 md:p-9">
         <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Meet your guide. It takes about two minutes.</h3>
         <p className="mt-3 text-base leading-snug text-muted-foreground">
-          Meet your guide, answer a few simple questions, and we will show you what we would build.
+          Answer a few simple questions, and we will show you what we would build.
         </p>
         <ul className="mt-5 space-y-2 text-base font-semibold">
           {["Just tap your answers", "About two minutes", "Nothing to pay"].map((item) => (

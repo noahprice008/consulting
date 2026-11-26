@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AudienceLayout } from "@/components/audience-layout";
 import { ConsultationSection } from "@/components/page-blocks";
+import { FeaturedApp } from "@/components/featured-app";
 import { NetworkVisual } from "@/components/network-visual";
 import { Button } from "@/components/ui/button";
 import { BOOK_HREF, BOOK_LABEL, WorkExplorer } from "@/components/sales-sections";
@@ -62,6 +63,8 @@ function WorkPage() {
           </div>
         </div>
       </section>
+
+      <FeaturedApp />
 
       <section className="bg-secondary py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">

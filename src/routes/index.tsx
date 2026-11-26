@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { NetworkVisual } from "@/components/network-visual";
 import { ConsultationFlow } from "@/components/consultation-flow";
 import { BackToTop } from "@/components/back-to-top";
+import { FeaturedApp } from "@/components/featured-app";
 import { FaqSection } from "@/components/faq-section";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
@@ -98,6 +99,7 @@ function Index() {
       </section>
 
       {/* 2. Our work: proof first */}
+      <FeaturedApp />
       <WorkShowcase />
 
       {/* 3. What we fix */}

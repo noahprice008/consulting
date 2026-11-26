@@ -401,3 +401,41 @@ h1, h2, h3 { letter-spacing: -0.022em; }
 /* Card rows that scroll sideways on a phone keep their edges clean. */
 .snap-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .snap-row::-webkit-scrollbar { display: none; }
+
+/*
+ * Home page rhythm. Every light section after the hero is wrapped in
+ * <div data-tone="white|tint">: the two tones alternate clearly, a hairline marks
+ * where two light sections meet, and each section label gets a short accent bar.
+ * Dark (navy) bands sit between them unwrapped.
+ */
+.home-flow > [data-tone] > section {
+  border-top: 0;
+  border-bottom: 0;
+}
+.home-flow > [data-tone]:not([data-pad="own"]) > section {
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .home-flow > [data-tone]:not([data-pad="own"]) > section {
+    padding-block: 6rem;
+  }
+}
+.home-flow > [data-tone="white"] > section {
+  background-color: var(--background);
+}
+.home-flow > [data-tone="tint"] > section {
+  background-color: color-mix(in oklab, var(--primary) 6%, var(--background));
+}
+.home-flow > [data-tone] + [data-tone] > section {
+  border-top: 1px solid var(--border);
+}
+.home-flow .eyebrow::before,
+#top > section:first-of-type .eyebrow::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.75rem;
+  border-radius: 9999px;
+  background: currentColor;
+}

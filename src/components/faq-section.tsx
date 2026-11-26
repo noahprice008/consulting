@@ -135,10 +135,43 @@ const groups: { category: string; items: QA[] }[] = [
   },
 ];
 
-export function FaqSection() {
+/** The six questions people ask first. The home page shows only these; /pricing shows them all. */
+const TOP_QUESTIONS = [
+  "What's free, exactly?",
+  "How much does it cost?",
+  "When do I pay?",
+  "Is there a contract?",
+  "What's different for founding clients?",
+  "What if I cancel — do I lose my site and data?",
+];
+
+export function FaqSection({ short = false }: { short?: boolean }) {
   const { text } = useLocalizedPrice();
+  if (short) {
+    const all = groups.flatMap((group) => group.items);
+    const top = TOP_QUESTIONS.map((q) => all.find((item) => item.q === q)).filter((item): item is QA => Boolean(item));
+    return (
+      <section id="faq" className="scroll-mt-20 bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="eyebrow text-primary">Questions people ask us</p>
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight md:text-5xl">Straight answers.</h2>
+          <Accordion type="single" collapsible className="mt-8 rounded-2xl border bg-card px-5 md:px-7">
+            {top.map((item) => (
+              <AccordionItem key={item.q} value={item.q} className="last:border-b-0">
+                <AccordionTrigger className="min-h-12 text-left text-base font-extrabold hover:text-primary">{text(item.q)}</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">{typeof item.a === "string" ? text(item.a) : item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <a href="/pricing#faq" className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
+            All questions and answers <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section id="faq" className="bg-background py-20 md:py-28">
+    <section id="faq" className="scroll-mt-20 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <p className="eyebrow text-primary">Questions people ask us</p>
         <h2 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">Straight answers to the questions we get most.</h2>

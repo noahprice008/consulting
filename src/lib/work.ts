@@ -44,7 +44,7 @@ export const projects: Project[] = [
     id: "travel-safety-watch",
     icon: "/work/icons/travel-safety-watch.webp",
     name: "Travel Safety Watch",
-    kind: "Live consumer app · same engine",
+    kind: "Live app · built and run by ELEVEX",
     status: "live",
     url: "https://travelsafetywatch.com",
     slides: [
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     status: "live",
     url: "https://getscenzy.com",
     summary:
-      "See where it's happening. A map-based app for singles and travellers: report a scene, confirm it's still there, and see what's happening nearby. Built for a client on the same engine as our alert apps.",
+      "See where it's happening. A map-based app for singles and travellers: report a scene, confirm it's still there, and see what's happening nearby. Built for a client by ELEVEX.",
     features: [
       "Live map with real-time reports",
       "Quick sign-up with avatars",

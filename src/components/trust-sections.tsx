@@ -7,11 +7,11 @@ import { NEXT_AVAILABLE } from "@/lib/pricing";
 const FOUNDER_PHOTO = "/founder.jpg";
 const FOUNDER_NAME = "Noah Price";
 
-export function FounderSection() {
+export function FounderSection({ compact = false }: { compact?: boolean }) {
   return (
     <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 bg-secondary py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-        <div className="relative mx-auto w-full max-w-sm">
+      <div className={`mx-auto grid max-w-7xl items-center px-5 lg:px-8 ${compact ? "gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12" : "gap-12 lg:grid-cols-[0.8fr_1.2fr]"}`}>
+        <div className={`relative mx-auto w-full ${compact ? "max-w-[13rem] lg:max-w-xs" : "max-w-sm"}`}>
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
@@ -26,8 +26,12 @@ export function FounderSection() {
           <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">Big-company technology, built for businesses like yours.</h2>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted-foreground">
             <p>We started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
-            <p>We build and run our own live platforms every day, with the latest AI and automation tools. Then we set the same tools up for you, and explain them in plain English.</p>
-            <p className="font-semibold text-foreground">Every project is planned with you, built properly and looked after afterwards. If something needs fixing, you message us and it's handled.</p>
+            {!compact && (
+              <>
+                <p>We build and run our own live platforms every day, with the latest AI and automation tools. Then we set the same tools up for you, and explain them in plain English.</p>
+                <p className="font-semibold text-foreground">Every project is planned with you, built properly and looked after afterwards. If something needs fixing, you message us and it's handled.</p>
+              </>
+            )}
           </div>
           <figure className="mt-8 max-w-2xl rounded-2xl border bg-background p-6">
             <blockquote className="text-lg font-semibold leading-relaxed">
@@ -88,7 +92,7 @@ const builds = [
     url: "https://travelsafetywatch.com",
     domain: "travelsafetywatch.com",
     line: "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for your trip.",
-    points: ["Covers the whole world", "Local news translated", "Trip-based push alerts", "Built on the same engine"],
+    points: ["Covers the whole world", "Local news translated", "Trip-based push alerts", "Built and run by us"],
     screenshot: "",
     accent: "#14b8a6",
   },

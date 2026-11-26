@@ -416,12 +416,19 @@ function StoreBadge({
   );
   const cls =
     "inline-flex items-center gap-2 rounded-xl border border-navy/80 bg-navy px-3 py-1.5 text-cloud";
-  return status === "live" && url ? (
-    <a href={url} target="_blank" rel="noopener" className={`${cls} hover:bg-navy/85`}>
-      {body}
-    </a>
-  ) : (
-    <span className={`${cls} opacity-90`}>{body}</span>
+  if (status === "live" && url) {
+    return (
+      <a href={url} target="_blank" rel="noopener" className={`${cls} hover:bg-navy/85`}>
+        {body}
+      </a>
+    );
+  }
+  // Not out yet: a quiet label, so it doesn't look like a store button you can tap.
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-muted-foreground/40 px-3 py-1 text-xs font-semibold text-muted-foreground">
+      <Icon className={`h-3.5 w-3.5 shrink-0 ${store === "google" ? "fill-current" : ""}`} aria-hidden="true" />
+      Coming soon to {name}
+    </span>
   );
 }
 

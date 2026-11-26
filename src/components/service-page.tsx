@@ -22,7 +22,7 @@ export function Breadcrumbs({ label }: { label: string }) {
       <ol className="flex flex-wrap items-center gap-2">
         <li><Link to="/" className="hover:text-electric">Home</Link></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/#choose-your-path" className="hover:text-electric">Services</a></li>
+        <li><a href="/#solutions" className="hover:text-electric">Services</a></li>
         <li aria-hidden="true">/</li>
         <li className="text-cloud/80">{label}</li>
       </ol>

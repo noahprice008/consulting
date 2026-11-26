@@ -20,7 +20,7 @@ import { ArrowRight } from "lucide-react";
 import { BOOK_HREF, BOOK_LABEL, FoundingOfferSection, WorkShowcase, startIntake } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
-const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about a minute, and get a free preview before you pay anything.";
+const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about two minutes, and get a free preview before you pay anything.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,7 +64,7 @@ function Index() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
             </div>
-            <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about a minute. You see your price as you answer. No call and no card needed.</p>
+            <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about two minutes. You see your price as you answer. No call and no card needed.</p>
 
             {/* The three paths: each one opens the questions with the first answer filled in. */}
             <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">

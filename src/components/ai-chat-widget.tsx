@@ -64,7 +64,7 @@ const KB: Entry[] = [
   {
     keys: ["form", "intake", "demo", "preview", "get started", "sign up", "book"],
     answer:
-      "Start with the short form — it takes about a minute and there's no sales pressure. You'll see your price as you answer. Then we build your free preview and email you to book a short video call, where we show it to you.",
+      "Start with the short form — it takes about two minutes and there's no sales pressure. You'll see your price as you answer. Then we build your free preview and email you to book a short video call, where we show it to you.",
     link: { label: "Get Started →", href: "/#consultation" },
   },
 ];

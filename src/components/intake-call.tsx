@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Check, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { intakeVideos, type IntakeVideoKey } from "@/lib/intake-videos";
-import { getGuideVideo, startGuideClip, stopGuideClip } from "@/lib/guide-video";
+import { currentClip, fadeOutGuide, getGuideVideo, loadClip, prefetchClips, startGuideClip, stopGuideClip } from "@/lib/guide-video";
 
 /**
  * The intake as a guided, full-screen window.
@@ -14,14 +14,13 @@ import { getGuideVideo, startGuideClip, stopGuideClip } from "@/lib/guide-video"
  * playing with sound as the clip changes.
  */
 
-const formatTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
 export function IntakeCall({
   videoKey,
   stepKey,
   stepLabel,
   onVideoEnd,
   onLeave,
+  upcoming = [],
   children,
 }: {
   /** Which clip to play. Changing it swaps the clip and starts it straight away. */
@@ -31,6 +30,8 @@ export function IntakeCall({
   stepLabel: string;
   onVideoEnd?: () => void;
   onLeave: () => void;
+  /** Clips the visitor may see next. Fetched in the background so they start at once. */
+  upcoming?: IntakeVideoKey[];
   children: ReactNode;
 }) {
   const clip = intakeVideos[videoKey];
@@ -45,7 +46,6 @@ export function IntakeCall({
   const [ended, setEnded] = useState(false);
   const [progress, setProgress] = useState(0);
   const [typing, setTyping] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
 
   // Hold the page still behind the call.
   useEffect(() => {
@@ -64,10 +64,12 @@ export function IntakeCall({
     return () => window.removeEventListener("keydown", onKey);
   }, [onLeave]);
 
+  // Fetch the clips that may come next while this one plays.
+  const upcomingKey = upcoming.join(",");
   useEffect(() => {
-    const timer = window.setInterval(() => setElapsed((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
+    prefetchClips(upcoming.map((key) => intakeVideos[key]?.src));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [upcomingKey]);
 
   // Adopt the shared video element (it may already be playing from the tap) and listen to it.
   useLayoutEffect(() => {
@@ -113,33 +115,43 @@ export function IntakeCall({
     const reduce = document.documentElement.classList.contains("a11y-reduce-motion");
     if (reduce) {
       video.pause();
+      loadClip(video, clip.src, clip.poster);
       setNeedsTap(true);
       return;
     }
     // Already started by the tap on Get Started: leave it playing.
-    const alreadyPlaying = video.src.endsWith(clip.src) && !video.paused && !video.ended;
+    const alreadyPlaying = currentClip(video) === clip.src && !video.paused && !video.ended;
     if (alreadyPlaying) {
       video.muted = mutedRef.current;
       setNeedsTap(false);
       return;
     }
-    video.muted = mutedRef.current;
-    if (!video.src.endsWith(clip.src)) video.src = clip.src;
-    if (clip.poster) video.poster = clip.poster;
     let cancelled = false;
-    const started = video.play();
-    if (started) {
-      started
-        .then(() => {
-          if (!cancelled) setNeedsTap(false);
-        })
-        .catch(() => {
-          if (cancelled) return;
-          // No sound allowed: start silent so the call still moves, and offer the sound.
-          video.muted = true;
-          video.play().catch(() => undefined);
-          setNeedsTap(true);
-        });
+    const begin = () => {
+      if (cancelled) return;
+      video.muted = mutedRef.current;
+      loadClip(video, clip.src, clip.poster);
+      if (video.currentTime !== 0) video.currentTime = 0;
+      const started = video.play();
+      if (started) {
+        started
+          .then(() => {
+            if (!cancelled) setNeedsTap(false);
+          })
+          .catch(() => {
+            if (cancelled) return;
+            // No sound allowed: start silent so the guide still moves, and offer the sound.
+            video.muted = true;
+            video.play().catch(() => undefined);
+            setNeedsTap(true);
+          });
+      }
+    };
+    // The previous clip is still talking: lower it quickly instead of cutting it mid-word.
+    if (currentClip(video) && currentClip(video) !== clip.src && !video.paused) {
+      void fadeOutGuide().then(begin);
+    } else {
+      begin();
     }
     return () => {
       cancelled = true;
@@ -172,7 +184,7 @@ export function IntakeCall({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Your ELEVEX guide"
+      aria-label="ELEVEX Guided Discovery with Noah"
       className="fixed inset-0 z-50 flex bg-background md:items-center md:justify-center md:bg-black/70 md:p-6"
       onFocusCapture={(event) => {
         const tag = (event.target as HTMLElement).tagName;
@@ -181,7 +193,7 @@ export function IntakeCall({
       onBlurCapture={() => setTyping(false)}
     >
       <div className="flex h-full w-full flex-col overflow-hidden bg-background md:h-[min(92dvh,780px)] md:max-w-4xl md:flex-row md:rounded-3xl md:shadow-2xl">
-        {/* The guide, on a phone: you are on a video call with them */}
+        {/* The guide, on a phone: Noah walks you through it */}
         <div
           className={`relative flex shrink-0 items-center justify-center bg-gradient-to-b from-neutral-900 to-neutral-950 transition-[height] duration-300 md:h-full md:max-h-none md:w-[340px] ${
             typing ? "h-24" : "h-[38dvh] max-h-[22rem]"
@@ -191,11 +203,11 @@ export function IntakeCall({
           <div className="absolute inset-x-0 top-0 z-20 flex items-start gap-2 px-3 pt-3 text-white">
             <div className={`min-w-0 flex-1 leading-tight ${typing ? "hidden" : ""}`}>
               <p className="flex items-center gap-1.5 truncate text-sm font-extrabold">
-                <span className="size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
-                ELEVEX · Video call
+                <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                Noah · Lead Developer
               </p>
-              <p className="mt-0.5 text-xs font-semibold text-white/70">
-                {stepLabel} · {formatTime(elapsed)}
+              <p className="mt-0.5 truncate text-xs font-semibold text-white/70">
+                ELEVEX Guided Discovery · {stepLabel}
               </p>
             </div>
             {typing && <div className="flex-1" />}
@@ -210,7 +222,7 @@ export function IntakeCall({
             <button
               type="button"
               onClick={onLeave}
-              aria-label="Leave the call and fill in the form instead"
+              aria-label="Leave and type my answers instead"
               className={iconButton}
             >
               <X className="size-5" aria-hidden="true" />
@@ -272,7 +284,7 @@ export function IntakeCall({
           <div className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-sm">
             <div className="flex items-center justify-between gap-3 border-b bg-secondary/60 px-4 py-2 text-xs font-bold text-muted-foreground">
               <span>Quick form</span>
-              <span>Takes about a minute</span>
+              <span>About two minutes</span>
             </div>
             <div className="p-4 md:p-6">{children}</div>
           </div>
@@ -291,12 +303,35 @@ export function playGuideClip(key: IntakeVideoKey) {
 
 export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: () => void }) {
   const welcome = intakeVideos.welcome;
+  const lobbyRef = useRef<HTMLDivElement>(null);
+  // As the invitation comes into view, fetch the greeting and the first question's clip,
+  // so tapping Get Started starts the voice at once.
+  useEffect(() => {
+    const node = lobbyRef.current;
+    if (!node) return;
+    const warm = () => prefetchClips([intakeVideos.welcome?.src, intakeVideos.need?.src]);
+    if (typeof IntersectionObserver === "undefined") {
+      warm();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          warm();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const join = () => {
     playGuideClip("welcome");
     onJoin();
   };
   return (
-    <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[300px_1fr] md:items-center">
+    <div ref={lobbyRef} className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card shadow-[0_30px_80px_-50px_color-mix(in_oklab,var(--primary)_55%,transparent)] md:grid md:grid-cols-[300px_1fr] md:items-center">
       {/* The picture is the button: tap it and your guide starts talking. Full 9:16, no zoom or crop. */}
       <div className="flex justify-center bg-neutral-950 p-4 md:h-full md:items-center md:p-5">
         <button

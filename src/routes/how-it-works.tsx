@@ -16,7 +16,7 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 const stages: { label: string; detail: string }[] = [
-  { label: "01 — A few simple questions", detail: "Tell us what you need, in plain words. Takes about a minute, and there are no technical questions." },
+  { label: "01 — A few simple questions", detail: "Tell us what you need, in plain words. Takes about two minutes, and there are no technical questions." },
   { label: "02 — Your price, on the page", detail: "You see what it costs straight away. Change your choices and the price changes with them. Nothing to pay." },
   { label: "03 — Free preview", detail: "We build a real, working version of what you asked for. Still no payment and no payment details." },
   { label: "04 — We show you, on a call", detail: "A short video call. We put your preview on the screen and walk through it together, you tell us what to change, and we confirm your price." },
@@ -31,7 +31,7 @@ function HowItWorksPage() {
         eyebrow="HOW IT WORKS"
         title="Every step, from your first click to launch."
         subtitle="You know what happens, when it happens and what it costs before you commit. You see your price on the page, and we show you a free preview on a call before any money changes hands — and if what we launch doesn't do what we agreed, you get your build fee back."
-        primary={{ label: "Get Started →", note: "Takes about a minute. No payment details." }}
+        primary={{ label: "Get Started →", note: "Takes about two minutes. No payment details." }}
         badge="Your price up front • Free preview before you pay • No contract • Money back if it doesn't do what we agreed"
       />
 
@@ -104,7 +104,7 @@ function HowItWorksPage() {
       <FinalCta
         title="Ready to see your free preview?"
         button="Get Started"
-        subtext="Your price in about a minute, a free preview shown on a call, and a clear price in writing."
+        subtext="Your price in about two minutes, a free preview shown on a call, and a clear price in writing."
         email="sales@elevex.digital"
       />
     </AudienceLayout>

@@ -304,12 +304,12 @@ export function playGuideClip(key: IntakeVideoKey) {
 export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: () => void }) {
   const welcome = intakeVideos.welcome;
   const lobbyRef = useRef<HTMLDivElement>(null);
-  // As the invitation comes into view, fetch the greeting and the first question's clip,
-  // so tapping Get Started starts the voice at once.
+  // As the invitation comes into view, fetch the greeting, so tapping Get Started starts the voice at once.
   useEffect(() => {
     const node = lobbyRef.current;
     if (!node) return;
-    const warm = () => prefetchClips([intakeVideos.welcome?.src, intakeVideos.need?.src]);
+    // Only the greeting: the first question's clip is fetched after the tap, while the greeting plays.
+    const warm = () => prefetchClips([intakeVideos.welcome?.src]);
     if (typeof IntersectionObserver === "undefined") {
       warm();
       return;
@@ -360,7 +360,7 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
         </button>
       </div>
       <div className="p-6 md:p-9">
-        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Tell us what you need. It takes about two minutes.</h3>
+        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Meet your guide. It takes about two minutes.</h3>
         <p className="mt-3 text-base leading-snug text-muted-foreground">
           Meet your guide, answer a few simple questions, and we will show you what we would build.
         </p>

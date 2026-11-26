@@ -227,16 +227,22 @@ function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
         ))}
       </div>
       {slides.length > 1 && (
-        <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5">
+        <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2">
           {slides.map((s, n) => (
+            // The dot stays small; the button around it is a comfortable 32px to tap.
             <button
               key={s.src}
               type="button"
               onClick={() => setI(n)}
               aria-label={`Show slide ${n + 1} of ${slides.length}`}
               aria-current={n === i}
-              className={`h-1.5 rounded-full transition-all ${n === i ? "w-6 bg-foreground/70" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`}
-            />
+              className="group/dot flex h-8 min-w-8 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 rounded-full transition-all ${n === i ? "w-6 bg-foreground/70" : "w-1.5 bg-foreground/25 group-hover/dot:bg-foreground/45"}`}
+              />
+            </button>
           ))}
         </div>
       )}
@@ -367,7 +373,7 @@ function StoreSticker({ p }: { p: Project }) {
   const soon = p.stores.google === "soon" || p.stores.apple === "soon";
   return (
     <div className="pointer-events-none absolute left-3 top-3 z-10 -rotate-[4deg] rounded-xl bg-navy px-3 py-2 text-cloud shadow-lg ring-1 ring-white/10">
-      <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-electric">
+      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-electric">
         {soon ? "Coming soon" : "Download now"}
       </p>
       <p className="mt-1 flex items-center gap-2 text-[11px] font-bold">
@@ -403,7 +409,7 @@ function StoreBadge({
         aria-hidden="true"
       />
       <span className="flex flex-col leading-tight">
-        <span className="text-[9px] font-semibold uppercase tracking-wider opacity-70">{top}</span>
+        <span className="text-xs font-semibold uppercase tracking-wider opacity-70">{top}</span>
         <span className="text-sm font-extrabold">{name}</span>
       </span>
     </>
@@ -582,7 +588,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
       >
         {groups.map(({ g, items }) => (
           <div key={g} className="flex shrink-0 flex-col gap-2">
-            <span className="pl-2 text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
+            <span className="pl-2 text-xs font-extrabold uppercase tracking-widest text-muted-foreground">
               {GROUP_LABEL[g]}
             </span>
             <div className="flex gap-2">
@@ -804,7 +810,7 @@ export function PromoBar({ className = "relative z-10" }: { className?: string }
         </p>
         <a
           href="/#founding-offer"
-          className="shrink-0 font-bold text-electric underline-offset-4 hover:underline"
+          className="-my-2 inline-flex min-h-10 shrink-0 items-center px-1 font-bold text-electric underline-offset-4 hover:underline"
         >
           How it works
         </a>
@@ -820,7 +826,7 @@ export function PromoBar({ className = "relative z-10" }: { className?: string }
           }
         }}
         aria-label="Hide offer bar"
-        className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-cloud/70 hover:bg-cloud/10 hover:text-cloud"
+        className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full text-cloud/70 hover:bg-cloud/10 hover:text-cloud"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
@@ -889,7 +895,7 @@ export function FloatingOffer() {
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
-        <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-primary">
+        <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-electric" />
@@ -935,7 +941,7 @@ export function HeroOffer() {
         <Gift className="h-6 w-6" aria-hidden="true" />
       </span>
       <span className="min-w-0">
-        <span className="block text-[11px] font-extrabold uppercase tracking-wider text-electric">
+        <span className="block text-xs font-extrabold uppercase tracking-wider text-electric">
           Founding client offer · {left} of {FOUNDING_OFFER.total} spots left
         </span>
         <span className="mt-0.5 block text-base font-extrabold text-cloud md:text-lg">

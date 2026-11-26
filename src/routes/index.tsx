@@ -98,8 +98,8 @@ function Index() {
         </div>
       </section>
 
+
       {/* 2. Our work: proof first */}
-      <FeaturedApp />
       <WorkShowcase />
 
       {/* 3. What we fix */}
@@ -116,7 +116,10 @@ function Index() {
         callout={processCallout}
       />
 
-      {/* 6. Intake form → n8n workflow */}
+      {/* 6. Founding clients: the offer the ads talk about, right before the questions */}
+      <FoundingOfferSection />
+
+      {/* 7. Intake form → n8n workflow */}
       <section id="consultation" className="scroll-mt-16 bg-background pb-20 pt-4 md:scroll-mt-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mx-auto max-w-3xl">
@@ -127,16 +130,16 @@ function Index() {
         </div>
       </section>
 
-      {/* 7. Every price, one tab each */}
+      {/* 8. Every price, one tab each */}
       <div className="border-t"><PlansSection /></div>
 
-      {/* 8. Founding clients */}
-      <FoundingOfferSection />
+      {/* 9. Featured app: our own live product, after the business story */}
+      <FeaturedApp />
 
-      {/* 9. About */}
+      {/* 10. About */}
       <FounderSection />
 
-      {/* 10. FAQ */}
+      {/* 11. FAQ */}
       <FaqSection />
 
       <section className="grain relative overflow-hidden bg-navy py-20 text-cloud md:py-28">

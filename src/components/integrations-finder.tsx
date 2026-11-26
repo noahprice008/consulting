@@ -119,7 +119,7 @@ export function IntegrationsFinder() {
                   {initials(tool.name)}
                 </span>
                 <p className="mt-3 text-sm font-bold leading-tight">{tool.name}</p>
-                <p className="mt-2 text-[11px] font-semibold leading-snug text-emerald-400">✓ We can connect this</p>
+                <p className="mt-2 text-xs font-semibold leading-snug text-emerald-400">✓ We can connect this</p>
               </article>
             ))}
           </div>

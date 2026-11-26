@@ -192,10 +192,10 @@ export function IntakeCall({
       }}
       onBlurCapture={() => setTyping(false)}
     >
-      <div className="flex h-full w-full flex-col overflow-hidden bg-background md:h-[min(92dvh,780px)] md:max-w-4xl md:flex-row md:rounded-3xl md:shadow-2xl">
+      <div className="flex h-full w-full flex-col overflow-hidden bg-background md:h-[min(92dvh,860px)] md:max-w-5xl md:flex-row xl:max-w-6xl md:rounded-3xl md:shadow-2xl">
         {/* The guide, on a phone: Noah walks you through it */}
         <div
-          className={`relative flex shrink-0 items-center justify-center bg-gradient-to-b from-neutral-900 to-neutral-950 transition-[height] duration-300 md:h-full md:max-h-none md:w-[340px] ${
+          className={`relative flex shrink-0 items-center justify-center bg-gradient-to-b from-neutral-900 to-neutral-950 transition-[height] duration-300 md:h-full md:max-h-none md:w-[340px] lg:w-[380px] ${
             typing ? "h-24" : "h-[38dvh] max-h-[22rem]"
           }`}
         >
@@ -281,7 +281,7 @@ export function IntakeCall({
           ref={scrollRef}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-muted/40 px-3 pb-44 pt-3 md:px-6 md:pb-6 md:pt-6"
         >
-          <div className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <div className="mx-auto w-full max-w-2xl overflow-clip rounded-2xl border bg-card shadow-sm">
             <div className="flex items-center justify-between gap-3 border-b bg-secondary/60 px-4 py-2 text-xs font-bold text-muted-foreground">
               <span>Quick form</span>
               <span>About two minutes</span>

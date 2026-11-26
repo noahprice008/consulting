@@ -1542,7 +1542,15 @@ export function ConsultationFlow({
 
         {/* Back / forward. On a computer it sits here; on a phone the same
             buttons live in the bar fixed to the bottom of the screen. */}
-        <div className="mt-9 border-t pt-6">
+        {/* In the guide window on a computer, this row stays pinned to the bottom while the
+            form scrolls, so Continue is always in sight (phones use the fixed bar below). */}
+        <div
+          className={`mt-9 border-t pt-6 ${
+            inCall
+              ? "md:sticky md:-bottom-6 md:z-10 md:-mx-6 md:-mb-6 md:mt-6 md:bg-card md:px-6 md:pb-5 md:pt-4 md:shadow-[0_-14px_24px_-18px_rgba(10,20,60,0.35)]"
+              : ""
+          }`}
+        >
           {autoHint && <div className="mb-3 max-md:hidden">{autoHint}</div>}
           <div className="hidden flex-wrap items-center gap-3 md:flex">
             {index > 0 && (

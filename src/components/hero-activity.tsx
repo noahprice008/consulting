@@ -24,7 +24,7 @@ export function HeroActivity({ compact = false }: { compact?: boolean } = {}) {
   const visible = (compact ? [0, 1] : [0, 1, 2, 3]).map((i) => events[(start + i) % events.length]!);
 
   return (
-    <div className={compact ? "absolute inset-x-0 bottom-3 z-10 hidden lg:block" : "relative hidden lg:block"} aria-label="Example of what runs in the background of your business" role="img">
+    <div className={compact ? "absolute inset-x-0 bottom-0 z-10 hidden lg:block" : "relative hidden lg:block"} aria-label="Example of what runs in the background of your business" role="img">
       <div className="absolute -inset-8 rounded-[2.5rem] bg-electric/10 blur-3xl" aria-hidden="true" />
       <div className={`relative rounded-[1.75rem] border border-cloud/15 ${compact ? "bg-navy/90 p-3" : "bg-navy/70 p-5 backdrop-blur-md"} shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]`}>
         <div className={`flex items-center justify-between px-1 pb-4 ${compact ? "hidden" : ""}`}>

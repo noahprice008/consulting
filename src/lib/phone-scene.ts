@@ -549,8 +549,8 @@ export function mountPhoneScene(
       const needWidth = (compact ? 6.4 : 7.9) / (2 * Math.tan(halfFov) * camera.aspect);
       camera.position.set(0, compact ? 0.05 : 0.15, Math.max(compact ? 7.6 : 8.6, needWidth));
       root.scale.setScalar(1);
-      // On a wide screen the activity feed sits along the bottom, so lift the scene clear of it.
-      root.position.y = (host.clientWidth || 0) >= 560 && window.innerWidth >= 1024 ? 0.7 : 0;
+      // The scene is centred in its own box; any cards that sit under it live outside the canvas.
+      root.position.y = 0;
       camera.updateProjectionMatrix();
     };
     fit();

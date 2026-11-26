@@ -1,10 +1,10 @@
-import { ArrowUpRight, Bot, Workflow, CreditCard, MessageSquareText, Zap, MapPin, Mail } from "lucide-react";
+import { ArrowUpRight, Bot, Workflow, CreditCard, MessageSquareText, Zap, MapPin } from "lucide-react";
 import { NEXT_AVAILABLE } from "@/lib/pricing";
 
 /* ------------------------------------------------------------------ */
-/* Founder — set FOUNDER_PHOTO to "/founder.jpg" once the photo is in /public */
+/* Founder — photo lives at /public/founder.webp */
 /* ------------------------------------------------------------------ */
-const FOUNDER_PHOTO = "/founder.jpg";
+const FOUNDER_PHOTO = "/founder.webp";
 const FOUNDER_NAME = "Noah Price";
 
 export function FounderSection({ compact = false }: { compact?: boolean }) {
@@ -15,7 +15,7 @@ export function FounderSection({ compact = false }: { compact?: boolean }) {
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, Founder and Lead Developer of ELEVEX`} width={800} height={1000} loading="lazy" className="h-full w-full object-cover" />
+              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, Founder and Lead Developer of ELEVEX`} width={800} height={1000} loading="lazy" className="h-full w-full object-cover object-top" />
             ) : (
               <FounderPlaceholder />
             )}
@@ -42,9 +42,6 @@ export function FounderSection({ compact = false }: { compact?: boolean }) {
               <span className="text-muted-foreground"> · Founder & Lead Developer, ELEVEX</span>
             </figcaption>
           </figure>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <a href="mailto:sales@elevex.digital" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-electric"><Mail className="h-4 w-4" aria-hidden="true" />sales@elevex.digital</a>
-          </div>
         </div>
       </div>
     </section>

@@ -59,7 +59,7 @@ function PricingPage() {
         eyebrow="PRICING"
         title="Clear prices. A free preview first. Money back if it doesn't do what we agreed."
         subtitle="See every price up front, get a free preview of what we'd build, and only pay once you're happy with it. Every plan includes hosting, security, support and monthly improvements."
-        primary={{ label: "Get Started →", note: "Your price in about a minute. No payment details." }}
+        primary={{ label: "Get Started →", note: "Your price in about two minutes. No payment details." }}
         badge={terms.guarantee}
       />
       <PlansSection title="Choose what fits today. Move up any time." />

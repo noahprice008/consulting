@@ -208,8 +208,8 @@ function suggestSocialPlan(data: FormData): SocialPlanId {
 
 const emailValid = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 /** How long we wait after an answer before moving on by ourselves. */
-const SINGLE_PAUSE_MS = 1600;
-const MULTI_PAUSE_MS = 5500;
+const SINGLE_PAUSE_MS = 600;
+const MULTI_PAUSE_MS = 2200;
 
 const toggle = (list: string[], value: string) =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
@@ -648,7 +648,10 @@ export function ConsultationFlow({
    * journey instead: this question, one about it, your plans, your details, and
    * a last look at your answers.
    */
-  const total = data.needs.length > 0 ? steps.length : 7;
+  const pathKnown = data.needs.length > 0;
+  const total = pathKnown ? steps.length : 7;
+  /** "Step 2 of 9" once we know the whole journey; just "Step 1" before that. */
+  const stepText = pathKnown ? `Step ${index + 1} of ${total}` : `Step ${index + 1}`;
 
   // Only the plans that match what they asked for count. Switching from "both"
   // to one thing must not leave the other plan quietly in the price.
@@ -979,13 +982,14 @@ export function ConsultationFlow({
 
   const nextLabel = step === "details" ? "Check answers" : optionalUnanswered ? "Skip this one" : "Continue";
 
+  const multiStep = step === "need" || step === "platforms";
   const autoStep = ["need", "purpose", "signin", "payments", "platforms", "frequency", "website"].includes(step);
   const hintButton =
     "min-h-9 px-1 font-bold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
   const autoHint = autoStep ? (
     pending ? (
       <p role="status" className="flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-        <span>Moving on in a moment.</span>
+        <span>{multiStep ? "Tap any others — we'll carry on in a moment." : "Moving on in a moment."}</span>
         <button type="button" className={hintButton} onClick={clearAdvance}>
           Stay here
         </button>
@@ -1039,9 +1043,7 @@ export function ConsultationFlow({
         {/* Where am I? */}
         <div className="mb-4 md:mb-7">
           <div className="mb-2.5 flex items-baseline justify-between gap-3">
-            <p className="text-sm font-bold text-primary">
-              Step {index + 1} of {total}
-            </p>
+            <p className="text-sm font-bold text-primary">{stepText}</p>
             <p className="text-sm font-semibold text-muted-foreground">Nothing to pay today</p>
           </div>
           <div
@@ -1050,6 +1052,7 @@ export function ConsultationFlow({
             aria-valuenow={index + 1}
             aria-valuemin={1}
             aria-valuemax={total}
+            aria-valuetext={stepText}
             aria-label="How far through the questions you are"
           >
             <div
@@ -1098,7 +1101,7 @@ export function ConsultationFlow({
           <StepShell>
             <StepHeading
               title="What do you need?"
-              copy="Tap all that fit. We move on after a few seconds, or press Continue."
+              copy="Tap all that fit. We carry on a moment after your last tap, or press Continue."
             />
             <div className="grid gap-2">
               {needOptions.map((option) => (
@@ -1193,7 +1196,7 @@ export function ConsultationFlow({
 
         {step === "platforms" && (
           <StepShell>
-            <StepHeading title="Where should we post for you?" copy="Tap every one you use. We move on after a few seconds, or press Continue." />
+            <StepHeading title="Where should we post for you?" copy="Tap every one you use. We carry on a moment after your last tap, or press Continue." />
             <div className="grid gap-2 sm:grid-cols-2">
               {platformOptions.map((platform) => (
                 <BigChoice
@@ -1570,7 +1573,7 @@ export function ConsultationFlow({
             )}
           </div>
           <p className="text-sm text-muted-foreground md:mt-3">
-            Takes about a minute. No payment details. You can change any answer before you send.
+            Takes about two minutes. No payment details. You can change any answer before you send.
           </p>
           {error && (
             <p role="alert" className="mt-3 text-sm font-semibold text-destructive max-md:hidden">
@@ -1675,7 +1678,16 @@ export function ConsultationFlow({
       <IntakeCall
         videoKey={welcoming ? "welcome" : step}
         stepKey={welcoming ? "welcome" : step}
-        stepLabel={welcoming ? "Hello" : `Step ${index + 1} of ${total}`}
+        stepLabel={welcoming ? "Hello" : stepText}
+        upcoming={
+          welcoming
+            ? ["need"]
+            : !pathKnown
+              ? ["purpose", "platforms", "website"]
+              : step === "review"
+                ? ["done"]
+                : steps.slice(index + 1, index + 3)
+        }
         onVideoEnd={() => {
           if (welcoming) setWelcoming(false);
         }}

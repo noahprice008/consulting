@@ -1,17 +1,10 @@
-import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PhoneSlideshow } from "@/components/phone-frame";
+import { projects } from "@/lib/work";
 
-/**
- * Featured app: Travel Safety Watch.
- * Shown near the top of the home page and the Our work page.
- * Videos live in /public/work/videos (9:16, ~13s each, with a poster .webp).
- */
-const CLIPS = [
-  { id: "tsw01_italy", label: "Italy trip", alt: "Travel Safety Watch: checking a trip to Italy" },
-  { id: "tsw02_world", label: "The whole world", alt: "Travel Safety Watch: alerts for destinations worldwide" },
-  { id: "tsw03_news", label: "Local news", alt: "Travel Safety Watch: local news, translated" },
-] as const;
+/** Featured app: Travel Safety Watch. Its real screens scroll inside a phone (no video, no sound). */
+const SCREENS = projects.find((x) => x.id === "travel-safety-watch")?.slides ?? [];
 
 const TSW_URL = "https://travelsafetywatch.com/?utm_source=elevex&utm_medium=site&utm_campaign=featured";
 
@@ -23,12 +16,10 @@ const POINTS = [
 ];
 
 export function FeaturedApp({ id = "featured-app" }: { id?: string }) {
-  const [clip, setClip] = useState(0);
-  const c = CLIPS[clip]!;
   return (
     <section id={id} className="scroll-mt-20 bg-navy py-14 text-cloud md:py-24" aria-labelledby={`${id}-title`}>
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
           <div>
             <p className="eyebrow text-electric">Featured app</p>
             <h2 id={`${id}-title`} className="mt-3 text-3xl font-extrabold leading-tight md:text-5xl">
@@ -64,37 +55,9 @@ export function FeaturedApp({ id = "featured-app" }: { id?: string }) {
             </p>
           </div>
 
-          <div className="mx-auto w-full max-w-[19rem] lg:max-w-none">
-            <div className="overflow-hidden rounded-3xl border border-cloud/15 bg-black shadow-2xl">
-              <video
-                key={c.id}
-                className="block aspect-[9/16] w-full object-cover"
-                controls
-                playsInline
-                preload="none"
-                poster={`/work/videos/${c.id}.webp`}
-                aria-label={c.alt}
-              >
-                <source src={`/work/videos/${c.id}.mp4`} type="video/mp4" />
-              </video>
-            </div>
-            <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Choose a video">
-              {CLIPS.map((x, n) => (
-                <button
-                  key={x.id}
-                  type="button"
-                  onClick={() => setClip(n)}
-                  aria-pressed={n === clip}
-                  className={`min-h-10 rounded-full border px-4 text-sm font-bold transition-colors ${
-                    n === clip
-                      ? "border-electric bg-electric/15 text-cloud"
-                      : "border-cloud/20 text-cloud/65 hover:border-electric hover:text-cloud"
-                  }`}
-                >
-                  {x.label}
-                </button>
-              ))}
-            </div>
+          <div className="relative mx-auto w-full text-cloud">
+            <div className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto size-64 rounded-full bg-electric/20 blur-3xl" aria-hidden="true" />
+            <PhoneSlideshow slides={SCREENS} label="Travel Safety Watch screens" className="w-[15rem] sm:w-[17rem] lg:w-[19rem]" />
           </div>
         </div>
       </div>

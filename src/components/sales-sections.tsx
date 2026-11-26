@@ -1,3 +1,4 @@
+import { PhoneSlideshow } from "@/components/phone-frame";
 import { useEffect, useRef, useState } from "react";
 import {
   Apple,
@@ -176,76 +177,19 @@ function StatusPill({ status }: { status: Project["status"] }) {
   );
 }
 
-/** Auto-playing slideshow for tall promo slides. Pauses on hover/focus and for reduced motion. */
+/** The app's real screens, scrolling inside a phone (see phone-frame.tsx). */
 function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
   // compact: used in the work explorer (smaller on phones so the section stays short)
-  const slides = p.slides ?? [];
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), {
-      threshold: 0.3,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (paused || !inView || slides.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setI((n) => (n + 1) % slides.length), 3500);
-    return () => window.clearInterval(t);
-  }, [paused, inView, slides.length]);
   return (
     <div
-      ref={ref}
-      className="relative flex h-full items-center justify-center overflow-hidden"
+      className="flex h-full items-center justify-center overflow-hidden"
       style={{ background: `linear-gradient(135deg, ${p.accent}26, ${p.accent}08)` }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={`${p.name} screenshots`}
     >
-      <div
-        className={`relative aspect-[9/16] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 ${compact ? "my-6 h-[19rem] sm:h-[24rem]" : "my-9 h-[28rem] md:h-[34rem]"}`}
-      >
-        {slides.map((s, n) => (
-          <img
-            key={s.src}
-            src={s.src}
-            alt={s.alt}
-            loading="lazy"
-            aria-hidden={n !== i}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${n === i ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
-          />
-        ))}
-      </div>
-      {slides.length > 1 && (
-        <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2">
-          {slides.map((s, n) => (
-            // The dot stays small; the button around it is a comfortable 32px to tap.
-            <button
-              key={s.src}
-              type="button"
-              onClick={() => setI(n)}
-              aria-label={`Show slide ${n + 1} of ${slides.length}`}
-              aria-current={n === i}
-              className="group/dot flex h-8 min-w-8 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary"
-            >
-              <span
-                aria-hidden="true"
-                className={`h-1.5 rounded-full transition-all ${n === i ? "w-6 bg-foreground/70" : "w-1.5 bg-foreground/25 group-hover/dot:bg-foreground/45"}`}
-              />
-            </button>
-          ))}
-        </div>
-      )}
+      <PhoneSlideshow
+        slides={p.slides ?? []}
+        label={`${p.name} screens`}
+        className={compact ? "my-6 w-[10.5rem] sm:w-[13rem]" : "my-9 w-[13rem] md:w-[16rem]"}
+      />
     </div>
   );
 }

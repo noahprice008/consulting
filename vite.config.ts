@@ -23,7 +23,6 @@ export default defineConfig({
         "/phone/**": { headers: { "cache-control": "public, max-age=604800" } },
         // Only the media inside /work. "/work/**" also matched the /work page itself, so browsers
         // kept an old copy of that page for a week after every update.
-        "/work/videos/**": { headers: { "cache-control": "public, max-age=604800", "accept-ranges": "bytes" } },
         "/work/icons/**": { headers: { "cache-control": "public, max-age=604800" } },
         "/work/*.webp": { headers: { "cache-control": "public, max-age=604800" } },
         "/fonts/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },

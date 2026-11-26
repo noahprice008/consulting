@@ -20,6 +20,7 @@ import {
   Linkedin,
   Twitter,
   Music,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -485,6 +486,70 @@ function PriceBox({
         <span>To pay today: {money(FREE_PRICE)}. We never ask for card details.</span>
       </p>
     </div>
+  );
+}
+
+/* ---------------------------- the estimate card ---------------------------- */
+
+/**
+ * The "here is your estimate" card at the top of the plans step. It is deliberately
+ * unlike the plan cards below it (dark, glowing, one big number) so it reads as the answer,
+ * and it is the first thing on the screen when the guide says the word "estimate".
+ */
+function EstimateCard({
+  appPlanId,
+  socialPlanId,
+  websitePlanId,
+}: {
+  appPlanId: AppPlanId | "";
+  socialPlanId: SocialPlanId | "";
+  websitePlanId: PackageId | "";
+}) {
+  const { money } = useLocalizedPrice();
+  const isFounding = foundingOfferActive();
+  if (!appPlanId && !socialPlanId && !websitePlanId) return null;
+  const estimate = calculateEstimate({
+    ...(appPlanId ? { appPlanId } : {}),
+    ...(socialPlanId ? { socialPlanId } : {}),
+    ...(websitePlanId ? { websitePlanId } : {}),
+    isFounding,
+  });
+  const monthly = money(estimate.monthly);
+
+  return (
+    <section
+      aria-label="Your estimate"
+      className="relative mb-6 overflow-hidden rounded-2xl border border-electric/50 bg-gradient-to-br from-[#0b1b4a] via-[#0a1740] to-[#07102e] p-5 text-white shadow-[0_0_0_1px_rgba(56,189,248,0.15),0_18px_40px_-18px_rgba(14,116,255,0.65)] md:p-6"
+    >
+      <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-electric/25 blur-3xl" aria-hidden="true" />
+      <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-electric">
+        <Sparkles className="size-4" aria-hidden="true" /> Your estimate
+      </p>
+      <p key={monthly} aria-live="polite" className="estimate-flash relative mt-2 text-5xl font-extrabold leading-none md:text-6xl">
+        {monthly}
+        <span className="ml-1.5 text-lg font-bold text-white/70">a month</span>
+      </p>
+      {estimate.monthlySaving.usd > 0 && (
+        <p className="relative mt-2 text-base font-bold text-electric">
+          You save {money(estimate.monthlySaving)} every month
+          {estimate.hasBundle && isFounding ? " (founding discount and 10% for taking more than one)" : estimate.hasBundle ? " for taking more than one" : " as a founding client"}.
+        </p>
+      )}
+      <div className="relative mt-4 grid grid-cols-2 gap-2.5">
+        <div className="rounded-xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+          <p className="text-xs font-bold uppercase tracking-wide text-white/65">To pay today</p>
+          <p className="mt-0.5 text-2xl font-extrabold">{money(FREE_PRICE)}</p>
+        </div>
+        <div className="rounded-xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+          <p className="text-xs font-bold uppercase tracking-wide text-white/65">{isFounding ? "First payment" : "First month"}</p>
+          <p className="mt-0.5 text-2xl font-extrabold">{money(estimate.payNow)}</p>
+        </div>
+      </div>
+      <p className="relative mt-3 text-sm leading-snug text-white/75">
+        {isFounding ? `No build fee. The first payment is your first ${FOUNDING_OFFER.monthsUpFront} months. ` : ""}
+        You pay it only after you have seen your free preview on a video call and said yes. No contract. Cancel any time. We never ask for card details.
+      </p>
+    </section>
   );
 }
 
@@ -1254,9 +1319,10 @@ export function ConsultationFlow({
         {step === "plans" && (
           <StepShell>
             <StepHeading
-              title="Here is what we suggest"
-              copy="We picked what fits your answers. Tap a different one if you want more or less. Your price updates as you go."
+              title="Here is your estimate"
+              copy="Tap a different plan below to change it."
             />
+            <EstimateCard appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} />
 
             {appChosen && (
               <fieldset>
@@ -1325,9 +1391,6 @@ export function ConsultationFlow({
               </fieldset>
             )}
 
-            <div className="mt-8">
-              <PriceBox appPlanId={appPlanId} socialPlanId={socialPlanId} websitePlanId={websitePlanId} />
-            </div>
           </StepShell>
         )}
 

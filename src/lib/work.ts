@@ -48,9 +48,9 @@ export const projects: Project[] = [
     status: "live",
     url: "https://travelsafetywatch.com",
     slides: [
-      { src: "/work/tsw-1.webp", alt: "Travel Safety Watch home screen" },
-      { src: "/work/tsw-2.webp", alt: "Travel Safety Watch destination alerts" },
-      { src: "/work/tsw-3.webp", alt: "Travel Safety Watch trip alerts" },
+      { src: "/work/screens/tsw-1.webp", alt: "Travel Safety Watch home screen" },
+      { src: "/work/screens/tsw-2.webp", alt: "Travel Safety Watch destination alerts" },
+      { src: "/work/screens/tsw-3.webp", alt: "Travel Safety Watch trip alerts" },
     ],
     summary:
       "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for each trip.",
@@ -72,9 +72,9 @@ export const projects: Project[] = [
     status: "live",
     url: "https://magenalert.com",
     slides: [
-      { src: "/work/magen-1.webp", alt: "Magen Alert home screen with the global threat level" },
-      { src: "/work/magen-2.webp", alt: "Magen Alert live alerts" },
-      { src: "/work/magen-3.webp", alt: "Magen Alert alerts for your trips" },
+      { src: "/work/screens/magen-1.webp", alt: "Magen Alert home screen with the global threat level" },
+      { src: "/work/screens/magen-2.webp", alt: "Magen Alert live alerts" },
+      { src: "/work/screens/magen-3.webp", alt: "Magen Alert alerts for your trips" },
     ],
     summary:
       "Real-time safety alerts for Jewish communities worldwide. It gathers reports from official sources and the news around the clock, checks them with AI, publishes them automatically and sends push alerts to people nearby.",
@@ -168,12 +168,12 @@ export const projects: Project[] = [
     image: "/work/abc-spa.webp",
     imageShape: "desktop",
     slides: [
-      { src: "/work/abc-spa-1.webp", alt: "Abc Spa home page with treatments and online booking" },
+      { src: "/work/screens/abc-spa-1.webp", alt: "Abc Spa home page with treatments and online booking" },
       {
-        src: "/work/abc-spa-2.webp",
+        src: "/work/screens/abc-spa-2.webp",
         alt: "Guest booking a treatment in the Abc Spa customer portal",
       },
-      { src: "/work/abc-spa-3.webp", alt: "Abc Spa operations dashboard for the owner" },
+      { src: "/work/screens/abc-spa-3.webp", alt: "Abc Spa operations dashboard for the owner" },
     ],
     summary:
       "A calm, luxury website for a spa, with the whole business running behind it. Guests book online in a minute, therapists manage their own hours, the owner sees everything in one dashboard, and an AI concierge answers questions in five languages.",
@@ -197,9 +197,9 @@ export const projects: Project[] = [
     status: "live",
     url: "https://travelplay.fun",
     slides: [
-      { src: "/work/travelplay-1.webp", alt: "TravelPlay home screen with the daily puzzle and trip mode" },
-      { src: "/work/travelplay-2.webp", alt: "Tile Lounge, a TravelPlay tile-matching game" },
-      { src: "/work/travelplay-3.webp", alt: "Mystery Word, the TravelPlay daily word game" },
+      { src: "/work/screens/travelplay-1.webp", alt: "TravelPlay home screen with the daily puzzle and trip mode" },
+      { src: "/work/screens/travelplay-2.webp", alt: "Tile Lounge, a TravelPlay tile-matching game" },
+      { src: "/work/screens/travelplay-3.webp", alt: "Mystery Word, the TravelPlay daily word game" },
     ],
     summary:
       "Original puzzle games for flights, trains and layovers. Everything works offline once installed, there's a new puzzle every day, and progress, streaks and passport stamps stay on the phone. No sign-up, no ads.",
@@ -226,11 +226,11 @@ export const projects: Project[] = [
     imageShape: "phone",
     slides: [
       {
-        src: "/work/daywall-1.webp",
+        src: "/work/screens/daywall-1.webp",
         alt: "A Daywall post shared as an image card in a social feed",
       },
-      { src: "/work/daywall-2.webp", alt: "The private Daywall wall" },
-      { src: "/work/daywall-3.webp", alt: "Daywall work and earnings tracker" },
+      { src: "/work/screens/daywall-2.webp", alt: "The private Daywall wall" },
+      { src: "/work/screens/daywall-3.webp", alt: "Daywall work and earnings tracker" },
     ],
     summary:
       "A private wall for life, work and money. Post thoughts and photos, log shifts and earnings, track spending and share any post as a beautiful image card.",
@@ -254,9 +254,9 @@ export const projects: Project[] = [
     image: "/work/ikigai.webp",
     imageShape: "phone",
     slides: [
-      { src: "/work/ikigai-1.webp", alt: "My Ikigai Map start screen" },
-      { src: "/work/ikigai-2.webp", alt: "The interactive Ikigai map" },
-      { src: "/work/ikigai-3.webp", alt: "Ikigai result with strengths and next steps" },
+      { src: "/work/screens/ikigai-1.webp", alt: "My Ikigai Map start screen" },
+      { src: "/work/screens/ikigai-2.webp", alt: "The interactive Ikigai map" },
+      { src: "/work/screens/ikigai-3.webp", alt: "Ikigai result with strengths and next steps" },
     ],
     summary:
       "A guided, interactive map based on Ikigai, the Japanese idea of a reason for being. Answer four questions, rate them with stars and get a clear result you can share.",

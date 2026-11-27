@@ -131,10 +131,10 @@ export const projects: Project[] = [
     image: "/work/mywall.webp",
     imageShape: "phone",
     slides: [
-      { src: "/work/screens/mywall-1.webp", alt: "MyWall feed in dark mode with a photo post" },
+      { src: "/work/screens/mywall-1.webp", alt: "MyWall with a shopping list posted to the wall" },
       { src: "/work/screens/mywall-2.webp", alt: "A weekend to-do list on the wall" },
-      { src: "/work/screens/mywall-3.webp", alt: "A night-out photo post on the wall" },
-      { src: "/work/screens/mywall-4.webp", alt: "MyWall in light mode" },
+      { src: "/work/screens/mywall-3.webp", alt: "MyWall composer with an empty wall ready for a first post" },
+      { src: "/work/screens/mywall-4.webp", alt: "MyWall welcome screen for new users" },
     ],
     summary:
       "A private social wall. Share moments, plans and daily wins on a feed that is yours alone, with light and dark themes. Everything stays on the device.",
@@ -215,8 +215,8 @@ export const projects: Project[] = [
     url: "https://travelplay.fun",
     slides: [
       { src: "/work/screens/travelplay-1.webp", alt: "TravelPlay home screen with the daily puzzle and trip mode" },
-      { src: "/work/screens/travelplay-2.webp", alt: "Tile Lounge, a TravelPlay tile-matching game" },
-      { src: "/work/screens/travelplay-3.webp", alt: "Mystery Word, the TravelPlay daily word game" },
+      { src: "/work/screens/travelplay-2.webp", alt: "TravelPlay games list with Daily Grid and Mystery Word" },
+      { src: "/work/screens/travelplay-3.webp", alt: "FreeCell, a TravelPlay solitaire game" },
     ],
     summary:
       "Original puzzle games for flights, trains and layovers. Everything works offline once installed, there's a new puzzle every day, and progress, streaks and passport stamps stay on the phone. No sign-up, no ads.",
@@ -244,9 +244,9 @@ export const projects: Project[] = [
     slides: [
       {
         src: "/work/screens/daywall-1.webp",
-        alt: "A Daywall post shared as an image card in a social feed",
+        alt: "Daywall cashflow tracker with income and outgoings",
       },
-      { src: "/work/screens/daywall-2.webp", alt: "The private Daywall wall" },
+      { src: "/work/screens/daywall-2.webp", alt: "The Daywall weekly schedule" },
       { src: "/work/screens/daywall-3.webp", alt: "Daywall work and earnings tracker" },
     ],
     summary:
@@ -273,7 +273,7 @@ export const projects: Project[] = [
     slides: [
       { src: "/work/screens/ikigai-1.webp", alt: "My Ikigai Map start screen" },
       { src: "/work/screens/ikigai-2.webp", alt: "The interactive Ikigai map" },
-      { src: "/work/screens/ikigai-3.webp", alt: "Ikigai result with strengths and next steps" },
+      { src: "/work/screens/ikigai-3.webp", alt: "Ikigai guide with the four circles explained" },
     ],
     summary:
       "A guided, interactive map based on Ikigai, the Japanese idea of a reason for being. Answer four questions, rate them with stars and get a clear result you can share.",

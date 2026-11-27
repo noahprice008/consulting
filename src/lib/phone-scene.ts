@@ -162,8 +162,9 @@ export function mountPhoneScene(
     );
     stillTex.colorSpace = THREE.SRGBColorSpace;
     stillTex.anisotropy = 4;
-    // One shader draws the screen: slide A, slide B pushing up from below it, and a pan down tall slides,
-    // so a slide change reads like a thumb swipe on a real phone. No extra meshes, no video.
+    // One shader draws the screen: slide A, slide B pushing in behind it, and a pan down tall
+    // slides, so a slide change reads like a thumb swipe on a real phone. `dir` picks the swipe:
+    // 0 pushes up from below, 1 pushes in from the right. No extra meshes, no video.
     const uni = {
       tA: { value: stillTex as import("three").Texture },
       tB: { value: stillTex as import("three").Texture },
@@ -172,6 +173,7 @@ export function mountPhoneScene(
       fB: { value: 1 },
       panA: { value: 0 },
       panB: { value: 0 },
+      dir: { value: 0 },
     };
     const screenMat = track(
       new THREE.ShaderMaterial({
@@ -180,11 +182,20 @@ export function mountPhoneScene(
         fragmentShader: `
           uniform sampler2D tA; uniform sampler2D tB;
           uniform float push; uniform float fA; uniform float fB; uniform float panA; uniform float panB;
+          uniform float dir;
           varying vec2 vUv;
           vec2 win(float x, float y, float f, float pan){ return vec2(x, (1.0 - (1.0 - f) * pan) - (1.0 - y) * f); }
           void main(){
-            float y = vUv.y - push;
-            vec4 c = y >= 0.0 ? texture2D(tA, win(vUv.x, y, fA, panA)) : texture2D(tB, win(vUv.x, y + 1.0, fB, panB));
+            vec4 c;
+            if (dir > 0.5) {
+              float x = vUv.x + push;            // A leaves to the left, B arrives from the right
+              c = x <= 1.0 ? texture2D(tA, win(x, vUv.y, fA, panA))
+                           : texture2D(tB, win(x - 1.0, vUv.y, fB, panB));
+            } else {
+              float y = vUv.y - push;            // A leaves upward, B arrives from below
+              c = y >= 0.0 ? texture2D(tA, win(vUv.x, y, fA, panA))
+                           : texture2D(tB, win(vUv.x, y + 1.0, fB, panB));
+            }
             gl_FragColor = c;
             #include <colorspace_fragment>
           }`,
@@ -214,9 +225,16 @@ export function mountPhoneScene(
     let pushing = false;
     const panOf = (f: number, clock: number) =>
       f >= 0.999 ? 0 : easeInOut(Math.min(1, Math.max(0, (clock - HOLD_TOP) / scrollSecs(f))));
+    // A screen that has to scroll always swipes upward, so the movement carries on the way the
+    // eye was already going. Screens that fit take turns: up, sideways, up — the way a thumb
+    // moves through a real app, instead of the same swipe every time.
+    const FITS = 0.97;
+    let sideways = false;
     const beginPush = () => {
       const next = slideTextures[nextIndex];
       if (!next) return;
+      sideways = next.f >= FITS && cur.f >= FITS ? !sideways : false;
+      uni.dir.value = sideways ? 1 : 0;
       uni.tB.value = next.tex;
       uni.fB.value = next.f;
       uni.panB.value = 0;
@@ -258,6 +276,8 @@ export function mountPhoneScene(
       uni.fA.value = 1;
       uni.panA.value = 0;
       uni.push.value = 0;
+      uni.dir.value = 0;
+      sideways = false;
     };
     if (!reducedMotion() && config.slides?.length) {
       const slides = config.slides;

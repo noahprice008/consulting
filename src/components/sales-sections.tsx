@@ -1,4 +1,4 @@
-import { PhoneSlideshow } from "@/components/phone-frame";
+import { PhoneSlideshow, type SlideAxis } from "@/components/phone-frame";
 import { useEffect, useRef, useState } from "react";
 import {
   Apple,
@@ -177,9 +177,26 @@ function StatusPill({ status }: { status: Project["status"] }) {
   );
 }
 
-/** The app's real screens, scrolling inside a phone (see phone-frame.tsx). */
+/**
+ * Each app's phone gets its own direction and pace, so a page of phones never changes
+ * in unison. The direction suits the app: a feed scrolls up, a map moves sideways.
+ */
+const RHYTHM: Record<string, { axis: SlideAxis; every: number; delay: number }> = {
+  "travel-safety-watch": { axis: "y", every: 4200, delay: 2600 },
+  "magen-alert": { axis: "mix", every: 3900, delay: 1800 },
+  scenzy: { axis: "x", every: 3600, delay: 1500 },
+  mywall: { axis: "y", every: 4700, delay: 2900 },
+  daywall: { axis: "mix", every: 4100, delay: 4200 },
+  travelplay: { axis: "x", every: 5200, delay: 2100 },
+  ikigai: { axis: "fade", every: 4400, delay: 3500 },
+  wellness: { axis: "fade", every: 4900, delay: 3100 },
+};
+const DEFAULT_RHYTHM = { axis: "x" as SlideAxis, every: 4300, delay: 2400 };
+
+/** The app's real screens, changing inside a phone (see phone-frame.tsx). */
 function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
   // compact: used in the work explorer (smaller on phones so the section stays short)
+  const r = RHYTHM[p.id] ?? DEFAULT_RHYTHM;
   return (
     <div
       className="flex h-full items-center justify-center overflow-hidden"
@@ -188,6 +205,9 @@ function SlideShow({ p, compact = false }: { p: Project; compact?: boolean }) {
       <PhoneSlideshow
         slides={p.slides ?? []}
         label={`${p.name} screens`}
+        axis={r.axis}
+        interval={r.every}
+        startDelay={r.delay}
         className={compact ? "my-6 w-[10.5rem] sm:w-[13rem]" : "my-9 w-[13rem] md:w-[16rem]"}
       />
     </div>

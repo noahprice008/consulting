@@ -21,7 +21,7 @@ export function HeroActivity({ compact = false }: { compact?: boolean } = {}) {
     const t = window.setInterval(() => setStart((s) => (s + 1) % events.length), 3200);
     return () => window.clearInterval(t);
   }, []);
-  const visible = (compact ? [0, 1] : [0, 1, 2, 3]).map((i) => events[(start + i) % events.length]!);
+  const visible = (compact ? [0, 1, 2] : [0, 1, 2, 3]).map((i) => events[(start + i) % events.length]!);
 
   return (
     <div className={compact ? "absolute inset-x-0 bottom-0 z-10 hidden lg:block" : "relative hidden lg:block"} aria-label="Example of what runs in the background of your business" role="img">
@@ -36,12 +36,12 @@ export function HeroActivity({ compact = false }: { compact?: boolean } = {}) {
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />Live
           </span>
         </div>
-        <ul className="space-y-3">
+        <ul className={compact ? "space-y-2" : "space-y-3"}>
           {visible.map((e, i) => (
             <li
               key={`${e.title}-${start}`}
-              className="flex items-start gap-3 rounded-2xl border border-cloud/10 bg-cloud/[0.04] p-4 animate-reveal"
-              style={{ animationDelay: `${i * 90}ms`, opacity: 1 - i * 0.16 }}
+              className={`flex items-start gap-3 rounded-2xl border border-cloud/10 bg-cloud/[0.04] animate-reveal ${compact ? "p-3" : "p-4"}`}
+              style={{ animationDelay: `${i * 90}ms`, opacity: 1 - i * (compact ? 0.08 : 0.16) }}
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-electric/15 text-electric">
                 <e.Icon className="h-4.5 w-4.5" strokeWidth={2} aria-hidden="true" />

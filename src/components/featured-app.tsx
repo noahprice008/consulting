@@ -57,7 +57,7 @@ export function FeaturedApp({ id = "featured-app" }: { id?: string }) {
 
           <div className="relative mx-auto w-full text-cloud">
             <div className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto size-64 rounded-full bg-electric/20 blur-3xl" aria-hidden="true" />
-            <PhoneSlideshow slides={SCREENS} label="Travel Safety Watch screens" className="w-[15rem] sm:w-[17rem] lg:w-[19rem]" />
+            <PhoneSlideshow slides={SCREENS} label="Travel Safety Watch screens" axis="y" interval={4200} startDelay={2600} className="w-[15rem] sm:w-[17rem] lg:w-[19rem]" />
           </div>
         </div>
       </div>

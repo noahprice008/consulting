@@ -98,6 +98,15 @@ export const projects: Project[] = [
     kind: "Social app for a client · early version",
     status: "live",
     url: "https://getscenzy.com",
+    image: "/work/scenzy.webp",
+    imageShape: "phone",
+    slides: [
+      { src: "/work/screens/scenzy-1.webp", alt: "Scenzy live map with scenes and people open to meet" },
+      { src: "/work/screens/scenzy-2.webp", alt: "A Scenzy scene card with Still on and Gone buttons" },
+      { src: "/work/screens/scenzy-3.webp", alt: "An open-to-meet card with signals to send" },
+      { src: "/work/screens/scenzy-4.webp", alt: "Adding a scene in a few taps" },
+      { src: "/work/screens/scenzy-5.webp", alt: "Who is near you, newest scenes first" },
+    ],
     summary:
       "See where it's happening. A map-based app for singles and travellers: report a scene, confirm it's still there, and see what's happening nearby. Built for a client by ELEVEX.",
     features: [
@@ -119,6 +128,14 @@ export const projects: Project[] = [
     kind: "Mobile web app · early version",
     status: "live",
     url: "https://mywall.elevex.digital",
+    image: "/work/mywall.webp",
+    imageShape: "phone",
+    slides: [
+      { src: "/work/screens/mywall-1.webp", alt: "MyWall feed in dark mode with a photo post" },
+      { src: "/work/screens/mywall-2.webp", alt: "A weekend to-do list on the wall" },
+      { src: "/work/screens/mywall-3.webp", alt: "A night-out photo post on the wall" },
+      { src: "/work/screens/mywall-4.webp", alt: "MyWall in light mode" },
+    ],
     summary:
       "A private social wall. Share moments, plans and daily wins on a feed that is yours alone, with light and dark themes. Everything stays on the device.",
     features: [

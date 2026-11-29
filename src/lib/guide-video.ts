@@ -20,7 +20,7 @@ export function getGuideVideo(): HTMLVideoElement | null {
   if (!element) {
     element = document.createElement("video");
     element.playsInline = true;
-    element.preload = "auto";
+    element.preload = "metadata";
     element.setAttribute("playsinline", "");
     element.setAttribute("webkit-playsinline", "");
   }

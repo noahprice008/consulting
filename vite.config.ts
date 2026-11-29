@@ -1,12 +1,27 @@
-import { defineConfig } from "vite";
+import { dirname, join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { defineConfig, type Plugin } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+/** Write the welcome poster from the first-frame payload before dev/build. */
+function intakeWelcomePoster(): Plugin {
+  const write = () => {
+    const root = dirname(fileURLToPath(import.meta.url));
+    const dir = join(root, "public/intake-videos");
+    const b64 = readFileSync(join(dir, "INT-01-welcome.first-frame.b64"), "utf8").replace(/\s+/g, "");
+    writeFileSync(join(dir, "INT-01-welcome.jpg"), Buffer.from(b64, "base64"));
+  };
+  return { name: "intake-welcome-poster", buildStart: write, configureServer: write };
+}
+
 export default defineConfig({
   plugins: [
+    intakeWelcomePoster(),
     tsconfigPaths(),
     tanstackStart({
       server: { entry: "./src/server.ts" },

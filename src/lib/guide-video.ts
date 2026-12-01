@@ -93,13 +93,21 @@ export function fadeOutGuide(ms = 120): Promise<void> {
   if (!video || video.paused || video.muted || !canSetVolume()) return Promise.resolve();
   return new Promise((resolve) => {
     const start = performance.now();
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      resolve();
+    };
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / ms);
       video.volume = Math.min(video.volume, 1 - t);
       if (t < 1) requestAnimationFrame(tick);
-      else resolve();
+      else finish();
     };
     requestAnimationFrame(tick);
+    // Browsers pause animation frames in background tabs; never let that hold up the next clip.
+    window.setTimeout(finish, ms + 100);
   });
 }
 

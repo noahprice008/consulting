@@ -13,8 +13,8 @@ export type IntakeVideoKey =
 export type IntakeVideo = { src: string; poster?: string; captions?: string; seconds?: number };
 
 const clip = (id: string, seconds: number): IntakeVideo => ({
-  src: `/intake-videos/${id}.mp4?v=20261201`,
-  poster: `/intake-videos/${id}.jpg?v=20261201`,
+  src: `/intake-videos/${id}.mp4`,
+  poster: `/intake-videos/${id}.jpg`,
   seconds,
 });
 

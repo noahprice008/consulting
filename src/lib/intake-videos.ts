@@ -13,15 +13,15 @@ export type IntakeVideoKey =
 export type IntakeVideo = { src: string; poster?: string; captions?: string; seconds?: number };
 
 const clip = (id: string, seconds: number): IntakeVideo => ({
-  src: `/intake-videos/${id}.mp4?v=20261202`,
-  poster: `/intake-videos/${id}.jpg?v=20261202`,
+  src: `/intake-videos/${id}.mp4?v=20261203`,
+  poster: `/intake-videos/${id}.jpg?v=20261203`,
   seconds,
 });
 
 export const intakeVideos: Partial<Record<IntakeVideoKey, IntakeVideo>> = {
   welcome: clip("INT-01-welcome", 7),
   need: clip("INT-02-need", 7),
-  purpose: clip("INT-03-purpose", 7),
+  purpose: clip("INT-03-purpose", 4),
   signin: clip("INT-04-signin", 7),
   payments: clip("INT-05-payments", 5),
   platforms: clip("INT-06-platforms", 9),

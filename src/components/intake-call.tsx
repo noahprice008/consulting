@@ -80,10 +80,14 @@ export function IntakeCall({
     stage.prepend(video);
     const onTime = () => setProgress(video.duration ? video.currentTime / video.duration : 0);
     const onEnd = () => {
+      // Rest on the last frame: without the poster, browsers cannot fall back to the first frame.
+      video.removeAttribute("poster");
       setEnded(true);
       onEndRef.current?.();
     };
     const onPlay = () => {
+      // Once it is playing the first-frame poster is not needed; dropping it keeps the last frame on screen at the end.
+      video.removeAttribute("poster");
       setEnded(false);
       setNeedsTap(false);
     };
@@ -251,8 +255,8 @@ export function IntakeCall({
                 className="absolute inset-0 z-10 flex items-end justify-center pb-5 text-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
                 aria-label="Play the message with sound"
               >
-                <span className="flex min-h-11 items-center gap-2 rounded-full bg-black/65 px-4 text-sm font-extrabold backdrop-blur">
-                  <Play className="size-4" aria-hidden="true" />
+                <span className="flex min-h-9 items-center gap-1.5 rounded-full bg-black/65 px-3 text-xs font-extrabold backdrop-blur">
+                  <Play className="size-3.5" aria-hidden="true" />
                   Tap to hear me
                 </span>
               </button>
@@ -264,9 +268,11 @@ export function IntakeCall({
                 type="button"
                 onClick={tapToPlay}
                 aria-label="Play this message again"
-                className="absolute bottom-3 right-2.5 z-10 flex size-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group absolute bottom-1.5 right-1 z-10 flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
-                <RotateCcw className="size-5" aria-hidden="true" />
+                <span className="flex size-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors group-hover:bg-black/75">
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                </span>
               </button>
             )}
 

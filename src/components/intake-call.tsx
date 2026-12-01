@@ -270,8 +270,8 @@ export function IntakeCall({
                 aria-label="Play this message again"
                 className="group absolute bottom-1.5 right-1 z-10 flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
-                <span className="flex size-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur transition-colors group-hover:bg-black/75">
-                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                <span className="flex size-6 items-center justify-center rounded-full bg-white/15 text-white/90 ring-1 ring-white/40 backdrop-blur-sm transition-colors group-hover:bg-white/30 group-hover:text-white">
+                  <RotateCcw className="size-3 drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]" strokeWidth={2.5} aria-hidden="true" />
                 </span>
               </button>
             )}

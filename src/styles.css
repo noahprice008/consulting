@@ -363,6 +363,7 @@ p, li { text-wrap: pretty; }
   }
 }
 @keyframes advance-fill { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .advance-fill-bar { animation-duration: var(--fill-ms, 2s) !important; animation-iteration-count: 1 !important; } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Reduced motion, from the system or the site's own switch: nothing moves. */

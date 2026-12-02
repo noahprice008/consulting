@@ -610,7 +610,7 @@ export function ConsultationFlow({
   const [autoMove, setAutoMove] = useState(true);
   useEffect(() => {
     try {
-      if (localStorage.getItem("elevex-automove") === "off") setAutoMove(false);
+      if (sessionStorage.getItem("elevex-automove-v2") === "off") setAutoMove(false);
     } catch {
       /* private mode: keep the default */
     }
@@ -618,7 +618,7 @@ export function ConsultationFlow({
   const changeAutoMove = (on: boolean) => {
     setAutoMove(on);
     try {
-      localStorage.setItem("elevex-automove", on ? "on" : "off");
+      sessionStorage.setItem("elevex-automove-v2", on ? "on" : "off");
     } catch {
       /* ignore */
     }
@@ -1076,8 +1076,8 @@ export function ConsultationFlow({
       <span
         key={pending.id}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 bg-white/25 motion-reduce:hidden"
-        style={{ animation: `advance-fill ${pending.ms}ms linear forwards` }}
+        className="pointer-events-none absolute inset-y-0 left-0 bg-white/25 advance-fill-bar"
+        style={{ animation: `advance-fill ${pending.ms}ms linear forwards`, ["--fill-ms" as string]: `${pending.ms}ms` }}
       />
     ) : null;
 

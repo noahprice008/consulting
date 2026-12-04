@@ -84,10 +84,10 @@ function WorkPage() {
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href="https://elevexapps.elevex.digital/#tester">Become a tester</a>
+              <a href="https://apps.elevex.digital/#tester">Become a tester</a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="https://elevexapps.elevex.digital">Browse all ELEVEX Apps</a>
+              <a href="https://apps.elevex.digital">Browse all ELEVEX Apps</a>
             </Button>
           </div>
         </div>

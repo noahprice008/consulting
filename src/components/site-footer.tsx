@@ -64,10 +64,10 @@ export function SiteFooter() {
         <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">
           <div className="mb-6 md:mb-0">
             <LogoLockup />
-            <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, built and looked after for you.</p>
+            <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, designed, built and run for you.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["ELEVEX Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
+          <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
           <FooterColumn title="Services" items={[["AI Automation", "/ai-automation"], ["Automation Consulting", "/automation-consulting"], ["Website Design", "/website-design"], ["App Development", "/app-development"]]} />
           <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "/for/tradesmen"], ["Consultants & Professional Services", "/for/consultants"], ["Security & Facilities Firms", "/for/security"], ["Wellness Studios & Clinics", "/for/wellness"], ["Property Managers & Realtors", "/for/property-managers"]]} />
           <FooterColumn title="Our platforms" items={[["Magen Alert", "https://magenalert.com", true], ["Travel Safety Watch", "https://travelsafetywatch.com", true], ["TravelPlay", "https://travelplay.fun", true]]} />

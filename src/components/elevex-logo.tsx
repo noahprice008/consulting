@@ -13,7 +13,7 @@ const WORDMARK_WIDTH = 1652;
  */
 export function LogoLockup({ dark = true, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex flex-col gap-[3px] ${className}`.trim()} role="img" aria-label={`ELEVEX: ${SLOGAN}`}>
+    <span className={`inline-flex flex-col gap-1 ${className}`.trim()} role="img" aria-label={`ELEVEX: ${SLOGAN}`}>
       <img
         src={dark ? "/elevex-wordmark-dark.svg" : "/elevex-wordmark-light.svg"}
         alt=""

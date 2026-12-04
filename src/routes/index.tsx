@@ -50,8 +50,10 @@ function Index() {
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
           <div>
-            <h1 className="text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
-              You tell us what you need. We build it. You stop worrying about it.
+            <h1 className="text-balance text-[2rem] font-extrabold leading-[1.12] sm:text-[2.6rem] md:text-5xl lg:text-[3.5rem]">
+              <span className="block">Tell us what you need.</span>
+              <span className="block">We build it.</span>
+              <span className="block">No more worries.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
               Most business owners don't want to learn software. They want the thing to work. Answer a few

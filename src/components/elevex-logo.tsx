@@ -15,7 +15,7 @@ export function LogoLockup({ dark = true, className = "" }: { dark?: boolean; cl
   return (
     <span className={`inline-flex flex-col gap-1 ${className}`.trim()} role="img" aria-label={`ELEVEX: ${SLOGAN}`}>
       <img
-        src={dark ? "/elevex-wordmark-dark.svg" : "/elevex-wordmark-light.svg"}
+        src={dark ? "/elevex-wordmark-dark.svg?v=2" : "/elevex-wordmark-light.svg?v=2"}
         alt=""
         width={1641}
         height={290}

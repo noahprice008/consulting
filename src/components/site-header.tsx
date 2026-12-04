@@ -15,7 +15,7 @@ const groups: Group[] = [
     items: [
       ["Home", "/"],
       ["Our Work", "/work"],
-      ["ELEVEX Apps", "https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
+      ["ELEVEX Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
       ["What we fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
@@ -103,7 +103,7 @@ export function SiteHeader() {
               ["Our Work", "/work"],
               ["How it works", "/how-it-works"],
               ["Pricing", "/pricing"],
-              ["Apps", "https://elevexapps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
+              ["Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
             ] as const).map(([label, href]) => (
               <a
                 key={href}

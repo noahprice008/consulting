@@ -70,11 +70,11 @@ const KB: Entry[] = [
 ];
 
 const FALLBACK =
-  "I can only help with questions about ELEVEX — want me to connect you with our sales team instead?";
+  "We can only help with questions about ELEVEX. Want us to connect you with our sales team instead?";
 
 const GREETING: Msg = {
   role: "bot",
-  text: "Hi, I'm the ELEVEX assistant. Ask me about our services, pricing, timelines or our guarantee.",
+  text: "Hi, this is the ELEVEX assistant. Ask us about our services, pricing, timelines or our guarantee.",
 };
 
 const SUGGESTIONS = ["What does ELEVEX do?", "How much does it cost?", "What's the guarantee?"];

@@ -20,7 +20,7 @@ export function CalculatorTeaser() {
           </div>
           <Button asChild size="lg" className="w-full md:w-auto">
             <a href="/pricing#roi-calculator">
-              Work out my savings <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              Work out your savings <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
             </a>
           </Button>
         </div>

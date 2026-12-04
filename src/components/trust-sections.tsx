@@ -23,7 +23,7 @@ export function FounderSection({ compact = false }: { compact?: boolean }) {
         </div>
         <div>
           <p className="eyebrow text-primary">About ELEVEX</p>
-          <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">Big-company technology, built for businesses like yours.</h2>
+          <h2 className="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">We design, build and run your digital systems.</h2>
           <div className="mt-6 max-w-2xl space-y-4 text-lg text-muted-foreground">
             <p>We started ELEVEX because small businesses deserve the same technology big companies use — without the jargon, the six-month projects or the scary invoices.</p>
             {!compact && (

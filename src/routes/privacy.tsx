@@ -4,9 +4,9 @@ import { AudienceLayout } from "@/components/audience-layout";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — ELEVEX" },
+      { title: "Privacy Policy | ELEVEX" },
       { name: "description", content: "ELEVEX Privacy Policy: how we collect, use, store, and protect your information." },
-      { property: "og:title", content: "Privacy Policy — ELEVEX" },
+      { property: "og:title", content: "Privacy Policy | ELEVEX" },
       { property: "og:description", content: "ELEVEX Privacy Policy: how we collect, use, store, and protect your information." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

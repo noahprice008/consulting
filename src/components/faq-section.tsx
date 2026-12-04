@@ -36,7 +36,7 @@ const groups: { category: string; items: QA[] }[] = [
     items: [
       { q: "What's free, exactly?", a: "Your preview. You answer a few questions, we build a real, working version of what you asked for, and we show it to you on a short video call. You don't pay anything — and we don't ask for payment details — until you've seen it and want to go ahead." },
       { q: "How long does it take to go live?", a: `It depends on the package and on how quickly we get your content (logo, photos, wording). As a guide: ${getPackage("launch").name} takes about 2 weeks, ${getPackage("grow").name} 3–4 weeks and ${getPackage("scale").name} 4–6 weeks. We give you a date in writing before we start, and keep you posted along the way.` },
-      { q: "When do I pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
+      { q: "When do you pay?", a: "After you've seen your free preview and agreed on the call. You pay the one-off build fee, which already includes your first month, and we start building. Your monthly payment begins the month after that. No hidden extras, no surprise invoices." },
       { q: "What's the launch guarantee?", a: GUARANTEE },
       { q: "What happens in the first 30 days after launch?", a: "That's your settle-in period. Ask for as many small changes as you like — wording, photos, a form field, a reminder time — and we'll show you and your team how everything works." },
     ],
@@ -82,7 +82,7 @@ const groups: { category: string; items: QA[] }[] = [
         ),
       },
       { q: "Do you charge extra for AI and text messages?", a: "Normal use is included in your plan. If your business sends very large volumes of texts or AI conversations, we tell you in advance and agree a fair top-up before anything changes — never after." },
-      { q: "What if I cancel — do I lose my site and data?", a: "Your domain, content and customer data are yours from day one. We export them in standard formats and hand over the domain, and your social accounts were always yours. What we host stays online until the end of the month you've paid for, then comes down. Nothing held hostage." },
+      { q: "If you cancel, do you lose your site and data?", a: "Your domain, content and customer data are yours from day one. We export them in standard formats and hand over the domain, and your social accounts were always yours. What we host stays online until the end of the month you've paid for, then comes down. Nothing held hostage." },
     ],
   },
   {
@@ -104,8 +104,8 @@ const groups: { category: string; items: QA[] }[] = [
           </>
         ),
       },
-      { q: "Can you connect the software tools my business already uses?", a: "We design systems that respect the tools you already use. Whether it's Gmail, Outlook, HubSpot, Xero, Stripe or an industry-specific CRM, we connect them so information moves between them on its own and you never type the same thing twice. If you'd rather replace an outdated or expensive tool entirely, we can handle that migration too." },
-      { q: "Can you build custom AI for my business?", a: "Yes. We use the latest AI models to build assistants that answer your customers, sort enquiries, draft replies and summaries, and handle routine admin. We keep it practical: if AI isn't the simplest way to solve a problem, we'll tell you." },
+      { q: "Can you connect the software tools your business already uses?", a: "We design systems that respect the tools you already use. Whether it's Gmail, Outlook, HubSpot, Xero, Stripe or an industry-specific CRM, we connect them so information moves between them on its own and you never type the same thing twice. If you'd rather replace an outdated or expensive tool entirely, we can handle that migration too." },
+      { q: "Can you build custom AI for your business?", a: "Yes. We use the latest AI models to build assistants that answer your customers, sort enquiries, draft replies and summaries, and handle routine admin. We keep it practical: if AI isn't the simplest way to solve a problem, we'll tell you." },
       { q: "Do you provide branding, content, or graphic design services?", a: "Yes. In addition to designing and developing your core responsive website, we offer branding, graphic design, video, and content support as optional add-ons to ensure your digital presence is completely tailored to your vision." },
     ],
   },
@@ -129,8 +129,8 @@ const groups: { category: string; items: QA[] }[] = [
           </>
         ),
       },
-      { q: "How do I request changes once I'm live?", a: "Just email or message us. Small changes — wording, photos, a reminder time, a tweak to your AI assistant — come out of the monthly hours in your plan, and in your first 30 days they're unlimited. Bigger additions are quoted up front before we start." },
-      { q: "What if my business grows and I need more later?", a: "Move up a package whenever you like — you only pay the difference in setup, and the new monthly price starts the following month. Or add a single feature, quoted up front." },
+      { q: "How do you request changes once you're live?", a: "Just email or message us. Small changes — wording, photos, a reminder time, a tweak to your AI assistant — come out of the monthly hours in your plan, and in your first 30 days they're unlimited. Bigger additions are quoted up front before we start." },
+      { q: "What if your business grows and you need more later?", a: "Move up a package whenever you like — you only pay the difference in setup, and the new monthly price starts the following month. Or add a single feature, quoted up front." },
     ],
   },
 ];
@@ -139,10 +139,10 @@ const groups: { category: string; items: QA[] }[] = [
 const TOP_QUESTIONS = [
   "What's free, exactly?",
   "How much does it cost?",
-  "When do I pay?",
+  "When do you pay?",
   "Is there a contract?",
   "What's different for founding clients?",
-  "What if I cancel — do I lose my site and data?",
+  "If you cancel, do you lose your site and data?",
 ];
 
 export function FaqSection({ short = false }: { short?: boolean }) {

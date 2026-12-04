@@ -6,7 +6,7 @@ import { NetworkVisual } from "@/components/network-visual";
 import { Button } from "@/components/ui/button";
 import { BOOK_HREF, BOOK_LABEL, WorkExplorer } from "@/components/sales-sections";
 
-const title = "Our Work — Live Platforms Built by ELEVEX";
+const title = "Our Work: Live Platforms We've Built | ELEVEX";
 const description =
   "Try the platforms we've built: a complete business platform with AI assistant and dashboards, live alert apps, mobile web apps and interactive tools.";
 

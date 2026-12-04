@@ -55,8 +55,8 @@ function TradesmenPage() {
         title="Questions tradespeople ask us."
         items={[
           ["\u201cI'm not good with tech.\u201d", "You don't have to be. We handle 100% of the setup, hosting, security, and maintenance. If you need a change, just text us and we'll update it for you."],
-          ["\u201cWhat software do I need to buy?\u201d", "We connect the tools you already use (like Gmail, Outlook, Xero, or WhatsApp) to create a unified system. If we introduce a tool, we build it directly into your flat monthly fee so there are no surprise bills."],
-          ["\u201cWill I lose my personal touch?\u201d", "Never. Automation handles the repetitive chores (like typing addresses, sending reminders, and saving contact info) so you have more time to build real relationships with your customers."],
+          ["\u201cWhat software do you need to buy?\u201d", "We connect the tools you already use (like Gmail, Outlook, Xero, or WhatsApp) to create a unified system. If we introduce a tool, we build it directly into your flat monthly fee so there are no surprise bills."],
+          ["\u201cWill you lose your personal touch?\u201d", "Never. Automation handles the repetitive chores (like typing addresses, sending reminders, and saving contact info) so you have more time to build real relationships with your customers."],
         ]}
       />
       <PricingSection recommend="grow" />

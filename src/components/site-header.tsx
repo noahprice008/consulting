@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ElevexLogo } from "@/components/elevex-logo";
+import { LogoLockup } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityApplier, AccessibilityMenu } from "@/components/accessibility-widget";
 import { BOOK_LABEL, PromoBar } from "@/components/sales-sections";
@@ -15,7 +15,7 @@ const groups: Group[] = [
     items: [
       ["Home", "/"],
       ["Our Work", "/work"],
-      ["ELEVEX Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
+      ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
       ["What we fix", "/#solutions"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
@@ -94,7 +94,7 @@ export function SiteHeader() {
           aria-label="ELEVEX home"
           className="shrink-0 text-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
         >
-          <ElevexLogo />
+          <LogoLockup />
         </a>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -103,7 +103,7 @@ export function SiteHeader() {
               ["Our Work", "/work"],
               ["How it works", "/how-it-works"],
               ["Pricing", "/pricing"],
-              ["Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
+              ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
             ] as const).map(([label, href]) => (
               <a
                 key={href}

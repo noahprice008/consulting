@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ELEVEX — Websites, Automation & AI for Small Businesses" },
+      { title: "ELEVEX | Digital Solutions & Systems Development: Apps, Websites & Social Media" },
       { property: "og:site_name", content: "ELEVEX" },
-      { name: "description", content: "Websites, automations and AI for small businesses — built, run and explained in plain English. See a free preview before you pay." },
+      { name: "description", content: "ELEVEX designs, builds and runs custom apps, websites and social media for your business. See a free working preview before you pay." },
       { name: "author", content: "ELEVEX" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

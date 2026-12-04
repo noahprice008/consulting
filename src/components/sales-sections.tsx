@@ -650,7 +650,7 @@ export function WorkExplorer({ full = false }: { full?: boolean }) {
                   href="mailto:sales@elevex.digital?subject=Keep%20me%20posted%20on%20new%20ELEVEX%20products"
                   className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-electric"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" /> Keep me posted
+                  <Mail className="h-4 w-4" aria-hidden="true" /> Get updates
                 </a>
               </div>
             ) : (

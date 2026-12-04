@@ -1,6 +1,6 @@
 const items = [
   "Custom apps",
-  "Social media, done for you",
+  "Social media, run for you",
   "AI assistants",
   "Online booking",
   "Automatic follow-ups",

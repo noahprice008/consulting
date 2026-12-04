@@ -226,7 +226,7 @@ export function IntakeCall({
             <button
               type="button"
               onClick={onLeave}
-              aria-label="Leave and type my answers instead"
+              aria-label="Leave and type your answers instead"
               className={iconButton}
             >
               <X className="size-5" aria-hidden="true" />
@@ -257,7 +257,7 @@ export function IntakeCall({
               >
                 <span className="flex min-h-9 items-center gap-1.5 rounded-full bg-black/65 px-3 text-xs font-extrabold backdrop-blur">
                   <Play className="size-3.5" aria-hidden="true" />
-                  Tap to hear me
+                  Tap to hear your guide
                 </span>
               </button>
             )}
@@ -366,7 +366,7 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
         </button>
       </div>
       <div className="p-6 md:p-9">
-        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">I'll guide you through it. It takes about two minutes.</h3>
+        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">We'll guide you through it. It takes about two minutes.</h3>
         <p className="mt-3 text-base leading-snug text-muted-foreground">
           Answer a few simple questions, and we will show you what we would build.
         </p>
@@ -383,7 +383,7 @@ export function IntakeLobby({ onJoin, onForm }: { onJoin: () => void; onForm: ()
           onClick={onForm}
           className="mt-4 min-h-11 text-sm font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          I would rather type my answers
+          Prefer to type your answers?
         </button>
       </div>
     </div>

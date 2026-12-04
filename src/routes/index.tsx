@@ -17,8 +17,8 @@ import { CtaScene } from "@/components/cta-scene";
 import { ArrowRight } from "lucide-react";
 import { BOOK_HREF, BOOK_LABEL, WorkShowcase, startIntake } from "@/components/sales-sections";
 
-const siteTitle = "ELEVEX — Apps and Social Media, Done For You";
-const siteDescription = "We build your app and run your social media, so you don't have to. Answer a few simple questions, see your price in about two minutes, and get a free preview before you pay anything.";
+const siteTitle = "ELEVEX | Digital Solutions & Systems Development: Apps, Websites & Social Media";
+const siteDescription = "ELEVEX designs, builds and runs custom apps, websites and social media for your business. See a free working preview before you pay.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,8 +50,7 @@ function Index() {
         <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
           <div>
-            <p className="eyebrow text-electric">Apps and social media, done for you</p>
-            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
+            <h1 className="text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem] sm:leading-[1.05] md:text-6xl lg:text-[4.1rem]">
               You tell us what you need. We build it. You stop worrying about it.
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
@@ -59,6 +58,7 @@ function Index() {
               simple questions and we'll build you a free preview
               <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
             </p>
+            <p className="mt-3 text-sm font-semibold text-cloud/60">Custom apps, websites and social media. Designed, built and run for you by ELEVEX.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
             </div>
@@ -67,9 +67,9 @@ function Index() {
             {/* The three paths: each one opens the questions with the first answer filled in. */}
             <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
               {([
-                { need: "app", title: "A custom app for my business", short: "Custom app", copy: "Bookings, sign-in, a place that is yours." },
-                { need: "social", title: "Social media done for me", short: "Social media", copy: "We write and post for you, every week." },
-                { need: "website", title: "A website for my business", short: "Website", copy: "A clear site that brings in customers." },
+                { need: "app", title: "A custom app for your business", short: "Custom app", copy: "Bookings, sign-in, a place that is yours." },
+                { need: "social", title: "Social media, run for you", short: "Social media", copy: "We write and post for you, every week." },
+                { need: "website", title: "A website for your business", short: "Website", copy: "A clear site that brings in customers." },
               ] as const).map((path) => (
                 <a
                   key={path.need}

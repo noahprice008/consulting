@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ElevexLogo } from "@/components/elevex-logo";
+import { LogoLockup } from "@/components/elevex-logo";
 import { Calculator, ChevronDown } from "lucide-react";
 import { CompanyLine } from "@/components/trust-sections";
 
@@ -63,9 +63,8 @@ export function SiteFooter() {
       <div className="relative z-10 mx-auto max-w-7xl border-t border-cloud/10 px-5 py-12 md:py-16 lg:px-8">
         <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">
           <div className="mb-6 md:mb-0">
-            <div className="text-2xl"><ElevexLogo /></div>
-            <p className="mt-2 text-xs text-cloud/45">Digital solutions development</p>
-            <p className="mt-5 max-w-xs text-sm text-cloud/60">The latest AI and automation, set up and looked after for you — explained in plain English.</p>
+            <LogoLockup />
+            <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, built and looked after for you.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
           <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["ELEVEX Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
@@ -87,8 +86,8 @@ export function SiteFooter() {
               <Button asChild><a href="/#consultation">Get Started</a></Button>
               <a
                 href="/pricing#roi-calculator"
-                aria-label="Calculate my savings"
-                title="Calculate my savings"
+                aria-label="Calculate your savings"
+                title="Calculate your savings"
                 className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-4 py-2 text-sm font-semibold text-electric transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
               >
                 <Calculator className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />

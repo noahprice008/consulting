@@ -239,7 +239,7 @@ export const extras = {
    * and when an app is approved, so never promise a date for this.
    */
   storePublishing: {
-    name: "Put my app in the app stores",
+    name: "Put your app in the app stores",
     copy: "We publish your finished app on Google Play and the App Store, in your own accounts, so the app belongs to you.",
     price: { usd: 390, gbp: 290 } as Money,
     note: "Price confirmed once we check your app qualifies. You pay Apple $99 a year and Google $25 once. Apple and Google decide approval and timing, so nobody can promise a date.",

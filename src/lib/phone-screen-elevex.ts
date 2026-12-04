@@ -88,7 +88,7 @@ export function paintScreen(ctx: CanvasRenderingContext2D, w: number, h: number)
   ctx.fillStyle = "#ffffff";
   ctx.font = `800 34px ${FONT}`;
   ctx.textAlign = "center";
-  ctx.fillText("Get my price", w / 2, h - 122);
+  ctx.fillText("Get your price", w / 2, h - 122);
   ctx.textAlign = "left";
 }
 

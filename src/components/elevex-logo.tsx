@@ -1,42 +1,39 @@
-export function ElevexLogo({
-  dark = true,
-  compact = false,
-  tagline = false,
-}: {
-  dark?: boolean;
-  compact?: boolean;
-  tagline?: boolean;
-}) {
-  if (compact) {
-    return (
-      <img
-        src="/elevex-x.svg"
-        alt="ELEVEX"
-        width={986}
-        height={873}
-        decoding="async"
-        className="h-8 w-auto object-contain"
-      />
-    );
-  }
+/** The ELEVEX slogan. It lives under the logo and nowhere else on the page. */
+export const SLOGAN = "Digital Solutions & Systems Development";
+
+/** The slogan as set under the wordmark: two lines, each stretched to the wordmark's exact width. */
+const SLOGAN_LINES = ["Digital Solutions &", "Systems Development"] as const;
+
+/** The wordmark artwork is 1652 units wide; the slogan is drawn on the same grid so both share edges. */
+const WORDMARK_WIDTH = 1652;
+
+/**
+ * The one logo lockup for the whole site: the ELEVEX wordmark with the slogan beneath it.
+ * Use this wherever the logo appears, so the slogan is never typed out a second time.
+ */
+export function LogoLockup({ dark = true, className = "" }: { dark?: boolean; className?: string }) {
   return (
-    <span className="inline-flex flex-col" aria-label="ELEVEX">
+    <span className={`inline-flex flex-col gap-[3px] ${className}`.trim()} role="img" aria-label={`ELEVEX: ${SLOGAN}`}>
       <img
         src={dark ? "/elevex-wordmark-dark.svg" : "/elevex-wordmark-light.svg"}
-        alt="ELEVEX"
+        alt=""
         width={1652}
         height={290}
         fetchPriority="high"
         decoding="async"
-        className="h-7 w-auto object-contain sm:h-8 md:h-9"
+        className="h-7 w-auto object-contain sm:h-8"
       />
-      {tagline && (
-        <span
-          className={`mt-1 text-[0.5em] font-medium uppercase tracking-[0.32em] ${dark ? "text-cloud/50" : "text-navy/50"}`}
-        >
-          Digital Solutions Development
-        </span>
-      )}
+      <svg
+        viewBox={`0 0 ${WORDMARK_WIDTH} 196`}
+        aria-hidden="true"
+        className="block h-auto w-0 min-w-full fill-electric/85 font-sans font-semibold uppercase"
+      >
+        {SLOGAN_LINES.map((line, index) => (
+          <text key={line} x="0" y={72 + index * 118} fontSize="98" textLength={WORDMARK_WIDTH} lengthAdjust="spacing">
+            {line}
+          </text>
+        ))}
+      </svg>
     </span>
   );
 }

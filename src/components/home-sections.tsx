@@ -91,7 +91,7 @@ type Product = { need: "app" | "social" | "website"; label: string; icon: Lucide
 
 const products: Product[] = [
   { need: "app", label: "A custom app", icon: Smartphone, line: "Bookings, sign-in, a place that is yours.", plans: appPlans },
-  { need: "social", label: "Social media, done for you", icon: Megaphone, line: "We write and post for you, every week.", plans: socialPlans },
+  { need: "social", label: "Social media, run for you", icon: Megaphone, line: "We write and post for you, every week.", plans: socialPlans },
   {
     need: "website",
     label: "A website",
@@ -143,7 +143,7 @@ export function PricingSummary() {
                   {low.build.usd > 0 ? `after ${money(low.build)} to build it` : "No build fee. First month paid before we start."}
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                  Get my exact price
+                  Get your exact price
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </a>

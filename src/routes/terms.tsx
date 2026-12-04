@@ -5,9 +5,9 @@ import { terms as T } from "@/lib/pricing";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — ELEVEX" },
+      { title: "Terms of Service | ELEVEX" },
       { name: "description", content: "ELEVEX Terms of Service: the agreement that governs your use of our site and platforms." },
-      { property: "og:title", content: "Terms of Service — ELEVEX" },
+      { property: "og:title", content: "Terms of Service | ELEVEX" },
       { property: "og:description", content: "ELEVEX Terms of Service: the agreement that governs your use of our site and platforms." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

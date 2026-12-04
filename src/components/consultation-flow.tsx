@@ -599,7 +599,7 @@ export function ConsultationFlow({
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const completeRef = useRef(false);
-  /** The problem picked in "Fix this one for me", sent along with the answers. */
+  /** The problem picked in "Fix this one for you", sent along with the answers. */
   const [problem, setProblem] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -1347,7 +1347,7 @@ export function ConsultationFlow({
                   />
                   <span className="min-w-0 flex-1">
                     <strong className="block text-base font-extrabold">
-                      Also put my app in Google Play and the App Store
+                      Also put your app in Google Play and the App Store
                     </strong>
                     <span className="mt-0.5 block text-sm text-muted-foreground">
                       An extra, <StorePrice />, in your own Apple and Google accounts. We confirm the price on
@@ -1639,7 +1639,7 @@ export function ConsultationFlow({
                 onClick={submit}
                 disabled={submitting}
               >
-                {submitting ? "Sending…" : "Send. Build my free preview"}
+                {submitting ? "Sending…" : "Send. Build your free preview"}
               </Button>
             )}
           </div>
@@ -1697,7 +1697,7 @@ export function ConsultationFlow({
                 onClick={submit}
                 disabled={submitting}
               >
-                {submitting ? "Sending…" : "Send. Build my free preview"}
+                {submitting ? "Sending…" : "Send. Build your free preview"}
               </Button>
             )}
           </div>
@@ -1724,7 +1724,7 @@ export function ConsultationFlow({
                 jumpTo("plans");
               }}
             >
-              Change my plan
+              Change your plan
             </Button>
           )}
         </SheetContent>

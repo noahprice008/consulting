@@ -4,8 +4,8 @@ export const SLOGAN = "Digital Solutions & Systems Development";
 /** The slogan as set under the wordmark: two lines, each stretched to the wordmark's exact width. */
 const SLOGAN_LINES = ["Digital Solutions &", "Systems Development"] as const;
 
-/** The wordmark artwork is 1652 units wide; the slogan is drawn on the same grid so both share edges. */
-const WORDMARK_WIDTH = 1652;
+/** The wordmark artwork is 1641 units wide; the slogan is drawn on the same grid so both share edges. */
+const WORDMARK_WIDTH = 1641;
 
 /**
  * The one logo lockup for the whole site: the ELEVEX wordmark with the slogan beneath it.
@@ -17,7 +17,7 @@ export function LogoLockup({ dark = true, className = "" }: { dark?: boolean; cl
       <img
         src={dark ? "/elevex-wordmark-dark.svg" : "/elevex-wordmark-light.svg"}
         alt=""
-        width={1652}
+        width={1641}
         height={290}
         fetchPriority="high"
         decoding="async"

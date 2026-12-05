@@ -13,7 +13,7 @@ type ThreeNS = typeof import("three");
 export function mountXScene(
   host: HTMLElement,
   onFail: () => void,
-  logoUrl = "/elevex-x-3d.webp",
+  logoUrl = "/elevex-x-3d.webp?v=4",
 ): () => void {
   let disposed = false;
   let cleanup: (() => void) | null = null;

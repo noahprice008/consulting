@@ -4,8 +4,8 @@
   "description": "Apps, websites and social media, built and looked after for you.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B1220",
-  "theme_color": "#0B1220",
+  "background_color": "#070d1a",
+  "theme_color": "#070d1a",
   "icons": [
     {
       "src": "/icon-192.png?v=3",

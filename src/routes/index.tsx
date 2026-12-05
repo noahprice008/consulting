@@ -6,46 +6,10 @@ import { LogoLockup } from "@/components/elevex-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CONSULTATION_TIERS } from "@/lib/pricing";
+import { useLocalizedPrice } from "@/hooks/use-currency";
 
 export const WEBHOOK_URL = "";
-
-export const CONSULTATION_TIERS = {
-  snapshot: {
-    name: "Snapshot",
-    duration: "1 Day",
-    price: 149,
-    description: 'A quick "first look", not a full analysis',
-    features: [
-      "One day of activity observed",
-      "Short report with your top 3 automation opportunities",
-    ],
-    popular: false,
-  },
-  routine: {
-    name: "Routine Map",
-    duration: "1 Week",
-    price: 390,
-    description: "Prioritised automation roadmap",
-    features: [
-      "A full working week observed",
-      "Daily routine and schedule mapped",
-      "Where your time goes, and which tools you use",
-    ],
-    popular: true,
-  },
-  deep: {
-    name: "Deep Audit",
-    duration: "1 Month",
-    price: 990,
-    description: "Full automation plan, ready to build",
-    features: [
-      "A full month observed, including monthly tasks such as invoicing and reporting",
-      "Complete workflow and tools analysis",
-      "Estimated hours and money saved per automation",
-    ],
-    popular: false,
-  },
-} as const;
 
 const title = "AI & Automation Consultation | ELEVEX";
 const pageDescription = "Find where AI and automation can save your business time with a 1-day, 1-week or 1-month ELEVEX consultation.";
@@ -90,6 +54,7 @@ const initialValues: FormValues = {
 const fieldOrder = ["name", "industry", "businessDescription", "email", "website", "tier"] as const;
 
 function AutomationConsultationPage() {
+  const { money } = useLocalizedPrice();
   return (
     <main id="top" className="overflow-hidden">
       <DarkSurface>
@@ -168,7 +133,7 @@ function AutomationConsultationPage() {
                     {tier.duration}
                   </span>
                 </div>
-                <p className="mt-5 text-4xl font-extrabold tracking-tight">${tier.price}</p>
+                <p className="mt-5 text-4xl font-extrabold tracking-tight">{money(tier.price)}</p>
                 <p className="mt-3 text-sm text-muted-foreground">{tier.description}</p>
                 <ul className="mt-6 space-y-4 border-t pt-6 text-sm">
                   {tier.features.map((feature) => (
@@ -228,6 +193,7 @@ function AutomationConsultationPage() {
 }
 
 function ConsultationForm() {
+  const { money } = useLocalizedPrice();
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -440,7 +406,7 @@ function ConsultationForm() {
                 />
                 <span>
                   <span className="block font-extrabold">{tier.name}</span>
-                  <span className="mt-1 block text-muted-foreground">{tier.duration} · ${tier.price}</span>
+                  <span className="mt-1 block text-muted-foreground">{tier.duration} · {money(tier.price)}</span>
                 </span>
               </label>
             ))}

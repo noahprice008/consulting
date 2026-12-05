@@ -2,6 +2,44 @@
 
 export type Money = { usd: number; gbp: number };
 
+export const CONSULTATION_TIERS = {
+  snapshot: {
+    name: "Snapshot",
+    duration: "1 Day",
+    price: { usd: 149, gbp: 109 } satisfies Money,
+    description: 'A quick "first look", not a full analysis',
+    features: [
+      "One day of activity observed",
+      "Short report with your top 3 automation opportunities",
+    ],
+    popular: false,
+  },
+  routine: {
+    name: "Routine Map",
+    duration: "1 Week",
+    price: { usd: 390, gbp: 290 } satisfies Money,
+    description: "Prioritised automation roadmap",
+    features: [
+      "A full working week observed",
+      "Daily routine and schedule mapped",
+      "Where your time goes, and which tools you use",
+    ],
+    popular: true,
+  },
+  deep: {
+    name: "Deep Audit",
+    duration: "1 Month",
+    price: { usd: 990, gbp: 750 } satisfies Money,
+    description: "Full automation plan, ready to build",
+    features: [
+      "A full month observed, including monthly tasks such as invoicing and reporting",
+      "Complete workflow and tools analysis",
+      "Estimated hours and money saved per automation",
+    ],
+    popular: false,
+  },
+} as const;
+
 export type PackageId = "launch" | "grow" | "scale";
 export type AppPlanId = "app-simple" | "app-standard" | "app-complete";
 export type SocialPlanId = "social-basic" | "social-plus" | "social-full";

@@ -97,7 +97,7 @@ export function PricingSection({ recommend, title, intro, product = "websites" }
           ))}
         </ul>
         <p className="mt-6 text-xs text-muted-foreground">
-          {terms.tax} <a href="/pricing" className="font-semibold text-primary hover:text-electric">Compare packages in detail →</a>
+          {terms.tax} <a href="https://elevex.digital/pricing" className="font-semibold text-primary hover:text-electric">Compare packages in detail →</a>
         </p>
       </div>
     </section>

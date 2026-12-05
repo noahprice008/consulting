@@ -13,43 +13,43 @@ const groups: Group[] = [
   {
     title: "Main",
     items: [
-      ["Home", "/"],
-      ["Our Work", "/work"],
+      ["Home", "https://elevex.digital/"],
+      ["Our Work", "https://elevex.digital/work"],
       ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
-      ["What we fix", "/#solutions"],
-      ["How It Works", "/how-it-works"],
-      ["Pricing", "/pricing"],
-      ["Savings calculator", "/pricing#roi-calculator"],
-      ["About", "/#about"],
-      ["FAQ", "/#faq"],
-      ["Get Started", "/#consultation"],
+      ["What we fix", "https://elevex.digital/#solutions"],
+      ["How It Works", "https://elevex.digital/how-it-works"],
+      ["Pricing", "https://elevex.digital/pricing"],
+      ["Savings calculator", "https://elevex.digital/pricing#roi-calculator"],
+      ["About", "https://elevex.digital/#about"],
+      ["FAQ", "#faq"],
+      ["Get Started", "#consultation"],
     ],
   },
   {
     title: "Services",
     items: [
-      ["AI Automation", "/ai-automation"],
-      ["Automation Consulting", "/automation-consulting"],
-      ["Website Design", "/website-design"],
-      ["App Development", "/app-development"],
+      ["AI Automation", "https://elevex.digital/ai-automation"],
+      ["Automation Consulting", "https://elevex.digital/automation-consulting"],
+      ["Website Design", "https://elevex.digital/website-design"],
+      ["App Development", "https://elevex.digital/app-development"],
     ],
   },
   {
     title: "Who We Work With",
     items: [
-      ["Tradesmen & Contractors", "/for/tradesmen"],
-      ["Consultants & Professional Services", "/for/consultants"],
-      ["Security & Facilities Firms", "/for/security"],
-      ["Wellness Studios & Clinics", "/for/wellness"],
-      ["Property Managers & Realtors", "/for/property-managers"],
+      ["Tradesmen & Contractors", "https://elevex.digital/for/tradesmen"],
+      ["Consultants & Professional Services", "https://elevex.digital/for/consultants"],
+      ["Security & Facilities Firms", "https://elevex.digital/for/security"],
+      ["Wellness Studios & Clinics", "https://elevex.digital/for/wellness"],
+      ["Property Managers & Realtors", "https://elevex.digital/for/property-managers"],
     ],
   },
   {
     title: "More",
     items: [
-      ["Automation Blueprints", "/blueprints"],
-      ["Privacy Policy", "/privacy"],
-      ["Terms of Service", "/terms"],
+      ["Automation Blueprints", "https://elevex.digital/blueprints"],
+      ["Privacy Policy", "https://elevex.digital/privacy"],
+      ["Terms of Service", "https://elevex.digital/terms"],
     ],
   },
 ];
@@ -108,9 +108,9 @@ export function SiteHeader() {
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main" className="mr-2 hidden items-center gap-1 md:flex">
             {([
-              ["Our Work", "/work"],
-              ["How it works", "/how-it-works"],
-              ["Pricing", "/pricing"],
+              ["Our Work", "https://elevex.digital/work"],
+              ["How it works", "https://elevex.digital/how-it-works"],
+              ["Pricing", "https://elevex.digital/pricing"],
               ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"],
             ] as const).map(([label, href]) => (
               <a
@@ -125,7 +125,7 @@ export function SiteHeader() {
           </nav>
 
           <Button asChild size="sm" className="h-9 px-4 text-[0.8125rem] sm:text-sm">
-            <a href="/#consultation">{BOOK_LABEL}</a>
+            <a href="#consultation">{BOOK_LABEL}</a>
           </Button>
 
           <div className="relative">

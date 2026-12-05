@@ -24,7 +24,7 @@ function PriceList() {
         <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.audit.name}</strong> — {money(extras.audit.price)}, credited in full if you go ahead.</span></li>
         <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.storePublishing.name}</strong> — from {money(extras.storePublishing.price)}, in your own Apple and Google accounts.</span></li>
       </ul>
-      <p className="mt-3">{terms.tax} <a href="/pricing" className="font-semibold text-primary hover:text-electric">Compare plans →</a></p>
+      <p className="mt-3">{terms.tax} <a href="https://elevex.digital/pricing" className="font-semibold text-primary hover:text-electric">Compare plans →</a></p>
     </>
   );
 }
@@ -163,7 +163,7 @@ export function FaqSection({ short = false }: { short?: boolean }) {
               </AccordionItem>
             ))}
           </Accordion>
-          <a href="/pricing#faq" className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
+          <a href="https://elevex.digital/pricing#faq" className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
             All questions and answers <span aria-hidden="true">→</span>
           </a>
         </div>

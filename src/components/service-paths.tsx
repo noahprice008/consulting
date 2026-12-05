@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { Bot, Compass, Globe, AppWindow, type LucideIcon } from "lucide-react";
 
 export const servicePaths: { title: string; copy: string; to: string; Icon: LucideIcon }[] = [
@@ -33,9 +32,9 @@ export function ServicePathCards({ exclude }: { exclude?: string }) {
   return (
     <div className={`mt-12 grid gap-6 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {items.map(({ title, copy, to, Icon }) => (
-        <Link
+        <a
           key={to}
-          to={to}
+          href={`https://elevex.digital${to}`}
           className="group relative flex flex-col overflow-hidden rounded-xl border border-cloud/15 bg-navy/95 p-7 text-cloud shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset] transition-all duration-300 hover:-translate-y-1.5 hover:border-electric/60 hover:shadow-[0_24px_48px_-24px_rgba(56,189,248,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric md:p-8"
         >
           <span
@@ -55,7 +54,7 @@ export function ServicePathCards({ exclude }: { exclude?: string }) {
             Explore
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </span>
-        </Link>
+        </a>
       ))}
     </div>
   );

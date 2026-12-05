@@ -780,7 +780,7 @@ export function PromoBar({ className = "relative z-10" }: { className?: string }
           <span className="hidden text-cloud/70 md:inline">, for our first {FOUNDING_OFFER.total} clients</span>
         </p>
         <a
-          href="/#founding-offer"
+          href="https://elevex.digital/#founding-offer"
           className="-my-2 inline-flex min-h-10 shrink-0 items-center px-1 font-bold text-electric underline-offset-4 hover:underline"
         >
           How it works

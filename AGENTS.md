@@ -12,3 +12,4 @@
 - Keep product prices, display tier names and discount arithmetic in src/lib/pricing.ts; consumers use explicit Money values so fixed GBP prices remain consistent without changing intake identifiers.
 - Run pricing tests with the standalone vitest.config.ts to isolate pure price arithmetic from the application SSR plugins.
 - Render the logo only through `LogoLockup` in src/components/elevex-logo.tsx; the slogan text lives there once, drawn on the wordmark's own grid so both always share edges.
+- Keep this as a single-page Automation Consulting site; off-page links use absolute `https://elevex.digital` URLs while section jumps stay local so removed routes are never referenced.

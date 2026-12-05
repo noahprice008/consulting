@@ -67,9 +67,9 @@ export function SiteFooter() {
             <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, designed, built and run for you.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Our Work", "/work"], ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "/#solutions"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Automation Blueprints", "/blueprints"], ["About", "/#about"], ["FAQ", "/#faq"], ["Contact", "/#contact"]]} />
-          <FooterColumn title="Services" items={[["AI Automation", "/ai-automation"], ["Automation Consulting", "/automation-consulting"], ["Website Design", "/website-design"], ["App Development", "/app-development"]]} />
-          <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "/for/tradesmen"], ["Consultants & Professional Services", "/for/consultants"], ["Security & Facilities Firms", "/for/security"], ["Wellness Studios & Clinics", "/for/wellness"], ["Property Managers & Realtors", "/for/property-managers"]]} />
+          <FooterColumn title="Navigation" items={[["Our Work", "https://elevex.digital/work"], ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "https://elevex.digital/#solutions"], ["How It Works", "https://elevex.digital/how-it-works"], ["Pricing", "https://elevex.digital/pricing"], ["Automation Blueprints", "https://elevex.digital/blueprints"], ["About", "https://elevex.digital/#about"], ["FAQ", "#faq"], ["Contact", "#contact"]]} />
+          <FooterColumn title="Services" items={[["AI Automation", "https://elevex.digital/ai-automation"], ["Automation Consulting", "https://elevex.digital/automation-consulting"], ["Website Design", "https://elevex.digital/website-design"], ["App Development", "https://elevex.digital/app-development"]]} />
+          <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "https://elevex.digital/for/tradesmen"], ["Consultants & Professional Services", "https://elevex.digital/for/consultants"], ["Security & Facilities Firms", "https://elevex.digital/for/security"], ["Wellness Studios & Clinics", "https://elevex.digital/for/wellness"], ["Property Managers & Realtors", "https://elevex.digital/for/property-managers"]]} />
           <FooterColumn title="Our platforms" items={[["Magen Alert", "https://magenalert.com", true], ["Travel Safety Watch", "https://travelsafetywatch.com", true], ["TravelPlay", "https://travelplay.fun", true]]} />
           <div className="mt-6 md:mt-0">
             <h3 className="text-sm font-extrabold">Contact</h3>
@@ -83,9 +83,9 @@ export function SiteFooter() {
               ))}
             </ul>
             <div className="mt-6 flex flex-col items-start gap-3">
-              <Button asChild><a href="/#consultation">Get Started</a></Button>
+              <Button asChild><a href="#consultation">Get Started</a></Button>
               <a
-                href="/pricing#roi-calculator"
+                href="https://elevex.digital/pricing#roi-calculator"
                 aria-label="Calculate your savings"
                 title="Calculate your savings"
                 className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-4 py-2 text-sm font-semibold text-electric transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
@@ -98,7 +98,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-14 pt-6 text-xs text-cloud/45 sm:flex-row">
           <p>© {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.{COMPANY.registration ? ` ${COMPANY.registration}.` : ""}</p>
-          <div className="flex gap-5"><a href="/privacy" className="py-2 hover:text-electric">Privacy Policy</a><a href="/terms" className="py-2 hover:text-electric">Terms of Service</a></div>
+          <div className="flex gap-5"><a href="https://elevex.digital/privacy" className="py-2 hover:text-electric">Privacy Policy</a><a href="https://elevex.digital/terms" className="py-2 hover:text-electric">Terms of Service</a></div>
         </div>
 
       </div>

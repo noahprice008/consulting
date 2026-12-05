@@ -10,245 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AiAutomationRouteImport } from './routes/ai-automation'
-import { Route as AppDevelopmentRouteImport } from './routes/app-development'
-import { Route as AutomationConsultingRouteImport } from './routes/automation-consulting'
-import { Route as BlueprintsRouteImport } from './routes/blueprints'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as WebsiteDesignRouteImport } from './routes/website-design'
-import { Route as WorkRouteImport } from './routes/work'
-import { Route as ForConsultantsRouteImport } from './routes/for.consultants'
-import { Route as ForPropertyManagersRouteImport } from './routes/for.property-managers'
-import { Route as ForSecurityRouteImport } from './routes/for.security'
-import { Route as ForTradesmenRouteImport } from './routes/for.tradesmen'
-import { Route as ForWellnessRouteImport } from './routes/for.wellness'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AiAutomationRoute = AiAutomationRouteImport.update({
-  id: '/ai-automation',
-  path: '/ai-automation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppDevelopmentRoute = AppDevelopmentRouteImport.update({
-  id: '/app-development',
-  path: '/app-development',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AutomationConsultingRoute = AutomationConsultingRouteImport.update({
-  id: '/automation-consulting',
-  path: '/automation-consulting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlueprintsRoute = BlueprintsRouteImport.update({
-  id: '/blueprints',
-  path: '/blueprints',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapRoute = RoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebsiteDesignRoute = WebsiteDesignRouteImport.update({
-  id: '/website-design',
-  path: '/website-design',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForConsultantsRoute = ForConsultantsRouteImport.update({
-  id: '/for/consultants',
-  path: '/for/consultants',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForPropertyManagersRoute = ForPropertyManagersRouteImport.update({
-  id: '/for/property-managers',
-  path: '/for/property-managers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForSecurityRoute = ForSecurityRouteImport.update({
-  id: '/for/security',
-  path: '/for/security',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForTradesmenRoute = ForTradesmenRouteImport.update({
-  id: '/for/tradesmen',
-  path: '/for/tradesmen',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForWellnessRoute = ForWellnessRouteImport.update({
-  id: '/for/wellness',
-  path: '/for/wellness',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/ai-automation': typeof AiAutomationRoute
-  '/app-development': typeof AppDevelopmentRoute
-  '/automation-consulting': typeof AutomationConsultingRoute
-  '/blueprints': typeof BlueprintsRoute
-  '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
-  '/privacy': typeof PrivacyRoute
-  '/roadmap': typeof RoadmapRoute
-  '/terms': typeof TermsRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/work': typeof WorkRoute
-  '/for/consultants': typeof ForConsultantsRoute
-  '/for/property-managers': typeof ForPropertyManagersRoute
-  '/for/security': typeof ForSecurityRoute
-  '/for/tradesmen': typeof ForTradesmenRoute
-  '/for/wellness': typeof ForWellnessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/ai-automation': typeof AiAutomationRoute
-  '/app-development': typeof AppDevelopmentRoute
-  '/automation-consulting': typeof AutomationConsultingRoute
-  '/blueprints': typeof BlueprintsRoute
-  '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
-  '/privacy': typeof PrivacyRoute
-  '/roadmap': typeof RoadmapRoute
-  '/terms': typeof TermsRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/work': typeof WorkRoute
-  '/for/consultants': typeof ForConsultantsRoute
-  '/for/property-managers': typeof ForPropertyManagersRoute
-  '/for/security': typeof ForSecurityRoute
-  '/for/tradesmen': typeof ForTradesmenRoute
-  '/for/wellness': typeof ForWellnessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/ai-automation': typeof AiAutomationRoute
-  '/app-development': typeof AppDevelopmentRoute
-  '/automation-consulting': typeof AutomationConsultingRoute
-  '/blueprints': typeof BlueprintsRoute
-  '/how-it-works': typeof HowItWorksRoute
-  '/pricing': typeof PricingRoute
-  '/privacy': typeof PrivacyRoute
-  '/roadmap': typeof RoadmapRoute
-  '/terms': typeof TermsRoute
-  '/website-design': typeof WebsiteDesignRoute
-  '/work': typeof WorkRoute
-  '/for/consultants': typeof ForConsultantsRoute
-  '/for/property-managers': typeof ForPropertyManagersRoute
-  '/for/security': typeof ForSecurityRoute
-  '/for/tradesmen': typeof ForTradesmenRoute
-  '/for/wellness': typeof ForWellnessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/ai-automation'
-    | '/app-development'
-    | '/automation-consulting'
-    | '/blueprints'
-    | '/how-it-works'
-    | '/pricing'
-    | '/privacy'
-    | '/roadmap'
-    | '/terms'
-    | '/website-design'
-    | '/work'
-    | '/for/consultants'
-    | '/for/property-managers'
-    | '/for/security'
-    | '/for/tradesmen'
-    | '/for/wellness'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/ai-automation'
-    | '/app-development'
-    | '/automation-consulting'
-    | '/blueprints'
-    | '/how-it-works'
-    | '/pricing'
-    | '/privacy'
-    | '/roadmap'
-    | '/terms'
-    | '/website-design'
-    | '/work'
-    | '/for/consultants'
-    | '/for/property-managers'
-    | '/for/security'
-    | '/for/tradesmen'
-    | '/for/wellness'
-  id:
-    | '__root__'
-    | '/'
-    | '/ai-automation'
-    | '/app-development'
-    | '/automation-consulting'
-    | '/blueprints'
-    | '/how-it-works'
-    | '/pricing'
-    | '/privacy'
-    | '/roadmap'
-    | '/terms'
-    | '/website-design'
-    | '/work'
-    | '/for/consultants'
-    | '/for/property-managers'
-    | '/for/security'
-    | '/for/tradesmen'
-    | '/for/wellness'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AiAutomationRoute: typeof AiAutomationRoute
-  AppDevelopmentRoute: typeof AppDevelopmentRoute
-  AutomationConsultingRoute: typeof AutomationConsultingRoute
-  BlueprintsRoute: typeof BlueprintsRoute
-  HowItWorksRoute: typeof HowItWorksRoute
-  PricingRoute: typeof PricingRoute
-  PrivacyRoute: typeof PrivacyRoute
-  RoadmapRoute: typeof RoadmapRoute
-  TermsRoute: typeof TermsRoute
-  WebsiteDesignRoute: typeof WebsiteDesignRoute
-  WorkRoute: typeof WorkRoute
-  ForConsultantsRoute: typeof ForConsultantsRoute
-  ForPropertyManagersRoute: typeof ForPropertyManagersRoute
-  ForSecurityRoute: typeof ForSecurityRoute
-  ForTradesmenRoute: typeof ForTradesmenRoute
-  ForWellnessRoute: typeof ForWellnessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -260,139 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ai-automation': {
-      id: '/ai-automation'
-      path: '/ai-automation'
-      fullPath: '/ai-automation'
-      preLoaderRoute: typeof AiAutomationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app-development': {
-      id: '/app-development'
-      path: '/app-development'
-      fullPath: '/app-development'
-      preLoaderRoute: typeof AppDevelopmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/automation-consulting': {
-      id: '/automation-consulting'
-      path: '/automation-consulting'
-      fullPath: '/automation-consulting'
-      preLoaderRoute: typeof AutomationConsultingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blueprints': {
-      id: '/blueprints'
-      path: '/blueprints'
-      fullPath: '/blueprints'
-      preLoaderRoute: typeof BlueprintsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmap': {
-      id: '/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof RoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/website-design': {
-      id: '/website-design'
-      path: '/website-design'
-      fullPath: '/website-design'
-      preLoaderRoute: typeof WebsiteDesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/consultants': {
-      id: '/for/consultants'
-      path: '/for/consultants'
-      fullPath: '/for/consultants'
-      preLoaderRoute: typeof ForConsultantsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/property-managers': {
-      id: '/for/property-managers'
-      path: '/for/property-managers'
-      fullPath: '/for/property-managers'
-      preLoaderRoute: typeof ForPropertyManagersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/security': {
-      id: '/for/security'
-      path: '/for/security'
-      fullPath: '/for/security'
-      preLoaderRoute: typeof ForSecurityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/tradesmen': {
-      id: '/for/tradesmen'
-      path: '/for/tradesmen'
-      fullPath: '/for/tradesmen'
-      preLoaderRoute: typeof ForTradesmenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for/wellness': {
-      id: '/for/wellness'
-      path: '/for/wellness'
-      fullPath: '/for/wellness'
-      preLoaderRoute: typeof ForWellnessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AiAutomationRoute: AiAutomationRoute,
-  AppDevelopmentRoute: AppDevelopmentRoute,
-  AutomationConsultingRoute: AutomationConsultingRoute,
-  BlueprintsRoute: BlueprintsRoute,
-  HowItWorksRoute: HowItWorksRoute,
-  PricingRoute: PricingRoute,
-  PrivacyRoute: PrivacyRoute,
-  RoadmapRoute: RoadmapRoute,
-  TermsRoute: TermsRoute,
-  WebsiteDesignRoute: WebsiteDesignRoute,
-  WorkRoute: WorkRoute,
-  ForConsultantsRoute: ForConsultantsRoute,
-  ForPropertyManagersRoute: ForPropertyManagersRoute,
-  ForSecurityRoute: ForSecurityRoute,
-  ForTradesmenRoute: ForTradesmenRoute,
-  ForWellnessRoute: ForWellnessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

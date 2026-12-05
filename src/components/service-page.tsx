@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -20,9 +19,9 @@ export function Breadcrumbs({ label }: { label: string }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm font-semibold text-cloud/55">
       <ol className="flex flex-wrap items-center gap-2">
-        <li><Link to="/" className="hover:text-electric">Home</Link></li>
+        <li><a href="https://elevex.digital/" className="hover:text-electric">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/#solutions" className="hover:text-electric">Services</a></li>
+        <li><a href="https://elevex.digital/#solutions" className="hover:text-electric">Services</a></li>
         <li aria-hidden="true">/</li>
         <li className="text-cloud/80">{label}</li>
       </ol>

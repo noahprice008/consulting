@@ -202,7 +202,10 @@ function ConsultationForm() {
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (submitted) successRef.current?.focus();
+    if (submitted) {
+      successRef.current?.focus({ preventScroll: true });
+      successRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }, [submitted]);
 
   function updateField<K extends keyof FormValues>(field: K, value: FormValues[K]) {
@@ -284,13 +287,17 @@ function ConsultationForm() {
       <div
         ref={successRef}
         role="status"
+        aria-labelledby="confirmation-heading"
         tabIndex={-1}
-        className="mt-8 rounded-2xl border border-primary/25 bg-card p-8 text-center"
+        className="mt-8 scroll-mt-6 rounded-2xl border border-primary/25 bg-card p-8 text-center"
       >
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <p className="mt-4 text-xl font-extrabold">Thank you, we'll be in touch shortly</p>
+        <h3 id="confirmation-heading" className="mt-4 text-xl font-extrabold">Thank you for submitting!</h3>
+        <p className="mt-3 text-muted-foreground">Our team is reviewing your request. Check your inbox. We'll be in touch within 24 hours.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Can't find our email? Check your spam or promotions folder.</p>
+        <a href="#top" className="mt-6 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Back to the homepage</a>
       </div>
     );
   }
@@ -350,7 +357,7 @@ function ConsultationForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="text-sm font-bold">Email <span className="text-destructive" aria-hidden="true">*</span></label>
+          <label htmlFor="email" className="text-sm font-bold">Email (required)</label>
           <Input
             id="email"
             name="email"
@@ -361,9 +368,10 @@ function ConsultationForm() {
             value={values.email}
             onChange={(event) => updateField("email", event.target.value)}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
+            aria-describedby={errors.email ? "email-helper email-error" : "email-helper"}
             className={fieldClassName}
           />
+          <p id="email-helper" className="mt-2 text-sm text-muted-foreground">We'll reply to this address.</p>
           {errors.email && <p id="email-error" className={errorClassName}>{errors.email}</p>}
         </div>
 
@@ -417,8 +425,9 @@ function ConsultationForm() {
 
       {submitError && <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 p-4 text-sm font-semibold text-destructive">{submitError}</p>}
       <Button type="submit" size="lg" disabled={submitting} className="mt-7 w-full sm:w-auto">
-        {submitting ? "Submitting…" : "Submit"}
+        {submitting ? "Sending your request…" : "Send your request"}
       </Button>
+      <p className="mt-3 text-sm text-muted-foreground">Once you submit, we'll review your request and get back to you by email within 24 hours.</p>
     </form>
   );
 }

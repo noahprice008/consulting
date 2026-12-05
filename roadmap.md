@@ -11,3 +11,11 @@
 - [x] Check ELEVEX Beta’s fixed GBP price pairs and confirm this project already has identical UK visitor detection.
 - [x] Apply approved GBP amounts to both tier cards and form choices without changing USD prices or submission data.
 - [x] Test UK and non-UK price displays and the unchanged form submission after GBP amounts are approved.
+
+## Submission follow-up clarity
+
+- [x] Add the 24-hour email follow-up below Submit and helper text for the required email field.
+- [x] Replace success feedback with the requested confirmation, inbox note and local homepage link; scroll to the panel.
+- [x] Review page copy for conflicting follow-up promises while preserving consultation durations, prices, validation and submission logic.
+- [x] Verify mobile visibility, validation, unchanged logged payload, confirmation scroll and homepage return on phone and desktop; 13 pricing tests pass.
+- [ ] Verify updated first-load HTML: blocked by the preview retaining the old server-rendered page despite automatic refresh; the browser renders the updated form correctly.

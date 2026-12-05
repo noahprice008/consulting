@@ -5,7 +5,6 @@ import { NetworkVisual } from "@/components/network-visual";
 import { ConsultationFlow } from "@/components/consultation-flow";
 import { BackToTop } from "@/components/back-to-top";
 import { FaqSection } from "@/components/faq-section";
-import { useLocalizedPrice } from "@/hooks/use-currency";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StepFlow, processCallout, BOOKING_NOTE } from "@/components/page-blocks";
@@ -51,7 +50,6 @@ const AD_HEADLINES = {
 type AdNeed = keyof typeof AD_HEADLINES;
 
 function Index() {
-  const { smallCoin } = useLocalizedPrice();
   const [adNeed, setAdNeed] = useState<AdNeed | null>(null);
   useEffect(() => {
     const value = new URLSearchParams(window.location.search).get("need");
@@ -76,7 +74,7 @@ function Index() {
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
               Most business owners don't want to learn software. They want a system that works. Answer a few
               simple questions and we'll build you a free preview
-              <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
+              <span className="hidden sm:inline">. Nothing to pay until you approve the build</span>.
             </p>
             <p className="mt-3 text-sm font-semibold text-cloud/60">Custom apps, websites and social media. Designed, built and run for you by ELEVEX.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">

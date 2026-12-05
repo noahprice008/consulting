@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 
-export const WEBHOOK_URL = "";
+export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
 const title = "AI & Automation Consultation | ELEVEX";
 const pageDescription = "Find where AI and automation can save your business time with a 1-day, 1-week or 1-month ELEVEX consultation.";

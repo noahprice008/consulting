@@ -893,7 +893,7 @@ export function ConsultationFlow({
   const validateDetails = () => {
     const errors: Partial<Record<keyof FormData, string>> = {};
     if (!data.fullName.trim()) errors.fullName = "Please tell us your name.";
-    if (!data.businessName.trim()) errors.businessName = "Please tell us your business name.";
+    if (!data.isNewBusiness && !data.businessName.trim()) errors.businessName = "Please tell us your business name.";
     if (!emailValid(data.email)) errors.email = "Please check your email address.";
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
@@ -916,6 +916,8 @@ export function ConsultationFlow({
 
     const payload = {
       ...data,
+      // A new business may not have a name yet; the workflow still gets plain words, never a blank.
+      businessName: data.businessName.trim() || "New business (no name yet)",
       // The workflow reads `need` as plain words, e.g. "App + Website".
       need: needsLabel(data.needs, "short"),
       appPlanId,
@@ -1409,6 +1411,7 @@ export function ConsultationFlow({
               />
               <Field
                 label="Your business name"
+                required={!data.isNewBusiness}
                 value={data.businessName}
                 onChange={(value) => update("businessName", value)}
                 error={fieldErrors.businessName}

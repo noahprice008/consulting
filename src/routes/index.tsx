@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { NetworkVisual } from "@/components/network-visual";
@@ -15,7 +16,7 @@ import { HeroActivity } from "@/components/hero-activity";
 import { HeroScene } from "@/components/hero-scene";
 import { CtaScene } from "@/components/cta-scene";
 import { ArrowRight } from "lucide-react";
-import { BOOK_HREF, BOOK_LABEL, WorkShowcase, startIntake } from "@/components/sales-sections";
+import { BOOK_HREF, BOOK_LABEL, StickyBookBar, WorkShowcase, startIntake } from "@/components/sales-sections";
 
 const siteTitle = "ELEVEX | Digital Solutions & Systems Development: Apps, Websites & Social Media";
 const siteDescription = "ELEVEX designs, builds and runs custom apps, websites and social media for your business. See a free working preview before you pay.";
@@ -38,8 +39,25 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/**
+ * An ad can link to /?need=app, /?need=social or /?need=website. The top of the page then says what the
+ * ad promised, and the main button opens the questions with that answer already filled in.
+ */
+const AD_HEADLINES = {
+  app: ["Need an app for your business?", "We build it."],
+  social: ["Want your social media run for you?", "We run it."],
+  website: ["Need a website that brings in customers?", "We build it."],
+} as const;
+type AdNeed = keyof typeof AD_HEADLINES;
+
 function Index() {
   const { smallCoin } = useLocalizedPrice();
+  const [adNeed, setAdNeed] = useState<AdNeed | null>(null);
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("need");
+    if (value === "app" || value === "social" || value === "website") setAdNeed(value);
+  }, []);
+  const headline = adNeed ? AD_HEADLINES[adNeed] : (["Tell us what you need.", "We build it."] as const);
   return (
     <main id="top" className="overflow-hidden">
       <SiteHeader />
@@ -51,8 +69,8 @@ function Index() {
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-4 px-5 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-8 lg:py-20">
           <div>
             <h1 className="text-balance text-[2rem] font-extrabold leading-[1.12] sm:text-[2.6rem] md:text-5xl lg:text-[3.5rem]">
-              <span className="block">Tell us what you need.</span>
-              <span className="block">We build it.</span>
+              <span className="block">{headline[0]}</span>
+              <span className="block">{headline[1]}</span>
               <span className="block">No more worries.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
@@ -62,7 +80,7 @@ function Index() {
             </p>
             <p className="mt-3 text-sm font-semibold text-cloud/60">Custom apps, websites and social media. Designed, built and run for you by ELEVEX.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg"><a href={BOOK_HREF}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
+              <Button asChild size="lg"><a href={BOOK_HREF} onClick={() => adNeed && startIntake(adNeed)}>{BOOK_LABEL} <ArrowRight aria-hidden="true" /></a></Button>
             </div>
             <p className="mt-3 text-sm font-semibold text-cloud/60">Takes about two minutes. You see your price as you answer. No card needed. Nothing to pay until you've seen it.</p>
 
@@ -165,6 +183,7 @@ function Index() {
 
       <SiteFooter />
       <BackToTop />
+      <StickyBookBar />
     </main>
   );
 }

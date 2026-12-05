@@ -953,3 +953,43 @@ export function TrustStats({ dark = false }: { dark?: boolean }) {
     </dl>
   );
 }
+
+
+/**
+ * Phones only: one slim bar with the main button. It appears once the visitor has scrolled past the
+ * top of the page and steps aside while the questions are on screen, so it never covers the form.
+ * The right edge is left clear for the back-to-top and chat buttons.
+ */
+export function StickyBookBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const pastHero = window.scrollY > window.innerHeight * 0.9;
+      const form = document.getElementById("consultation")?.getBoundingClientRect();
+      const formInView = !!form && form.top < window.innerHeight * 0.85 && form.bottom > window.innerHeight * 0.15;
+      setShow(pastHero && !formInView);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+  if (!show) return null;
+  const offer = foundingOfferActive();
+  const left = foundingSpotsLeft();
+  return (
+    <a
+      href="/#consultation"
+      aria-label={`${BOOK_LABEL}: free preview before you pay`}
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 z-40 flex h-12 w-[calc(100vw-5.5rem)] items-center gap-2 rounded-full border border-primary/25 bg-background/95 pl-4 pr-1.5 shadow-[0_12px_30px_-12px_rgba(10,20,60,0.5)] backdrop-blur sm:hidden"
+    >
+      <span className="min-w-0 flex-1 truncate text-xs font-bold">
+        {offer ? `No build fee · ${left} spot${left === 1 ? "" : "s"} left` : "Free preview. Pay nothing till you've seen it"}
+      </span>
+      <span className="shrink-0 rounded-full bg-primary px-3 py-2 text-xs font-extrabold text-primary-foreground">{BOOK_LABEL}</span>
+    </a>
+  );
+}

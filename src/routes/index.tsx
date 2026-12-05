@@ -74,7 +74,7 @@ function Index() {
               <span className="block">No more worries.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-cloud/80 md:text-xl">
-              Most business owners don't want to learn software. They want the thing to work. Answer a few
+              Most business owners don't want to learn software. They want a system that works. Answer a few
               simple questions and we'll build you a free preview
               <span className="hidden sm:inline">. You won't pay a {smallCoin} until you've seen it</span>.
             </p>

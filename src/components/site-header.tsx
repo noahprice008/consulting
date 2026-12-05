@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LogoLockup } from "@/components/elevex-logo";
@@ -89,13 +89,21 @@ export function SiteHeader() {
       {/* On phones the bar scrolls away with the page; only the header stays fixed. */}
       <PromoBar className="relative z-10 hidden sm:block" />
       <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
-        <a
-          href="/"
+        <Link
+          to="/"
+          resetScroll
+          onClick={(event) => {
+            setMenuOpen(false);
+            if (pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }
+          }}
           aria-label="ELEVEX home"
           className="shrink-0 text-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
         >
           <LogoLockup />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main" className="mr-2 hidden items-center gap-1 md:flex">

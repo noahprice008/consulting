@@ -1,6 +1,7 @@
-# Standalone Automation Consultation landing page
+# Automation Consultation homepage copy update
 
-- [x] Rebuild the homepage with only the hero, answer, three tiers, short form, about and footer.
-- [x] Limit visible links to the ELEVEX logo and Back to ELEVEX.
-- [x] Validate the form and send JSON to the editable empty webhook constant, with console fallback and success feedback.
-- [x] Verify fixed prices, responsive layout, link count, form behavior and production build.
+- [x] Add the consultation label and tagline, replace the introduction and add the compact Observe / Report / Build strip.
+- [x] Add the build heading above the unchanged fee-credit line and update the footer link text.
+- [x] Preserve the artwork, colours, fonts, tier cards, form fields, webhook constant and page metadata.
+- [x] Verify desktop and phone layouts, the two-link limit and unchanged form submission.
+- [x] Confirm the existing Google tag is G-MQXKF515ZZ in the served HTML; the empty webhook constant logs form data in the browser and shows success without sending it to a form endpoint.

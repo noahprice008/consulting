@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { Check, Eye, FileText, Wrench } from "lucide-react";
 import { DarkSurface } from "@/components/page-blocks";
 import { LogoLockup } from "@/components/elevex-logo";
 import { Button } from "@/components/ui/button";
@@ -104,9 +104,13 @@ function AutomationConsultationPage() {
             </a>
           </header>
           <div className="max-w-4xl pb-16 pt-14 lg:pb-24 lg:pt-20">
+            <p className="mb-4 text-sm font-bold text-electric">ELEVEX CONSULTING</p>
             <h1 className="text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">
               Want to bring AI and automation into your business, but don't know where to start?
             </h1>
+            <p className="mt-5 text-lg font-semibold text-cloud md:text-xl">
+              Better Systems. Smarter Work. More Time.
+            </p>
           </div>
         </div>
       </DarkSurface>
@@ -117,8 +121,24 @@ function AutomationConsultationPage() {
             The problem. Our answer.
           </h2>
           <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
-            Most businesses today know that AI and automation tools exist. What they don't know is where those tools fit into their own workplace. That's exactly why we built this consultation. We look closely at what you actually do, where your time goes and which tools you use, then show you exactly what can be replaced or automated to save you time.
+            Most businesses know what AI and automation can do. Few know exactly where they fit into their own operations. That's where ELEVEX comes in. We take a close look at how your business runs: your daily tasks, workflows, tools and where your time is being lost. Then we show you what can be simplified, improved or automated, with a clear, practical roadmap. No unnecessary technology. No complicated jargon.
           </p>
+          <ol aria-label="How it works" className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { name: "Observe", description: "we look at how your business actually runs", icon: Eye },
+              { name: "Report", description: "you get a clear picture of where time is lost and what can be automated", icon: FileText },
+              { name: "Build", description: "we can build the solution for you", icon: Wrench },
+            ].map(({ name, description, icon: Icon }) => (
+              <li key={name} className="flex items-start gap-3 rounded-2xl border bg-card p-5 text-sm">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded border border-primary/25 bg-primary/5 text-primary">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <p className="text-muted-foreground">
+                  <strong className="font-extrabold text-foreground">{name}:</strong> {description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -163,7 +183,10 @@ function AutomationConsultationPage() {
               </article>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm font-semibold text-muted-foreground">
+          <h3 className="mt-8 text-center text-xl font-extrabold leading-tight md:text-2xl">
+            We don't just show what's possible. We make it happen.
+          </h3>
+          <p className="mt-3 text-center text-sm font-semibold text-muted-foreground">
             Your consultation fee is credited toward building your app or automations with us.
           </p>
         </div>
@@ -195,7 +218,7 @@ function AutomationConsultationPage() {
       <footer className="bg-navy py-8 text-cloud">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="https://elevex.digital" className="w-fit font-semibold text-electric underline-offset-4 hover:underline">
-            Back to ELEVEX
+            ELEVEX builds apps, websites and automation for your business. Visit elevex.digital
           </a>
           <p className="text-cloud/60">© {new Date().getFullYear()} ELEVEX. All rights reserved.</p>
         </div>

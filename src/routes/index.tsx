@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Eye, FileText, Wrench } from "lucide-react";
 import { DarkSurface } from "@/components/page-blocks";
@@ -13,7 +13,7 @@ export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
 const title = "AI & Automation Consultation | ELEVEX";
 const pageDescription = "Find where AI and automation can save your business time with a 1-day, 1-week or 1-month ELEVEX consultation.";
-const pageUrl = "https://elevex.digital/automation-consulting";
+const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,30 +31,7 @@ export const Route = createFileRoute("/")({
   component: AutomationConsultationPage,
 });
 
-type TierId = keyof typeof CONSULTATION_TIERS;
-type FormValues = {
-  name: string;
-  industry: string;
-  businessDescription: string;
-  email: string;
-  website: string;
-  tier: TierId | "";
-};
-type FormErrors = Partial<Record<keyof FormValues, string>>;
-
-const initialValues: FormValues = {
-  name: "",
-  industry: "",
-  businessDescription: "",
-  email: "",
-  website: "",
-  tier: "",
-};
-
-const fieldOrder = ["name", "industry", "businessDescription", "email", "website", "tier"] as const;
-
 function AutomationConsultationPage() {
-  const { money } = useLocalizedPrice();
   return (
     <main id="top" className="overflow-hidden">
       <DarkSurface>
@@ -112,6 +89,9 @@ function AutomationConsultationPage() {
           <h2 id="tiers-heading" className="text-3xl font-extrabold leading-tight md:text-5xl">
             The three tiers
           </h2>
+          <p className="mt-4 max-w-2xl text-base text-muted-foreground">
+            Answer a few quick questions about your business and we will show you the right tier and its price.
+          </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3 md:items-stretch">
             {Object.values(CONSULTATION_TIERS).map((tier) => (
               <article
@@ -133,8 +113,7 @@ function AutomationConsultationPage() {
                     {tier.duration}
                   </span>
                 </div>
-                <p className="mt-5 text-4xl font-extrabold tracking-tight">{money(tier.price)}</p>
-                <p className="mt-3 text-sm text-muted-foreground">{tier.description}</p>
+                <p className="mt-5 text-sm font-semibold text-foreground">{tier.description}</p>
                 <ul className="mt-6 space-y-4 border-t pt-6 text-sm">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex gap-3">
@@ -175,7 +154,7 @@ function AutomationConsultationPage() {
             About ELEVEX
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            ELEVEX is a digital studio that builds apps, websites and automation for businesses. We help you work smarter by turning the repetitive parts of your day into simple, reliable systems.
+            ELEVEX designs and builds apps, websites and automation for businesses. We help you work smarter by turning the repetitive parts of your day into simple, reliable systems.
           </p>
         </div>
       </section>
@@ -192,21 +171,75 @@ function AutomationConsultationPage() {
   );
 }
 
+type TierId = keyof typeof CONSULTATION_TIERS;
+
+const AREAS = [
+  "Admin and paperwork",
+  "Following up leads and quotes",
+  "Customer messages and bookings",
+  "Invoicing and payments",
+  "Reports and spreadsheets",
+  "Something else",
+] as const;
+const TEAM_SIZES = ["Just me", "2 to 5 people", "6 to 20 people", "More than 20"] as const;
+const HOURS = ["Under 5 hours", "5 to 15 hours", "15 to 30 hours", "More than 30 hours"] as const;
+
+type FormValues = {
+  areas: string[];
+  industry: string;
+  teamSize: string;
+  businessDescription: string;
+  tools: string;
+  hoursLost: string;
+  name: string;
+  email: string;
+  website: string;
+};
+type FormErrors = Partial<Record<keyof FormValues, string>>;
+
+const initialValues: FormValues = {
+  areas: [],
+  industry: "",
+  teamSize: "",
+  businessDescription: "",
+  tools: "",
+  hoursLost: "",
+  name: "",
+  email: "",
+  website: "",
+};
+
+const STEP_TITLES = ["What takes your time?", "About your business", "Your tools and hours", "Where should we send it?"] as const;
+
+/** Picks the tier that fits the answers. Hours lost matters most, a bigger team nudges it up. */
+function recommendTier(values: FormValues): TierId {
+  let score = HOURS.indexOf(values.hoursLost as (typeof HOURS)[number]);
+  if (score < 0) score = 1;
+  const teamBump = values.teamSize === "6 to 20 people" || values.teamSize === "More than 20" ? 1 : 0;
+  const areaBump = values.areas.length >= 4 ? 1 : 0;
+  const total = score + teamBump + areaBump;
+  if (total <= 1) return "snapshot";
+  if (total <= 3) return "routine";
+  return "deep";
+}
+
 function ConsultationForm() {
-  const { money } = useLocalizedPrice();
+  const { money, currency } = useLocalizedPrice();
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [recommended, setRecommended] = useState<TierId | null>(null);
   const [submitError, setSubmitError] = useState("");
+  const topRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (submitted) {
+    if (recommended) {
       successRef.current?.focus({ preventScroll: true });
       successRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }, [submitted]);
+  }, [recommended]);
 
   function updateField<K extends keyof FormValues>(field: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -219,215 +252,310 @@ function ConsultationForm() {
     setSubmitError("");
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const nextErrors: FormErrors = {};
-    const email = values.email.trim();
-    const website = values.website.trim();
-    const selectedTier = values.tier ? CONSULTATION_TIERS[values.tier] : null;
+  function toggleArea(area: string) {
+    updateField("areas", values.areas.includes(area) ? values.areas.filter((a) => a !== area) : [...values.areas, area]);
+  }
 
-    if (!values.name.trim()) nextErrors.name = "Enter your name.";
-    if (!values.industry.trim()) nextErrors.industry = "Enter your industry or type of business.";
-    if (!values.businessDescription.trim()) {
-      nextErrors.businessDescription = "Tell us about your business and what takes up your time.";
+  function validate(forStep: number): FormErrors {
+    const next: FormErrors = {};
+    if (forStep === 0 && values.areas.length === 0) next.areas = "Choose at least one.";
+    if (forStep === 1) {
+      if (!values.industry.trim()) next.industry = "Enter your industry or type of business.";
+      if (!values.teamSize) next.teamSize = "Choose your team size.";
+      if (!values.businessDescription.trim()) next.businessDescription = "Tell us a little about your business.";
     }
-    if (!email) nextErrors.email = "Enter your email address.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Enter a valid email address.";
-    if (website) {
-      try {
-        const url = new URL(website);
-        if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Unsupported protocol");
-      } catch {
-        nextErrors.website = "Enter a full website address, including https://";
+    if (forStep === 2 && !values.hoursLost) next.hoursLost = "Choose the closest answer.";
+    if (forStep === 3) {
+      const email = values.email.trim();
+      const website = values.website.trim();
+      if (!values.name.trim()) next.name = "Enter your name.";
+      if (!email) next.email = "Enter your email address.";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address.";
+      if (website) {
+        try {
+          const url = new URL(website);
+          if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("Unsupported protocol");
+        } catch {
+          next.website = "Enter a full website address, including https://";
+        }
       }
     }
-    if (!selectedTier) nextErrors.tier = "Choose a consultation tier.";
+    return next;
+  }
 
-    if (Object.keys(nextErrors).length > 0 || !selectedTier) {
-      setErrors(nextErrors);
-      const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
-      if (firstInvalid === "tier") document.querySelector<HTMLInputElement>('input[name="tier"]')?.focus();
-      else if (firstInvalid) document.getElementById(firstInvalid)?.focus();
-      return;
-    }
+  function goNext() {
+    const found = validate(step);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    setStep((current) => current + 1);
+    topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
 
+  function goBack() {
+    setErrors({});
+    setStep((current) => Math.max(0, current - 1));
+    topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  async function handleSubmit() {
+    const found = validate(3);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    const tierId = recommendTier(values);
+    const tier = CONSULTATION_TIERS[tierId];
     const payload = {
       name: values.name.trim(),
       industry: values.industry.trim(),
       description: values.businessDescription.trim(),
-      email,
-      website,
-      tier: selectedTier.name,
+      email: values.email.trim(),
+      website: values.website.trim(),
+      tier: tier.name,
+      areas: values.areas.join(", "),
+      teamSize: values.teamSize,
+      tools: values.tools.trim(),
+      hoursLost: values.hoursLost,
+      tierDuration: tier.duration,
+      priceUsd: tier.price.usd,
+      priceGbp: tier.price.gbp,
+      currency,
+      submittedAt: new Date().toISOString(),
     };
 
     setSubmitting(true);
     setSubmitError("");
     try {
-      if (WEBHOOK_URL) {
-        const response = await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
-      } else {
-        console.info("ELEVEX consultation submission", payload);
-      }
-      setSubmitted(true);
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+      setRecommended(tierId);
     } catch (error) {
       console.error("ELEVEX consultation submission failed", error);
-      setSubmitError("We couldn't send your form. Please try again.");
+      setSubmitError("We couldn't send your answers. Please try again.");
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (submitted) {
+  if (recommended) {
+    const tier = CONSULTATION_TIERS[recommended];
     return (
       <div
         ref={successRef}
         role="status"
         aria-labelledby="confirmation-heading"
         tabIndex={-1}
-        className="mt-8 scroll-mt-6 rounded-2xl border border-primary/25 bg-card p-8 text-center"
+        className="mt-8 scroll-mt-6 rounded-2xl border border-primary/25 bg-card p-8"
       >
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <h3 id="confirmation-heading" className="mt-4 text-xl font-extrabold">Thank you for submitting!</h3>
-        <p className="mt-3 text-muted-foreground">Our team is reviewing your request. Check your inbox. We'll be in touch within 24 hours.</p>
-        <p className="mt-4 text-sm text-muted-foreground">Can't find our email? Check your spam or promotions folder.</p>
-        <a href="#top" className="mt-6 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Back to the homepage</a>
+        <h3 id="confirmation-heading" className="mt-4 text-xl font-extrabold">Thank you. Here is what fits you best.</h3>
+        <div className="mt-5 rounded-2xl border-2 border-primary/30 bg-primary/[0.04] p-6">
+          <p className="text-sm font-extrabold uppercase tracking-widest text-primary">Recommended for you</p>
+          <p className="mt-2 text-2xl font-extrabold">{tier.name} <span className="text-base font-bold text-muted-foreground">· {tier.duration}</span></p>
+          <p className="mt-3 text-4xl font-extrabold tracking-tight">{money(tier.price)}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{tier.description}</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {tier.features.map((feature) => (
+              <li key={feature} className="flex gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
+                <span className="text-muted-foreground">{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm font-semibold">Your consultation fee is credited toward building your app or automations with us.</p>
+        </div>
+        <p className="mt-5 text-muted-foreground">We have emailed this to {values.email.trim()}. Reply to that email if you would like a shorter or longer tier, and we will be in touch within 24 hours.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Can't find our email? Check your spam or promotions folder.</p>
+        <a href="#top" className="mt-6 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">Back to the top</a>
       </div>
     );
   }
 
   const fieldClassName = "mt-2 h-12 rounded-xl bg-card px-4 text-base";
   const errorClassName = "mt-2 text-sm font-semibold text-destructive";
+  const choiceClassName = (selected: boolean) =>
+    `flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition-colors ${
+      selected ? "border-primary bg-primary/5" : "bg-background hover:border-primary/40"
+    }`;
+  const last = step === STEP_TITLES.length - 1;
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="mt-8 rounded-2xl border bg-card p-6 md:p-8">
-      <div className="grid gap-5">
-        <div>
-          <label htmlFor="name" className="text-sm font-bold">Name <span className="text-destructive" aria-hidden="true">*</span></label>
-          <Input
-            id="name"
-            name="name"
-            autoComplete="name"
-            required
-            value={values.name}
-            onChange={(event) => updateField("name", event.target.value)}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
-            className={fieldClassName}
-          />
-          {errors.name && <p id="name-error" className={errorClassName}>{errors.name}</p>}
-        </div>
+    <div ref={topRef} className="mt-8 scroll-mt-6 rounded-2xl border bg-card p-6 md:p-8">
+      <p className="text-sm font-bold text-primary">Step {step + 1} of {STEP_TITLES.length}</p>
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-secondary" aria-hidden="true">
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${((step + 1) / STEP_TITLES.length) * 100}%` }} />
+      </div>
+      <h3 className="mt-5 text-2xl font-extrabold">{STEP_TITLES[step]}</h3>
 
-        <div>
-          <label htmlFor="industry" className="text-sm font-bold">Industry / type of business <span className="text-destructive" aria-hidden="true">*</span></label>
-          <Input
-            id="industry"
-            name="industry"
-            autoComplete="organization-title"
-            required
-            value={values.industry}
-            onChange={(event) => updateField("industry", event.target.value)}
-            aria-invalid={Boolean(errors.industry)}
-            aria-describedby={errors.industry ? "industry-error" : undefined}
-            className={fieldClassName}
-          />
-          {errors.industry && <p id="industry-error" className={errorClassName}>{errors.industry}</p>}
-        </div>
+      <div className="mt-6 grid gap-5">
+        {step === 0 && (
+          <fieldset aria-describedby={errors.areas ? "areas-error" : undefined}>
+            <legend className="text-sm font-bold">Choose everything that applies</legend>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {AREAS.map((area) => (
+                <label key={area} className={choiceClassName(values.areas.includes(area))}>
+                  <input
+                    type="checkbox"
+                    checked={values.areas.includes(area)}
+                    onChange={() => toggleArea(area)}
+                    className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]"
+                  />
+                  <span className="font-semibold">{area}</span>
+                </label>
+              ))}
+            </div>
+            {errors.areas && <p id="areas-error" className={errorClassName}>{errors.areas}</p>}
+          </fieldset>
+        )}
 
-        <div>
-          <label htmlFor="businessDescription" className="text-sm font-bold">Short description of your business and what takes up your time <span className="text-destructive" aria-hidden="true">*</span></label>
-          <Textarea
-            id="businessDescription"
-            name="description"
-            required
-            rows={5}
-            value={values.businessDescription}
-            onChange={(event) => updateField("businessDescription", event.target.value)}
-            aria-invalid={Boolean(errors.businessDescription)}
-            aria-describedby={errors.businessDescription ? "businessDescription-error" : undefined}
-            className="mt-2 min-h-32 rounded-xl bg-card px-4 py-3 text-base"
-          />
-          {errors.businessDescription && <p id="businessDescription-error" className={errorClassName}>{errors.businessDescription}</p>}
-        </div>
+        {step === 1 && (
+          <>
+            <div>
+              <label htmlFor="industry" className="text-sm font-bold">Industry / type of business</label>
+              <Input
+                id="industry"
+                autoComplete="organization-title"
+                value={values.industry}
+                onChange={(event) => updateField("industry", event.target.value)}
+                aria-invalid={Boolean(errors.industry)}
+                className={fieldClassName}
+              />
+              {errors.industry && <p className={errorClassName}>{errors.industry}</p>}
+            </div>
+            <fieldset>
+              <legend className="text-sm font-bold">How many people work in your business?</legend>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {TEAM_SIZES.map((size) => (
+                  <label key={size} className={choiceClassName(values.teamSize === size)}>
+                    <input
+                      type="radio"
+                      name="teamSize"
+                      checked={values.teamSize === size}
+                      onChange={() => updateField("teamSize", size)}
+                      className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]"
+                    />
+                    <span className="font-semibold">{size}</span>
+                  </label>
+                ))}
+              </div>
+              {errors.teamSize && <p className={errorClassName}>{errors.teamSize}</p>}
+            </fieldset>
+            <div>
+              <label htmlFor="businessDescription" className="text-sm font-bold">Short description of your business</label>
+              <Textarea
+                id="businessDescription"
+                rows={4}
+                value={values.businessDescription}
+                onChange={(event) => updateField("businessDescription", event.target.value)}
+                aria-invalid={Boolean(errors.businessDescription)}
+                className="mt-2 min-h-28 rounded-xl bg-card px-4 py-3 text-base"
+              />
+              {errors.businessDescription && <p className={errorClassName}>{errors.businessDescription}</p>}
+            </div>
+          </>
+        )}
 
-        <div>
-          <label htmlFor="email" className="text-sm font-bold">Email (required)</label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            required
-            value={values.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-helper email-error" : "email-helper"}
-            className={fieldClassName}
-          />
-          <p id="email-helper" className="mt-2 text-sm text-muted-foreground">We'll reply to this address.</p>
-          {errors.email && <p id="email-error" className={errorClassName}>{errors.email}</p>}
-        </div>
+        {step === 2 && (
+          <>
+            <fieldset>
+              <legend className="text-sm font-bold">Roughly how many hours a week go on repetitive tasks?</legend>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {HOURS.map((hours) => (
+                  <label key={hours} className={choiceClassName(values.hoursLost === hours)}>
+                    <input
+                      type="radio"
+                      name="hoursLost"
+                      checked={values.hoursLost === hours}
+                      onChange={() => updateField("hoursLost", hours)}
+                      className="mt-0.5 size-4 shrink-0 accent-[var(--primary)]"
+                    />
+                    <span className="font-semibold">{hours}</span>
+                  </label>
+                ))}
+              </div>
+              {errors.hoursLost && <p className={errorClassName}>{errors.hoursLost}</p>}
+            </fieldset>
+            <div>
+              <label htmlFor="tools" className="text-sm font-bold">Tools and software you use today <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <Textarea
+                id="tools"
+                rows={3}
+                placeholder="For example: Excel, WhatsApp, Xero, a booking app"
+                value={values.tools}
+                onChange={(event) => updateField("tools", event.target.value)}
+                className="mt-2 min-h-24 rounded-xl bg-card px-4 py-3 text-base"
+              />
+            </div>
+          </>
+        )}
 
-        <div>
-          <label htmlFor="website" className="text-sm font-bold">Website <span className="font-normal text-muted-foreground">(optional)</span></label>
-          <Input
-            id="website"
-            name="website"
-            type="url"
-            inputMode="url"
-            autoComplete="url"
-            placeholder="https://"
-            value={values.website}
-            onChange={(event) => updateField("website", event.target.value)}
-            aria-invalid={Boolean(errors.website)}
-            aria-describedby={errors.website ? "website-error" : undefined}
-            className={fieldClassName}
-          />
-          {errors.website && <p id="website-error" className={errorClassName}>{errors.website}</p>}
-        </div>
-
-        <fieldset aria-describedby={errors.tier ? "tier-error" : undefined}>
-          <legend className="text-sm font-bold">Which tier are you interested in? <span className="text-destructive" aria-hidden="true">*</span></legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {Object.entries(CONSULTATION_TIERS).map(([id, tier]) => (
-              <label
-                key={id}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition-colors ${
-                  values.tier === id ? "border-primary bg-primary/5" : "bg-background hover:border-primary/40"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="tier"
-                  value={id}
-                  required
-                  checked={values.tier === id}
-                  onChange={() => updateField("tier", id as TierId)}
-                  className="mt-1 size-4 shrink-0 accent-[var(--primary)]"
-                />
-                <span>
-                  <span className="block font-extrabold">{tier.name}</span>
-                  <span className="mt-1 block text-muted-foreground">{tier.duration} · {money(tier.price)}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-          {errors.tier && <p id="tier-error" className={errorClassName}>{errors.tier}</p>}
-        </fieldset>
+        {step === 3 && (
+          <>
+            <div>
+              <label htmlFor="name" className="text-sm font-bold">Name</label>
+              <Input
+                id="name"
+                autoComplete="name"
+                value={values.name}
+                onChange={(event) => updateField("name", event.target.value)}
+                aria-invalid={Boolean(errors.name)}
+                className={fieldClassName}
+              />
+              {errors.name && <p className={errorClassName}>{errors.name}</p>}
+            </div>
+            <div>
+              <label htmlFor="email" className="text-sm font-bold">Email</label>
+              <Input
+                id="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={values.email}
+                onChange={(event) => updateField("email", event.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                className={fieldClassName}
+              />
+              <p className="mt-2 text-sm text-muted-foreground">Your price appears on screen next, and we email it to this address.</p>
+              {errors.email && <p className={errorClassName}>{errors.email}</p>}
+            </div>
+            <div>
+              <label htmlFor="website" className="text-sm font-bold">Website <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <Input
+                id="website"
+                type="url"
+                inputMode="url"
+                autoComplete="url"
+                placeholder="https://"
+                value={values.website}
+                onChange={(event) => updateField("website", event.target.value)}
+                aria-invalid={Boolean(errors.website)}
+                className={fieldClassName}
+              />
+              {errors.website && <p className={errorClassName}>{errors.website}</p>}
+            </div>
+          </>
+        )}
       </div>
 
       {submitError && <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 p-4 text-sm font-semibold text-destructive">{submitError}</p>}
-      <Button type="submit" size="lg" disabled={submitting} className="mt-7 w-full sm:w-auto">
-        {submitting ? "Sending your request…" : "Send your request"}
-      </Button>
-      <p className="mt-3 text-sm text-muted-foreground">Once you submit, we'll review your request and get back to you by email within 24 hours.</p>
-    </form>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        {step > 0 && (
+          <Button type="button" variant="ghost" size="lg" onClick={goBack}>Back</Button>
+        )}
+        {last ? (
+          <Button type="button" size="lg" disabled={submitting} onClick={handleSubmit} className="w-full sm:w-auto">
+            {submitting ? "Sending…" : "See your price"}
+          </Button>
+        ) : (
+          <Button type="button" size="lg" onClick={goNext} className="w-full sm:w-auto">Continue</Button>
+        )}
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">About a minute. No payment details.</p>
+    </div>
   );
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Eye, FileText, Wrench } from "lucide-react";
 import { DarkSurface } from "@/components/page-blocks";
-import { LogoLockup } from "@/components/elevex-logo";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -33,18 +34,12 @@ export const Route = createFileRoute("/")({
 
 function AutomationConsultationPage() {
   return (
+    <>
+    <SiteHeader />
     <main id="top" className="overflow-hidden">
       <DarkSurface>
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-          <header className="pt-7 md:pt-8">
-            <a
-              href="https://elevex.digital"
-              aria-label="ELEVEX home"
-              className="inline-flex rounded-md transition-opacity hover:opacity-90"
-            >
-              <LogoLockup />
-            </a>
-          </header>
+          <div className="h-[4.5rem]" aria-hidden="true" />
           <div className="max-w-4xl pb-16 pt-14 lg:pb-24 lg:pt-20">
             <p className="mb-4 text-sm font-bold text-electric">ELEVEX CONSULTING</p>
             <h1 className="text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">
@@ -57,7 +52,7 @@ function AutomationConsultationPage() {
         </div>
       </DarkSurface>
 
-      <section aria-labelledby="answer-heading" className="border-b bg-secondary py-16 md:py-20">
+      <section id="how" aria-labelledby="answer-heading" className="scroll-mt-20 border-b bg-secondary py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <h2 id="answer-heading" className="text-3xl font-extrabold leading-tight md:text-4xl">
             The problem. Our answer.
@@ -84,7 +79,7 @@ function AutomationConsultationPage() {
         </div>
       </section>
 
-      <section aria-labelledby="tiers-heading" className="bg-background py-16 md:py-24">
+      <section id="tiers" aria-labelledby="tiers-heading" className="scroll-mt-20 bg-background py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <h2 id="tiers-heading" className="text-3xl font-extrabold leading-tight md:text-5xl">
             The three tiers
@@ -136,7 +131,7 @@ function AutomationConsultationPage() {
         </div>
       </section>
 
-      <section aria-labelledby="form-heading" className="border-y bg-secondary py-16 md:py-24">
+      <section id="consultation" aria-labelledby="form-heading" className="scroll-mt-20 border-y bg-secondary py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <h2 id="form-heading" className="text-3xl font-extrabold leading-tight md:text-5xl">
             Tell us about your business
@@ -158,16 +153,9 @@ function AutomationConsultationPage() {
           </p>
         </div>
       </section>
-
-      <footer className="bg-navy py-8 text-cloud">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <a href="https://elevex.digital" className="w-fit font-semibold text-electric underline-offset-4 hover:underline">
-            ELEVEX builds apps, websites and automation for your business. Visit elevex.digital
-          </a>
-          <p className="text-cloud/60">© {new Date().getFullYear()} ELEVEX. All rights reserved.</p>
-        </div>
-      </footer>
     </main>
+    <SiteFooter />
+    </>
   );
 }
 

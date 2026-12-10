@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { LogoLockup } from "@/components/elevex-logo";
-import { Calculator, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { CompanyLine } from "@/components/trust-sections";
+import { appsLink, mainLink } from "@/lib/site-links";
 
 /** Fill these in once you have them — they show in the footer bar. */
 const COMPANY = {
@@ -58,18 +59,25 @@ function FooterColumn({ title, items }: { title: string; items: FooterItem[] }) 
 }
 
 export function SiteFooter() {
+  const m = (path: string, hash = "") => mainLink(path, "footer", hash);
   return (
     <footer id="contact" className="relative overflow-hidden bg-navy text-cloud">
       <div className="relative z-10 mx-auto max-w-7xl border-t border-cloud/10 px-5 py-12 md:py-16 lg:px-8">
+        <p className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-cloud/55">
+          <b className="text-xs font-extrabold uppercase tracking-[0.14em] text-cloud/80">On this page</b>
+          <a href="#how" className="py-1 hover:text-electric">How it works</a>
+          <a href="#tiers" className="py-1 hover:text-electric">Plans</a>
+          <a href="#consultation" className="py-1 hover:text-electric">Start your consultation</a>
+        </p>
         <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">
           <div className="mb-6 md:mb-0">
             <LogoLockup />
             <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, designed, built and run for you.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Our Work", "https://elevex.digital/work"], ["Free Apps", "https://apps.elevex.digital/?utm_source=elevex&utm_medium=site&utm_campaign=menu"], ["Solutions", "https://elevex.digital/#solutions"], ["How It Works", "https://elevex.digital/how-it-works"], ["Pricing", "https://elevex.digital/pricing"], ["Automation Blueprints", "https://elevex.digital/blueprints"], ["About", "https://elevex.digital/#about"], ["FAQ", "#faq"], ["Contact", "#contact"]]} />
-          <FooterColumn title="Services" items={[["AI Automation", "https://elevex.digital/ai-automation"], ["Automation Consulting", "https://elevex.digital/automation-consulting"], ["Website Design", "https://elevex.digital/website-design"], ["App Development", "https://elevex.digital/app-development"]]} />
-          <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", "https://elevex.digital/for/tradesmen"], ["Consultants & Professional Services", "https://elevex.digital/for/consultants"], ["Security & Facilities Firms", "https://elevex.digital/for/security"], ["Wellness Studios & Clinics", "https://elevex.digital/for/wellness"], ["Property Managers & Realtors", "https://elevex.digital/for/property-managers"]]} />
+          <FooterColumn title="Navigation" items={[["Our Work", m("/work")], ["Free Apps", appsLink("footer")], ["Solutions", m("/", "#solutions")], ["How It Works", m("/how-it-works")], ["Automation Blueprints", m("/blueprints")], ["About", m("/", "#about")], ["FAQ", m("/", "#faq")], ["Contact", m("/", "#contact")]]} />
+          <FooterColumn title="Services" items={[["AI Automation", m("/ai-automation")], ["Consultation", "#top"], ["Website Design", m("/website-design")], ["App Development", m("/app-development")]]} />
+          <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", m("/for/tradesmen")], ["Consultants & Professional Services", m("/for/consultants")], ["Security & Facilities Firms", m("/for/security")], ["Wellness Studios & Clinics", m("/for/wellness")], ["Property Managers & Realtors", m("/for/property-managers")]]} />
           <FooterColumn title="Our platforms" items={[["Magen Alert", "https://magenalert.com", true], ["Travel Safety Watch", "https://travelsafetywatch.com", true], ["TravelPlay", "https://travelplay.fun", true]]} />
           <div className="mt-6 md:mt-0">
             <h3 className="text-sm font-extrabold">Contact</h3>
@@ -84,23 +92,13 @@ export function SiteFooter() {
             </ul>
             <div className="mt-6 flex flex-col items-start gap-3">
               <Button asChild><a href="#consultation">Get Started</a></Button>
-              <a
-                href="https://elevex.digital/pricing#roi-calculator"
-                aria-label="Calculate your savings"
-                title="Calculate your savings"
-                className="inline-flex items-center gap-2 rounded-full border border-electric/40 bg-electric/10 px-4 py-2 text-sm font-semibold text-electric transition-all duration-200 hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-              >
-                <Calculator className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                Work out what admin costs you
-              </a>
             </div>
           </div>
         </div>
-        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-14 pt-6 text-xs text-cloud/45 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-4 pt-6 text-xs text-cloud/45 sm:flex-row">
           <p>© {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.{COMPANY.registration ? ` ${COMPANY.registration}.` : ""}</p>
-          <div className="flex gap-5"><a href="https://elevex.digital/privacy" className="py-2 hover:text-electric">Privacy Policy</a><a href="https://elevex.digital/terms" className="py-2 hover:text-electric">Terms of Service</a></div>
+          <div className="flex gap-5"><a href={m("/privacy")} className="py-2 hover:text-electric">Privacy Policy</a><a href={m("/terms")} className="py-2 hover:text-electric">Terms of Service</a></div>
         </div>
-
       </div>
     </footer>
   );

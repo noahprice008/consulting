@@ -114,9 +114,9 @@ function AutomationConsultationPage() {
             <p className="font-semibold text-foreground">No technical knowledge needed. No unnecessary complexity.</p>
           </div>
           <p className="mt-12 text-sm font-extrabold uppercase tracking-widest text-primary">From first look to working solution</p>
-          <ol aria-label="How it works" className="mt-5 grid gap-8 md:grid-cols-3 md:gap-0">
+          <ol aria-label="How it works" className="mt-5 grid gap-6 md:grid-cols-3 md:gap-0">
             {STEPS.map((step, index) => (
-              <li key={step.name} className="md:border-l md:border-primary/25 md:px-8 md:first:border-l-0 md:first:pl-0">
+              <li key={step.name} className="border-t border-primary/20 pt-6 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-primary/25 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
                 <span aria-hidden="true" className="block text-5xl font-extrabold leading-none text-primary/80">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -137,23 +137,23 @@ function AutomationConsultationPage() {
           <p className="mt-4 max-w-2xl text-lg text-foreground/80">
             From a quick assessment to a complete business review, we'll help you find the right starting point. We watch how your work really runs, then show you where the time goes.
           </p>
-          <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-0">
+          <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-0">
             {Object.values(CONSULTATION_TIERS).map((option) => (
-              <li key={option.name} className="md:border-l md:border-primary/25 md:px-8 md:first:border-l-0 md:first:pl-0">
+              <li key={option.name} className="border-t border-primary/20 pt-6 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-primary/25 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
                 <p className="text-sm font-extrabold uppercase tracking-widest text-primary">{option.duration}</p>
                 <h3 className="mt-2 text-2xl font-extrabold">{option.name}</h3>
                 <p className="mt-2 text-base text-foreground/75">{option.description}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-base font-semibold text-foreground/85">
-            Build with us and your fee is credited towards it. Not sure which is right for you? The questions below will recommend one.
-          </p>
+          <p className="mt-10 text-lg font-bold text-foreground">Build with us and your fee is credited towards it.</p>
+          <p className="mt-1 text-base text-foreground/75">Not sure which is right for you? The questions below will recommend one.</p>
         </div>
       </section>
 
-      <section aria-labelledby="credit-heading" className="bg-navy py-14 text-cloud md:py-20">
-        <div className="mx-auto max-w-4xl px-5 lg:px-8">
+      <section aria-labelledby="credit-heading" className="relative overflow-hidden border-y border-electric/25 bg-navy py-14 text-cloud md:py-20">
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-4xl px-5 lg:px-8">
           <p className="text-sm font-extrabold uppercase tracking-widest text-electric">From consultation to implementation</p>
           <h2 id="credit-heading" className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">
             We don't just show what's possible. We make it happen.
@@ -188,7 +188,7 @@ function AutomationConsultationPage() {
             ))}
           </ul>
           <ConsultationForm />
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm text-foreground/70">
             We observe how you work, not your private content. You stay in control of what's shared.
           </p>
         </div>

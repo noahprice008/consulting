@@ -2,12 +2,17 @@
 
 export type Money = { usd: number; gbp: number };
 
+/**
+ * `name` is what visitors see. `intakeName` is the identifier the n8n intake
+ * workflow validates and stores, so it must not change without updating that workflow.
+ */
 export const CONSULTATION_TIERS = {
   snapshot: {
-    name: "Snapshot",
+    name: "Quick Look",
+    intakeName: "Snapshot",
     duration: "1 Day",
     price: { usd: 149, gbp: 109 } satisfies Money,
-    description: 'A quick "first look", not a full analysis',
+    description: "A first look at your business and your top three opportunities to save time.",
     features: [
       "One day of activity observed",
       "Short report with your top 3 automation opportunities",
@@ -15,22 +20,24 @@ export const CONSULTATION_TIERS = {
     popular: false,
   },
   routine: {
-    name: "Routine Map",
+    name: "Working Week",
+    intakeName: "Routine Map",
     duration: "1 Week",
     price: { usd: 390, gbp: 290 } satisfies Money,
-    description: "Prioritised automation roadmap",
+    description: "A full working week observed, with your routines and tools mapped and a clear action plan.",
     features: [
       "A full working week observed",
       "Daily routine and schedule mapped",
       "Where your time goes, and which tools you use",
     ],
-    popular: true,
+    popular: false,
   },
   deep: {
-    name: "Deep Audit",
+    name: "Full Picture",
+    intakeName: "Deep Audit",
     duration: "1 Month",
     price: { usd: 990, gbp: 750 } satisfies Money,
-    description: "Full automation plan, ready to build",
+    description: "A complete business analysis, estimated savings and a plan ready to implement.",
     features: [
       "A full month observed, including monthly tasks such as invoicing and reporting",
       "Complete workflow and tools analysis",

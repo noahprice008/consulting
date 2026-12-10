@@ -14,7 +14,7 @@ const groups: Group[] = [
     title: "On this page",
     items: [
       ["How it works", "#how"],
-      ["Plans", "#tiers"],
+      ["Options", "#options"],
       ["Start your consultation", "#consultation"],
     ],
   },

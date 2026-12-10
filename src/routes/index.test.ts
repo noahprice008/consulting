@@ -1,24 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 
-describe("automation consultation tiers", () => {
+describe("automation consultation options", () => {
   it("keeps the three fixed USD consultation prices", () => {
     expect(Object.values(CONSULTATION_TIERS).map((tier) => [tier.name, tier.duration, tier.price.usd])).toEqual([
-      ["Snapshot", "1 Day", 149],
-      ["Routine Map", "1 Week", 390],
-      ["Deep Audit", "1 Month", 990],
+      ["Quick Look", "1 Day", 149],
+      ["Working Week", "1 Week", 390],
+      ["Full Picture", "1 Month", 990],
     ]);
   });
 
   it("uses the approved fixed whole-pound UK prices", () => {
     expect(Object.values(CONSULTATION_TIERS).map((tier) => [tier.name, tier.price.gbp])).toEqual([
-      ["Snapshot", 109],
-      ["Routine Map", 290],
-      ["Deep Audit", 750],
+      ["Quick Look", 109],
+      ["Working Week", 290],
+      ["Full Picture", 750],
     ]);
   });
 
-  it("highlights only Routine Map as most popular", () => {
-    expect(Object.values(CONSULTATION_TIERS).filter((tier) => tier.popular).map((tier) => tier.name)).toEqual(["Routine Map"]);
+  it("shows no most-popular badge until there is real usage data", () => {
+    expect(Object.values(CONSULTATION_TIERS).filter((tier) => tier.popular)).toEqual([]);
+  });
+
+  it("keeps the identifiers the n8n intake workflow validates", () => {
+    expect(Object.values(CONSULTATION_TIERS).map((tier) => tier.intakeName)).toEqual(["Snapshot", "Routine Map", "Deep Audit"]);
   });
 });

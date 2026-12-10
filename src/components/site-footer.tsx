@@ -66,7 +66,7 @@ export function SiteFooter() {
         <p className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-cloud/55">
           <b className="text-xs font-extrabold uppercase tracking-[0.14em] text-cloud/80">On this page</b>
           <a href="#how" className="py-1 hover:text-electric">How it works</a>
-          <a href="#tiers" className="py-1 hover:text-electric">Plans</a>
+          <a href="#options" className="py-1 hover:text-electric">Options</a>
           <a href="#consultation" className="py-1 hover:text-electric">Start your consultation</a>
         </p>
         <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">

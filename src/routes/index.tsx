@@ -131,7 +131,7 @@ function AutomationConsultationPage() {
             We don't just show what's possible. We make it happen.
           </h3>
           <p className="mt-3 text-center text-sm font-semibold text-muted-foreground">
-            Your consultation fee is credited toward building your app or automations with us.
+            Your consultation fee is deducted in full from your build fee if you go ahead and build with us.
           </p>
         </div>
       </section>
@@ -367,7 +367,7 @@ function ConsultationForm() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm font-semibold">Your consultation fee is credited toward building your app or automations with us.</p>
+          <p className="mt-4 text-sm font-semibold">Your consultation fee is deducted in full from your build fee if you go ahead and build with us.</p>
         </div>
         <p className="mt-5 text-muted-foreground">We have emailed this to {values.email.trim()}. Reply to that email if you would like a shorter or longer tier, and we will be in touch within 24 hours.</p>
         <p className="mt-3 text-sm text-muted-foreground">Can't find our email? Check your spam or promotions folder.</p>

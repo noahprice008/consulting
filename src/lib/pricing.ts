@@ -91,8 +91,8 @@ export const appPlans: Plan[] = [
     name: "Rise App",
     tagline: "Your business in an app people can open on their phone",
     forWho: "You want somewhere that is yours, that looks right on a phone, without the fuss.",
-    build: { usd: 490, gbp: 370 },
-    monthly: { usd: 79, gbp: 59 },
+    build: { usd: 299, gbp: 239 },
+    monthly: { usd: 99, gbp: 79 },
     features: [
       "3 to 5 screens",
       "Shows your information, photos and contact details",
@@ -107,7 +107,7 @@ export const appPlans: Plan[] = [
     name: "Climb App",
     tagline: "An app your customers sign in to, with their own details saved",
     forWho: "Your customers come back, and you want them to pick up where they left off.",
-    build: { usd: 1290, gbp: 970 },
+    build: { usd: 449, gbp: 329 },
     monthly: { usd: 149, gbp: 109 },
     popular: true,
     features: [
@@ -124,7 +124,7 @@ export const appPlans: Plan[] = [
     name: "Summit App",
     tagline: "An app that takes bookings or payments and talks to your other tools",
     forWho: "You want the app to do the work: take the booking, take the money, update your systems.",
-    build: { usd: 2490, gbp: 1870 },
+    build: { usd: 899, gbp: 659 },
     monthly: { usd: 299, gbp: 219 },
     features: [
       "Up to about 20 screens",
@@ -147,8 +147,8 @@ export const socialPlans: Plan[] = [
     name: "Rise Social",
     tagline: "We keep two of your pages active, so you never have to think about it",
     forWho: "Your pages have gone quiet and you have no time to feed them.",
-    build: { usd: 0, gbp: 0 },
-    monthly: { usd: 199, gbp: 149 },
+    build: { usd: 299, gbp: 239 },
+    monthly: { usd: 99, gbp: 79 },
     features: [
       "2 platforms, for example Facebook and Instagram",
       "12 posts a month, written and posted for you",
@@ -161,8 +161,8 @@ export const socialPlans: Plan[] = [
     name: "Climb Social",
     tagline: "More posts, more places, and a monthly note on how it is going",
     forWho: "You want to be seen every week, on the places your customers actually use.",
-    build: { usd: 0, gbp: 0 },
-    monthly: { usd: 349, gbp: 259 },
+    build: { usd: 599, gbp: 449 },
+    monthly: { usd: 199, gbp: 149 },
     popular: true,
     features: [
       "3 platforms",
@@ -177,8 +177,8 @@ export const socialPlans: Plan[] = [
     name: "Summit Social",
     tagline: "A post every day and replies handled for you",
     forWho: "You want your pages busy every day, and messages answered without you.",
-    build: { usd: 0, gbp: 0 },
-    monthly: { usd: 549, gbp: 409 },
+    build: { usd: 1049, gbp: 779 },
+    monthly: { usd: 349, gbp: 259 },
     features: [
       "5 platforms",
       "A post every day",
@@ -204,7 +204,7 @@ export const packages: Package[] = [
     name: "Rise Website",
     tagline: "A website that brings in enquiries",
     forWho: "You need a fast, professional website that makes people pick up the phone.",
-    setup: { usd: 490, gbp: 370 },
+    setup: { usd: 449, gbp: 329 },
     monthly: { usd: 149, gbp: 109 },
     launchTime: "Live in about 2 weeks",
     changeHours: 1,
@@ -221,8 +221,8 @@ export const packages: Package[] = [
     name: "Climb Website",
     tagline: "Website + the automations that stop leads going cold",
     forWho: "You're busy, and enquiries slip through while you're working.",
-    setup: { usd: 1290, gbp: 970 },
-    monthly: { usd: 349, gbp: 259 },
+    setup: { usd: 899, gbp: 659 },
+    monthly: { usd: 299, gbp: 219 },
     popular: true,
     launchTime: "Live in 3–4 weeks",
     changeHours: 2,
@@ -242,8 +242,8 @@ export const packages: Package[] = [
     name: "Summit Website",
     tagline: "Everything, plus an AI assistant",
     forWho: "You want customers answered day and night and your tools working as one.",
-    setup: { usd: 2490, gbp: 1870 },
-    monthly: { usd: 699, gbp: 519 },
+    setup: { usd: 1499, gbp: 1139 },
+    monthly: { usd: 499, gbp: 379 },
     launchTime: "Live in 4–6 weeks",
     changeHours: 4,
     features: [
@@ -269,7 +269,7 @@ export const extras = {
     name: "Automation Audit",
     copy: "Not sure what to automate first? We map your week, find the time-wasters and hand you a clear, priced plan.",
     price: { usd: 490, gbp: 370 } as Money,
-    note: "Credited in full if you go ahead with a build",
+    note: "Deducted in full from your build fee if you go ahead",
   },
   /**
    * Publishing on Google Play and the App Store, in the CUSTOMER'S OWN store
@@ -381,14 +381,13 @@ export type Estimate = {
   monthlyBeforeDiscount: Money;
   /** How much they save every month. Zero if nothing applies. */
   monthlySaving: Money;
+  /** How much they save on the build fee. Zero if nothing applies. */
+  buildSaving: Money;
   /** True when an app plan and a social plan are taken together. */
   hasBundle: boolean;
   /** First twelve months, for internal planning. Not shown on the site. */
   firstYearTotal: Money;
 };
-
-const monthlyForPlan = (p: { monthly: Money }, bundle: boolean, founding: boolean): Money =>
-  roundMoney(times(p.monthly, (bundle ? 1 - BUNDLE_DISCOUNT : 1) * (founding ? 1 - FOUNDING_OFFER.monthlyDiscount : 1)));
 
 export const FREE_PRICE: Money = { usd: 0, gbp: 0 };
 const zero = FREE_PRICE;
@@ -398,6 +397,11 @@ const minus = (a: Money, b: Money): Money => ({ usd: a.usd - b.usd, gbp: a.gbp -
 const roundMoney = (m: Money): Money => ({
   usd: Math.round(m.usd),
   gbp: Math.round(m.gbp),
+});
+/** Bundle prices round UP to the next whole unit, never down. */
+const roundUpMoney = (m: Money): Money => ({
+  usd: Math.ceil(m.usd - 1e-9),
+  gbp: Math.ceil(m.gbp - 1e-9),
 });
 
 export function calculateEstimate(input: EstimateInput): Estimate {
@@ -413,19 +417,21 @@ export function calculateEstimate(input: EstimateInput): Estimate {
   let monthly = hasBundle ? times(monthlyBeforeDiscount, 1 - BUNDLE_DISCOUNT) : monthlyBeforeDiscount;
   if (input.isFounding) monthly = times(monthly, 1 - FOUNDING_OFFER.monthlyDiscount);
   // Round once, in each currency, after all applicable discounts.
-  if (hasBundle || input.isFounding) monthly = roundMoney(monthly);
+  if (input.isFounding) monthly = roundMoney(monthly);
+  else if (hasBundle) monthly = roundUpMoney(monthly);
 
+  const buildBeforeDiscount = chosen.reduce((sum, p) => add(sum, p.build), zero);
   const payNow = input.isFounding
     ? times(monthly, FOUNDING_OFFER.monthsUpFront)
-    : chosen.reduce((sum, p) => add(sum, p.kind === "social" ? monthlyForPlan(p, hasBundle, input.isFounding) : p.build), zero);
+    : hasBundle
+      ? roundUpMoney(times(buildBeforeDiscount, 1 - BUNDLE_DISCOUNT))
+      : buildBeforeDiscount;
 
   // Nothing is ever paid at this point: this is what it costs if they go ahead
   // after seeing their preview on the call.
   const payNowReason = input.isFounding
     ? `Your first ${FOUNDING_OFFER.monthsUpFront} months, with no build fee. Paid only after you have seen your preview and said yes.`
-    : chosen.every((p) => p.kind === "social")
-      ? "No build fee. Your first month is paid before we start."
-      : "Your one-off build fee, with your first month included, plus the first month of any social plan. Paid only after you have seen your preview and said yes.";
+    : "Your one-off build fee, with your first month included. Paid only after you have seen your preview and said yes.";
 
   // Founding clients have paid monthsUpFront already; everyone else has month one
   // inside the build fee.
@@ -437,6 +443,7 @@ export function calculateEstimate(input: EstimateInput): Estimate {
     monthly,
     monthlyBeforeDiscount,
     monthlySaving: minus(monthlyBeforeDiscount, monthly),
+    buildSaving: input.isFounding ? zero : minus(buildBeforeDiscount, payNow),
     hasBundle,
     firstYearTotal: add(payNow, times(monthly, remainingMonths)),
   };
@@ -484,8 +491,8 @@ export const terms = {
   tax: "Prices exclude any applicable taxes.",
 };
 
-export const BUNDLE_LINE = "Take any two and we take 10% off your monthly payment, for as long as you stay.";
+export const BUNDLE_LINE = "Take any two and we take 10% off your build fee and your monthly payment, for as long as you stay.";
 export const WEBSITE_NOTE = "Websites include monthly changes and, from Climb up, automations.";
-export const SOCIAL_PAYMENT_NOTE = "No build fee. Your first month is paid before we start.";
+export const SOCIAL_PAYMENT_NOTE = "Your build fee includes your first month. Your monthly payment starts the month after.";
 export const ROI_DEFAULT_RATE: Money = { usd: 30, gbp: 24 };
 export const ESTIMATE_CURRENCY_RATE = 0.8;

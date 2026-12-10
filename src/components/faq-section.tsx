@@ -21,7 +21,7 @@ function PriceList() {
             <span><strong className="font-extrabold text-foreground">{p.name}</strong> (website) — {money(p.setup)} to build it, which includes your first month, then {money(p.monthly)}/month. {p.tagline}.</span>
           </li>
         ))}
-        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.audit.name}</strong> — {money(extras.audit.price)}, credited in full if you go ahead.</span></li>
+        <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.audit.name}</strong> — {money(extras.audit.price)}, deducted from your build fee if you go ahead, up to the full build fee.</span></li>
         <li className="flex gap-3"><span aria-hidden="true" className="font-bold text-primary">✓</span><span><strong className="font-extrabold text-foreground">{extras.storePublishing.name}</strong> — from {money(extras.storePublishing.price)}, in your own Apple and Google accounts.</span></li>
       </ul>
       <p className="mt-3">{terms.tax} <a href="https://elevex.digital/pricing" className="font-semibold text-primary hover:text-electric">Compare plans →</a></p>

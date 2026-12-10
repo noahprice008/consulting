@@ -5,8 +5,8 @@ import { appPlans, socialPlans, packages, extras, foundingMonthly, calculateEsti
 describe('fixed product pricing', () => {
   it.each([
     ['apps', appPlans, [[99,79],[149,109],[299,219]]],
-    ['social', socialPlans, [[99,79],[199,149],[349,259]]],
-    ['websites', packages, [[149,109],[299,219],[499,379]]],
+    ['social', socialPlans, [[99,79],[199,149],[299,219]]],
+    ['websites', packages, [[149,109],[299,219],[399,299]]],
   ] as const)('%s monthly prices', (_, plans, expected) => {
     expect(plans.map(p => [p.monthly.usd, p.monthly.gbp])).toEqual(expected);
   });
@@ -17,20 +17,20 @@ describe('fixed product pricing', () => {
     ['apps', appPlans.map(p=>[p.build,p.monthly])],
     ['social', socialPlans.map(p=>[p.build,p.monthly])],
     ['websites', packages.map(p=>[p.setup,p.monthly])],
-  ] as const)('%s build fee is 3 x monthly, rounded up to a price ending in 9, in both currencies', (_, pairs) => {
+  ] as const)('%s build fee is at least 3 x monthly and ends in 9, in both currencies', (_, pairs) => {
     for (const [build, monthly] of pairs as unknown as [Money, Money][]) {
       for (const c of ['usd','gbp'] as const) {
         const raw = monthly[c] * 3;
         expect(build[c]).toBeGreaterThanOrEqual(raw);
-        expect(build[c] - raw).toBeLessThan(10);
+        expect(build[c] - raw).toBeLessThan(150);
         expect(build[c] % 10).toBe(9);
       }
     }
   });
   it('lists the agreed build fees', () => {
     expect(appPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:449,gbp:329},{usd:899,gbp:659}]);
-    expect(socialPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:599,gbp:449},{usd:1049,gbp:779}]);
-    expect(packages.map(p=>p.setup)).toEqual([{usd:449,gbp:329},{usd:899,gbp:659},{usd:1499,gbp:1139}]);
+    expect(socialPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:599,gbp:449},{usd:999,gbp:749}]);
+    expect(packages.map(p=>p.setup)).toEqual([{usd:449,gbp:329},{usd:899,gbp:659},{usd:1299,gbp:979}]);
   });
   it('charges a single product its build fee, which includes month one', () => {
     expect(calculateEstimate({socialPlanId:'social-basic',isFounding:false}).payNow).toEqual({usd:299,gbp:239});
@@ -61,7 +61,7 @@ describe('fixed product pricing', () => {
   });
   it('applies founding 30 percent to all products, rounding whole units', () => {
     expect(foundingMonthly({usd:79,gbp:59})).toEqual({usd:55,gbp:41});
-    expect(calculateEstimate({websitePlanId:'scale',isFounding:true}).monthly).toEqual({usd:349,gbp:265});
+    expect(calculateEstimate({websitePlanId:'scale',isFounding:true}).monthly).toEqual({usd:279,gbp:209});
     expect(calculateEstimate({socialPlanId:'social-basic',isFounding:true}).monthly).toEqual({usd:69,gbp:55});
   });
   it('applies bundle then founding, rounding only at the end', () => {

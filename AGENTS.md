@@ -13,3 +13,5 @@
 - Run pricing tests with the standalone vitest.config.ts to isolate pure price arithmetic from the application SSR plugins.
 - Render the logo only through `LogoLockup` in src/components/elevex-logo.tsx; the slogan text lives there once, drawn on the wordmark's own grid so both always share edges.
 - Keep this as a single-page Automation Consulting site; off-page links use absolute `https://elevex.digital` URLs while section jumps stay local so removed routes are never referenced.
+- Prices are never shown on the page. They live in two places that must change together: `src/lib/pricing.ts` and the pre-rendered emails/PDFs in `public/email/` (regenerate the HTML templates in `public/email/t/` and the two PDFs when a price or plan name changes). The n8n workflow "ELEVEX Consultation: intake form" (id yLaFGgo4Ww78wJ7E) only picks a template by URL, it holds no prices.
+- The intake payload must keep `tier` as the intake name (Snapshot / Routine Map / Deep Audit); n8n validates it. The `/choose` page posts `{id, plan}` to the `consult-accept` webhook.

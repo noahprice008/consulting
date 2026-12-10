@@ -17,20 +17,20 @@ describe('fixed product pricing', () => {
     ['apps', appPlans.map(p=>[p.build,p.monthly])],
     ['social', socialPlans.map(p=>[p.build,p.monthly])],
     ['websites', packages.map(p=>[p.setup,p.monthly])],
-  ] as const)('%s build fee is at least 3 x monthly and ends in 9, in both currencies', (_, pairs) => {
+  ] as const)('%s build fee is 3 x monthly, rounded up to a price ending in 9, in both currencies', (_, pairs) => {
     for (const [build, monthly] of pairs as unknown as [Money, Money][]) {
       for (const c of ['usd','gbp'] as const) {
         const raw = monthly[c] * 3;
         expect(build[c]).toBeGreaterThanOrEqual(raw);
-        expect(build[c] - raw).toBeLessThan(150);
+        expect(build[c] - raw).toBeLessThan(10);
         expect(build[c] % 10).toBe(9);
       }
     }
   });
   it('lists the agreed build fees', () => {
     expect(appPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:449,gbp:329},{usd:899,gbp:659}]);
-    expect(socialPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:599,gbp:449},{usd:999,gbp:749}]);
-    expect(packages.map(p=>p.setup)).toEqual([{usd:449,gbp:329},{usd:899,gbp:659},{usd:1299,gbp:979}]);
+    expect(socialPlans.map(p=>p.build)).toEqual([{usd:299,gbp:239},{usd:599,gbp:449},{usd:899,gbp:659}]);
+    expect(packages.map(p=>p.setup)).toEqual([{usd:449,gbp:329},{usd:899,gbp:659},{usd:1199,gbp:899}]);
   });
   it('charges a single product its build fee, which includes month one', () => {
     expect(calculateEstimate({socialPlanId:'social-basic',isFounding:false}).payNow).toEqual({usd:299,gbp:239});

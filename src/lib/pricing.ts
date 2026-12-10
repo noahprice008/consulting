@@ -177,7 +177,7 @@ export const socialPlans: Plan[] = [
     name: "Summit Social",
     tagline: "A post every day and replies handled for you",
     forWho: "You want your pages busy every day, and messages answered without you.",
-    build: { usd: 999, gbp: 749 },
+    build: { usd: 899, gbp: 659 },
     monthly: { usd: 299, gbp: 219 },
     features: [
       "5 platforms",
@@ -242,7 +242,7 @@ export const packages: Package[] = [
     name: "Summit Website",
     tagline: "Everything, plus an AI assistant",
     forWho: "You want customers answered day and night and your tools working as one.",
-    setup: { usd: 1299, gbp: 979 },
+    setup: { usd: 1199, gbp: 899 },
     monthly: { usd: 399, gbp: 299 },
     launchTime: "Live in 4–6 weeks",
     changeHours: 4,

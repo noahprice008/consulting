@@ -147,7 +147,7 @@ export const socialPlans: Plan[] = [
     name: "Rise Social",
     tagline: "We keep two of your pages active, so you never have to think about it",
     forWho: "Your pages have gone quiet and you have no time to feed them.",
-    build: { usd: 299, gbp: 239 },
+    build: { usd: 199, gbp: 159 },
     monthly: { usd: 99, gbp: 79 },
     features: [
       "2 platforms, for example Facebook and Instagram",
@@ -161,7 +161,7 @@ export const socialPlans: Plan[] = [
     name: "Climb Social",
     tagline: "More posts, more places, and a monthly note on how it is going",
     forWho: "You want to be seen every week, on the places your customers actually use.",
-    build: { usd: 599, gbp: 449 },
+    build: { usd: 399, gbp: 299 },
     monthly: { usd: 199, gbp: 149 },
     popular: true,
     features: [
@@ -177,7 +177,7 @@ export const socialPlans: Plan[] = [
     name: "Summit Social",
     tagline: "A post every day and replies handled for you",
     forWho: "You want your pages busy every day, and messages answered without you.",
-    build: { usd: 899, gbp: 659 },
+    build: { usd: 599, gbp: 439 },
     monthly: { usd: 299, gbp: 219 },
     features: [
       "5 platforms",
@@ -269,7 +269,7 @@ export const extras = {
     name: "Automation Audit",
     copy: "Not sure what to automate first? We map your week, find the time-wasters and hand you a clear, priced plan.",
     price: { usd: 490, gbp: 370 } as Money,
-    note: "Deducted in full from your build fee if you go ahead",
+    note: "Deducted from your build fee if you go ahead, up to the full build fee",
   },
   /**
    * Publishing on Google Play and the App Store, in the CUSTOMER'S OWN store

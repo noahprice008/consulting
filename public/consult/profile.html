@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tell us about your business | ELEVEX</title>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/consult/shared.css"></head>
+<body><main class="wrap">
+<img class="logo" src="/elevex-wordmark-dark.svg" alt="ELEVEX">
+<div id="loading" class="card"><p>Loading...</p></div>
+<div id="bad" class="card hide"><h1>This link is not active yet</h1><p>If you have just paid, please allow a little time for us to confirm it. If you think this is a mistake, reply to your ELEVEX email and we will sort it out.</p></div>
+<form id="form" class="hide" novalidate>
+<h1 id="hi">A few quick questions</h1>
+<p>It takes about 2 minutes. Skip anything you would rather not answer.</p>
+<div class="safe"><strong>Safe by design.</strong> We never connect to your systems, never ask for passwords or logins, and never need to see private business content.</div>
+
+<label class="q" for="business">What does your business do?</label>
+<input type="text" id="business" maxlength="150" placeholder="For example: plumbing, online shop, accounting">
+
+<label class="q">How big is your team?</label>
+<div class="chips" data-single="team">
+<button type="button" class="chip" aria-pressed="false">Just me</button><button type="button" class="chip" aria-pressed="false">2 to 5</button><button type="button" class="chip" aria-pressed="false">6 to 20</button><button type="button" class="chip" aria-pressed="false">21 or more</button></div>
+
+<label class="q">Which tools do you use most? <span style="font-weight:600;color:var(--mute)">(optional, tap any)</span></label>
+<div class="chips" data-multi="tools">
+<button type="button" class="chip" aria-pressed="false">Excel</button><button type="button" class="chip" aria-pressed="false">Microsoft 365</button><button type="button" class="chip" aria-pressed="false">Google Workspace</button><button type="button" class="chip" aria-pressed="false">WhatsApp</button><button type="button" class="chip" aria-pressed="false">Email</button><button type="button" class="chip" aria-pressed="false">Accounting software</button><button type="button" class="chip" aria-pressed="false">A CRM</button><button type="button" class="chip" aria-pressed="false">Online store</button></div>
+<input type="text" id="toolsOther" maxlength="150" placeholder="Something else? (optional)" style="margin-top:10px">
+
+<label class="q">What would help you most? <span style="font-weight:600;color:var(--mute)">(optional, tap any)</span></label>
+<div class="chips" data-multi="goals">
+<button type="button" class="chip" aria-pressed="false">Save time</button><button type="button" class="chip" aria-pressed="false">Fewer mistakes</button><button type="button" class="chip" aria-pressed="false">Less admin</button><button type="button" class="chip" aria-pressed="false">Handle more customers</button><button type="button" class="chip" aria-pressed="false">Peace of mind</button></div>
+
+<label class="check"><input type="checkbox" id="consent"><span>I understand that ELEVEX never connects to my systems, and I will not enter passwords, card numbers or private customer details. My answers are deleted 30 days after my report is delivered.</span></label>
+<p id="err" class="err hide" role="alert"></p>
+<button class="btn" id="go" type="submit">Save and continue</button>
+</form>
+<div id="done" class="card hide"><h1>Thank you</h1><p>We have what we need. We also sent your first check-in to your inbox, so you can start whenever suits you.</p><a class="btn" id="next" href="#">Start my first check-in</a></div>
+<p class="foot">ELEVEX &middot; elevex.digital</p>
+</main>
+<script>
+(function(){
+var API='https://n8n.elevex.digital/webhook/';
+var rid=new URLSearchParams(location.search).get('r')||'';
+var $=function(i){return document.getElementById(i)};
+function show(id){['loading','bad','form','done'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+document.querySelectorAll('.chips').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+  var single=g.hasAttribute('data-single');
+  if(single){g.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')})}
+  b.setAttribute('aria-pressed',single?'true':String(b.getAttribute('aria-pressed')!=='true'));});
+});
+function picked(sel){return Array.prototype.map.call(document.querySelectorAll(sel+' .chip[aria-pressed="true"]'),function(c){return c.textContent})}
+if(!/^[A-Za-z0-9-]{8,64}$/.test(rid)){show('bad')}else{
+ fetch(API+'consult-profile-info?r='+encodeURIComponent(rid)).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok){show('bad');return}
+  if(d.business){$('business').value=d.business}
+  $('hi').textContent=d.name?('Hi '+d.name+', a few quick questions'):'A few quick questions';
+  $('next').href='/consult/log.html?r='+encodeURIComponent(rid);
+  if(d.profile_done){$('done').querySelector('p').textContent='You have already told us about your business. Your check-in is ready whenever you are.'; show('done');return}
+  show('form');
+ }).catch(function(){show('bad')});
+}
+$('form').addEventListener('submit',function(e){e.preventDefault();
+ var err=$('err');err.classList.add('hide');
+ if(!$('consent').checked){err.textContent='Please tick the box to continue.';err.classList.remove('hide');return}
+ var tools=picked('[data-multi="tools"]');var o=$('toolsOther').value.trim();if(o)tools.push(o);
+ var body={id:rid,business:$('business').value.trim(),team:picked('[data-single="team"]')[0]||'',tools:tools,goals:picked('[data-multi="goals"]'),consent:true};
+ var go=$('go');go.disabled=true;go.textContent='Saving...';
+ fetch(API+'consult-profile-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok){show('done');window.scrollTo(0,0)}else{throw new Error((d&&d.error)||'x')}
+ }).catch(function(x){err.textContent=(x.message&&x.message!=='x')?x.message:'Something went wrong. Please try again, or reply to your ELEVEX email.';err.classList.remove('hide');go.disabled=false;go.textContent='Save and continue'});
+});
+})();
+</script></body></html>

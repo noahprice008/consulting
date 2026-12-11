@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Your ELEVEX Automation Report</title>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/consult/shared.css">
+<style>.op{border-left:4px solid var(--blue)}.op h3{margin:0 0 4px;font-size:18px}.tag{display:inline-block;background:#eaf3ff;color:var(--blue);font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;margin:0 6px 8px 0}.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--blue)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats .card{margin:0;text-align:center}.stats small{display:block;color:var(--mute);font-weight:700}ol{padding-left:20px;color:var(--mute)}li{margin:0 0 8px}.cta{background:var(--navy);color:#fff}.cta p{color:#cbd5e1}.cta h2{margin-top:0;color:#fff}</style></head>
+<body><main class="wrap">
+<img class="logo" src="/elevex-wordmark-dark.svg" alt="ELEVEX">
+<div id="loading" class="card"><p>Loading your report...</p></div>
+<div id="bad" class="card hide"><h1>This report is not available</h1><p>The link may be incomplete, or the report is not ready yet. If you need help, reply to your ELEVEX email.</p></div>
+<div id="preview" class="safe hide">Preview for ELEVEX review. The client has not received this yet.</div>
+<div id="rep" class="hide">
+<h1 id="title">Your report</h1><p id="sub"></p>
+<div class="stats"><div class="card"><div class="big" id="hrs">0</div><small>hours a week you could get back (estimate)</small></div><div class="card"><div class="big" id="days">0</div><small>days of your work mapped</small></div></div>
+<h2>The short version</h2><div class="card"><p id="summary" style="color:var(--navy);margin:0"></p></div>
+<h2>Where your time goes</h2><div class="card"><p id="where"></p><div id="tools"></div></div>
+<h2>What to automate first</h2><div id="ops"></div>
+<h2>Your next 30 days</h2><div class="card"><ol id="road"></ol></div>
+<div class="card cta"><h2>Ready to put this in place?</h2><p id="cta"></p><a class="btn" id="ctabtn" href="https://elevex.digital/?source=consult-report">Build it with your credit</a></div>
+<p class="foot">This report is private to you. Hours saved are estimates based on what you told us. Your data is deleted 30 days after delivery. &middot; ELEVEX</p>
+</div></main>
+<script>
+(function(){
+var API='https://n8n.elevex.digital/webhook/';
+var q=new URLSearchParams(location.search);
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(id){['loading','bad','rep'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+var r=q.get('r')||'',k=q.get('k')||'',p=q.get('p')||'';
+if(!r||!k){show('bad')}else{
+ fetch(API+'consult-report-data?r='+encodeURIComponent(r)+'&k='+encodeURIComponent(k)+(p?'&p='+encodeURIComponent(p):'')).then(function(x){return x.json()}).then(function(d){
+  if(!d||!d.ok||!d.report){show('bad');return}
+  var R=d.report;
+  if(d.preview)$('preview').classList.remove('hide');
+  $('title').textContent=(R.name?R.name+', your':'Your')+' automation report';
+  $('sub').textContent=(R.plan_label||'')+(R.generated_on?' · '+R.generated_on:'');
+  $('hrs').textContent=R.hours_recoverable_week;$('days').textContent=R.days_logged;
+  $('summary').textContent=R.summary;$('where').textContent=R.where_time_goes;
+  var max=0;(R.by_tool||[]).forEach(function(t){if(t.minutes>max)max=t.minutes});
+  (R.by_tool||[]).forEach(function(t){var w=el('div');var h=el('div',null,t.tool+' · '+Math.round(t.minutes/60*10)/10+' h');h.style.fontWeight='700';var b=el('div','bar');var i=el('i');i.style.width=Math.round(t.minutes/max*100)+'%';b.appendChild(i);w.appendChild(h);w.appendChild(b);$('tools').appendChild(w)});
+  (R.opportunities||[]).forEach(function(o){var c=el('div','card op');c.appendChild(el('span','tag','#'+o.rank));c.appendChild(el('span','tag','About '+o.hours_saved_week+' h a week'));c.appendChild(el('span','tag',o.effort+' effort'));c.appendChild(el('h3',null,o.title));
+   [['Today',o.what_now],['What we would automate',o.what_to_automate],['What it gives you',o.impact]].forEach(function(a){if(a[1]){var pp=el('p');var s=el('strong',null,a[0]+': ');s.style.color='var(--navy)';pp.appendChild(s);pp.appendChild(document.createTextNode(a[1]));c.appendChild(pp)}});$('ops').appendChild(c)});
+  (R.roadmap||[]).forEach(function(s){$('road').appendChild(el('li',null,s))});
+  $('cta').textContent=R.cta;
+  $('ctabtn').href='https://elevex.digital/?source=consult-report';
+  show('rep');
+ }).catch(function(){show('bad')});
+}
+})();
+</script></body></html>

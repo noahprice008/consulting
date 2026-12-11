@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Your daily check-in | ELEVEX</title>
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/consult/shared.css"></head>
+<body><main class="wrap">
+<img class="logo" src="/elevex-wordmark-dark.svg" alt="ELEVEX">
+<div id="loading" class="card"><p>Loading...</p></div>
+<div id="bad" class="card hide"><h1>This check-in is not available</h1><p id="badmsg">Please use the link in your latest ELEVEX email. If something looks wrong, just reply to that email.</p></div>
+<form id="form" class="hide" novalidate>
+<h1 id="title">Your daily check-in</h1>
+<div class="progress" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+<p>About 3 minutes. List what you did today, as it happened. Describe the task, not the content.</p>
+<div class="safe"><strong>Please do not enter</strong> passwords, card numbers, phone numbers, email addresses or customer names. Something like "answered customer emails" is perfect.</div>
+<div id="rows"></div>
+<button type="button" class="link" id="add">+ Add another task</button>
+<label class="q">How frustrating was today's admin?</label>
+<div class="chips" id="frus"><button type="button" class="chip" aria-pressed="false">1 Easy</button><button type="button" class="chip" aria-pressed="false">2</button><button type="button" class="chip" aria-pressed="false">3</button><button type="button" class="chip" aria-pressed="false">4</button><button type="button" class="chip" aria-pressed="false">5 Awful</button></div>
+<label class="q" for="note">Anything else? <span style="font-weight:600;color:var(--mute)">(optional)</span></label>
+<textarea id="note" maxlength="500" placeholder="For example: a slow day, or something that keeps going wrong"></textarea>
+<p id="err" class="err hide" role="alert"></p>
+<button class="btn" id="go" type="submit">Send today's check-in</button>
+</form>
+<div id="done" class="card hide"><h1 id="dh">Thank you</h1><p id="dp"></p></div>
+<p class="foot">Safe by design: no logins, no system access. Deleted 30 days after delivery. &middot; ELEVEX</p>
+</main>
+<script>
+(function(){
+var API='https://n8n.elevex.digital/webhook/';
+var rid=new URLSearchParams(location.search).get('r')||'';
+var $=function(i){return document.getElementById(i)};
+function show(id){['loading','bad','form','done'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+var TOOLS=['Email','Excel or spreadsheet','WhatsApp or messages','Phone calls','Accounting software','Website or online store','CRM','Paper','Something else'];
+var MINS=[['15','15 min'],['30','30 min'],['45','45 min'],['60','1 hour'],['90','1.5 hours'],['120','2 hours'],['180','3 hours or more']];
+function opt(sel,list){list.forEach(function(v){var o=document.createElement('option');if(Array.isArray(v)){o.value=v[0];o.textContent=v[1]}else{o.value=v;o.textContent=v}sel.appendChild(o)})}
+function addRow(){
+ var n=$('rows').children.length;if(n>=8)return;
+ var d=document.createElement('div');d.className='row';
+ d.innerHTML='<small>What did you do?</small><input type="text" class="t" maxlength="200" placeholder="For example: answered customer emails"><div class="two"><div><small>Which tool?</small><select class="tl"><option value="">Choose</option></select></div><div><small>How long?</small><select class="m"><option value="">Choose</option></select></div></div><div style="margin-top:10px"><small>Do you do this again and again?</small><div class="chips rep"><button type="button" class="chip" aria-pressed="false">Yes</button><button type="button" class="chip" aria-pressed="false">No</button></div></div>';
+ opt(d.querySelector('.tl'),TOOLS);opt(d.querySelector('.m'),MINS);
+ d.querySelector('.rep').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;d.querySelectorAll('.rep .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')});
+ $('rows').appendChild(d);
+}
+$('add').addEventListener('click',addRow);
+$('frus').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;$('frus').querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')});
+if(!/^[A-Za-z0-9-]{8,64}$/.test(rid)){show('bad')}else{
+ fetch(API+'consult-log-info?r='+encodeURIComponent(rid)).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok){if(d&&d.message)$('badmsg').textContent=d.message;show('bad');return}
+  if(d.finished){$('dh').textContent='All done';$('dp').textContent='You have completed every check-in. We are putting your report together and will email you when it is ready.';show('done');return}
+  $('title').textContent=(d.name?d.name+', ':'')+'check-in '+(d.done+1)+' of '+d.target;
+  $('bar').style.width=Math.round(d.done/d.target*100)+'%';
+  addRow();addRow();show('form');
+ }).catch(function(){show('bad')});
+}
+$('form').addEventListener('submit',function(e){e.preventDefault();
+ var err=$('err');err.classList.add('hide');
+ var entries=[];
+ document.querySelectorAll('#rows .row').forEach(function(r){
+  var t=r.querySelector('.t').value.trim();if(!t)return;
+  var rep=r.querySelector('.rep .chip[aria-pressed="true"]');
+  entries.push({task:t,tool:r.querySelector('.tl').value,minutes:r.querySelector('.m').value,repetitive:rep?rep.textContent.toLowerCase():''});
+ });
+ if(!entries.length){err.textContent='Please add at least one thing you did today.';err.classList.remove('hide');return}
+ for(var i=0;i<entries.length;i++){if(!entries[i].minutes){err.textContent='Please choose how long each task took. A rough guess is fine.';err.classList.remove('hide');return}}
+ var f=$('frus').querySelector('.chip[aria-pressed="true"]');
+ var body={id:rid,entries:entries,frustration:f?f.textContent.charAt(0):'',note:$('note').value.trim()};
+ var go=$('go');go.disabled=true;go.textContent='Sending...';
+ fetch(API+'consult-log-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
+  if(d&&d.ok){
+   if(d.finished){$('dh').textContent='That was your last check-in';$('dp').textContent='Thank you. We are putting your report together now. You will get an email as soon as it is ready.'}
+   else{$('dh').textContent='Thank you';$('dp').textContent='Check-in '+d.done+' of '+d.target+' is done. Your next one will arrive by email tomorrow evening.'}
+   show('done');window.scrollTo(0,0);
+  }else{throw new Error((d&&d.error)||'x')}
+ }).catch(function(x){err.textContent=(x.message&&x.message!=='x')?x.message:'Something went wrong. Please try again, or reply to your ELEVEX email.';err.classList.remove('hide');go.disabled=false;go.textContent="Send today's check-in"});
+});
+})();
+</script></body></html>

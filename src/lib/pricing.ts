@@ -215,7 +215,6 @@ export const getPlan = (id: AppPlanId | SocialPlanId) => allPlans.find((p) => p.
 /* ------------------------------------------------------------------ *
  * Website packages — secondary, under "More services".
  * Same rules as the plans: the setup fee includes month one, no contract.
- * Part of the founding offer.
  * ------------------------------------------------------------------ */
 
 export const packages: Package[] = [
@@ -305,69 +304,19 @@ export const extras = {
 };
 
 /* ------------------------------------------------------------------ *
- * Discounts, the founding offer and capacity
+ * Discounts and capacity
  * ------------------------------------------------------------------ */
 
 /** An app plan and a social plan together: this much off the combined monthly price. */
-export const BUNDLE_DISCOUNT = 0.1;
-
-/**
- * Founding-client offer. Update `taken` by hand each time a founding client signs.
- * When taken reaches total, the offer disappears from the site automatically.
- *
- * The deal: no build fee at all. Instead they pay their first `monthsUpFront`
- * months in advance, at a monthly price `monthlyDiscount` lower, locked for as
- * long as they stay. Applies to apps, social media and websites.
- */
-export const FOUNDING_OFFER = {
-  total: 5,
-  taken: 1,
-  /** No build fee for founding clients. */
-  buildFeeWaived: true,
-  /** 30% off the monthly price, locked for as long as they stay. */
-  monthlyDiscount: 0.3,
-  /** Paid in advance instead of a build fee. */
-  monthsUpFront: 3,
-  ask: "a short testimonial and permission to feature your project as a case study",
-  /** Last day of the offer (inclusive). The offer also closes early if all spots are taken. */
-  endsOn: "2026-12-31",
-  endsLabel: "31 December",
-  /** One line, used wherever the offer is summarised. */
-  summary: "No build fee. Your first 3 months up front, then 30% off every month for as long as you stay.",
-  /** The shortest honest version, for badges and bars. */
-  short: "No build fee + 30% off every month",
-};
-
-export const foundingSpotsLeft = () => Math.max(0, FOUNDING_OFFER.total - FOUNDING_OFFER.taken);
-/** Whole days left, counting today. 0 once the end date has passed. */
-export const foundingDaysLeft = (now: Date = new Date()) => {
-  const end = new Date(`${FOUNDING_OFFER.endsOn}T23:59:59`);
-  return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000));
-};
-export const foundingOfferActive = () => foundingSpotsLeft() > 0 && foundingDaysLeft() > 0;
-
-/** Monthly price after the founding discount, rounded to a clean number. */
-export const foundingMonthly = (m: Money): Money => ({
-  usd: Math.round(m.usd * (1 - FOUNDING_OFFER.monthlyDiscount)),
-  gbp: Math.round(m.gbp * (1 - FOUNDING_OFFER.monthlyDiscount)),
-});
-
-/** What a founding client pays up front: their first few months, no build fee. */
-export const foundingUpFront = (m: Money): Money => {
-  const monthly = foundingMonthly(m);
-  return {
-    usd: monthly.usd * FOUNDING_OFFER.monthsUpFront,
-    gbp: monthly.gbp * FOUNDING_OFFER.monthsUpFront,
-  };
-};
+export const BUNDLE_DISCOUNT = 0.2;
+export const BUNDLE_PERCENT = Math.round(BUNDLE_DISCOUNT * 100);
 
 /** How many builds we take on at once. Everyone after that joins a queue. */
 export const CAPACITY = {
   maxInProgress: 3,
   /**
    * How many clients are in progress right now (Accepted, Preview ready, Call
-   * done, Paid or Building). UPDATE BY HAND, the same way FOUNDING_OFFER.taken
-   * works. When this reaches maxInProgress the form tells new visitors their
+   * done, Paid or Building). UPDATE BY HAND. When this reaches maxInProgress the form tells new visitors their
    * place in the queue instead of promising an immediate start.
    */
   inProgressNow: 0,
@@ -379,15 +328,13 @@ export const CAPACITY = {
  * The estimate
  *
  * Order matters and must not change:
- *   add the monthly prices → take off the bundle discount →
- *   take off the founding discount → round.
+ *   add the monthly prices → take off the bundle discount → round.
  * ------------------------------------------------------------------ */
 
 export type EstimateInput = {
   appPlanId?: AppPlanId;
   socialPlanId?: SocialPlanId;
   websitePlanId?: PackageId;
-  isFounding: boolean;
 };
 
 export type Estimate = {
@@ -414,10 +361,6 @@ const zero = FREE_PRICE;
 const add = (a: Money, b: Money): Money => ({ usd: a.usd + b.usd, gbp: a.gbp + b.gbp });
 const times = (m: Money, n: number): Money => ({ usd: m.usd * n, gbp: m.gbp * n });
 const minus = (a: Money, b: Money): Money => ({ usd: a.usd - b.usd, gbp: a.gbp - b.gbp });
-const roundMoney = (m: Money): Money => ({
-  usd: Math.round(m.usd),
-  gbp: Math.round(m.gbp),
-});
 /** Bundle prices round UP to the next whole unit, never down. */
 const roundUpMoney = (m: Money): Money => ({
   usd: Math.ceil(m.usd - 1e-9),
@@ -434,28 +377,18 @@ export function calculateEstimate(input: EstimateInput): Estimate {
   const monthlyBeforeDiscount = chosen.reduce((sum, p) => add(sum, p.monthly), zero);
   const hasBundle = chosen.length >= 2;
 
-  let monthly = hasBundle ? times(monthlyBeforeDiscount, 1 - BUNDLE_DISCOUNT) : monthlyBeforeDiscount;
-  if (input.isFounding) monthly = times(monthly, 1 - FOUNDING_OFFER.monthlyDiscount);
-  // Round once, in each currency, after all applicable discounts.
-  if (input.isFounding) monthly = roundMoney(monthly);
-  else if (hasBundle) monthly = roundUpMoney(monthly);
+  // Taking two or more products takes 20% off. Bundle prices round UP to the next whole unit.
+  const monthly = hasBundle ? roundUpMoney(times(monthlyBeforeDiscount, 1 - BUNDLE_DISCOUNT)) : monthlyBeforeDiscount;
 
   const buildBeforeDiscount = chosen.reduce((sum, p) => add(sum, p.build), zero);
-  const payNow = input.isFounding
-    ? times(monthly, FOUNDING_OFFER.monthsUpFront)
-    : hasBundle
-      ? roundUpMoney(times(buildBeforeDiscount, 1 - BUNDLE_DISCOUNT))
-      : buildBeforeDiscount;
+  const payNow = hasBundle ? roundUpMoney(times(buildBeforeDiscount, 1 - BUNDLE_DISCOUNT)) : buildBeforeDiscount;
 
   // Nothing is ever paid at this point: this is what it costs if they go ahead
   // after seeing their preview on the call.
-  const payNowReason = input.isFounding
-    ? `Your first ${FOUNDING_OFFER.monthsUpFront} months, with no build fee. Paid only after you have seen your preview and said yes.`
-    : "Your one-off build fee, with your first month included. Paid only after you have seen your preview and said yes.";
+  const payNowReason = "Your one-off build fee, with your first month included. Paid only after you have seen your preview and said yes.";
 
-  // Founding clients have paid monthsUpFront already; everyone else has month one
-  // inside the build fee.
-  const remainingMonths = input.isFounding ? 12 - FOUNDING_OFFER.monthsUpFront : 11;
+  // Month one is inside the build fee, so eleven months remain in the first year.
+  const remainingMonths = 11;
 
   return {
     payNow,
@@ -463,7 +396,7 @@ export function calculateEstimate(input: EstimateInput): Estimate {
     monthly,
     monthlyBeforeDiscount,
     monthlySaving: minus(monthlyBeforeDiscount, monthly),
-    buildSaving: input.isFounding ? zero : minus(buildBeforeDiscount, payNow),
+    buildSaving: minus(buildBeforeDiscount, payNow),
     hasBundle,
     firstYearTotal: add(payNow, times(monthly, remainingMonths)),
   };
@@ -500,7 +433,6 @@ export const terms = {
   payment:
     "You pay nothing until you have seen your free preview and agreed. Your build fee, which includes your first month, is paid before we start building.",
   term: "No contract. Cancel any time and you will not be charged again.",
-  founding: `Founding clients pay no build fee. Instead they pay their first ${FOUNDING_OFFER.monthsUpFront} months up front, then carry on month to month at a price that is ${Math.round(FOUNDING_OFFER.monthlyDiscount * 100)}% lower for as long as they stay.`,
   ownership:
     "Your domain, your content and your customer data are yours from day one. If you leave, we hand you a copy of everything.",
   leaving:
@@ -511,7 +443,7 @@ export const terms = {
   tax: "Prices exclude any applicable taxes.",
 };
 
-export const BUNDLE_LINE = "Take any two and we take 10% off your build fee and your monthly payment, for as long as you stay.";
+export const BUNDLE_LINE = "Take any two or more and we take 20% off your build fee and your monthly payment, for as long as you stay.";
 export const WEBSITE_NOTE = "Websites include monthly changes and, from Climb up, automations.";
 export const SOCIAL_PAYMENT_NOTE = "Your build fee includes your first month. Your monthly payment starts the month after.";
 export const ROI_DEFAULT_RATE: Money = { usd: 30, gbp: 24 };

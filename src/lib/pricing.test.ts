@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Money } from './pricing';
-import { appPlans, socialPlans, packages, extras, foundingMonthly, calculateEstimate } from './pricing';
+import { appPlans, socialPlans, packages, extras, calculateEstimate } from './pricing';
 
 describe('fixed product pricing', () => {
   it.each([
@@ -33,8 +33,8 @@ describe('fixed product pricing', () => {
     expect(packages.map(p=>p.setup)).toEqual([{usd:449,gbp:329},{usd:899,gbp:659},{usd:1199,gbp:899}]);
   });
   it('charges a single product its build fee, which includes month one', () => {
-    expect(calculateEstimate({socialPlanId:'social-basic',isFounding:false}).payNow).toEqual({usd:199,gbp:159});
-    expect(calculateEstimate({appPlanId:'app-standard',isFounding:false}).payNow).toEqual({usd:449,gbp:329});
+    expect(calculateEstimate({socialPlanId:'social-basic'}).payNow).toEqual({usd:199,gbp:159});
+    expect(calculateEstimate({appPlanId:'app-standard'}).payNow).toEqual({usd:449,gbp:329});
   });
   it('has fixed extras', () => {
     expect(extras.audit.price).toEqual({usd:490,gbp:370});
@@ -43,28 +43,29 @@ describe('fixed product pricing', () => {
   it('states the consultation fee comes off the build fee', () => {
     expect(extras.audit.note).toMatch(/Deducted from your build fee/);
   });
-  it('discounts any two products by 10 percent, rounded up, on build fee and monthly', () => {
-    // app-simple 99 + website launch 149 = 248 -> 223.2 -> 224; builds 299 + 449 = 748 -> 673.2 -> 674
-    const a = calculateEstimate({appPlanId:'app-simple',websitePlanId:'launch',isFounding:false});
-    expect(a.monthly).toEqual({usd:224,gbp:170});
-    expect(a.payNow).toEqual({usd:674,gbp:512});
-    // social-basic 99 + website grow 299 = 398 -> 358.2 -> 359; builds 199 + 899 = 1098 -> 988.2 -> 989
-    const b = calculateEstimate({socialPlanId:'social-basic',websitePlanId:'grow',isFounding:false});
-    expect(b.monthly).toEqual({usd:359,gbp:269});
-    expect(b.payNow).toEqual({usd:989,gbp:737});
+  it('discounts any two products by 20 percent, rounded up, on build fee and monthly', () => {
+    // app-simple 99 + website launch 149 = 248 -> 198.4 -> 199; builds 299 + 449 = 748 -> 598.4 -> 599
+    const a = calculateEstimate({appPlanId:'app-simple',websitePlanId:'launch'});
+    expect(a.monthly).toEqual({usd:199,gbp:151});
+    expect(a.payNow).toEqual({usd:599,gbp:455});
+    // social-basic 99 + website grow 299 = 398 -> 318.4 -> 319; builds 199 + 899 = 1098 -> 878.4 -> 879
+    const b = calculateEstimate({socialPlanId:'social-basic',websitePlanId:'grow'});
+    expect(b.monthly).toEqual({usd:319,gbp:239});
+    expect(b.payNow).toEqual({usd:879,gbp:655});
     expect(b.hasBundle).toBe(true);
   });
   it('gives no discount for a single product', () => {
-    const e = calculateEstimate({appPlanId:'app-simple',isFounding:false});
+    const e = calculateEstimate({appPlanId:'app-simple'});
     expect(e.monthlySaving).toEqual({usd:0,gbp:0});
     expect(e.buildSaving).toEqual({usd:0,gbp:0});
   });
-  it('applies founding 30 percent to all products, rounding whole units', () => {
-    expect(foundingMonthly({usd:79,gbp:59})).toEqual({usd:55,gbp:41});
-    expect(calculateEstimate({websitePlanId:'scale',isFounding:true}).monthly).toEqual({usd:279,gbp:209});
-    expect(calculateEstimate({socialPlanId:'social-basic',isFounding:true}).monthly).toEqual({usd:69,gbp:55});
-  });
-  it('applies bundle then founding, rounding only at the end', () => {
-    expect(calculateEstimate({appPlanId:'app-simple',socialPlanId:'social-basic',isFounding:true}).monthly).toEqual({usd:125,gbp:100});
+  it('takes 20 percent off monthly and build for two or more products, rounded up', () => {
+    const solo = calculateEstimate({appPlanId:'app-simple'});
+    const both = calculateEstimate({appPlanId:'app-simple',socialPlanId:'social-basic'});
+    expect(both.hasBundle).toBe(true);
+    expect(solo.hasBundle).toBe(false);
+    expect(both.monthly.usd).toBe(Math.ceil(both.monthlyBeforeDiscount.usd * 0.8 - 1e-9));
+    expect(both.monthlySaving.usd).toBeGreaterThan(0);
+    expect(solo.monthlySaving.usd).toBe(0);
   });
 });

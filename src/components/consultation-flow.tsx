@@ -34,13 +34,11 @@ import {
   getPlan,
   getPackage,
   calculateEstimate,
-  foundingOfferActive,
-  foundingSpotsLeft,
   queueStatus,
   CAPACITY,
-  FOUNDING_OFFER,
   extras,
   FREE_PRICE,
+  BUNDLE_PERCENT,
   type AppPlanId,
   type SocialPlanId,
   type PackageId,
@@ -362,14 +360,12 @@ function PlanCard({
   badge?: string | undefined;
 }) {
   const { money } = useLocalizedPrice();
-  const founding = foundingOfferActive();
   const est = calculateEstimate({
     ...(plan.kind === "app"
       ? { appPlanId: plan.id as AppPlanId }
       : plan.kind === "social"
         ? { socialPlanId: plan.id as SocialPlanId }
         : { websitePlanId: plan.id as PackageId }),
-    isFounding: founding,
   });
   return (
     <button
@@ -404,15 +400,9 @@ function PlanCard({
           {money(est.monthly)}
           <span className="text-base font-bold text-muted-foreground"> a month</span>
         </span>
-        {founding ? (
-          <span className="mt-1 block text-sm font-semibold text-muted-foreground">
-            <s>{money(plan.monthly)}</s> normal price. Founding price, kept for as long as you stay. No build fee.
-          </span>
-        ) : (
-          <span className="mt-1 block text-sm font-semibold text-muted-foreground">
-            {plan.kind === "social" ? "No build fee. Your first month is paid before we start." : <>Plus {money(plan.build)} once to build it, which includes your first month.</>}
-          </span>
-        )}
+        <span className="mt-1 block text-sm font-semibold text-muted-foreground">
+          {plan.kind === "social" ? "No build fee. Your first month is paid before we start." : <>Plus {money(plan.build)} once to build it, which includes your first month.</>}
+        </span>
       </span>
       <span className="mt-4 block space-y-2 text-base">
         {plan.features.map((f) => (
@@ -438,12 +428,10 @@ function PriceBox({
   websitePlanId: PackageId | "";
 }) {
   const { money } = useLocalizedPrice();
-  const isFounding = foundingOfferActive();
   const estimate = calculateEstimate({
     ...(appPlanId ? { appPlanId } : {}),
     ...(socialPlanId ? { socialPlanId } : {}),
     ...(websitePlanId ? { websitePlanId } : {}),
-    isFounding,
   });
 
   if (!appPlanId && !socialPlanId && !websitePlanId) return null;
@@ -457,26 +445,18 @@ function PriceBox({
       </p>
       {estimate.monthlySaving.usd > 0 && (
         <p className="mt-1 text-base font-bold text-primary dark:text-electric">
-          You save {money(estimate.monthlySaving)} every month
-          {estimate.hasBundle && isFounding
-            ? " (10% for taking more than one, plus your founding discount)"
-            : estimate.hasBundle
-              ? " for taking more than one"
-              : " as a founding client"}
-          .
+          Bundle &amp; Save {BUNDLE_PERCENT}%: you save {money(estimate.monthlySaving)} every month for taking more than one.
         </p>
       )}
       <p className="mt-1 text-base text-muted-foreground">No contract. Cancel any time.</p>
 
       <div className="mt-5 rounded-xl bg-background p-4">
         <p className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
-          {isFounding ? "Your first payment (there is no build fee)" : "Your first payment"}
+          Your first payment
         </p>
         <p className="mt-1 text-2xl font-extrabold">{money(estimate.payNow)}</p>
         <p className="mt-1 text-base text-muted-foreground">
-          {isFounding
-            ? `That is your first ${FOUNDING_OFFER.monthsUpFront} months, paid up front. `
-            : "Your first month is included. "}
+          Your first month is included.{" "}
           You pay it only after you have seen your free preview on a video call and said yes.
         </p>
       </div>
@@ -506,13 +486,11 @@ function EstimateCard({
   websitePlanId: PackageId | "";
 }) {
   const { money } = useLocalizedPrice();
-  const isFounding = foundingOfferActive();
   if (!appPlanId && !socialPlanId && !websitePlanId) return null;
   const estimate = calculateEstimate({
     ...(appPlanId ? { appPlanId } : {}),
     ...(socialPlanId ? { socialPlanId } : {}),
     ...(websitePlanId ? { websitePlanId } : {}),
-    isFounding,
   });
   const monthly = money(estimate.monthly);
 
@@ -531,8 +509,7 @@ function EstimateCard({
       </p>
       {estimate.monthlySaving.usd > 0 && (
         <p className="relative mt-2 text-base font-bold text-electric">
-          You save {money(estimate.monthlySaving)} every month
-          {estimate.hasBundle && isFounding ? " (founding discount and 10% for taking more than one)" : estimate.hasBundle ? " for taking more than one" : " as a founding client"}.
+          Bundle &amp; Save {BUNDLE_PERCENT}%: you save {money(estimate.monthlySaving)} every month for taking more than one.
         </p>
       )}
       <div className="relative mt-4 grid grid-cols-2 gap-2.5">
@@ -541,12 +518,11 @@ function EstimateCard({
           <p className="mt-0.5 text-2xl font-extrabold">{money(FREE_PRICE)}</p>
         </div>
         <div className="rounded-xl bg-white/[0.07] p-3 ring-1 ring-white/10">
-          <p className="text-xs font-bold uppercase tracking-wide text-white/65">{isFounding ? "First payment" : "First month"}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-white/65">First month</p>
           <p className="mt-0.5 text-2xl font-extrabold">{money(estimate.payNow)}</p>
         </div>
       </div>
       <p className="relative mt-3 text-sm leading-snug text-white/75">
-        {isFounding ? `No build fee. The first payment is your first ${FOUNDING_OFFER.monthsUpFront} months. ` : ""}
         You pay it only after you have seen your free preview on a video call and said yes. No contract. Cancel any time. We never ask for card details.
       </p>
     </section>
@@ -629,7 +605,6 @@ export function ConsultationFlow({
     }
   };
 
-  const isFounding = foundingOfferActive();
   const queue = queueStatus(CAPACITY.inProgressNow);
   /** The currency this visitor is shown, sent along so our emails match the site. */
   const { currency } = useLocalizedPrice();
@@ -911,7 +886,6 @@ export function ConsultationFlow({
       ...(appPlanId ? { appPlanId } : {}),
       ...(socialPlanId ? { socialPlanId } : {}),
       ...(websitePlanId ? { websitePlanId } : {}),
-      isFounding,
     });
 
     const payload = {
@@ -933,14 +907,14 @@ export function ConsultationFlow({
       notes: data.notes.trim().slice(0, 1500),
       appPlanName: appPlanId ? getPlan(appPlanId).name : "",
       socialPlanName: socialPlanId ? getPlan(socialPlanId).name : "",
-      customerType: isFounding ? "Founding" : "Regular",
+      customerType: "Regular",
       payNowUsd: estimate.payNow.usd,
       payNowGbp: estimate.payNow.gbp,
       monthlyUsd: estimate.monthly.usd,
       monthlyGbp: estimate.monthly.gbp,
       monthlyBeforeDiscountUsd: estimate.monthlyBeforeDiscount.usd,
       hasBundle: estimate.hasBundle,
-      monthsUpFront: isFounding ? FOUNDING_OFFER.monthsUpFront : 0,
+      monthsUpFront: 0,
       acceptedEstimate: true,
       queuePlace: queue.place,
       startsNow: queue.startsNow,
@@ -1190,7 +1164,7 @@ export function ConsultationFlow({
             </div>
             {data.needs.length >= 2 && (
               <p className="mt-4 rounded-xl bg-secondary px-4 py-3 text-base font-bold" role="status">
-                10% off every month for taking more than one.
+                Bundle &amp; Save {BUNDLE_PERCENT}%: take more than one and we take {BUNDLE_PERCENT}% off your build fee and every month.
               </p>
             )}
           </StepShell>
@@ -1796,7 +1770,6 @@ function BarPrice({
     ...(appPlanId ? { appPlanId } : {}),
     ...(socialPlanId ? { socialPlanId } : {}),
     ...(websitePlanId ? { websitePlanId } : {}),
-    isFounding: foundingOfferActive(),
   });
   return (
     <button

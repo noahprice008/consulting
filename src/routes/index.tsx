@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 const STEPS = [
-  { name: "We Observe", description: "We watch how your business really runs." },
+  { name: "You Tell Us", description: "A few taps, then a 3-minute check-in each day. No logins, no system access." },
   { name: "We Identify", description: "We show you what can be simplified or automated." },
   { name: "We Deliver", description: "We build and set up the fix for you." },
 ] as const;
@@ -144,7 +144,7 @@ function AutomationConsultationPage() {
           </ul>
           <ConsultationForm />
           <p className="mt-4 text-sm text-foreground/70">
-            We observe how you work, not your private content. You stay in control of what's shared.
+            Built on our own tools. Safe by design: no logins, no system access, no private content. Deleted 30 days after delivery.
           </p>
         </div>
       </section>
@@ -391,7 +391,7 @@ function ConsultationForm() {
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
         <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Please check your inbox.</h3>
-        <p className="mt-3 text-lg text-foreground/85">We've sent you our prices at <span className="font-bold">{values.email.trim()}</span>.</p>
+        <p className="mt-3 text-lg text-foreground/85">We've sent your options, prices and how it all works to <span className="font-bold">{values.email.trim()}</span>.</p>
         <p className="mt-3 text-sm text-muted-foreground">It comes from ELEVEX. Can't find it? Check your spam or promotions folder.</p>
         <button
           type="button"

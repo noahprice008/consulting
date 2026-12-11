@@ -14,7 +14,7 @@ export const CONSULTATION_TIERS = {
     price: { usd: 149, gbp: 109 } satisfies Money,
     description: "A first look at your business and your top three opportunities to save time.",
     features: [
-      "One day of activity observed",
+      "One day of your work mapped",
       "Short report with your top 3 automation opportunities",
     ],
     popular: false,
@@ -24,9 +24,9 @@ export const CONSULTATION_TIERS = {
     intakeName: "Routine Map",
     duration: "1 Week",
     price: { usd: 390, gbp: 290 } satisfies Money,
-    description: "A full working week observed, with your routines and tools mapped and a clear action plan.",
+    description: "A full working week mapped, with your routines and tools mapped and a clear action plan.",
     features: [
-      "A full working week observed",
+      "A full working week mapped",
       "Daily routine and schedule mapped",
       "Where your time goes, and which tools you use",
     ],
@@ -39,7 +39,7 @@ export const CONSULTATION_TIERS = {
     price: { usd: 990, gbp: 750 } satisfies Money,
     description: "A complete business analysis, estimated savings and a plan ready to implement.",
     features: [
-      "A full month observed, including monthly tasks such as invoicing and reporting",
+      "A full month mapped, including monthly tasks such as invoicing and reporting",
       "Complete workflow and tools analysis",
       "Estimated hours and money saved per automation",
     ],

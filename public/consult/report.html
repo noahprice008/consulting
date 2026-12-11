@@ -44,7 +44,7 @@ if(!r||!k){show('bad')}else{
   var build='https://elevex.digital/?source=consult-report&c='+encodeURIComponent(r)+'&k='+encodeURIComponent(k);
   if(d.preview){build='https://elevex.digital/?source=consult-report'}
   $('ctabtn').href=build;
-  if(d.credit&&d.credit.label){$('ctabtn').textContent='Build it with my '+d.credit.label+' credit';$('cta').textContent=R.cta+' Everything you told us carries over, so you do not start again.'}
+  if(d.credit&&d.credit.label){$('ctabtn').textContent='Build it with my '+d.credit.label+' credit';$('cta').textContent=R.cta+' Everything you told us carries over, so you do not start again. Build more than one thing and Bundle & Save takes 20% off your build fee and your monthly price.'}
   show('rep');
  }).catch(function(){show('bad')});
 }

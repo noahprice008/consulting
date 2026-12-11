@@ -8,7 +8,7 @@ import { CONSULTATION_TIERS } from "@/lib/pricing";
 
 export const ACCEPT_URL = "https://n8n.elevex.digital/webhook/consult-accept";
 
-const PLAN_TIERS = { quick: "snapshot", week: "routine", full: "deep" } as const;
+const PLAN_TIERS = { quick: "snapshot", week: "routine" } as const;
 type PlanId = keyof typeof PLAN_TIERS;
 
 export const Route = createFileRoute("/choose")({
@@ -50,8 +50,12 @@ function ChoosePage() {
       <main className="mx-auto min-h-[70vh] max-w-xl px-5 pb-16 pt-28">
         {!valid || !tier ? (
           <>
-            <h1 className="text-3xl font-extrabold">This link isn't valid</h1>
-            <p className="mt-3 text-lg text-foreground/80">Please use the button in your email, or just reply to it and we'll sort it out.</p>
+            <h1 className="text-3xl font-extrabold">{p === "full" ? "Full Picture is coming soon" : "This link isn't valid"}</h1>
+            <p className="mt-3 text-lg text-foreground/80">
+              {p === "full"
+                ? "We are still building the tools for a full month. It is available now as a beta, on quotation. Just reply to your email and we'll quote you."
+                : "Please use the button in your email, or just reply to it and we'll sort it out."}
+            </p>
           </>
         ) : state === "done" ? (
           <div role="status">

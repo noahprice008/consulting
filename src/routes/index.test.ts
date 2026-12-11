@@ -18,6 +18,11 @@ describe("automation consultation options", () => {
     ]);
   });
 
+  it("only Quick Look and Working Week can be booked; Full Picture is beta on quotation", () => {
+    expect(Object.values(CONSULTATION_TIERS).filter((tier) => tier.available).map((tier) => tier.name)).toEqual(["Quick Look", "Working Week"]);
+    expect(CONSULTATION_TIERS.deep.available).toBe(false);
+  });
+
   it("shows no most-popular badge until there is real usage data", () => {
     expect(Object.values(CONSULTATION_TIERS).filter((tier) => tier.popular)).toEqual([]);
   });

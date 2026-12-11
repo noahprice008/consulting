@@ -12,7 +12,7 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
 const title = "AI & Automation Consultation | ELEVEX";
-const pageDescription = "Find where AI and automation can save your business time with a 1-day, 1-week or 1-month ELEVEX consultation.";
+const pageDescription = "Find where AI and automation can save your business time with a 1-day or 1-week ELEVEX consultation. A 1-month version is coming soon.";
 const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
@@ -158,13 +158,26 @@ function AutomationConsultationPage() {
           <ul className="mt-6 grid gap-4 md:grid-cols-3 md:gap-0">
             {Object.values(CONSULTATION_TIERS).map((option) => (
               <li key={option.name} className="border-t border-cloud/15 pt-4 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-electric/30 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
-                <p className="text-sm font-extrabold uppercase tracking-widest text-electric">{option.duration}</p>
+                <p className="text-sm font-extrabold uppercase tracking-widest text-electric">
+                  {option.duration}
+                  {!option.available && <span className="ml-2 rounded-full border border-electric/50 px-2 py-0.5 text-xs normal-case tracking-normal">Coming soon</span>}
+                </p>
                 <h3 className="mt-1 text-xl font-extrabold md:text-2xl">{option.name}</h3>
                 <p className="mt-1 text-base text-cloud/80">{option.description}</p>
+                {option.available && (
+                  <ul className="mt-3 space-y-1.5 text-sm text-cloud/80">
+                    {option.features.slice(0, 4).map((feature) => (
+                      <li key={feature} className="flex gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-electric" strokeWidth={2.5} aria-hidden="true" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-cloud/70">You'll get all three, with prices, by email once you've answered the questions above.</p>
+          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, with prices, by email once you've answered the questions above. Want the 1-month Full Picture beta? Reply to that email and we'll quote you.</p>
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-5 lg:px-8">
           <div className="border-l-4 border-electric pl-5">
@@ -240,8 +253,7 @@ function recommendTier(values: FormValues): TierId {
   const areaBump = values.areas.length >= 4 ? 1 : 0;
   const total = score + teamBump + areaBump;
   if (total <= 1) return "snapshot";
-  if (total <= 3) return "routine";
-  return "deep";
+  return "routine";
 }
 
 function Chip({ label, selected, onToggle }: { label: string; selected: boolean; onToggle: () => void }) {

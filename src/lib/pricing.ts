@@ -12,11 +12,15 @@ export const CONSULTATION_TIERS = {
     intakeName: "Snapshot",
     duration: "1 Day",
     price: { usd: 149, gbp: 109 } satisfies Money,
-    description: "A first look at your business and your top three opportunities to save time.",
+    description: "A first look at your business, your top three ways to save time, and a clear next step.",
     features: [
-      "One day of your work mapped",
-      "Short report with your top 3 automation opportunities",
+      "One day of your work mapped, with a short daily check-in",
+      "Your top 3 automation opportunities, ranked by time saved",
+      "Estimated hours saved each week",
+      "Your tools and routines recorded, so a build starts where your report ends",
+      "Your fee credited towards your build",
     ],
+    available: true,
     popular: false,
   },
   routine: {
@@ -24,12 +28,16 @@ export const CONSULTATION_TIERS = {
     intakeName: "Routine Map",
     duration: "1 Week",
     price: { usd: 390, gbp: 290 } satisfies Money,
-    description: "A full working week mapped, with your routines and tools mapped and a clear action plan.",
+    description: "A full working week mapped, with your routines and tools, and a ranked plan of what to automate first.",
     features: [
-      "A full working week mapped",
-      "Daily routine and schedule mapped",
+      "A full working week mapped, day by day",
+      "Your daily routine and schedule mapped",
       "Where your time goes, and which tools you use",
+      "A ranked automation plan: what to build first, next and later",
+      "Estimated hours and money saved for each automation",
+      "Your fee credited towards your build",
     ],
+    available: true,
     popular: false,
   },
   deep: {
@@ -37,15 +45,20 @@ export const CONSULTATION_TIERS = {
     intakeName: "Deep Audit",
     duration: "1 Month",
     price: { usd: 990, gbp: 750 } satisfies Money,
-    description: "A complete business analysis, estimated savings and a plan ready to implement.",
+    description: "A full month of your business analysed. We are still building the tools for this one. Available now as a beta, on quotation.",
     features: [
       "A full month mapped, including monthly tasks such as invoicing and reporting",
       "Complete workflow and tools analysis",
       "Estimated hours and money saved per automation",
     ],
+    available: false,
     popular: false,
   },
 } as const;
+
+/** The consultation options visitors can book today. Full Picture is in beta, on quotation only. */
+export const BOOKABLE_TIERS = [CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine] as const;
+export const FULL_PICTURE_NOTE = "Coming soon. We are still building the tools for a full month. Ask us about the beta, available on quotation.";
 
 export type PackageId = "launch" | "grow" | "scale";
 export type AppPlanId = "app-simple" | "app-standard" | "app-complete";

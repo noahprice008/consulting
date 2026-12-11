@@ -41,7 +41,10 @@ if(!r||!k){show('bad')}else{
    [['Today',o.what_now],['What we would automate',o.what_to_automate],['What it gives you',o.impact]].forEach(function(a){if(a[1]){var pp=el('p');var s=el('strong',null,a[0]+': ');s.style.color='var(--navy)';pp.appendChild(s);pp.appendChild(document.createTextNode(a[1]));c.appendChild(pp)}});$('ops').appendChild(c)});
   (R.roadmap||[]).forEach(function(s){$('road').appendChild(el('li',null,s))});
   $('cta').textContent=R.cta;
-  $('ctabtn').href='https://elevex.digital/?source=consult-report';
+  var build='https://elevex.digital/?source=consult-report&c='+encodeURIComponent(r)+'&k='+encodeURIComponent(k);
+  if(d.preview){build='https://elevex.digital/?source=consult-report'}
+  $('ctabtn').href=build;
+  if(d.credit&&d.credit.label){$('ctabtn').textContent='Build it with my '+d.credit.label+' credit';$('cta').textContent=R.cta+' Everything you told us carries over, so you do not start again.'}
   show('rep');
  }).catch(function(){show('bad')});
 }

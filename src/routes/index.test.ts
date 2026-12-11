@@ -4,21 +4,21 @@ import { CONSULTATION_TIERS } from "@/lib/pricing";
 describe("automation consultation options", () => {
   it("keeps the three fixed USD consultation prices", () => {
     expect(Object.values(CONSULTATION_TIERS).map((tier) => [tier.name, tier.duration, tier.price.usd])).toEqual([
-      ["Quick Look", "1 Day", 149],
-      ["Working Week", "1 Week", 390],
+      ["Quick Look", "1 Day", 99],
+      ["Working Week", "1 Week", 299],
       ["Full Picture", "1 Month", 990],
     ]);
   });
 
   it("uses the approved fixed whole-pound UK prices", () => {
     expect(Object.values(CONSULTATION_TIERS).map((tier) => [tier.name, tier.price.gbp])).toEqual([
-      ["Quick Look", 109],
-      ["Working Week", 290],
+      ["Quick Look", 79],
+      ["Working Week", 239],
       ["Full Picture", 750],
     ]);
   });
 
-  it("only Quick Look and Working Week can be booked; Full Picture is beta on quotation", () => {
+  it("only Quick Look and Working Week can be booked; Full Picture is on quotation only", () => {
     expect(Object.values(CONSULTATION_TIERS).filter((tier) => tier.available).map((tier) => tier.name)).toEqual(["Quick Look", "Working Week"]);
     expect(CONSULTATION_TIERS.deep.available).toBe(false);
   });

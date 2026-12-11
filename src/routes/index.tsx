@@ -12,7 +12,7 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
 const title = "AI & Automation Consultation | ELEVEX";
-const pageDescription = "Find where AI and automation can save your business time with a 1-day or 1-week ELEVEX consultation. A 1-month version is coming soon.";
+const pageDescription = "Find where AI and automation can save your business time with a 1-day or 1-week ELEVEX consultation. A 1-month version is available on quotation.";
 const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
@@ -160,7 +160,7 @@ function AutomationConsultationPage() {
               <li key={option.name} className="border-t border-cloud/15 pt-4 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-electric/30 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
                 <p className="text-sm font-extrabold uppercase tracking-widest text-electric">
                   {option.duration}
-                  {!option.available && <span className="ml-2 rounded-full border border-electric/50 px-2 py-0.5 text-xs normal-case tracking-normal">Coming soon</span>}
+                  {!option.available && <span className="ml-2 rounded-full border border-electric/50 px-2 py-0.5 text-xs normal-case tracking-normal">On quotation</span>}
                 </p>
                 <h3 className="mt-1 text-xl font-extrabold md:text-2xl">{option.name}</h3>
                 <p className="mt-1 text-base text-cloud/80">{option.description}</p>
@@ -177,7 +177,7 @@ function AutomationConsultationPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, with prices, by email once you've answered the questions above. Want the 1-month Full Picture beta? Reply to that email and we'll quote you.</p>
+          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, with prices, by email once you've answered the questions above. Want the 1-month Full Picture? Reply to that email and we'll quote you.</p>
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-5 lg:px-8">
           <div className="border-l-4 border-electric pl-5">

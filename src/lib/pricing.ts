@@ -11,7 +11,7 @@ export const CONSULTATION_TIERS = {
     name: "Quick Look",
     intakeName: "Snapshot",
     duration: "1 Day",
-    price: { usd: 149, gbp: 109 } satisfies Money,
+    price: { usd: 99, gbp: 79 } satisfies Money,
     description: "A first look at your business, your top three ways to save time, and a clear next step.",
     features: [
       "One day of your work mapped, with a short daily check-in",
@@ -27,7 +27,7 @@ export const CONSULTATION_TIERS = {
     name: "Working Week",
     intakeName: "Routine Map",
     duration: "1 Week",
-    price: { usd: 390, gbp: 290 } satisfies Money,
+    price: { usd: 299, gbp: 239 } satisfies Money,
     description: "A full working week mapped, with your routines and tools, and a ranked plan of what to automate first.",
     features: [
       "A full working week mapped, day by day",
@@ -45,7 +45,7 @@ export const CONSULTATION_TIERS = {
     intakeName: "Deep Audit",
     duration: "1 Month",
     price: { usd: 990, gbp: 750 } satisfies Money,
-    description: "A full month of your business analysed. We are still building the tools for this one. Available now as a beta, on quotation.",
+    description: "A full month of your business analysed, quoted to fit your business. Available on quotation.",
     features: [
       "A full month mapped, including monthly tasks such as invoicing and reporting",
       "Complete workflow and tools analysis",
@@ -56,9 +56,9 @@ export const CONSULTATION_TIERS = {
   },
 } as const;
 
-/** The consultation options visitors can book today. Full Picture is in beta, on quotation only. */
+/** The consultation options visitors can book today. Full Picture is on quotation only, with no listed price. */
 export const BOOKABLE_TIERS = [CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine] as const;
-export const FULL_PICTURE_NOTE = "Coming soon. We are still building the tools for a full month. Ask us about the beta, available on quotation.";
+export const FULL_PICTURE_NOTE = "Available on quotation. Reply to your email and we will quote you.";
 
 export type PackageId = "launch" | "grow" | "scale";
 export type AppPlanId = "app-simple" | "app-standard" | "app-complete";

@@ -19,41 +19,18 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "Main",
+    title: "ELEVEX",
     items: [
       ["Home", mainLink("/")],
       ["Our Work", mainLink("/work")],
-      ["Free Apps", appsLink()],
-      ["What we fix", mainLink("/", "menu", "#solutions")],
       ["How It Works", mainLink("/how-it-works")],
-      ["Consultation", "#top"],
-      ["About", mainLink("/", "menu", "#about")],
-      ["FAQ", mainLink("/", "menu", "#faq")],
+      ["Free Apps", appsLink()],
       ["Get Started", "#consultation"],
-    ],
-  },
-  {
-    title: "Services",
-    items: [
-      ["AI Automation", mainLink("/ai-automation")],
-      ["Website Design", mainLink("/website-design")],
-      ["App Development", mainLink("/app-development")],
-    ],
-  },
-  {
-    title: "Who We Work With",
-    items: [
-      ["Tradesmen & Contractors", mainLink("/for/tradesmen")],
-      ["Consultants & Professional Services", mainLink("/for/consultants")],
-      ["Security & Facilities Firms", mainLink("/for/security")],
-      ["Wellness Studios & Clinics", mainLink("/for/wellness")],
-      ["Property Managers & Realtors", mainLink("/for/property-managers")],
     ],
   },
   {
     title: "More",
     items: [
-      ["Automation Blueprints", mainLink("/blueprints")],
       ["Privacy Policy", mainLink("/privacy")],
       ["Terms of Service", mainLink("/terms")],
     ],

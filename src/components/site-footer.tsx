@@ -69,16 +69,13 @@ export function SiteFooter() {
           <a href="#options" className="py-1 hover:text-electric">Options</a>
           <a href="#consultation" className="py-1 hover:text-electric">Start your consultation</a>
         </p>
-        <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-6">
+        <div className="grid md:grid-cols-2 md:gap-12 lg:grid-cols-3">
           <div className="mb-6 md:mb-0">
             <LogoLockup />
             <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, designed, built and run for you.</p>
             <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
           </div>
-          <FooterColumn title="Navigation" items={[["Our Work", m("/work")], ["Free Apps", appsLink("footer")], ["Solutions", m("/", "#solutions")], ["How It Works", m("/how-it-works")], ["Automation Blueprints", m("/blueprints")], ["About", m("/", "#about")], ["FAQ", m("/", "#faq")], ["Contact", m("/", "#contact")]]} />
-          <FooterColumn title="Services" items={[["AI Automation", m("/ai-automation")], ["Consultation", "#top"], ["Website Design", m("/website-design")], ["App Development", m("/app-development")]]} />
-          <FooterColumn title="Who We Work With" items={[["Tradesmen & Contractors", m("/for/tradesmen")], ["Consultants & Professional Services", m("/for/consultants")], ["Security & Facilities Firms", m("/for/security")], ["Wellness Studios & Clinics", m("/for/wellness")], ["Property Managers & Realtors", m("/for/property-managers")]]} />
-          <FooterColumn title="Our platforms" items={[["Magen Alert", "https://magenalert.com", true], ["Travel Safety Watch", "https://travelsafetywatch.com", true], ["TravelPlay", "https://travelplay.fun", true]]} />
+          <FooterColumn title="ELEVEX" items={[["Our Work", m("/work")], ["How It Works", m("/how-it-works")], ["Free Apps", appsLink("footer")], ["Home", m("/")]]} />
           <div className="mt-6 md:mt-0">
             <h3 className="text-sm font-extrabold">Contact</h3>
             <ul className="mt-1 md:mt-3 md:space-y-1">

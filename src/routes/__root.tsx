@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ChatProvider } from "@/components/chat-provider";
 import { CurrencyProvider } from "@/hooks/use-currency";
 import { initGetStartedTracking } from "@/lib/tracking";
+import { ConsentBanner } from "@/components/consent-banner";
 
 
 function NotFoundComponent() {
@@ -128,6 +129,8 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+  try{if(localStorage.getItem('elevex-consent')==='granted')gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-MQXKF515ZZ');`,
           }}
@@ -139,6 +142,8 @@ function RootShell({ children }: { children: ReactNode }) {
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  var _c='';try{_c=localStorage.getItem('elevex-consent')}catch(e){}
+  if(_c!=='granted')fbq('consent','revoke');
   fbq('init','2584415815378384');
   fbq('track','PageView');`,
           }}
@@ -168,6 +173,7 @@ function RootComponent() {
         <ChatProvider>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
+          <ConsentBanner />
         </ChatProvider>
       </CurrencyProvider>
     </QueryClientProvider>

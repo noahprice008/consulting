@@ -1,4 +1,5 @@
 import { trackLead } from "@/lib/tracking";
+import { mainLink } from "@/lib/site-links";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
@@ -414,6 +415,11 @@ function ConsultationForm() {
         >
           Wrong address? Go back
         </button>
+        <div className="mt-6 rounded-xl bg-muted/50 p-4">
+          <p className="text-sm font-bold">While you wait, see what we build</p>
+          <p className="mt-1 text-sm text-muted-foreground">Real apps, websites and social media, designed, built and run by ELEVEX.</p>
+          <a href={mainLink("/work", "consult-thanks")} className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">See our work</a>
+        </div>
         <a href="#top" className="mt-6 block text-sm font-semibold text-primary underline-offset-4 hover:underline">Back to the top</a>
       </div>
     );

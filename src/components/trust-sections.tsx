@@ -15,7 +15,7 @@ export function FounderSection({ compact = false }: { compact?: boolean }) {
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-electric/30 via-primary/10 to-transparent blur-2xl" aria-hidden="true" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border bg-navy">
             {FOUNDER_PHOTO ? (
-              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, Founder and Lead Developer of ELEVEX`} width={800} height={1000} loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={FOUNDER_PHOTO} alt={`${FOUNDER_NAME}, Lead Developer of ELEVEX`} width={800} height={1000} loading="lazy" className="h-full w-full object-cover object-top" />
             ) : (
               <FounderPlaceholder />
             )}
@@ -39,7 +39,7 @@ export function FounderSection({ compact = false }: { compact?: boolean }) {
             </blockquote>
             <figcaption className="mt-4 text-sm">
               <span className="font-extrabold">{FOUNDER_NAME}</span>
-              <span className="text-muted-foreground"> · Founder & Lead Developer, ELEVEX</span>
+              <span className="text-muted-foreground"> · Lead Developer, ELEVEX</span>
             </figcaption>
           </figure>
         </div>

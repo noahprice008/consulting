@@ -134,7 +134,7 @@ function AutomationConsultationPage() {
             Let's find out how much time you could save.
           </h2>
           <p className="mt-3 text-base text-foreground/80 md:text-lg">
-            Tap your answers and we'll email you our consultation options and prices.
+            Tap your answers and we'll email you our consultation options.
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-foreground/80">
             {["About 1 minute", "No payment required", "No obligation"].map((point) => (
@@ -179,7 +179,7 @@ function AutomationConsultationPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, with prices, by email once you've answered the questions above. Want the 1-month Full Picture? Reply to that email and we'll quote you.</p>
+          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, by email once you've answered the questions above. Want the 1-month Full Picture? Reply to that email and we'll quote you.</p>
         </div>
         <div className="relative z-10 mx-auto max-w-4xl px-5 lg:px-8">
           <div className="border-l-4 border-electric pl-5">
@@ -245,7 +245,7 @@ const initialValues: FormValues = {
   website: "",
 };
 
-const STEP_TITLES = ["What takes up most of your working day?", "About your business", "Where should we send your prices?"] as const;
+const STEP_TITLES = ["What takes up most of your working day?", "About your business", "Where should we send your options?"] as const;
 
 /** Picks the plan to highlight in the email. Hours lost matters most, a bigger team nudges it up. */
 function recommendTier(values: FormValues): TierId {
@@ -406,7 +406,7 @@ function ConsultationForm() {
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
         <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Please check your inbox.</h3>
-        <p className="mt-3 text-lg text-foreground/85">We've sent your options, prices and how it all works to <span className="font-bold">{values.email.trim()}</span>.</p>
+        <p className="mt-3 text-lg text-foreground/85">We've sent your options and how it all works to <span className="font-bold">{values.email.trim()}</span>.</p>
         <p className="mt-3 text-sm text-muted-foreground">It comes from ELEVEX. Can't find it? Check your spam or promotions folder.</p>
         <button
           type="button"
@@ -526,7 +526,7 @@ function ConsultationForm() {
                 aria-invalid={Boolean(errors.email)}
                 className={fieldClassName}
               />
-              <p className="mt-2 text-sm text-muted-foreground">We'll email your prices here.</p>
+              <p className="mt-2 text-sm text-muted-foreground">We'll email your options here.</p>
               {errors.email && <p className={errorClassName}>{errors.email}</p>}
             </div>
             {showWebsite ? (
@@ -565,7 +565,7 @@ function ConsultationForm() {
         )}
         {last ? (
           <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
-            {submitting ? "Sending…" : "Send your prices"}
+            {submitting ? "Sending…" : "Send your options"}
           </Button>
         ) : (
           <Button type="button" size="lg" onClick={goNext} className="w-full sm:w-auto">Next</Button>

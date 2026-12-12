@@ -6,22 +6,67 @@
 type Fbq = (...args: unknown[]) => void;
 type Gtag = (...args: unknown[]) => void;
 
-function fire(meta: [string, string], ga: string) {
+function fire(meta: [string, string], ga: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   try {
     const w = window as unknown as { fbq?: Fbq; gtag?: Gtag };
-    w.fbq?.(meta[0], meta[1]);
-    w.gtag?.("event", ga);
+    if (params) {
+      w.fbq?.(meta[0], meta[1], params);
+      w.gtag?.("event", ga, params);
+    } else {
+      w.fbq?.(meta[0], meta[1]);
+      w.gtag?.("event", ga);
+    }
   } catch {
     /* tracking must never break the page */
   }
 }
 
-/** A visitor tapped a "Get Started" button or link. */
+/** A visitor tapped a "Get Started" or discovery button or link. */
 export const trackGetStarted = () => fire(["trackCustom", "GetStartedClick"], "get_started_click");
 
 /** The intake was submitted and the server accepted it. Call only after success. */
 export const trackLead = () => fire(["track", "Lead"], "generate_lead");
+
+/** The visitor touched the discovery form for the first time. */
+export const trackDiscoveryStart = () => fire(["trackCustom", "DiscoveryStart"], "discovery_start");
+
+/** The visitor moved on to stage 2 or 3 of the discovery form. */
+export const trackDiscoveryStep = (step: number) => fire(["trackCustom", "DiscoveryStep"], "discovery_step", { step });
+
+const ATTRIBUTION_KEY = "elevex-attribution";
+const ATTRIBUTION_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "need"] as const;
+
+/**
+ * Remembers which advert brought the visitor (UTM tags, Meta click id, ?need=) for this tab, so it
+ * can ride along with the intake. First touch wins. Never throws.
+ */
+export function captureAttribution(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (sessionStorage.getItem(ATTRIBUTION_KEY)) return;
+    const query = new URLSearchParams(window.location.search);
+    const found: Record<string, string> = {};
+    for (const key of ATTRIBUTION_PARAMS) {
+      const value = query.get(key);
+      if (value) found[key] = value.slice(0, 200);
+    }
+    if (document.referrer) found["referrer"] = document.referrer.slice(0, 300);
+    if (Object.keys(found).length > 0) sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(found));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** The saved advert details, or an empty object. */
+export function getAttribution(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  try {
+    return JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
 
 /** One delegated listener covers every "Get Started" control on the page. Returns a cleanup. */
 export function initGetStartedTracking(): () => void {
@@ -30,7 +75,7 @@ export function initGetStartedTracking(): () => void {
     const el = (event.target as HTMLElement | null)?.closest?.("a,button,[role=button]");
     if (!el) return;
     const label = `${el.getAttribute("aria-label") ?? ""} ${el.textContent ?? ""}`.trim();
-    if (/^get started/i.test(label)) trackGetStarted();
+    if (/^(get started|start discovery|discover what)/i.test(label)) trackGetStarted();
   };
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);

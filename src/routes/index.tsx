@@ -1,23 +1,28 @@
-import { trackLead } from "@/lib/tracking";
+import { trackLead, trackDiscoveryStart, trackDiscoveryStep, captureAttribution, getAttribution } from "@/lib/tracking";
 import { mainLink } from "@/lib/site-links";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarClock, Check, FileText, Inbox, Receipt, Repeat, Unplug, UserPlus } from "lucide-react";
 import { DarkSurface } from "@/components/page-blocks";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
-const title = "AI & Automation Consultation | ELEVEX";
-const pageDescription = "Find where AI and automation can save your business time with a 1-day or 1-week ELEVEX consultation. A 1-month version is available on quotation.";
+const title = "Business Discovery: find where AI and automation save you time | ELEVEX";
+const pageDescription = "Most businesses don't know how much of their day could run itself. Start a free discovery with ELEVEX, then we build the fix for you. Consultation fee credited towards your build.";
 const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { need?: string } => {
+    const need = search["need"];
+    return typeof need === "string" ? { need } : {};
+  },
   head: () => ({
     meta: [
       { title },
@@ -33,10 +38,39 @@ export const Route = createFileRoute("/")({
   component: AutomationConsultationPage,
 });
 
+export const CTA_LABEL = "Discover What's Possible";
+const CTA_NOTE = "Free to start · about 1 minute · no obligation";
+
+/** Ad-matched hero lines, picked with /?need=… so each advert lands on a headline that echoes it. */
+const NEEDS = {
+  admin: { headline: "How much of your admin could run itself?", area: "Admin and paperwork" },
+  leads: { headline: "How many leads are slipping through the cracks?", area: "Following up leads and quotes" },
+  bookings: { headline: "Still handling bookings and messages by hand?", area: "Customer messages and bookings" },
+  invoices: { headline: "Still chasing invoices and payments by hand?", area: "Invoicing and payments" },
+  reports: { headline: "Spending hours on reports and spreadsheets?", area: "Reports and spreadsheets" },
+} as const;
+type NeedId = keyof typeof NEEDS;
+const DEFAULT_HEADLINE = "Most businesses don't know how much of their day could run itself.";
+
+const PROBLEMS = [
+  { icon: Inbox, title: "Endless messages", text: "Emails, enquiries and customer follow-ups." },
+  { icon: FileText, title: "Repetitive admin", text: "Paperwork, spreadsheets and data entry." },
+  { icon: CalendarClock, title: "Time-consuming routines", text: "Bookings, reminders and scheduling." },
+  { icon: Unplug, title: "Disconnected systems", text: "Too many tools doing too little together." },
+] as const;
+
 const STEPS = [
-  { name: "You Tell Us", description: "A few taps, then a 3-minute check-in each day. No logins, no system access." },
-  { name: "We Identify", description: "We show you what can be simplified or automated." },
-  { name: "We Deliver", description: "We build and set up the fix for you." },
+  { name: "Discover.", description: "We get to know your business, your daily routines, your tools and the tasks that take your time." },
+  { name: "Simplify.", description: "We identify what can be improved, connected or automated, with a clear plan and estimated time savings." },
+  { name: "Deliver.", description: "We build, connect and set up the agreed solutions. You don't work out the technology alone." },
+] as const;
+
+const FAQS = [
+  { q: "Do I need to understand AI or technology?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
+  { q: "Is the discovery free?", a: "Yes. Answering the questions costs nothing and carries no obligation. We then email you our consultation options, and you choose whether to go ahead." },
+  { q: "What happens after I answer the questions?", a: "You'll get an email from ELEVEX with your options and how it all works. Pick the one that suits you, and we take it from there." },
+  { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
+  { q: "What happens to my consultation fee if I build with ELEVEX?", a: "It becomes build credit. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again. Yes, we build it too." },
 ] as const;
 
 /** Phone-only bar that appears after the hero and hides while the questions are on screen. */
@@ -69,13 +103,21 @@ function StickyStart() {
       }`}
     >
       <Button asChild size="lg" className="w-full">
-        <a href="#consultation" tabIndex={show ? 0 : -1}>Get Started</a>
+        <a href="#consultation" tabIndex={show ? 0 : -1}>{CTA_LABEL}</a>
       </Button>
     </div>
   );
 }
 
 function AutomationConsultationPage() {
+  const { need } = Route.useSearch();
+  const needId = (need && need in NEEDS ? need : undefined) as NeedId | undefined;
+  const headline = needId ? NEEDS[needId].headline : DEFAULT_HEADLINE;
+
+  useEffect(() => {
+    captureAttribution();
+  }, []);
+
   return (
     <>
     <SiteHeader />
@@ -84,34 +126,56 @@ function AutomationConsultationPage() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
           <div className="h-[4.5rem]" aria-hidden="true" />
           <div id="hero" className="max-w-4xl pb-12 pt-10 lg:pb-20 lg:pt-16">
-            <p className="mb-3 text-sm font-bold text-electric">ELEVEX CONSULTING</p>
-            <h1 className="text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">
-              You could be saving hours every week without even knowing it.
-            </h1>
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-electric">ELEVEX Consulting</p>
+            <h1 className="text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">{headline}</h1>
             <p className="mt-4 max-w-2xl text-lg text-cloud/85 md:text-xl">
-              Most businesses don't know what AI and automation can do for them. We find where you're losing time, then build and set up the fix for you.
+              We discover where AI, automation and smarter systems can save you valuable time. Then we build and set up the fix for you.
             </p>
-            <p className="mt-6 text-xl font-extrabold text-cloud md:text-2xl">
-              <span className="inline-block">Less Work.</span> <span className="inline-block">More Time.</span> <span className="inline-block">Peace of Mind.</span>
+            <p className="mt-5 text-xl font-extrabold text-cloud md:text-2xl">
+              <span className="inline-block">Better Systems.</span> <span className="inline-block">Smarter Work.</span> <span className="inline-block">More Time.</span>
             </p>
-            <div className="mt-6">
+            <div className="mt-7">
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="#consultation">Get Started</a>
+                <a href="#consultation">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
               </Button>
-              <p className="mt-3 text-sm text-cloud/70">A few taps. About a minute. No payment details.</p>
+              <p className="mt-3 text-sm text-cloud/70">{CTA_NOTE}</p>
+              <p className="mt-1 text-sm font-semibold text-electric">Your consultation fee is credited towards your build.</p>
             </div>
           </div>
         </div>
       </DarkSurface>
 
+      <section id="problem" aria-labelledby="problem-heading" className="scroll-mt-20 border-b bg-background py-10 md:py-16">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-widest text-primary">The opportunity</p>
+          <h2 id="problem-heading" className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight md:text-4xl">
+            Running a business shouldn't mean doing everything manually.
+          </h2>
+          <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROBLEMS.map(({ icon: Icon, title: t, text }) => (
+              <li key={t} className="flex gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-base font-extrabold">{t}</h3>
+                  <p className="text-sm text-foreground/75">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-3xl text-base font-semibold md:text-lg">
+            You don't need to understand AI. That's our job. No technical knowledge required.
+          </p>
+        </div>
+      </section>
+
       <section id="how" aria-labelledby="answer-heading" className="scroll-mt-20 border-b bg-secondary py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <h2 id="answer-heading" className="max-w-3xl text-2xl font-extrabold leading-tight md:text-4xl">
-            You don't need to understand AI. That's our job.
+          <p className="text-sm font-bold uppercase tracking-widest text-primary">The ELEVEX approach</p>
+          <h2 id="answer-heading" className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight md:text-4xl">
+            Simple from start to finish.
           </h2>
-          <p className="mt-3 max-w-3xl text-base text-foreground/80 md:text-lg">
-            We watch how your business really runs, show you where the time goes and build the fix. No technical knowledge needed.
-          </p>
           <ol aria-label="How it works" className="mt-6 grid gap-4 md:grid-cols-3 md:gap-0">
             {STEPS.map((step, index) => (
               <li key={step.name} className="flex gap-4 border-t border-primary/20 pt-4 first:border-t-0 first:pt-0 md:block md:border-l md:border-t-0 md:border-primary/25 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
@@ -125,68 +189,104 @@ function AutomationConsultationPage() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 text-sm font-semibold text-foreground/70">No complicated setup. No system access. No technical expertise required.</p>
         </div>
       </section>
 
-      <section id="consultation" aria-labelledby="form-heading" className="scroll-mt-20 border-b bg-background py-10 md:py-16">
-        <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 id="form-heading" className="text-3xl font-extrabold leading-tight md:text-5xl">
-            Let's find out how much time you could save.
+      <section id="consultation" aria-labelledby="form-heading" className="relative scroll-mt-20 overflow-hidden bg-navy py-12 text-cloud md:py-20">
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-electric">ELEVEX / Business Discovery</p>
+          <h2 id="form-heading" className="mt-3 text-center text-3xl font-extrabold leading-tight md:text-5xl">
+            A smarter business starts here.
           </h2>
-          <p className="mt-3 text-base text-foreground/80 md:text-lg">
-            Tap your answers and we'll email you our consultation options.
+          <p className="mx-auto mt-3 max-w-xl text-center text-base text-cloud/85 md:text-lg">
+            Tell us a little about how your business works. We'll recommend the right consultation options to uncover where time can be saved and work made simpler.
           </p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-foreground/80">
-            {["About 1 minute", "No payment required", "No obligation"].map((point) => (
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold text-cloud/85">
+            {["About 1 minute", "Free to start", "No obligation"].map((point) => (
               <li key={point} className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" strokeWidth={2.5} aria-hidden="true" />
+                <Check className="size-4 text-electric" strokeWidth={2.5} aria-hidden="true" />
                 {point}
               </li>
             ))}
           </ul>
-          <ConsultationForm />
-          <p className="mt-4 text-sm text-foreground/70">
-            Built on our own tools. Safe by design: no logins, no system access, no private content. Deleted 30 days after delivery.
+          <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
+          <p className="mt-4 text-center text-sm text-cloud/70">
+            Private and secure by design. No logins, no system access, no private content needed. Deleted 30 days after delivery.
           </p>
         </div>
       </section>
 
-      <section id="options" aria-labelledby="options-heading" className="relative scroll-mt-20 overflow-hidden bg-navy py-10 text-cloud md:py-16">
-        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative z-10 mx-auto max-w-7xl px-5 pb-6 lg:px-8 md:pb-10">
-          <h2 id="options-heading" className="max-w-3xl text-2xl font-extrabold leading-tight md:text-4xl">
-            Every business is different. So is our approach.
+      <section id="options" aria-labelledby="options-heading" className="scroll-mt-20 border-b bg-background py-10 md:py-16">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <p className="text-sm font-bold uppercase tracking-widest text-primary">The ELEVEX advantage</p>
+          <h2 id="options-heading" className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight md:text-4xl">
+            We don't just show what's possible. We make it happen.
           </h2>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3 md:gap-0">
-            {Object.values(CONSULTATION_TIERS).map((option) => (
-              <li key={option.name} className="border-t border-cloud/15 pt-4 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-electric/30 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
-                <p className="text-sm font-extrabold uppercase tracking-widest text-electric">
-                  {option.duration}
-                  {!option.available && <span className="ml-2 rounded-full border border-electric/50 px-2 py-0.5 text-xs normal-case tracking-normal">On quotation</span>}
-                </p>
-                <h3 className="mt-1 text-xl font-extrabold md:text-2xl">{option.name}</h3>
-                <p className="mt-1 text-base text-cloud/80">{option.description}</p>
-                {option.available && (
-                  <ul className="mt-3 space-y-1.5 text-sm text-cloud/80">
-                    {option.features.slice(0, 4).map((feature) => (
-                      <li key={feature} className="flex gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-electric" strokeWidth={2.5} aria-hidden="true" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+          <ol aria-label="Discover, consult, build" className="mt-6 grid gap-4 md:grid-cols-3 md:gap-0">
+            {[
+              { n: "Discover", d: "Understand your business, your needs and your challenges.", note: "Free · about 1 minute" },
+              {
+                n: "Consult",
+                d: "Find the opportunities and what AI and automation can improve.",
+                note: `${CONSULTATION_TIERS.snapshot.name} · ${CONSULTATION_TIERS.routine.name} · ${CONSULTATION_TIERS.deep.name}`,
+              },
+              { n: "Build", d: "We develop and set up the right solutions for your business.", note: "Your consultation fee is credited" },
+            ].map((item, index) => (
+              <li key={item.n} className="border-t border-primary/20 pt-4 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:border-primary/25 md:px-8 md:pt-0 md:first:border-l-0 md:first:pl-0">
+                <p className="text-sm font-extrabold uppercase tracking-widest text-primary">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-1 text-xl font-extrabold md:text-2xl">{item.n}</h3>
+                <p className="mt-1 text-base text-foreground/80">{item.d}</p>
+                <p className="mt-2 text-sm font-semibold text-foreground/70">{item.note}</p>
               </li>
             ))}
-          </ul>
-          <p className="mt-6 text-sm text-cloud/70">You'll get Quick Look and Working Week, by email once you've answered the questions above. Want the 1-month Full Picture? Reply to that email and we'll quote you.</p>
-        </div>
-        <div className="relative z-10 mx-auto max-w-4xl px-5 lg:px-8">
-          <div className="border-l-4 border-electric pl-5">
-            <h3 className="text-xl font-extrabold md:text-2xl">Your consultation fee goes towards your solution.</h3>
-            <p className="mt-2 text-base text-cloud/85 md:text-lg">
-              Build with ELEVEX and we'll credit your consultation fee towards the cost of the build, up to its full value. No double paying.
+          </ol>
+          <div className="mt-8 max-w-3xl border-l-4 border-primary pl-5">
+            <h3 className="text-xl font-extrabold md:text-2xl">Consultation fees become build credit.</h3>
+            <p className="mt-2 text-base text-foreground/85 md:text-lg">
+              Build with ELEVEX and your consultation fee is deducted from the cost of your solution, up to the full value of the build. No double paying. You'll get Quick Look and Working Week by email once you've answered the questions above, and Full Picture is available on quotation.
             </p>
+            <Button asChild size="lg" className="mt-5 w-full sm:w-auto">
+              <a href="#consultation">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" aria-label="The person behind ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">
+          <img src="/founder.webp" alt="Noah Price, Founder and Lead Developer of ELEVEX" width={800} height={1000} loading="lazy" className="size-28 shrink-0 rounded-full border-2 border-primary/40 object-cover object-top sm:size-36" />
+          <figure>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary">The person behind ELEVEX</p>
+            <blockquote className="mt-2 text-lg font-semibold leading-relaxed md:text-xl">
+              “Technology should make life easier, not more complicated. I lead every ELEVEX project personally, from the first call to launch and beyond.”
+            </blockquote>
+            <figcaption className="mt-3 text-sm">
+              <span className="font-extrabold">Noah Price</span>
+              <span className="text-muted-foreground"> · Founder and Lead Developer, ELEVEX</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-background py-10 md:py-16">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <h2 id="faq-heading" className="text-2xl font-extrabold leading-tight md:text-4xl">A few things worth knowing.</h2>
+          <Accordion type="single" collapsible className="mt-5">
+            {FAQS.map((item, index) => (
+              <AccordionItem key={item.q} value={`faq-${index}`}>
+                <AccordionTrigger className="py-4 text-left text-base font-bold md:text-lg">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-base text-foreground/80">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="mt-10 text-center">
+            <p className="text-xl font-extrabold md:text-2xl">Less time running the business. More time for what matters.</p>
+            <Button asChild size="lg" className="mt-5 w-full sm:w-auto">
+              <a href="#consultation">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
+            </Button>
+            <p className="mt-3 text-sm text-foreground/70">{CTA_NOTE}</p>
           </div>
         </div>
       </section>
@@ -205,7 +305,9 @@ const AREAS = [
   "Customer messages and bookings",
   "Invoicing and payments",
   "Reports and spreadsheets",
+  "Other repetitive tasks",
 ] as const;
+const AREA_ICONS = [FileText, UserPlus, CalendarClock, Receipt, BarChart3, Repeat] as const;
 const TOOLS = [
   "Excel",
   "Google Sheets or Drive",
@@ -245,7 +347,11 @@ const initialValues: FormValues = {
   website: "",
 };
 
-const STEP_TITLES = ["What takes up most of your working day?", "About your business", "Where should we send your options?"] as const;
+const STAGES = [
+  { label: "Daily tasks", title: "What keeps you busy?" },
+  { label: "Your business", title: "About your business" },
+  { label: "Final details", title: "Where should we send your options?" },
+] as const;
 
 /** Picks the plan to highlight in the email. Hours lost matters most, a bigger team nudges it up. */
 function recommendTier(values: FormValues): TierId {
@@ -274,9 +380,28 @@ function Chip({ label, selected, onToggle }: { label: string; selected: boolean;
   );
 }
 
-function ConsultationForm() {
+function AreaCard({ label, icon: Icon, selected, onToggle }: { label: string; icon: (typeof AREA_ICONS)[number]; selected: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onToggle}
+      className={`flex min-h-14 items-center gap-3 rounded-xl border px-3 py-3 text-left text-sm font-semibold transition-colors ${
+        selected ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary" : "bg-background hover:border-primary/50"
+      }`}
+    >
+      <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"}`}>
+        {selected ? <Check className="size-5" strokeWidth={3} aria-hidden="true" /> : <Icon className="size-5" aria-hidden="true" />}
+      </span>
+      {label}
+    </button>
+  );
+}
+
+function ConsultationForm({ needArea }: { needArea?: string }) {
   const { currency } = useLocalizedPrice();
-  const [values, setValues] = useState<FormValues>(initialValues);
+  const [values, setValues] = useState<FormValues>({ ...initialValues, areas: needArea ? [needArea] : [] });
+  const started = useRef(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
@@ -294,6 +419,10 @@ function ConsultationForm() {
   }, [sent]);
 
   function updateField<K extends keyof FormValues>(field: K, value: FormValues[K]) {
+    if (!started.current) {
+      started.current = true;
+      trackDiscoveryStart();
+    }
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => {
       if (!current[field]) return current;
@@ -338,6 +467,7 @@ function ConsultationForm() {
     const found = validate(step);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
+    trackDiscoveryStep(step + 2);
     setStep((current) => current + 1);
     topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }
@@ -370,6 +500,7 @@ function ConsultationForm() {
       notes: values.notes.trim(),
       hoursLost: values.hoursLost,
       currency,
+      ...getAttribution(),
       company: honeypot,
       submittedAt: new Date().toISOString(),
     };
@@ -427,40 +558,44 @@ function ConsultationForm() {
 
   const fieldClassName = "mt-2 h-12 rounded-xl bg-card px-4 text-base";
   const errorClassName = "mt-2 text-sm font-semibold text-destructive";
-  const last = step === STEP_TITLES.length - 1;
+  const last = step === STAGES.length - 1;
   const legend = "text-sm font-bold";
 
   return (
-    <form onSubmit={handleSubmit} noValidate ref={topRef as React.RefObject<HTMLFormElement & HTMLDivElement>} className="relative mt-6 scroll-mt-24 rounded-2xl border bg-card p-5 md:p-8">
-      <p className="text-sm font-bold text-primary">Step {step + 1} of {STEP_TITLES.length}</p>
-      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${((step + 1) / STEP_TITLES.length) * 100}%` }} />
-      </div>
-      <h3 className="mt-4 text-xl font-extrabold md:text-2xl">{STEP_TITLES[step]}</h3>
+    <form onSubmit={handleSubmit} noValidate ref={topRef as React.RefObject<HTMLFormElement & HTMLDivElement>} className="relative mx-auto mt-7 max-w-[720px] scroll-mt-24 rounded-2xl bg-card p-5 text-card-foreground shadow-2xl shadow-black/40 md:p-8">
+      <ol aria-label={`Step ${step + 1} of ${STAGES.length}`} className="grid grid-cols-3 gap-2">
+        {STAGES.map((stage, index) => (
+          <li key={stage.label} aria-current={index === step ? "step" : undefined}>
+            <div className={`h-1.5 w-full rounded-full transition-colors ${index <= step ? "bg-primary" : "bg-secondary"}`} aria-hidden="true" />
+            <p className={`mt-2 text-xs font-bold sm:text-sm ${index === step ? "text-primary" : "text-muted-foreground"}`}>{index + 1}. {stage.label}</p>
+          </li>
+        ))}
+      </ol>
+      <h3 className="mt-5 text-xl font-extrabold md:text-2xl">{STAGES[step]?.title}</h3>
 
       <div className="mt-5 grid gap-6">
         {step === 0 && (
           <>
             <fieldset aria-describedby={errors.areas ? "areas-error" : undefined}>
-              <legend className={legend}>Tap all that apply.</legend>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {AREAS.map((area) => (
-                  <Chip key={area} label={area} selected={values.areas.includes(area)} onToggle={() => toggleIn("areas", area)} />
+              <legend className={legend}>Select all the tasks that regularly take up your time.</legend>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                {AREAS.map((area, index) => (
+                  <AreaCard key={area} label={area} icon={AREA_ICONS[index] ?? FileText} selected={values.areas.includes(area)} onToggle={() => toggleIn("areas", area)} />
                 ))}
               </div>
               {errors.areas && <p id="areas-error" className={errorClassName}>{errors.areas}</p>}
             </fieldset>
             <fieldset>
-              <legend className={legend}>What do you use today? <span className="font-normal text-muted-foreground">Tap any, or skip. You don't have to choose.</span></legend>
+              <legend className={legend}>Which tools do you currently use? <span className="font-normal text-muted-foreground">Optional. No technical knowledge needed.</span></legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {TOOLS.map((tool) => (
                   <Chip key={tool} label={tool} selected={values.tools.includes(tool)} onToggle={() => toggleIn("tools", tool)} />
                 ))}
               </div>
-              <label htmlFor="notes" className="mt-4 block text-sm font-bold">Something else? <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <label htmlFor="notes" className="mt-4 block text-sm font-bold">Anything else we should know? <span className="font-normal text-muted-foreground">(optional)</span></label>
               <Input
                 id="notes"
-                placeholder="Another tool, or anything you'd like us to know"
+                placeholder="Other tools or daily frustrations"
                 value={values.notes}
                 onChange={(event) => updateField("notes", event.target.value)}
                 maxLength={300}
@@ -558,17 +693,18 @@ function ConsultationForm() {
         )}
       </div>
 
+      {last && <p className="mt-4 rounded-xl bg-primary/10 p-3 text-sm font-semibold">Good to know: if you build with ELEVEX, your consultation fee is credited towards your build.</p>}
       {submitError && <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 p-4 text-sm font-semibold text-destructive">{submitError}</p>}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {step > 0 && (
           <Button type="button" variant="ghost" size="lg" onClick={goBack}>Back</Button>
         )}
         {last ? (
-          <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
+          <Button key="send" type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
             {submitting ? "Sending…" : "Send your options"}
           </Button>
         ) : (
-          <Button type="button" size="lg" onClick={goNext} className="w-full sm:w-auto">Next</Button>
+          <Button key="next" type="button" size="lg" onClick={goNext} className="w-full sm:w-auto">Continue</Button>
         )}
       </div>
     </form>

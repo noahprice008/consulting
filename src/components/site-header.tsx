@@ -14,8 +14,8 @@ const groups: Group[] = [
     title: "On this page",
     items: [
       ["How it works", "#how"],
-      ["Options", "#options"],
-      ["Start your consultation", "#consultation"],
+      ["The advantage", "#options"],
+      ["Start your discovery", "#consultation"],
     ],
   },
   {
@@ -25,7 +25,7 @@ const groups: Group[] = [
       ["Our Work", mainLink("/work")],
       ["How It Works", mainLink("/how-it-works")],
       ["Free Apps", appsLink()],
-      ["Get Started", "#consultation"],
+      ["Start Discovery", "#consultation"],
     ],
   },
   {

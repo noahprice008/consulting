@@ -22,7 +22,7 @@ import { projects, type Project } from "@/lib/work";
 
 /** Every call-to-action goes to the intake form, which feeds the n8n workflow. */
 export const BOOK_HREF = "#consultation";
-export const BOOK_LABEL = "Get Started";
+export const BOOK_LABEL = "Start Discovery";
 
 /**
  * Set when a button has already opened the intake itself, so the page-wide

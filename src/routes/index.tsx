@@ -1,3 +1,4 @@
+import { trackLead } from "@/lib/tracking";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
@@ -381,6 +382,7 @@ function ConsultationForm() {
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+      trackLead();
       setSent(true);
     } catch (error) {
       console.error("ELEVEX consultation submission failed", error);

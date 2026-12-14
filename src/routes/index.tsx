@@ -483,7 +483,7 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
     const found = validate(2);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    const honeypot = (event?.currentTarget.elements.namedItem("company") as HTMLInputElement | null)?.value ?? "";
+    const honeypot = (event?.currentTarget.elements.namedItem("hp-ref") as HTMLInputElement | null)?.value ?? "";
 
     const tier = CONSULTATION_TIERS[recommendTier(values)];
     const payload = {
@@ -686,8 +686,8 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
               </button>
             )}
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-              <label htmlFor="company">Company</label>
-              <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+              <label htmlFor="hp-ref">Leave this field empty</label>
+              <input id="hp-ref" name="hp-ref" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-form-type="other" />
             </div>
           </>
         )}

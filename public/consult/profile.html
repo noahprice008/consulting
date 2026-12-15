@@ -8,7 +8,7 @@
 <div id="bad" class="card hide"><h1>This link is not active yet</h1><p>If you have just paid, please allow a little time for us to confirm it. If you think this is a mistake, reply to your ELEVEX email and we will sort it out.</p></div>
 <form id="form" class="hide" novalidate>
 <h1 id="hi">A few quick questions</h1>
-<p>It takes about 2 minutes. Skip anything you would rather not answer.</p>
+<p>This is where your toolkit starts to take shape: your answers tell us what to design for you. It takes about 2 minutes, and you can skip anything you would rather not answer.</p>
 <div class="safe"><strong>Safe by design.</strong> We never connect to your systems, never ask for passwords or logins, and never need to see private business content.</div>
 
 <label class="q" for="business">What does your business do?</label>
@@ -16,11 +16,12 @@
 
 <label class="q">How big is your team?</label>
 <div class="chips" data-single="team">
-<button type="button" class="chip" aria-pressed="false">Just me</button><button type="button" class="chip" aria-pressed="false">2 to 5</button><button type="button" class="chip" aria-pressed="false">6 to 20</button><button type="button" class="chip" aria-pressed="false">21 or more</button></div>
+<button type="button" class="chip" aria-pressed="false">Just me</button><button type="button" class="chip" aria-pressed="false">2 to 5</button><button type="button" class="chip" aria-pressed="false">6 to 20</button><button type="button" class="chip" aria-pressed="false">More than 20</button></div>
 
 <label class="q">Which tools do you use most? <span style="font-weight:600;color:var(--mute)">(optional, tap any)</span></label>
+<p class="hint" id="prenote" hidden>We have pre-selected what you told us earlier. Change anything that is not right.</p>
 <div class="chips" data-multi="tools">
-<button type="button" class="chip" aria-pressed="false">Excel</button><button type="button" class="chip" aria-pressed="false">Microsoft 365</button><button type="button" class="chip" aria-pressed="false">Google Workspace</button><button type="button" class="chip" aria-pressed="false">WhatsApp</button><button type="button" class="chip" aria-pressed="false">Email</button><button type="button" class="chip" aria-pressed="false">Accounting software</button><button type="button" class="chip" aria-pressed="false">A CRM</button><button type="button" class="chip" aria-pressed="false">Online store</button></div>
+<button type="button" class="chip" aria-pressed="false">Excel</button><button type="button" class="chip" aria-pressed="false">Google Sheets or Drive</button><button type="button" class="chip" aria-pressed="false">Microsoft 365</button><button type="button" class="chip" aria-pressed="false">Gmail or Outlook</button><button type="button" class="chip" aria-pressed="false">WhatsApp</button><button type="button" class="chip" aria-pressed="false">QuickBooks or Xero</button><button type="button" class="chip" aria-pressed="false">A booking app</button><button type="button" class="chip" aria-pressed="false">Paper or notebook</button></div>
 <input type="text" id="toolsOther" maxlength="150" placeholder="Something else? (optional)" style="margin-top:10px">
 
 <label class="q">What would help you most? <span style="font-weight:600;color:var(--mute)">(optional, tap any)</span></label>
@@ -51,6 +52,11 @@ if(!/^[A-Za-z0-9-]{8,64}$/.test(rid)){show('bad')}else{
  fetch(API+'consult-profile-info?r='+encodeURIComponent(rid)).then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok){show('bad');return}
   if(d.business){$('business').value=d.business}
+  var pre=false;
+  if(d.tools){String(d.tools).split(',').map(function(x){return x.trim()}).forEach(function(t){
+   document.querySelectorAll('[data-multi="tools"] .chip').forEach(function(c){if(c.textContent===t){c.setAttribute('aria-pressed','true');pre=true}})})}
+  if(d.team){document.querySelectorAll('[data-single="team"] .chip').forEach(function(c){if(c.textContent===d.team){c.setAttribute('aria-pressed','true');pre=true}})}
+  if(pre){$('prenote').hidden=false}
   $('hi').textContent=d.name?('Hi '+d.name+', a few quick questions'):'A few quick questions';
   $('next').href='/consult/log.html?r='+encodeURIComponent(rid);
   if(d.profile_done){$('done').querySelector('p').textContent='You have already told us about your business. Your check-in is ready whenever you are.'; show('done');return}

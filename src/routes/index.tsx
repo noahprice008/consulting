@@ -536,8 +536,9 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Please check your inbox.</h3>
-        <p className="mt-3 text-lg text-foreground/85">We've sent your options and how it all works to <span className="font-bold">{values.email.trim()}</span>.</p>
+        <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Your consultation is being tailored to you.</h3>
+        <p className="mt-3 text-lg text-foreground/85">We've sent your options, and exactly how it all works, to <span className="font-bold">{values.email.trim()}</span>. Choose one with a single click.</p>
+        <p className="mt-3 text-sm text-foreground/75">We read every request personally before anything is invoiced, so your invoice comes from us by hand, not an automated system.</p>
         <p className="mt-3 text-sm text-muted-foreground">It comes from ELEVEX. Can't find it? Check your spam or promotions folder.</p>
         <button
           type="button"

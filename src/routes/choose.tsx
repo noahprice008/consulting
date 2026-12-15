@@ -62,15 +62,25 @@ function ChoosePage() {
             <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold">Thank you. We have your choice.</h1>
-            <p className="mt-3 text-lg text-foreground/80">You chose <strong>{tier.name}</strong>. We'll email your invoice within 24 hours. We've sent you a confirmation too.</p>
+            <h1 className="mt-4 text-3xl font-extrabold">Thank you. We are preparing your {tier.name}.</h1>
+            <p className="mt-3 text-lg text-foreground/80">Your {tier.name} is being tailored to you, and we've emailed you a confirmation.</p>
+            <p className="mt-3 text-base text-foreground/75">We read every request personally before anything is invoiced. That is why your invoice comes from us by hand, within 24 hours, rather than from an automated system. Once it is paid, your toolkit takes shape around your answers.</p>
           </div>
         ) : (
           <>
             <p className="text-sm font-extrabold uppercase tracking-widest text-primary">{tier.duration}</p>
             <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Confirm your choice: {tier.name}</h1>
             <p className="mt-3 text-lg text-foreground/80">{tier.description}</p>
-            <p className="mt-3 text-base text-foreground/75">Nothing is charged now. We'll email your invoice within 24 hours, and start once it is paid.</p>
+            <p className="mt-3 text-base text-foreground/75">Nothing is charged now. Here is exactly how it works, so you know what to expect before you pay.</p>
+            <ol className="mt-5 grid gap-3 rounded-2xl bg-muted/50 p-5 text-base text-foreground/80">
+              <li><strong className="text-foreground">1. We review your details.</strong> We read every request personally before anything is invoiced. That is why your invoice is sent by us by hand, within 24 hours, and not by an automated system.</li>
+              <li><strong className="text-foreground">2. You pay, and we start.</strong> Once your invoice is paid, your {tier.name} begins and your toolkit starts to take shape.</li>
+              <li><strong className="text-foreground">3. You tell us.</strong> A few quick questions, about 2 minutes. The tools you already told us about are pre-selected, and you can change them.</li>
+              <li><strong className="text-foreground">4. You check in.</strong> A short check-in by email, about 3 minutes. Describe the task, never the content. No passwords or customer details, ever.</li>
+              <li><strong className="text-foreground">5. We design your toolkit.</strong> Our own tools add up where your time goes and spot what can be automated, then we shape it into suggestions made for you.</li>
+              <li><strong className="text-foreground">6. You get your plan.</strong> A clear report, also as a PDF, showing what to automate first and what it could save you.</li>
+            </ol>
+            <p className="mt-4 text-sm text-muted-foreground">Safe by design: we never connect to your systems, and your answers are deleted 30 days after your report is delivered.</p>
             {state === "error" && (
               <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 p-4 text-sm font-semibold text-destructive">
                 We couldn't record your choice. Please try again, or reply to our email.

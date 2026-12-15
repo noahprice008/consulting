@@ -28,11 +28,23 @@
 <div class="chips" data-multi="goals">
 <button type="button" class="chip" aria-pressed="false">Save time</button><button type="button" class="chip" aria-pressed="false">Fewer mistakes</button><button type="button" class="chip" aria-pressed="false">Less admin</button><button type="button" class="chip" aria-pressed="false">Handle more customers</button><button type="button" class="chip" aria-pressed="false">Peace of mind</button></div>
 
+<h2 id="schedhead">When should we start?</h2>
+<p class="hint" id="schedintro">We send three short check-ins a day, each one building on the last. Pick a day and the times that suit you.</p>
+<label class="q" for="startDate" id="startq">Start day</label>
+<select id="startDate"></select>
+<label class="q" for="tAm">Morning plan</label>
+<select id="tAm"></select>
+<label class="q" for="tMid">Midday check-in</label>
+<select id="tMid"></select>
+<label class="q" for="tPm">Evening wrap-up</label>
+<select id="tPm"></select>
+<p class="hint" id="tzline" style="margin-top:10px"></p>
+
 <label class="check"><input type="checkbox" id="consent"><span>I understand that ELEVEX never connects to my systems, and I will not enter passwords, card numbers or private customer details. My answers are deleted 30 days after my report is delivered.</span></label>
 <p id="err" class="err hide" role="alert"></p>
 <button class="btn" id="go" type="submit">Save and continue</button>
 </form>
-<div id="done" class="card hide"><h1>Thank you</h1><p>We have what we need. We also sent your first check-in to your inbox, so you can start whenever suits you.</p><a class="btn" id="next" href="#">Start my first check-in</a></div>
+<div id="done" class="card hide"><h1>Thank you, you are all set</h1><p>Your toolkit is starting to take shape from your answers. We have emailed you your schedule, and each check-in will arrive by email at the time you chose, with a personal link.</p></div>
 <p class="foot">ELEVEX &middot; elevex.digital</p>
 </main>
 <script>
@@ -58,16 +70,28 @@ if(!/^[A-Za-z0-9-]{8,64}$/.test(rid)){show('bad')}else{
   if(d.team){document.querySelectorAll('[data-single="team"] .chip').forEach(function(c){if(c.textContent===d.team){c.setAttribute('aria-pressed','true');pre=true}})}
   if(pre){$('prenote').hidden=false}
   $('hi').textContent=d.name?('Hi '+d.name+', a few quick questions'):'A few quick questions';
-  $('next').href='/consult/log.html?r='+encodeURIComponent(rid);
-  if(d.profile_done){$('done').querySelector('p').textContent='You have already told us about your business. Your check-in is ready whenever you are.'; show('done');return}
+  if(d.plan==='week'){$('startq').textContent='First day of your Working Week';$('schedintro').textContent='Your week runs for five days. Each day has three short check-ins, and each one builds on the last. Pick your first day and the times that suit you.'}
+  else{$('startq').textContent='Day of your Quick Look';$('schedintro').textContent='Your Quick Look is one day with three short check-ins, each one building on the last. Pick the day and the times that suit you.'}
+  if(d.profile_done){$('done').querySelector('p').textContent='You have already told us about your business. Your schedule is set, and your check-ins will arrive by email.'; show('done');return}
   show('form');
  }).catch(function(){show('bad')});
 }
+var TZ='Europe/London';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ}catch(x){}
+function ymd(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+(function(){
+ var sd=$('startDate'),now=new Date(),days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ for(var i=1;i<=7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);var o=document.createElement('option');o.value=ymd(d);o.textContent=(i===1?'Tomorrow, ':'')+days[d.getDay()]+' '+d.getDate()+' '+mons[d.getMonth()];sd.appendChild(o)}
+ function fill(id,list,def){var s=$(id);list.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;s.appendChild(o)});s.value=def}
+ fill('tAm',['07:00','07:30','08:00','08:30','09:00','09:30','10:00'],'08:30');
+ fill('tMid',['11:00','11:30','12:00','12:30','13:00','14:00','15:00','16:00'],'12:30');
+ fill('tPm',['17:00','17:30','18:00','18:30','19:00','19:30','20:00','21:00'],'18:30');
+ $('tzline').textContent='These are your local times ('+TZ.replace(/_/g,' ')+'). Not right? Just reply to your ELEVEX email and we will change it.';
+})();
 $('form').addEventListener('submit',function(e){e.preventDefault();
  var err=$('err');err.classList.add('hide');
  if(!$('consent').checked){err.textContent='Please tick the box to continue.';err.classList.remove('hide');return}
  var tools=picked('[data-multi="tools"]');var o=$('toolsOther').value.trim();if(o)tools.push(o);
- var body={id:rid,business:$('business').value.trim(),team:picked('[data-single="team"]')[0]||'',tools:tools,goals:picked('[data-multi="goals"]'),consent:true};
+ var body={id:rid,business:$('business').value.trim(),team:picked('[data-single="team"]')[0]||'',tools:tools,goals:picked('[data-multi="goals"]'),consent:true,tz:TZ,t_am:$('tAm').value,t_mid:$('tMid').value,t_pm:$('tPm').value,start_date:$('startDate').value};
  var go=$('go');go.disabled=true;go.textContent='Saving...';
  fetch(API+'consult-profile-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
   if(d&&d.ok){show('done');window.scrollTo(0,0)}else{throw new Error((d&&d.error)||'x')}

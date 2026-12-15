@@ -14,7 +14,7 @@ export const CONSULTATION_TIERS = {
     price: { usd: 99, gbp: 79 } satisfies Money,
     description: "A first look at your business, your top three ways to save time, and a clear next step.",
     features: [
-      "One day of your work mapped, with a short daily check-in",
+      "One day of your work mapped, with three guided check-ins",
       "Your top 3 automation opportunities, ranked by time saved",
       "Estimated hours saved each week",
       "Your tools and routines recorded, so a build starts where your report ends",
@@ -30,7 +30,7 @@ export const CONSULTATION_TIERS = {
     price: { usd: 299, gbp: 239 } satisfies Money,
     description: "A full working week mapped, with your routines and tools, and a ranked plan of what to automate first.",
     features: [
-      "A full working week mapped, day by day",
+      "A full working week mapped, with three check-ins a day",
       "Your daily routine and schedule mapped",
       "Where your time goes, and which tools you use",
       "A ranked automation plan: what to build first, next and later",

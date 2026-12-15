@@ -75,8 +75,8 @@ function ChoosePage() {
             <ol className="mt-5 grid gap-3 rounded-2xl bg-muted/50 p-5 text-base text-foreground/80">
               <li><strong className="text-foreground">1. We review your details.</strong> We read every request personally before anything is invoiced. That is why your invoice is sent by us by hand, within 24 hours, and not by an automated system.</li>
               <li><strong className="text-foreground">2. You pay, and we start.</strong> Once your invoice is paid, your {tier.name} begins and your toolkit starts to take shape.</li>
-              <li><strong className="text-foreground">3. You tell us.</strong> A few quick questions, about 2 minutes. The tools you already told us about are pre-selected, and you can change them.</li>
-              <li><strong className="text-foreground">4. You check in.</strong> A short check-in by email, about 3 minutes. Describe the task, never the content. No passwords or customer details, ever.</li>
+              <li><strong className="text-foreground">3. You tell us.</strong> A few quick questions, about 2 minutes. The tools you already told us about are pre-selected, and you can change them. You also pick your start day and check-in times.</li>
+              <li><strong className="text-foreground">4. You check in, three times a day.</strong> A morning plan, a midday check-in and an evening wrap-up, by email at the times you choose. Each takes 2 to 3 minutes and builds on the last: we ask how far you got with your list and where you got stuck. Describe the task, never the content. No passwords or customer details, ever.</li>
               <li><strong className="text-foreground">5. We design your toolkit.</strong> Our own tools add up where your time goes and spot what can be automated, then we shape it into suggestions made for you.</li>
               <li><strong className="text-foreground">6. You get your plan.</strong> A clear report, also as a PDF, showing what to automate first and what it could save you.</li>
             </ol>

@@ -13,6 +13,7 @@
 <div class="stats"><div class="card"><div class="big" id="hrs">0</div><small>hours a week you could get back (estimate)</small></div><div class="card"><div class="big" id="days">0</div><small>days of your work mapped</small></div></div>
 <h2>The short version</h2><div class="card"><p id="summary" style="color:var(--navy);margin:0"></p></div>
 <h2>Where your time goes</h2><div class="card"><p id="where"></p><div id="tools"></div></div>
+<div id="stuck-wrap" class="hide"><h2>Where you got stuck</h2><div class="card"><p id="stuck-sum" style="color:var(--navy)"></p><div id="stuck"></div></div></div>
 <h2>What to automate first</h2><div id="ops"></div>
 <div id="nota-wrap" class="hide"><h2>What not to automate</h2><div class="card"><ul id="nota"></ul></div></div>
 <h2>Your next steps</h2><div class="card"><ol id="road"></ol></div>
@@ -40,6 +41,8 @@ if(!r||!k){show('bad')}else{
   $('summary').textContent=R.summary;$('where').textContent=R.where_time_goes;
   var max=0;(R.by_tool||[]).forEach(function(t){if(t.minutes>max)max=t.minutes});
   (R.by_tool||[]).forEach(function(t){var w=el('div');var h=el('div',null,t.tool+' · '+Math.round(t.minutes/60*10)/10+' h');h.style.fontWeight='700';var b=el('div','bar');var i=el('i');i.style.width=Math.round(t.minutes/max*100)+'%';b.appendChild(i);w.appendChild(h);w.appendChild(b);$('tools').appendChild(w)});
+  if(R.stuck_summary){$('stuck-sum').textContent=R.stuck_summary;$('stuck-wrap').classList.remove('hide');
+   (R.where_stuck||[]).forEach(function(w){var b=el('div');b.style.margin='0 0 12px';var t=el('div',null,w.reason+' \u00b7 '+w.count+(w.count===1?' time':' times')+(w.minutes?' \u00b7 about '+Math.round(w.minutes/60*10)/10+' h':''));t.style.fontWeight='700';t.style.color='var(--navy)';b.appendChild(t);if(w.tasks&&w.tasks.length){b.appendChild(el('div',null,'For example: '+w.tasks.join(', ')))}var s=el('div',null,'What helps: '+w.suggestion);s.style.color='var(--navy)';b.appendChild(s);$('stuck').appendChild(b)})}
   var groups=[['quick','Quick wins: start here'],['bigger','Bigger projects: worth planning']];
   groups.forEach(function(g){var items=(R.opportunities||[]).filter(function(o){return (o.group||(o.effort==='low'?'quick':'bigger'))===g[0]});if(!items.length)return;$('ops').appendChild(el('div','grp',g[1]));
    items.forEach(function(o){var c=el('div','card op');c.appendChild(el('span','tag','#'+o.rank));c.appendChild(el('span','tag','About '+o.hours_saved_week+' h a week (estimate)'));c.appendChild(el('span','tag',o.effort+' effort'));c.appendChild(el('h3',null,o.title));

@@ -24,13 +24,18 @@ function applyConsent(granted: boolean) {
 }
 
 /**
- * Cookie choice. GA4 and the Meta Pixel start switched off (see __root.tsx) and only
- * collect after "Accept". The choice is remembered on this device.
+ * Cookie choice for visitors in Europe and the UK. GA4 and the Meta Pixel start switched off for them
+ * (see __root.tsx) and only collect after "Accept". Elsewhere they are on by default and no banner shows.
+ * The choice is remembered on this device.
  */
 export function ConsentBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    // Visitors in Europe (including the UK) must choose first, so only they see the banner.
+    // Everyone else is counted by default, as set up in __root.tsx.
+    const consentFirst = (window as unknown as { __elevexConsentFirst?: boolean }).__elevexConsentFirst === true;
+    if (!consentFirst) return;
     try {
       if (!localStorage.getItem(KEY)) setShow(true);
     } catch {

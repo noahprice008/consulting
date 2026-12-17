@@ -125,25 +125,47 @@ function AutomationConsultationPage() {
       <DarkSurface>
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
           <div className="h-[4.5rem]" aria-hidden="true" />
-          <div id="hero" className="max-w-4xl pb-12 pt-10 lg:pb-20 lg:pt-16">
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-electric">ELEVEX Consulting</p>
-            <h1 className="text-4xl font-extrabold leading-[1.07] md:text-5xl lg:text-6xl">{headline}</h1>
-            <p className="mt-4 max-w-2xl text-lg text-cloud/85 md:text-xl">
+          <div id="hero" className="max-w-4xl pb-4 pt-4 md:pb-10 md:pt-10 lg:pb-12 lg:pt-14">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:mb-3 md:text-sm">ELEVEX Consulting</p>
+            <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl lg:text-6xl">{headline}</h1>
+            <p className="mt-2 max-w-2xl text-base text-cloud/85 md:mt-4 md:text-xl">
               We discover where AI, automation and smarter systems can save you valuable time. Then we build and set up the fix for you.
             </p>
-            <p className="mt-5 text-xl font-extrabold text-cloud md:text-2xl">
+            <p className="mt-2 text-base font-extrabold text-cloud md:mt-5 md:text-2xl">
               <span className="inline-block">Better Systems.</span> <span className="inline-block">Smarter Work.</span> <span className="inline-block">More Time.</span>
             </p>
-            <div className="mt-7">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="#consultation">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
-              </Button>
-              <p className="mt-3 text-sm text-cloud/70">{CTA_NOTE}</p>
+            <div className="mt-3 md:mt-6">
+              <p className="text-sm text-cloud/70">{CTA_NOTE}</p>
               <p className="mt-1 text-sm font-semibold text-electric">Your consultation fee is credited towards your build.</p>
             </div>
           </div>
         </div>
       </DarkSurface>
+
+      <section id="consultation" aria-labelledby="form-heading" className="relative scroll-mt-20 overflow-hidden bg-navy pb-10 pt-1 text-cloud md:py-20">
+        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto max-w-3xl px-5 lg:px-8">
+          <p className="hidden text-center text-sm font-bold uppercase tracking-widest text-electric md:block">ELEVEX / Business Discovery</p>
+          <h2 id="form-heading" className="sr-only md:not-sr-only md:mt-3 md:text-center md:text-5xl md:font-extrabold md:leading-tight">
+            A smarter business starts here.
+          </h2>
+          <p className="mx-auto mt-3 hidden max-w-xl text-center text-base text-cloud/85 md:block md:text-lg">
+            Tell us a little about how your business works. We'll recommend the right consultation options to uncover where time can be saved and work made simpler.
+          </p>
+          <ul className="mt-4 hidden flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold text-cloud/85 md:flex">
+            {["About 1 minute", "Free to start", "No obligation"].map((point) => (
+              <li key={point} className="flex items-center gap-1.5">
+                <Check className="size-4 text-electric" strokeWidth={2.5} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
+          <p className="mt-4 text-center text-sm text-cloud/70">
+            Private and secure by design. No logins, no system access, no private content needed. Deleted 30 days after delivery.
+          </p>
+        </div>
+      </section>
 
       <section id="problem" aria-labelledby="problem-heading" className="scroll-mt-20 border-b bg-background py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -193,30 +215,6 @@ function AutomationConsultationPage() {
         </div>
       </section>
 
-      <section id="consultation" aria-labelledby="form-heading" className="relative scroll-mt-20 overflow-hidden bg-navy py-12 text-cloud md:py-20">
-        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative z-10 mx-auto max-w-3xl px-5 lg:px-8">
-          <p className="text-center text-sm font-bold uppercase tracking-widest text-electric">ELEVEX / Business Discovery</p>
-          <h2 id="form-heading" className="mt-3 text-center text-3xl font-extrabold leading-tight md:text-5xl">
-            A smarter business starts here.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-base text-cloud/85 md:text-lg">
-            Tell us a little about how your business works. We'll recommend the right consultation options to uncover where time can be saved and work made simpler.
-          </p>
-          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold text-cloud/85">
-            {["About 1 minute", "Free to start", "No obligation"].map((point) => (
-              <li key={point} className="flex items-center gap-1.5">
-                <Check className="size-4 text-electric" strokeWidth={2.5} aria-hidden="true" />
-                {point}
-              </li>
-            ))}
-          </ul>
-          <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
-          <p className="mt-4 text-center text-sm text-cloud/70">
-            Private and secure by design. No logins, no system access, no private content needed. Deleted 30 days after delivery.
-          </p>
-        </div>
-      </section>
 
       <section id="options" aria-labelledby="options-heading" className="scroll-mt-20 border-b bg-background py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -563,7 +561,7 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
   const legend = "text-sm font-bold";
 
   return (
-    <form onSubmit={handleSubmit} noValidate ref={topRef as React.RefObject<HTMLFormElement & HTMLDivElement>} className="relative mx-auto mt-7 max-w-[720px] scroll-mt-24 rounded-2xl bg-card p-5 text-card-foreground shadow-2xl shadow-black/40 md:p-8">
+    <form onSubmit={handleSubmit} noValidate ref={topRef as React.RefObject<HTMLFormElement & HTMLDivElement>} className="relative mx-auto mt-3 max-w-[720px] scroll-mt-24 rounded-2xl bg-card p-5 text-card-foreground shadow-2xl shadow-black/40 md:mt-7 md:p-8">
       <ol aria-label={`Step ${step + 1} of ${STAGES.length}`} className="grid grid-cols-3 gap-2">
         {STAGES.map((stage, index) => (
           <li key={stage.label} aria-current={index === step ? "step" : undefined}>
@@ -586,6 +584,12 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
               </div>
               {errors.areas && <p id="areas-error" className={errorClassName}>{errors.areas}</p>}
             </fieldset>
+          </>
+        )}
+
+        {step === 1 && (
+          <>
+            <p className="text-sm text-muted-foreground">All optional. Tap what fits, or skip ahead.</p>
             <fieldset>
               <legend className={legend}>Which tools do you currently use? <span className="font-normal text-muted-foreground">Optional. No technical knowledge needed.</span></legend>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -603,12 +607,6 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
                 className={fieldClassName}
               />
             </fieldset>
-          </>
-        )}
-
-        {step === 1 && (
-          <>
-            <p className="text-sm text-muted-foreground">All optional. Tap what fits, or skip ahead.</p>
             <fieldset>
               <legend className={legend}>Type of business</legend>
               <div className="mt-3 flex flex-wrap gap-2">

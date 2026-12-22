@@ -75,8 +75,11 @@ export function initGetStartedTracking(): () => void {
     const el = (event.target as HTMLElement | null)?.closest?.("a,button,[role=button]");
     if (!el) return;
     const label = `${el.getAttribute("aria-label") ?? ""} ${el.textContent ?? ""}`.trim();
-    if (/^(get started|start discovery|discover what)/i.test(label)) trackGetStarted();
+    if (/^(get started|start discovery|discover what|get my options)/i.test(label)) trackGetStarted();
   };
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);
 }
+
+/** The visitor opened the sample report. */
+export const trackSampleOpened = () => fire(["trackCustom", "SampleOpened"], "sample_opened");

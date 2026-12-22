@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { LogoLockup } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityApplier, AccessibilityMenu } from "@/components/accessibility-widget";
-import { BOOK_LABEL } from "@/components/sales-sections";
-import { appsLink, mainLink } from "@/lib/site-links";
+import { mainLink } from "@/lib/site-links";
 
 type Group = { title: string; items: [string, string][] };
 
@@ -13,19 +12,9 @@ const groups: Group[] = [
   {
     title: "On this page",
     items: [
+      ["Sample report", "#sample"],
       ["How it works", "#how"],
-      ["The advantage", "#options"],
-      ["Start your discovery", "#consultation"],
-    ],
-  },
-  {
-    title: "ELEVEX",
-    items: [
-      ["Home", mainLink("/")],
-      ["Our Work", mainLink("/work")],
-      ["How It Works", mainLink("/how-it-works")],
-      ["Free Apps", appsLink()],
-      ["Start Discovery", "#consultation"],
+      ["Get my options", "#consultation"],
     ],
   },
   {
@@ -71,8 +60,8 @@ export function SiteHeader() {
       <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
         <div className="flex shrink-0 items-center gap-2.5">
           <a
-            href={mainLink("/", "header_logo")}
-            aria-label="ELEVEX home"
+            href="#top"
+            aria-label="ELEVEX, back to top"
             className="shrink-0 text-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
           >
             <LogoLockup />
@@ -87,26 +76,8 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Main" className="mr-2 hidden items-center gap-1 md:flex">
-            {([
-              ["Our Work", mainLink("/work", "header")],
-              ["How it works", mainLink("/how-it-works", "header")],
-              ["Consultation", "#top"],
-              ["Free Apps", appsLink("header")],
-            ] as const).map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                aria-current={label === "Consultation" ? "page" : undefined}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${label === "Consultation" ? "hidden lg:inline" : ""} ${label === "Consultation" ? "text-electric" : "text-cloud/75 hover:text-electric"}`}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-
           <Button asChild size="sm" className="h-11 px-4 text-[0.8125rem] sm:h-9 sm:text-sm">
-            <a href="#consultation">{BOOK_LABEL}</a>
+            <a href="#consultation">Get my options</a>
           </Button>
 
           <div className="relative">

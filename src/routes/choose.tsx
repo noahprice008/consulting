@@ -28,7 +28,9 @@ function ChoosePage() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const planId = p in PLAN_TIERS ? (p as PlanId) : null;
   const tier = planId ? CONSULTATION_TIERS[PLAN_TIERS[planId]] : null;
-  const valid = Boolean(tier) && /^[A-Za-z0-9-]{8,64}$/.test(r);
+  const validId = /^[A-Za-z0-9-]{8,64}$/.test(r);
+  const valid = Boolean(tier) && validId;
+  const quote = p === "full" && validId;
 
   async function confirm() {
     setState("sending");
@@ -36,7 +38,7 @@ function ChoosePage() {
       const response = await fetch(ACCEPT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: r, plan: planId }),
+        body: JSON.stringify({ id: r, plan: quote ? "full" : planId }),
       });
       setState(response.ok ? "done" : "error");
     } catch {
@@ -48,14 +50,35 @@ function ChoosePage() {
     <>
       <SiteHeader />
       <main className="mx-auto min-h-[70vh] max-w-xl px-5 pb-16 pt-28">
-        {!valid || !tier ? (
+        {quote ? (
+          state === "done" ? (
+            <div role="status">
+              <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              <h1 className="mt-4 text-3xl font-extrabold">Thank you. We'll be in touch.</h1>
+              <p className="mt-3 text-lg text-foreground/80">We've got your request for a Full Picture quote. We'll email you to talk through what you need.</p>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm font-extrabold uppercase tracking-widest text-primary">1 month</p>
+              <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Ask for a Full Picture quote</h1>
+              <p className="mt-3 text-lg text-foreground/80">A full month of your business analysed, priced to fit your business.</p>
+              <p className="mt-3 text-base text-foreground/75">We'll get in touch to talk through what you need, then send you a quote. Nothing is charged unless you go ahead.</p>
+              {state === "error" && (
+                <p role="alert" className="mt-5 rounded-xl border border-destructive/25 bg-destructive/5 p-4 text-sm font-semibold text-destructive">
+                  We couldn't send your request. Please try again, or reply to our email.
+                </p>
+              )}
+              <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={state === "sending"} onClick={confirm}>
+                {state === "sending" ? "Sending…" : "Ask for my quote"}
+              </Button>
+            </>
+          )
+        ) : !valid || !tier ? (
           <>
-            <h1 className="text-3xl font-extrabold">{p === "full" ? "Full Picture is on quotation" : "This link isn't valid"}</h1>
-            <p className="mt-3 text-lg text-foreground/80">
-              {p === "full"
-                ? "A full month is quoted to fit your business. Just reply to your email and we'll quote you."
-                : "Please use the button in your email, or just reply to it and we'll sort it out."}
-            </p>
+            <h1 className="text-3xl font-extrabold">This link isn't valid</h1>
+            <p className="mt-3 text-lg text-foreground/80">Please use the button in your email, or just reply to it and we'll sort it out.</p>
           </>
         ) : state === "done" ? (
           <div role="status">

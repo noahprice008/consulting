@@ -16,10 +16,11 @@ def build(cur: str) -> str:
     h = h.replace("https://consult.elevex.digital/email/elevex-logo.png", (root / "public/email/elevex-logo.png").as_uri())
     h = h.replace("border:2px solid #2563eb", "border:1px solid #dbe3ef")
     h = re.sub(r'<p style="margin:0 0 10px 0;"><span[^>]*>Recommended for you</span></p>', "", h)
-    h = h.replace("Hi there, thank you for telling us about your business. Choose the option that suits you. Each one is tailored to your business: we design your own automation toolkit around what you tell us. It takes one click.",
-                  "Two ways to find out where your time goes. Each one is tailored to your business: we design your own automation toolkit around what you tell us. Choose by clicking your option in the email we sent you, or at consult.elevex.digital.")
+    h = h.replace("Hi there, here are your options. Each one shows you where your time goes and which jobs to take off your plate first. Choose the one that suits you. It takes one click.",
+                  "Each option shows you where your time goes and which jobs to take off your plate first. Choose yours from the email we sent you.")
     h = h.replace("Click your option above. Nothing is charged yet.", "Pick your option in the email. Nothing is charged yet.")
     h = h.replace("<style", "<style", 1)
+    h = h.replace("Press the button and we will get in touch", "Use the button in your email and we will get in touch")
     face = "<style>@font-face{font-family:Manrope;src:url(%s);font-weight:200 800}</style>" % font
     return h.replace("</head>", face + "</head>", 1)
 

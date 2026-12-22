@@ -30,6 +30,6 @@ input:focus,textarea:focus,select:focus,.chip:focus-visible,.btn:focus-visible{o
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
 .progress i{display:block;height:100%;background:var(--blue)}
 .big{font-size:44px;font-weight:800;line-height:1;color:var(--blue)}
-.foot{font-size:13px;color:#7a879c;margin-top:28px;text-align:center}
+.foot{font-size:13px;color:#56637a;margin-top:28px;text-align:center}
 .hide{display:none}
 @media print{body{background:#fff}.btn,.noprint{display:none}}

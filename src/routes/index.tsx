@@ -15,8 +15,8 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
-const title = "Business Discovery: find where AI and automation save you time | ELEVEX";
-const pageDescription = "Most businesses don't know how much of their day could run itself. Start a free discovery with ELEVEX, then we build the fix for you. Consultation fee credited towards your build.";
+const title = "More time on jobs, less time on admin | ELEVEX Consulting";
+const pageDescription = "We find the paperwork, follow-ups and bookings that could run themselves, then build the fix. For trades and small businesses. Your consultation fee comes off the build price.";
 const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
@@ -61,8 +61,8 @@ const STEPS = [
 const FAQS = [
   { q: "Do I need to understand AI or technology?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
   { q: "What does it cost?", a: "Consultations start from the price shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
-  { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
-  { q: "What happens to my consultation fee if I build with ELEVEX?", a: "It becomes build credit. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again. Yes, we build it too." },
+  { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. If you buy a consultation, what you share is deleted 30 days after we deliver your report." },
+  { q: "What happens to my consultation fee if I build with ELEVEX?", a: "It becomes build credit. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again." },
 ] as const;
 
 /** Phone-only bar that appears after the hero and hides while the questions are on screen. */
@@ -142,7 +142,7 @@ function AutomationConsultationPage() {
           <h2 id="form-heading" className="sr-only">Get your consultation options</h2>
           <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
           <p className="mt-4 text-center text-sm text-cloud/70">
-            No logins, no system access, no private content needed. Deleted 30 days after delivery.
+            No logins, no system access, no private content needed.
           </p>
         </div>
       </section>
@@ -176,7 +176,7 @@ function AutomationConsultationPage() {
             </blockquote>
             <figcaption className="mt-3 text-sm">
               <span className="font-extrabold">Noah Price</span>
-              <span className="text-muted-foreground"> · Founder and Lead Developer, ELEVEX</span>
+              <span className="text-foreground/75"> · Founder and Lead Developer, ELEVEX</span>
             </figcaption>
           </figure>
         </div>
@@ -256,7 +256,7 @@ function AreaCard({ label, icon: Icon, selected, onToggle }: { label: string; ic
       type="button"
       aria-pressed={selected}
       onClick={onToggle}
-      className={`flex min-h-14 items-center gap-2 rounded-xl border px-2 py-3 text-left text-sm font-semibold transition-colors ${
+      className={`flex min-h-14 flex-col items-start gap-2 rounded-xl border px-2.5 py-3 min-[440px]:flex-row min-[440px]:items-center text-left text-sm font-semibold transition-colors ${
         selected ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary" : "bg-background hover:border-primary/50"
       }`}
     >
@@ -373,8 +373,8 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Your consultation is being tailored to you.</h3>
-        <p className="mt-3 text-lg text-foreground/85">We've sent your options, and exactly how it all works, to <span className="font-bold">{values.email.trim()}</span>. Choose one with a single click.</p>
+        <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Your options are on their way.</h3>
+        <p className="mt-3 text-lg text-foreground/85">We've sent your options, and exactly how it all works, to <span className="font-bold">{values.email.trim()}</span>. Choose the one you want from that email.</p>
         <p className="mt-3 text-sm text-foreground/75">We read every request personally before anything is invoiced, so your invoice comes from us by hand, not an automated system.</p>
         <p className="mt-3 text-sm text-muted-foreground">It comes from ELEVEX. Can't find it? Check your spam or promotions folder.</p>
         <button

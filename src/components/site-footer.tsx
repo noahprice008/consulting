@@ -9,7 +9,7 @@ const COMPANY = {
 };
 
 const footerLink =
-  "block py-2.5 text-sm text-cloud/60 hover:text-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric md:py-1";
+  "flex min-h-11 items-center text-sm text-cloud/60 hover:text-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric";
 
 export function SiteFooter() {
   const m = (path: string, hash = "") => mainLink(path, "footer", hash);
@@ -20,10 +20,10 @@ export function SiteFooter() {
           <div className="mb-6 md:mb-0">
             <LogoLockup />
             <p className="mt-5 max-w-xs text-sm text-cloud/60">Apps, websites and social media, designed, built and run for you.</p>
-            <p className="mt-5 text-xs text-cloud/45"><CompanyLine /></p>
+            <p className="mt-5 text-xs text-cloud/65"><CompanyLine /></p>
           </div>
           <div className="mt-6 md:mt-0">
-            <h3 className="text-sm font-extrabold">Contact</h3>
+            <h2 className="text-sm font-extrabold">Contact</h2>
             <ul className="mt-1 md:mt-3 md:space-y-1">
               {["sales@elevex.digital"].map((email) => (
                 <li key={email}>
@@ -35,9 +35,9 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-4 pt-6 text-xs text-cloud/45 sm:flex-row">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-cloud/10 pb-4 pt-6 text-xs text-cloud/65 sm:flex-row">
           <p>© {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.{COMPANY.registration ? ` ${COMPANY.registration}.` : ""}</p>
-          <div className="flex gap-5"><a href={m("/privacy")} className="py-2 hover:text-electric">Privacy Policy</a><a href={m("/terms")} className="py-2 hover:text-electric">Terms of Service</a></div>
+          <div className="flex gap-5"><a href={m("/privacy")} className="inline-flex min-h-11 items-center hover:text-electric">Privacy Policy</a><a href={m("/terms")} className="inline-flex min-h-11 items-center hover:text-electric">Terms of Service</a></div>
         </div>
       </div>
     </footer>

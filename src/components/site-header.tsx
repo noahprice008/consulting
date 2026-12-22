@@ -64,7 +64,6 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={pathname === "/" ? "#top" : "/"}
-            aria-label="ELEVEX, back to top"
             className="shrink-0 text-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
           >
             <LogoLockup />
@@ -72,14 +71,14 @@ export function SiteHeader() {
           <a
             href={pathname === "/" ? "#top" : "/"}
             aria-label="ELEVEX Consultation, back to top"
-            className="hidden border-l border-cloud/15 pl-2.5 text-xs font-extrabold uppercase leading-none tracking-[0.14em] text-electric transition-colors hover:text-cloud min-[521px]:inline-block"
+            className="hidden border-l border-cloud/15 py-4 pl-2.5 text-xs font-extrabold uppercase leading-none tracking-[0.14em] text-electric transition-colors hover:text-cloud min-[521px]:inline-block"
           >
             Consultation
           </a>
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Button asChild size="sm" className="h-11 px-4 text-[0.8125rem] sm:h-9 sm:text-sm">
+          <Button asChild size="sm" className="h-11 px-4 text-[0.8125rem] sm:text-sm max-[379px]:hidden">
             <a href={`${base}#consultation`}>Get my options</a>
           </Button>
 

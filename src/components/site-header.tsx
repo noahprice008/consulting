@@ -1,3 +1,4 @@
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,8 @@ const groups: Group[] = [
 ];
 
 export function SiteHeader() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const base = pathname === "/" ? "" : "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -60,14 +63,14 @@ export function SiteHeader() {
       <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
         <div className="flex shrink-0 items-center gap-2.5">
           <a
-            href="#top"
+            href={pathname === "/" ? "#top" : "/"}
             aria-label="ELEVEX, back to top"
             className="shrink-0 text-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
           >
             <LogoLockup />
           </a>
           <a
-            href="#top"
+            href={pathname === "/" ? "#top" : "/"}
             aria-label="ELEVEX Consultation, back to top"
             className="hidden border-l border-cloud/15 pl-2.5 text-xs font-extrabold uppercase leading-none tracking-[0.14em] text-electric transition-colors hover:text-cloud min-[521px]:inline-block"
           >
@@ -77,7 +80,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <Button asChild size="sm" className="h-11 px-4 text-[0.8125rem] sm:h-9 sm:text-sm">
-            <a href="#consultation">Get my options</a>
+            <a href={`${base}#consultation`}>Get my options</a>
           </Button>
 
           <div className="relative">
@@ -114,7 +117,7 @@ export function SiteHeader() {
                           return (
                             <li key={href}>
                               <a
-                                href={href}
+                                href={href.startsWith("#") ? `${base}${href}` : href}
                                 role="menuitem"
                                 aria-current={active ? "page" : undefined}
                                 onClick={() => setMenuOpen(false)}

@@ -368,7 +368,7 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
         role="status"
         aria-labelledby="confirmation-heading"
         tabIndex={-1}
-        className="mt-6 scroll-mt-24 rounded-2xl border border-primary/25 bg-card p-6 md:p-8"
+        className="mt-6 scroll-mt-24 rounded-2xl border border-primary/25 bg-card p-6 text-card-foreground md:p-8"
       >
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />

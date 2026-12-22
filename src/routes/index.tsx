@@ -61,7 +61,7 @@ const STEPS = [
 const FAQS = [
   { q: "Do I need to understand AI or technology?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
   { q: "What does it cost?", a: "Consultations start from the price shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
-  { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. If you buy a consultation, what you share is deleted 30 days after we deliver your report." },
+  { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
   { q: "What happens to my consultation fee if I build with ELEVEX?", a: "It becomes build credit. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again." },
 ] as const;
 
@@ -142,7 +142,7 @@ function AutomationConsultationPage() {
           <h2 id="form-heading" className="sr-only">Get your consultation options</h2>
           <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
           <p className="mt-4 text-center text-sm text-cloud/70">
-            No logins, no system access, no private content needed.
+            No logins, no system access, no private content needed. Deleted 30 days after delivery.
           </p>
         </div>
       </section>

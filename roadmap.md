@@ -32,3 +32,7 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 # Minimal phone display
 - [x] Remove the decorative frame and instructions; reduce the scene to 240px with only a small pause icon for accessibility.
 - [x] Desktop and phone checks at 1280, 507 and 375px confirm an unframed 240px scene, no instructions, preserved dragging and pause/play, no overflow or page errors.
+
+# Remove local pause icon
+- [x] Remove the phone's pause icon; keep the existing site-wide accessibility pause setting.
+- [x] Desktop and phone checks confirm the 3D phone renders without buttons and the existing accessibility pause setting toggles, with no page errors.

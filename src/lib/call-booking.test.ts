@@ -1,10 +1,20 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { bookingError, callRequest, dayKey, validSlots, validateBooking } from "./call-booking";
+import { bookingError, callRequest, callTime, dayKey, validSlots, validateBooking } from "./call-booking";
 afterEach(() => vi.unstubAllGlobals());
 describe('video calls', () => {
   it('keeps UTC slots sorted and unique, ignoring invalid values', () => expect(validSlots({ slots: ['2027-01-01T10:00:00Z', 'bad', '2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z'] })).toEqual(['2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z']));
   it('rejects an invalid slots response instead of showing no availability', () => expect(() => validSlots({})).toThrow());
   it('groups a UTC slot on the visitor-local day', () => expect(dayKey('2027-01-01T01:00:00Z', 'America/New_York')).toBe('2026-12-31'));
+  it('shows the same instant in each visitor timezone', () => {
+    const start = '2027-01-01T01:00:00Z';
+    expect(callTime(start, 'America/New_York')).toBe('Thursday 31 December at 20:00');
+    expect(callTime(start, 'Europe/London')).toBe('Friday 1 January at 01:00');
+    expect(callTime(start, 'Asia/Tokyo')).toBe('Friday 1 January at 10:00');
+  });
+  it('uses daylight-saving time for the date of the call', () => {
+    expect(callTime('2027-07-01T12:00:00Z', 'Europe/London')).toBe('Thursday 1 July at 13:00');
+    expect(callTime('2027-07-01T12:00:00Z', 'America/New_York')).toBe('Thursday 1 July at 08:00');
+  });
   it('requires first name', () => expect(validateBooking('', 'a@b.com', 'Plumber', ['Reports'], '')).toBe('Enter your first name.'));
   it('requires email', () => expect(validateBooking('A', 'bad', 'Plumber', ['Reports'], '')).toBe('Enter a valid email address.'));
   it('requires trade or business', () => expect(validateBooking('A', 'a@b.com', '', ['Reports'], '')).toBe('Enter your trade or business.'));

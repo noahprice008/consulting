@@ -14,6 +14,7 @@ import { SampleReport } from "@/components/sample-report";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 import { CREDIT_MONTHS, PAYPAL_LIVE } from "@/lib/checkout";
 import { useLocalizedPrice } from "@/hooks/use-currency";
+import aboutPlatforms from "@/assets/about-platforms.webp.asset.json";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
@@ -174,12 +175,11 @@ function AutomationConsultationPage() {
       </section>
       <SampleReport />
 
-      <section id="about" aria-label="The person behind ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
+      <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">
-          <img src="/founder.webp" alt="ELEVEX founder and lead developer" width={800} height={1000} loading="lazy" className="h-35 w-28 shrink-0 rounded-xl border-2 border-primary/40 object-cover sm:h-45 sm:w-36" />
+          <img src={aboutPlatforms.url} alt="Three mobile apps built by ELEVEX" width={768} height={960} loading="lazy" className="h-35 w-28 shrink-0 rounded-xl border-2 border-primary/40 object-cover sm:h-45 sm:w-36" />
           <figure>
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">The person behind ELEVEX</p>
-            <blockquote className="mt-2 text-lg font-semibold leading-relaxed md:text-xl">
+            <blockquote className="text-lg font-semibold leading-relaxed md:text-xl">
               “Technology should make life easier, not more complicated. I lead every ELEVEX project personally, from the first call to launch and beyond.”
             </blockquote>
             <figcaption className="mt-3 text-sm">

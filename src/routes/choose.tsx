@@ -4,6 +4,8 @@ import { Check } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { PayStep } from "@/components/pay-step";
+import { PAYPAL_LIVE } from "@/lib/checkout";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 
 export const ACCEPT_URL = "https://n8n.elevex.digital/webhook/consult-accept";
@@ -15,6 +17,10 @@ export const Route = createFileRoute("/choose")({
   validateSearch: (search: Record<string, unknown>) => ({
     r: typeof search["r"] === "string" ? search["r"] : "",
     p: typeof search["p"] === "string" ? search["p"] : "",
+    /** c = currency of the price email, cancelled = back from PayPal, test = our test-mode code. */
+    ...(search["c"] === "GBP" || search["c"] === "USD" ? { c: search["c"] as string } : {}),
+    ...(String(search["cancelled"]) === "1" ? { cancelled: "1" } : {}),
+    ...(/^[a-z0-9]{8,32}$/.test(String(search["test"] ?? "")) ? { test: String(search["test"]) } : {}),
   }),
   head: () => ({
     meta: [{ title: "Confirm your choice | ELEVEX" }, { name: "robots", content: "noindex, nofollow" }],
@@ -24,7 +30,7 @@ export const Route = createFileRoute("/choose")({
 
 /** Email security scanners open links automatically, so the choice is only recorded when the person taps Confirm. */
 function ChoosePage() {
-  const { r, p } = Route.useSearch();
+  const { r, p, c, cancelled, test } = Route.useSearch();
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const planId = p in PLAN_TIERS ? (p as PlanId) : null;
   const tier = planId ? CONSULTATION_TIERS[PLAN_TIERS[planId]] : null;
@@ -80,6 +86,8 @@ function ChoosePage() {
             <h1 className="text-3xl font-extrabold">This link isn't valid</h1>
             <p className="mt-3 text-lg text-foreground/80">Please use the button in your email, or just reply to it and we'll sort it out.</p>
           </>
+        ) : planId && (PAYPAL_LIVE || test) ? (
+          <PayStep id={r} plan={planId} tier={CONSULTATION_TIERS[PLAN_TIERS[planId]]} currency={c ?? ""} test={test ?? ""} cancelled={Boolean(cancelled)} />
         ) : state === "done" ? (
           <div role="status">
             <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">

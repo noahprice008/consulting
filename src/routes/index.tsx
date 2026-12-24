@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SampleReport } from "@/components/sample-report";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
+import { CREDIT_MONTHS, PAYPAL_LIVE } from "@/lib/checkout";
 import { useLocalizedPrice } from "@/hooks/use-currency";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
@@ -62,8 +63,14 @@ const FAQS = [
   { q: "Do I need to understand AI or technology?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
   { q: "What does it cost?", a: "Consultations start from the price shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
   { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
-  { q: "What happens to my consultation fee if I build with ELEVEX?", a: "It becomes build credit. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again." },
-] as const;
+  { q: "What happens to my consultation fee if I build with ELEVEX?", a: `It becomes build credit${PAYPAL_LIVE ? ` for ${CREDIT_MONTHS} months` : ""}. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again.` },
+  ...(PAYPAL_LIVE
+    ? [
+        { q: "How do I pay?", a: "Choose your consultation from the email and pay securely through PayPal. We never see your card details. You can start straight away." },
+        { q: "Can I get a refund?", a: "Yes. You can have a full refund any time before your first check-in is sent. Just reply to any of our emails." },
+      ]
+    : []),
+];
 
 /** Phone-only bar that appears after the hero and hides while the questions are on screen. */
 function StickyStart() {
@@ -375,7 +382,9 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
         </span>
         <h3 id="confirmation-heading" className="mt-4 text-2xl font-extrabold">Thank you. Your options are on their way.</h3>
         <p className="mt-3 text-lg text-foreground/85">We've sent your options, and exactly how it all works, to <span className="font-bold">{values.email.trim()}</span>. Choose the one you want from that email.</p>
-        <p className="mt-3 text-sm text-foreground/75">We read every request personally before anything is invoiced, so your invoice comes from us by hand, not an automated system.</p>
+        <p className="mt-3 text-sm text-foreground/75">{PAYPAL_LIVE
+          ? "Pay securely with PayPal and start straight away. A real person checks every report before it reaches you."
+          : "We read every request personally before anything is invoiced, so your invoice comes from us by hand, not an automated system."}</p>
         <p className="mt-3 text-sm text-muted-foreground">It comes from ELEVEX. Can't find it? Check your spam or promotions folder.</p>
         <button
           type="button"

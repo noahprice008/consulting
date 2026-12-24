@@ -83,3 +83,16 @@ export function initGetStartedTracking(): () => void {
 
 /** The visitor opened the sample report. */
 export const trackSampleOpened = () => fire(["trackCustom", "SampleOpened"], "sample_opened");
+
+/** A consultation was paid. Counted once per order in this browser, so a refresh is not a second sale. */
+export function trackPurchase(order: string, value: number, currency: string): void {
+  if (typeof window === "undefined" || !order) return;
+  try {
+    const key = `elevex-paid-${order}`;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
+  } catch {
+    /* private mode: still count it */
+  }
+  fire(["track", "Purchase"], "purchase", { transaction_id: order, value, currency });
+}

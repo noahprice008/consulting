@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { mountPhoneScene } from "@/lib/phone-scene";
 import { paintScreen } from "@/lib/phone-screen-elevex";
 import { elevexTabs } from "@/lib/phone-tabs-elevex";
@@ -34,9 +35,6 @@ export function HeroScene({ className = "", interactive = false }: { className?:
   if (!interactive) return <div ref={hostRef} aria-hidden="true" className={`pointer-events-none ${className}`} />;
   return <div role="region" aria-label="Interactive ELEVEX 3D phone" className="relative w-full min-w-0">
     <div ref={hostRef} data-testid="interactive-phone" data-motion-paused={paused ? "true" : "false"} aria-hidden="true" className={className} />
-    <div className="flex flex-col items-center gap-2 px-3 pb-4 text-center">
-      <p className="text-xs text-muted-foreground">Drag to turn · Tap to spin</p>
-      <button type="button" onClick={() => setPaused((value) => !value)} className="rounded-full border border-primary/40 bg-background px-4 py-2 text-xs font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{paused ? "Play animation" : "Pause animation"}</button>
-    </div>
+    <button type="button" aria-label={paused ? "Play animation" : "Pause animation"} title={paused ? "Play animation" : "Pause animation"} onClick={() => setPaused((value) => !value)} className="absolute bottom-0 right-0 flex size-8 items-center justify-center rounded-full text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}</button>
   </div>;
 }

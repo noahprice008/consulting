@@ -175,9 +175,9 @@ function AutomationConsultationPage() {
       </section>
 
       <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
-        <div className="mx-auto grid max-w-4xl items-center justify-items-center gap-6 px-5 text-center md:grid-cols-[20rem_minmax(0,1fr)] md:gap-8 md:text-left lg:px-8">
-          <div className="w-full max-w-80 overflow-hidden rounded-2xl border border-primary/30 bg-background/50">
-            <ClientOnly fallback={<div className="h-96" />}><Suspense fallback={<div className="h-96" />}><InteractivePhone interactive className="h-80 w-full" /></Suspense></ClientOnly>
+        <div className="mx-auto grid max-w-3xl items-center justify-items-center gap-6 px-5 text-center md:grid-cols-[15rem_minmax(0,1fr)] md:gap-8 md:text-left lg:px-8">
+          <div className="w-full max-w-60">
+            <ClientOnly fallback={<div className="h-60" />}><Suspense fallback={<div className="h-60" />}><InteractivePhone interactive className="h-60 w-full" /></Suspense></ClientOnly>
           </div>
           <figure className="min-w-0">
             <blockquote className="text-lg font-semibold leading-relaxed md:text-xl">

@@ -6,7 +6,7 @@
  * While it is false, visitors keep the invoice flow and only a link with our &test= code opens the
  * pay page (in PayPal's test mode). Go-live steps are in AGENTS.md.
  */
-export const PAYPAL_LIVE = false;
+export const PAYPAL_LIVE = true;
 
 const API = "https://n8n.elevex.digital/webhook/";
 export const CHECKOUT_CREATE_URL = `${API}checkout-create`;

@@ -36,3 +36,7 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 # Remove local pause icon
 - [x] Remove the phone's pause icon; keep the existing site-wide accessibility pause setting.
 - [x] Desktop and phone checks confirm the 3D phone renders without buttons and the existing accessibility pause setting toggles, with no page errors.
+
+# Compact footer
+- [x] Reduce the footer's width, empty space and section gaps while preserving its text and links.
+- [x] Checks at 1280, 768, 507 and 375px pass: compact spacing, unchanged link targets, no overflow or page errors. The phone booking bar hides over the footer, leaving legal links unobstructed.

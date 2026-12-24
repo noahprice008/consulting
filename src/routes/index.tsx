@@ -77,25 +77,29 @@ const FAQS = [
     : []),
 ];
 
-/** Phone-only bar that appears after the hero and hides while the questions are on screen. */
+/** Phone-only bar that hides over the booking form and footer so their controls remain clear. */
 function StickyStart() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById("hero");
     const form = document.getElementById("book");
+    const footer = document.getElementById("contact");
     if (!hero || !form || typeof IntersectionObserver === "undefined") return;
     let heroVisible = true;
     let formVisible = false;
+    let footerVisible = false;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === hero) heroVisible = entry.isIntersecting;
-        else formVisible = entry.isIntersecting;
+        else if (entry.target === form) formVisible = entry.isIntersecting;
+        else if (entry.target === footer) footerVisible = entry.isIntersecting;
       }
-      setShow(!heroVisible && !formVisible);
+      setShow(!heroVisible && !formVisible && !footerVisible);
     });
     observer.observe(hero);
     observer.observe(form);
+    if (footer) observer.observe(footer);
     return () => observer.disconnect();
   }, []);
 

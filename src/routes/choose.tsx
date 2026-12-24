@@ -23,7 +23,7 @@ export const Route = createFileRoute("/choose")({
     ...(/^[a-z0-9]{8,32}$/.test(String(search["test"] ?? "")) ? { test: String(search["test"]) } : {}),
   }),
   head: () => ({
-    meta: [{ title: "Confirm your choice | ELEVEX" }, { name: "robots", content: "noindex, nofollow" }],
+    meta: [{ title: "Confirm your Time-Saver Review | ELEVEX" }, { name: "description", content: "Confirm your ELEVEX Time-Saver Review." }, { property: "og:title", content: "Confirm your Time-Saver Review | ELEVEX" }, { property: "og:description", content: "Confirm your ELEVEX review." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   component: ChoosePage,
 });
@@ -94,12 +94,12 @@ function ChoosePage() {
               <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
             </span>
             <h1 className="mt-4 text-3xl font-extrabold">Thank you. We are preparing your {tier.name}.</h1>
-            <p className="mt-3 text-lg text-foreground/80">Your {tier.name} is being tailored to you, and we've emailed you a confirmation.</p>
+            <p className="mt-3 text-lg text-foreground/80">Your {tier.name} Time-Saver Review is being tailored to you, and we've emailed you a confirmation.</p>
             <p className="mt-3 text-base text-foreground/75">We read every request personally before anything is invoiced. That is why your invoice comes from us by hand, within 24 hours, rather than from an automated system. Once it is paid, your toolkit takes shape around your answers.</p>
           </div>
         ) : (
           <>
-            <p className="text-sm font-extrabold uppercase tracking-widest text-primary">{tier.duration}</p>
+            <p className="text-sm font-extrabold uppercase tracking-widest text-primary">{planId === "quick" ? "1-day" : "1-week"} Time-Saver Review</p>
             <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Confirm your choice: {tier.name}</h1>
             <p className="mt-3 text-lg text-foreground/80">{tier.description}</p>
             <p className="mt-3 text-base text-foreground/75">Nothing is charged now. Here is exactly how it works, so you know what to expect before you pay.</p>

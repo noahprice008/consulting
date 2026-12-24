@@ -10,7 +10,7 @@ import { trackPurchase } from "@/lib/tracking";
 /** PayPal sends the customer back here with ?token=<PayPal order>. n8n takes the payment and confirms it. */
 export const Route = createFileRoute("/paid")({
   head: () => ({
-    meta: [{ title: "Your payment | ELEVEX" }, { name: "robots", content: "noindex, nofollow" }],
+    meta: [{ title: "Your review payment | ELEVEX" }, { name: "description", content: "Confirm your ELEVEX Time-Saver Review payment." }, { property: "og:title", content: "Your review payment | ELEVEX" }, { property: "og:description", content: "Confirm your ELEVEX review payment." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   component: PaidPage,
 });

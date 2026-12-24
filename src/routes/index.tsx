@@ -3,6 +3,7 @@ import { mainLink } from "@/lib/site-links";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, CalendarClock, Check, FileText, Receipt, Repeat, UserPlus } from "lucide-react";
+import { CallBooking, PersonalCallLink } from "@/components/call-booking";
 import { DarkSurface } from "@/components/page-blocks";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -16,8 +17,8 @@ import { useLocalizedPrice } from "@/hooks/use-currency";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
-const title = "More time on jobs, less time on admin | ELEVEX Consulting";
-const pageDescription = "We find the paperwork, follow-ups and bookings that could run themselves, then build the fix. For trades and small businesses. Your consultation fee comes off the build price.";
+const title = "Book a free 15-minute video call | ELEVEX";
+const pageDescription = "Book a free 15-minute video call to find where AI and automation can save your business time. No cost, no obligation, nothing to prepare.";
 const pageUrl = "https://consult.elevex.digital/";
 
 export const Route = createFileRoute("/")({
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/")({
   component: AutomationConsultationPage,
 });
 
-export const CTA_LABEL = "Get my options";
+export const CTA_LABEL = "Book my free video call";
 
 /** Ad-matched hero lines, picked with /?need=… so each advert lands on a headline that echoes it. */
 const NEEDS = {
@@ -51,22 +52,25 @@ const NEEDS = {
   reports: { headline: "Spending hours on reports and spreadsheets?", area: "Reports and spreadsheets" },
 } as const;
 type NeedId = keyof typeof NEEDS;
-const DEFAULT_HEADLINE = "More time on jobs. Less time on admin.";
+const DEFAULT_HEADLINE = "How much work are you losing because you’re too busy working?";
 
 const STEPS = [
-  { name: "Tell us", description: "Tap the jobs that eat your time. It takes under a minute." },
-  { name: "We look", description: "Choose a consultation and we find what can be automated, ranked by time saved." },
-  { name: "We build", description: "Want it done? We build and set it up, and your consultation fee comes off the price." },
+  { name: "Book", description: "Book a free 15-minute video call." },
+  { name: "Talk", description: "We talk about your day and show you where time is leaking." },
+  { name: "Review", description: "If you want the full picture, choose a 1-day Time-Saver Review or a 1-week Time-Saver Review: we look at where your time goes and rank what to automate." },
+  { name: "Build", description: "Want it built? Your review fee comes off the build price." },
 ] as const;
 
 const FAQS = [
-  { q: "Do I need to understand AI or technology?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
-  { q: "What does it cost?", a: "Consultations start from the price shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
+  { q: "What happens on the free video call?", a: "We talk about your working day, the tasks that eat your time and where AI and automation could help. It’s a 15-minute video call with our founder. Nothing to prepare." },
+  { q: "Do I have to buy anything?", a: "No. The video call is free, with no obligation to buy a review or a build." },
+  { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
+  { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
   { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
-  { q: "What happens to my consultation fee if I build with ELEVEX?", a: `It becomes build credit for ${CREDIT_MONTHS} months. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again.` },
+  { q: "What happens to my Time-Saver Review fee if I build with ELEVEX?", a: `It becomes build credit for ${CREDIT_MONTHS} months. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again.` },
   ...(PAYPAL_LIVE
     ? [
-        { q: "How do I pay?", a: "Choose your consultation from the email and pay securely through PayPal. We never see your card details. You can start straight away." },
+        { q: "How do I pay?", a: "Choose your Time-Saver Review from the email and pay securely through PayPal. We never see your card details. You can start straight away." },
         { q: "Can I get a refund?", a: "Yes. You can have a full refund any time before your first check-in is sent. Just reply to any of our emails." },
       ]
     : []),
@@ -78,7 +82,7 @@ function StickyStart() {
 
   useEffect(() => {
     const hero = document.getElementById("hero");
-    const form = document.getElementById("consultation");
+    const form = document.getElementById("book");
     if (!hero || !form || typeof IntersectionObserver === "undefined") return;
     let heroVisible = true;
     let formVisible = false;
@@ -102,7 +106,7 @@ function StickyStart() {
       }`}
     >
       <Button asChild size="lg" className="w-full">
-        <a href="#consultation" tabIndex={show ? 0 : -1}>{CTA_LABEL}</a>
+        <a href="#book" tabIndex={show ? 0 : -1}>{CTA_LABEL}</a>
       </Button>
     </div>
   );
@@ -124,37 +128,27 @@ function AutomationConsultationPage() {
     <SiteHeader />
     <main id="top" className="overflow-hidden">
       <DarkSurface>
-        <div className="relative z-10 mx-auto w-full max-w-3xl px-5 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 lg:px-8">
           <div className="h-[4.5rem]" aria-hidden="true" />
-          <div id="hero" className="pb-4 pt-4 md:pb-8 md:pt-10">
-            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">For trades and small businesses</p>
-            <h1 className="text-[1.9rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
-            <p className="mt-2 max-w-2xl text-base text-cloud/85 md:mt-4 md:text-xl">
-              We find the paperwork, follow-ups and bookings that could run themselves. Then we build and set up the fix for you.
-            </p>
-            <p className="mt-3 text-base font-extrabold md:text-xl">
-              Consultations from {fromPrice}
-              <span className="block text-sm font-semibold text-electric md:text-base">Your fee comes off the price of anything we build.</span>
-            </p>
-            <a href="#sample" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-cloud underline underline-offset-4">
-              <FileText className="size-4 text-electric" aria-hidden="true" />See a sample report
-            </a>
+          <div id="hero" className="grid gap-4 pb-6 pt-4 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10 md:py-12">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">For trades and small businesses</p>
+              <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
+              <p className="mt-3 max-w-2xl text-sm text-cloud/85 md:text-lg">Missed calls, late quotes, unpaid invoices, evenings on paperwork. See where AI and automation can take that off your plate.</p>
+            </div>
+            <div className="rounded-2xl border border-cloud/15 bg-cloud/5 p-4 md:p-6">
+              <div className="flex items-center gap-4 md:flex-col md:items-start">
+                <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX founder" width={160} height={160} fetchPriority="high" className="size-20 shrink-0 rounded-xl object-cover object-[50%_25%] md:size-28" />
+                <div><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Meet our founder on video. No cost, no obligation, nothing to prepare.</p></div>
+              </div>
+              <Button asChild size="lg" className="mt-3 w-full"><a href="#book">{CTA_LABEL}</a></Button>
+            </div>
           </div>
         </div>
       </DarkSurface>
-
-      <section id="consultation" aria-labelledby="form-heading" className="relative scroll-mt-20 overflow-hidden bg-navy pb-10 pt-1 text-cloud">
-        <div className="mesh-hero pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative z-10 mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 id="form-heading" className="sr-only">Get your consultation options</h2>
-          <ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} />
-          <p className="mt-4 text-center text-sm text-cloud/70">
-            No logins, no system access, no private content needed. Deleted 30 days after delivery.
-          </p>
-        </div>
+      <section id="book" aria-labelledby="book-heading" className="scroll-mt-24 bg-secondary py-10 md:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="book-heading" className="mb-5 text-2xl font-extrabold md:text-3xl">Book your free 15-minute video call</h2><CallBooking /></div>
       </section>
-
-      <SampleReport />
 
       <section id="how" aria-labelledby="answer-heading" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
@@ -172,6 +166,13 @@ function AutomationConsultationPage() {
           </ol>
         </div>
       </section>
+
+      <section aria-labelledby="reviews-heading" className="border-b bg-background py-10 md:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className="text-2xl font-extrabold">Want the full picture?</h2><div className="mt-5 grid gap-4 md:grid-cols-2">
+          {[CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine].map((tier) => <article key={tier.intakeName} className="rounded-2xl border bg-card p-5"><h3 className="text-xl font-extrabold">{tier.name}: {tier === CONSULTATION_TIERS.snapshot ? "1-day" : "1-week"} Time-Saver Review</h3><p className="mt-3 text-foreground/75">{tier.description}</p><p className="mt-4 font-bold">From {money(tier.price)}. Choose after your video call.</p></article>)}
+        </div><p className="mt-4 text-sm text-muted-foreground">Your review fee comes off the build price.</p></div>
+      </section>
+      <SampleReport />
 
       <section id="about" aria-label="The person behind ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">
@@ -203,12 +204,14 @@ function AutomationConsultationPage() {
           <div className="mt-10 text-center">
             <p className="text-xl font-extrabold md:text-2xl">Less time running the business. More time for what matters.</p>
             <Button asChild size="lg" className="mt-5 w-full sm:w-auto">
-              <a href="#consultation">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
+              <a href="#book">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
             </Button>
-            <p className="mt-3 text-sm text-foreground/70">Consultations from {fromPrice}</p>
+            <p className="mt-3 text-sm text-foreground/70">Free · 15 minutes · No obligation</p>
           </div>
         </div>
       </section>
+      <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="personal-link-heading" className="text-2xl font-extrabold">Had your video call? Get your personal link</h2><PersonalCallLink /></div></section>
+      <section id="consultation" className="scroll-mt-24 border-t bg-background py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><details><summary className="cursor-pointer text-lg font-extrabold">Rather not have a video call? Get the options by email</summary><ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} /><p className="mt-4 text-center text-sm text-muted-foreground">No logins, no system access, no private content needed. Deleted 30 days after delivery.</p></details></div></section>
     </main>
     <StickyStart />
     <SiteFooter />

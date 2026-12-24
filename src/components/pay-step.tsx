@@ -75,7 +75,7 @@ export function PayStep({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-extrabold">{tier.name}</h2>
-            <p className="text-sm text-muted-foreground">{tier.duration.toLowerCase().replace(" ", "-")} consultation</p>
+            <p className="text-sm text-muted-foreground">{tier.duration.toLowerCase().replace(" ", "-")} Time-Saver Review</p>
           </div>
           <p className="text-xl font-extrabold tabular-nums">{total}</p>
         </div>

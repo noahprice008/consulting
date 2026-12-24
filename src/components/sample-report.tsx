@@ -41,7 +41,7 @@ export function SampleReport() {
               ))}
             </ol>
             <p className="mt-4 text-xs text-muted-foreground">Times are illustrative. Your report is based on how your own business works.</p>
-            <a href="#consultation" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">Get my options</a>
+            <a href="#book" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">Book my free video call</a>
           </div>
         </div>
       </div>

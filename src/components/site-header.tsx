@@ -15,7 +15,7 @@ const groups: Group[] = [
     items: [
       ["Sample report", "#sample"],
       ["How it works", "#how"],
-      ["Get my options", "#consultation"],
+      ["Book a free video call", "#book"],
     ],
   },
   {
@@ -70,16 +70,16 @@ export function SiteHeader() {
           </a>
           <a
             href={pathname === "/" ? "#top" : "/"}
-            aria-label="ELEVEX Consultation, back to top"
+            aria-label="ELEVEX, back to top"
             className="hidden border-l border-cloud/15 py-4 pl-2.5 text-xs font-extrabold uppercase leading-none tracking-[0.14em] text-electric transition-colors hover:text-cloud min-[521px]:inline-block"
           >
-            Consultation
+            Video calls
           </a>
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2">
           <Button asChild size="sm" className="h-11 px-4 text-[0.8125rem] sm:text-sm max-[379px]:hidden">
-            <a href={`${base}#consultation`}>Get my options</a>
+            <a href={`${base}#book`}>Free video call</a>
           </Button>
 
           <div className="relative">

@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CallRouteImport } from './routes/call'
 import { Route as ChooseRouteImport } from './routes/choose'
 import { Route as PaidRouteImport } from './routes/paid'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallRoute = CallRouteImport.update({
+  id: '/call',
+  path: '/call',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChooseRoute = ChooseRouteImport.update({
@@ -31,30 +37,34 @@ const PaidRoute = PaidRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/call': typeof CallRoute
   '/choose': typeof ChooseRoute
   '/paid': typeof PaidRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/call': typeof CallRoute
   '/choose': typeof ChooseRoute
   '/paid': typeof PaidRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/call': typeof CallRoute
   '/choose': typeof ChooseRoute
   '/paid': typeof PaidRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/choose' | '/paid'
+  fullPaths: '/' | '/call' | '/choose' | '/paid'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/choose' | '/paid'
-  id: '__root__' | '/' | '/choose' | '/paid'
+  to: '/' | '/call' | '/choose' | '/paid'
+  id: '__root__' | '/' | '/call' | '/choose' | '/paid'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CallRoute: typeof CallRoute
   ChooseRoute: typeof ChooseRoute
   PaidRoute: typeof PaidRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/call': {
+      id: '/call'
+      path: '/call'
+      fullPath: '/call'
+      preLoaderRoute: typeof CallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/choose': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CallRoute: CallRoute,
   ChooseRoute: ChooseRoute,
   PaidRoute: PaidRoute,
 }

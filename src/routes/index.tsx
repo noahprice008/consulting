@@ -138,11 +138,11 @@ function AutomationConsultationPage() {
               <p className="mt-3 max-w-2xl text-sm text-cloud/85 md:text-lg">Missed calls, late quotes, unpaid invoices, evenings on paperwork. See where AI and automation can take that off your plate.</p>
             </div>
             <div className="rounded-2xl border border-cloud/15 bg-cloud/5 p-4 md:p-6">
-              <div className="flex items-center gap-4 md:flex-col md:items-start">
+              <div className="flex items-center gap-4 md:flex-col md:gap-5 md:text-center">
                 <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX lead developer" width={720} height={1280} fetchPriority="high" className="h-32 w-24 shrink-0 rounded-xl object-cover object-center md:h-40 md:w-32" />
-                <div><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Discuss your business and how ELEVEX works with our lead developer. Free, with no obligation.</p></div>
+                <div className="min-w-0"><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Discuss your business and how ELEVEX works with our lead developer. Free, with no obligation.</p></div>
               </div>
-              <Button asChild size="lg" className="mt-3 w-full"><a href="#book">{CTA_LABEL}</a></Button>
+              <Button asChild size="lg" className="mt-3 w-full md:mt-5"><a href="#book">{CTA_LABEL}</a></Button>
             </div>
           </div>
         </div>

@@ -19,3 +19,8 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Limit new and rescheduled time choices to the next seven days.
 - [x] Strengthen main section headings with larger type, more space and a blue accent; phone/desktop layouts checked at 375, 507 and 1280px.
 - [x] All 15 booking tests pass; browser checks confirm seven-day limits for booking and rescheduling, preserving existing bookings beyond the window, with no runtime errors or horizontal overflow.
+
+# Phone image and browser title
+- [x] Enlarge the approved three-phone image and keep its full proportions in the About ELEVEX section.
+- [x] Lead the browser and sharing title with Time-Saver Review, followed by the free video call.
+- [x] Verify the full image loads at 1280, 507 and 375px; browser and sharing titles match, with no overflow or runtime errors. Refreshed the stale preview.

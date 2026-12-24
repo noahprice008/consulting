@@ -17,7 +17,7 @@ import aboutPlatforms from "@/assets/about-platforms.webp.asset.json";
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
-const title = "Book a free 15-minute video call | ELEVEX";
+const title = "Time-Saver Review | Book a free 15-minute video call | ELEVEX";
 const pageDescription = "Book a free 15-minute video call to find where AI and automation can save your business time. No cost, no obligation, nothing to prepare.";
 const pageUrl = "https://consult.elevex.digital/";
 
@@ -175,9 +175,9 @@ function AutomationConsultationPage() {
       </section>
 
       <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">
-          <img src={aboutPlatforms.url} alt="Three mobile apps built by ELEVEX" width={768} height={960} loading="lazy" className="h-35 w-28 shrink-0 rounded-xl border-2 border-primary/40 object-cover sm:h-45 sm:w-36" />
-          <figure>
+        <div className="mx-auto grid max-w-3xl items-center justify-items-center gap-6 px-5 text-center sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-8 sm:text-left lg:px-8">
+          <img src={aboutPlatforms.url} alt="Three mobile apps built by ELEVEX" width={1000} height={1250} loading="lazy" className="h-auto w-56 max-w-full rounded-2xl border-2 border-primary/40 object-contain sm:w-64" />
+          <figure className="min-w-0">
             <blockquote className="text-lg font-semibold leading-relaxed md:text-xl">
               “Technology should make life easier, not more complicated. I lead every ELEVEX project personally, from the first call to launch and beyond.”
             </blockquote>

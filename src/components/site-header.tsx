@@ -13,7 +13,7 @@ const groups: Group[] = [
   {
     title: "On this page",
     items: [
-      ["Sample report", "#sample"],
+      ["Review options", "#pricing"],
       ["How it works", "#how"],
       ["Book a free video call", "#book"],
     ],

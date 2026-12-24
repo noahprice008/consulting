@@ -10,3 +10,7 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Remove “The person behind ELEVEX” heading.
 - [x] Verify local booking times, confirmation and booking management in New York, London and Tokyo; timezone and daylight-saving tests pass. Browser writes were intercepted, so booking emails were not checked.
 - [x] Replace the founder section image with the approved three-phone image.
+
+# Options copy and layout check
+- [x] Clarify the review options heading and remove the sample section.
+- [x] Check light/dark layouts at 375, 393, 507, 768 and 1280px; review cards, menu jumps, FAQ and booking step controls pass with no horizontal overflow or runtime errors. Replaced the removed sample menu link with Review options.

@@ -10,7 +10,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { SampleReport } from "@/components/sample-report";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 import { CREDIT_MONTHS, PAYPAL_LIVE } from "@/lib/checkout";
 import { useLocalizedPrice } from "@/hooks/use-currency";
@@ -58,7 +57,7 @@ const DEFAULT_HEADLINE = "How much business are you losing because you’re too 
 const STEPS = [
   { name: "Book", description: "Book a free 15-minute video call." },
   { name: "Talk", description: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build." },
-  { name: "Review", description: "If you want the full picture, choose a 1-day Time-Saver Review or a 1-week Time-Saver Review: we look at where your time goes and rank what to automate." },
+  { name: "Review", description: "Choose a 1-day Time-Saver Review or a 1-week Time-Saver Review: we look at where your time goes and rank what to automate." },
   { name: "Build", description: "Want it built? Your review fee comes off the build price." },
 ] as const;
 
@@ -168,12 +167,11 @@ function AutomationConsultationPage() {
         </div>
       </section>
 
-      <section aria-labelledby="reviews-heading" className="border-b bg-background py-10 md:py-14">
-        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className="text-2xl font-extrabold">Want the full picture?</h2><div className="mt-5 grid gap-4 md:grid-cols-2">
+      <section id="pricing" aria-labelledby="reviews-heading" className="scroll-mt-24 border-b bg-background py-10 md:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className="text-2xl font-extrabold">Your Time-Saver Review options</h2><div className="mt-5 grid gap-4 md:grid-cols-2">
           {[CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine].map((tier) => <article key={tier.intakeName} className="rounded-2xl border bg-card p-5"><h3 className="text-xl font-extrabold">{tier.name}: {tier === CONSULTATION_TIERS.snapshot ? "1-day" : "1-week"} Time-Saver Review</h3><p className="mt-3 text-foreground/75">{tier.description}</p><p className="mt-4 font-bold">From {money(tier.price)}. Choose after your video call.</p></article>)}
         </div><p className="mt-4 text-sm text-muted-foreground">Your review fee comes off the build price.</p></div>
       </section>
-      <SampleReport />
 
       <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">

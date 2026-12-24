@@ -66,7 +66,7 @@ const FAQS = [
   { q: "What happens on the free video call?", a: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build. It’s a free 15-minute video call. Nothing to prepare." },
   { q: "Do I have to buy anything?", a: "No. The video call is free, with no obligation to buy a review or a build." },
   { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
-  { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
+  { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. The video call is free. Afterwards we email you your review options, and you choose whether to go ahead." },
   { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
   { q: "What happens to my Time-Saver Review fee if I build with ELEVEX?", a: `It becomes build credit for ${CREDIT_MONTHS} months. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again.` },
   ...(PAYPAL_LIVE
@@ -369,7 +369,7 @@ function ConsultationForm({ needArea }: { needArea?: string }) {
       trackLead();
       setSent(true);
     } catch (error) {
-      console.error("ELEVEX consultation submission failed", error);
+      console.error("ELEVEX review request failed", error);
       setSubmitError("We couldn't send your answers. Please try again.");
     } finally {
       setSubmitting(false);

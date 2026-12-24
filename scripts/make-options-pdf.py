@@ -2,7 +2,7 @@
 Run from the repo root:  python3 scripts/make-options-pdf.py [t|pay]
   t   = invoice wording, output public/email/ (default)
   pay = PayPal wording, output public/email/pay/
-Needs playwright + chromium. Output: public/email/ELEVEX-Consultation-Options-{USD,GBP}.pdf
+Needs playwright + chromium. Output: public/email/ELEVEX-Time-Saver-Review-Options-{USD,GBP}.pdf (plus copies under the old Consultation name)
 """
 import re, sys, pathlib, asyncio
 from playwright.async_api import async_playwright
@@ -40,6 +40,8 @@ async def main():
             tmp.unlink()
             height = await pg.evaluate("document.documentElement.scrollHeight")
             await pg.pdf(path=str(root / f"public/email/{'pay/' if SET == 'pay' else ''}ELEVEX-Consultation-Options-{cur}.pdf"), width="680px", height=f"{height + 4}px", print_background=True, page_ranges="1")
+            out = root / f"public/email/{'pay/' if SET == 'pay' else ''}ELEVEX-Consultation-Options-{cur}.pdf"
+            out.with_name(f"ELEVEX-Time-Saver-Review-Options-{cur}.pdf").write_bytes(out.read_bytes())
         await b.close()
 
 asyncio.run(main())

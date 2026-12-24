@@ -14,3 +14,8 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 # Options copy and layout check
 - [x] Clarify the review options heading and remove the sample section.
 - [x] Check light/dark layouts at 375, 393, 507, 768 and 1280px; review cards, menu jumps, FAQ and booking step controls pass with no horizontal overflow or runtime errors. Replaced the removed sample menu link with Review options.
+
+# Seven-day availability and headings
+- [x] Limit new and rescheduled time choices to the next seven days.
+- [x] Strengthen main section headings with larger type, more space and a blue accent; phone/desktop layouts checked at 375, 507 and 1280px.
+- [x] All 15 booking tests pass; browser checks confirm seven-day limits for booking and rescheduling, preserving existing bookings beyond the window, with no runtime errors or horizontal overflow.

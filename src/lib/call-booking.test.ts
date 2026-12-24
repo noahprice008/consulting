@@ -1,7 +1,15 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { bookingError, callRequest, callTime, dayKey, validSlots, validateBooking } from "./call-booking";
+import { bookingError, callRequest, callTime, dayKey, upcomingSlots, validSlots, validateBooking } from "./call-booking";
 afterEach(() => vi.unstubAllGlobals());
 describe('video calls', () => {
+  it('shows only future appointments within the next seven days, including the boundary', () => {
+    const now = Date.parse('2026-12-24T18:00:00Z');
+    expect(upcomingSlots([
+      '2026-12-24T17:59:00Z', '2026-12-24T18:00:00Z',
+      '2026-12-25T10:00:00Z', '2026-12-31T18:00:00Z',
+      '2026-12-31T18:00:01Z', '2027-01-01T10:00:00Z',
+    ], now)).toEqual(['2026-12-25T10:00:00Z', '2026-12-31T18:00:00Z']);
+  });
   it('keeps UTC slots sorted and unique, ignoring invalid values', () => expect(validSlots({ slots: ['2027-01-01T10:00:00Z', 'bad', '2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z'] })).toEqual(['2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z']));
   it('rejects an invalid slots response instead of showing no availability', () => expect(() => validSlots({})).toThrow());
   it('groups a UTC slot on the visitor-local day', () => expect(dayKey('2027-01-01T01:00:00Z', 'America/New_York')).toBe('2026-12-31'));

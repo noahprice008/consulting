@@ -21,8 +21,12 @@ export function validSlots(data: Record<string, unknown>): string[] {
   if (!Array.isArray(data['slots'])) throw new Error("We couldn't load the available times. Please try again.");
   return [...new Set(data['slots'].filter((slot): slot is string => typeof slot === "string" && Number.isFinite(Date.parse(slot))))].sort((a, b) => Date.parse(a) - Date.parse(b));
 }
+export function upcomingSlots(slots: string[], now = Date.now()): string[] {
+  const end = now + 7 * 24 * 60 * 60 * 1000;
+  return slots.filter((slot) => { const start = Date.parse(slot); return start > now && start <= end; });
+}
 export const slotsOptions = () => queryOptions({
-  queryKey: ["call-slots"], queryFn: async () => validSlots(await callRequest("slots")), retry: false, staleTime: 0,
+  queryKey: ["call-slots"], queryFn: async () => upcomingSlots(validSlots(await callRequest("slots"))), retry: false, staleTime: 0,
 });
 export function dayKey(start: string, timeZone: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(start));

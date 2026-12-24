@@ -19,7 +19,8 @@ export function TimePicker({ selected, onSelect, timeZone }: { selected: string;
   const slots = query.data ?? [];
   const days = [...new Set(slots.map((slot) => dayKey(slot, timeZone)))];
   return <div>
-    <p className="mb-3 text-sm text-muted-foreground">Times shown in {timeZone.replaceAll("_", " ")}.</p>
+    <p className="mb-1 font-semibold">Available over the next 7 days</p>
+    <p className="mb-4 text-sm text-muted-foreground">Times shown in {timeZone.replaceAll("_", " ")}.</p>
     {!hydrated || query.isPending ? <p role="status">Loading available times…</p> : query.isError ? <div role="alert"><p>We couldn't load the available times.</p><Button type="button" variant="outline" className="mt-3" onClick={() => void query.refetch()}>Reload times</Button></div> : !slots.length ? <div><p role="status">No free times are available right now. Please check again soon.</p><Button type="button" variant="outline" className="mt-3" onClick={() => void query.refetch()}>Reload times</Button></div> : <>
       <fieldset><legend className="mb-2 font-bold">Choose a day</legend><div className="flex flex-wrap gap-2">{days.map((key) => {
         const start = slots.find((slot) => dayKey(slot, timeZone) === key)!;

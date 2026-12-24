@@ -42,6 +42,7 @@ export const Route = createFileRoute("/")({
 });
 
 export const CTA_LABEL = "Book my free video call";
+const SECTION_HEADING = "border-l-4 border-primary pl-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl";
 
 /** Ad-matched hero lines, picked with /?need=… so each advert lands on a headline that echoes it. */
 const NEEDS = {
@@ -147,18 +148,18 @@ function AutomationConsultationPage() {
         </div>
       </DarkSurface>
       <section id="book" aria-labelledby="book-heading" className="scroll-mt-24 bg-secondary py-10 md:py-14">
-        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="book-heading" className="mb-5 text-2xl font-extrabold md:text-3xl">Book your free 15-minute video call</h2><CallBooking /></div>
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="book-heading" className={`${SECTION_HEADING} mb-7`}>Book your free 15-minute video call</h2><CallBooking /></div>
       </section>
 
       <section id="how" aria-labelledby="answer-heading" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 id="answer-heading" className="text-2xl font-extrabold leading-tight md:text-3xl">How it works</h2>
-          <ol className="mt-5 grid gap-4">
+          <h2 id="answer-heading" className={SECTION_HEADING}>How it works</h2>
+          <ol className="mt-7 grid gap-5">
             {STEPS.map((step, index) => (
               <li key={step.name} className="flex gap-4">
                 <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-extrabold text-primary-foreground">{index + 1}</span>
                 <div>
-                  <h3 className="text-base font-extrabold">{step.name}</h3>
+                  <h3 className="mb-1 text-lg font-extrabold text-primary">{step.name}</h3>
                   <p className="text-sm text-foreground/75">{step.description}</p>
                 </div>
               </li>
@@ -168,7 +169,7 @@ function AutomationConsultationPage() {
       </section>
 
       <section id="pricing" aria-labelledby="reviews-heading" className="scroll-mt-24 border-b bg-background py-10 md:py-14">
-        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className="text-2xl font-extrabold">Your Time-Saver Review options</h2><div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className={SECTION_HEADING}>Your Time-Saver Review options</h2><div className="mt-7 grid gap-4 md:grid-cols-2">
           {[CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine].map((tier) => <article key={tier.intakeName} className="rounded-2xl border bg-card p-5"><h3 className="text-xl font-extrabold">{tier.name}: {tier === CONSULTATION_TIERS.snapshot ? "1-day" : "1-week"} Time-Saver Review</h3><p className="mt-3 text-foreground/75">{tier.description}</p><p className="mt-4 font-bold">From {money(tier.price)}. Choose after your video call.</p></article>)}
         </div><p className="mt-4 text-sm text-muted-foreground">Your review fee comes off the build price.</p></div>
       </section>
@@ -190,8 +191,8 @@ function AutomationConsultationPage() {
 
       <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-background py-10 md:py-16">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 id="faq-heading" className="text-2xl font-extrabold leading-tight md:text-4xl">A few things worth knowing.</h2>
-          <Accordion type="single" collapsible className="mt-5">
+          <h2 id="faq-heading" className={SECTION_HEADING}>A few things worth knowing.</h2>
+          <Accordion type="single" collapsible className="mt-7">
             {FAQS.map((item, index) => (
               <AccordionItem key={item.q} value={`faq-${index}`}>
                 <AccordionTrigger className="py-4 text-left text-base font-bold md:text-lg">{item.q}</AccordionTrigger>
@@ -208,8 +209,8 @@ function AutomationConsultationPage() {
           </div>
         </div>
       </section>
-      <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="personal-link-heading" className="text-2xl font-extrabold">Had your video call? Get your personal link</h2><PersonalCallLink /></div></section>
-      <section id="consultation" className="scroll-mt-24 border-t bg-background py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><details><summary className="cursor-pointer text-lg font-extrabold">Rather not have a video call? Get the options by email</summary><ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} /><p className="mt-4 text-center text-sm text-muted-foreground">No logins, no system access, no private content needed. Deleted 30 days after delivery.</p></details></div></section>
+      <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="personal-link-heading" className={SECTION_HEADING}>Had your video call? Get your personal link</h2><PersonalCallLink /></div></section>
+      <section id="consultation" className="scroll-mt-24 border-t bg-background py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><details><summary className="cursor-pointer text-2xl font-extrabold leading-tight tracking-tight text-foreground">Rather not have a video call? Get the options by email</summary><ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} /><p className="mt-4 text-center text-sm text-muted-foreground">No logins, no system access, no private content needed. Deleted 30 days after delivery.</p></details></div></section>
     </main>
     <StickyStart />
     <SiteFooter />

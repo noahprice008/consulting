@@ -1,7 +1,7 @@
 import { trackLead, trackDiscoveryStart, captureAttribution, getAttribution } from "@/lib/tracking";
 import { mainLink } from "@/lib/site-links";
-import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, CalendarClock, Check, FileText, Receipt, Repeat, UserPlus } from "lucide-react";
 import { CallBooking, PersonalCallLink } from "@/components/call-booking";
 import { DarkSurface } from "@/components/page-blocks";
@@ -13,7 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { CONSULTATION_TIERS } from "@/lib/pricing";
 import { CREDIT_MONTHS, PAYPAL_LIVE } from "@/lib/checkout";
 import { useLocalizedPrice } from "@/hooks/use-currency";
-import aboutPlatforms from "@/assets/about-platforms.webp.asset.json";
+const InteractivePhone = lazy(() => import("@/components/hero-scene").then((module) => ({ default: module.HeroScene })));
 
 export const WEBHOOK_URL = "https://n8n.elevex.digital/webhook/consult-intake";
 
@@ -175,8 +175,10 @@ function AutomationConsultationPage() {
       </section>
 
       <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
-        <div className="mx-auto grid max-w-3xl items-center justify-items-center gap-6 px-5 text-center sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-8 sm:text-left lg:px-8">
-          <img src={aboutPlatforms.url} alt="Three mobile apps built by ELEVEX" width={1000} height={1250} loading="lazy" className="h-auto w-56 max-w-full rounded-2xl border-2 border-primary/40 object-contain sm:w-64" />
+        <div className="mx-auto grid max-w-4xl items-center justify-items-center gap-6 px-5 text-center md:grid-cols-[20rem_minmax(0,1fr)] md:gap-8 md:text-left lg:px-8">
+          <div className="w-full max-w-80 overflow-hidden rounded-2xl border border-primary/30 bg-background/50">
+            <ClientOnly fallback={<div className="h-96" />}><Suspense fallback={<div className="h-96" />}><InteractivePhone interactive className="h-80 w-full" /></Suspense></ClientOnly>
+          </div>
           <figure className="min-w-0">
             <blockquote className="text-lg font-semibold leading-relaxed md:text-xl">
               “Technology should make life easier, not more complicated. I lead every ELEVEX project personally, from the first call to launch and beyond.”

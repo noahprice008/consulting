@@ -20,3 +20,4 @@
 - Go-live, in this order: (1) in the checkout workflow set `MODE` to `live` and `TEST_CODE` to an empty string, change the three PayPal web addresses from `api-m.sandbox.paypal.com` to `api-m.paypal.com` and pick the live credential; (2) set `PAYPAL_LIVE = true` and deploy; (3) in "ELEVEX Consultation: intake form" point `options_url`, `reminder_url` and `pdf_url` at `email/pay/`. To go back, undo 3, 2, 1.
 
 - Keep the video-call n8n URLs in src/lib/call-booking.ts; client-side booking uses the existing Query provider and never creates app-owned storage.
+- The interactive phone uses the shared three.js engine and the `3d-game` skill; read that skill before rendering or performance changes. Load it lazily behind ClientOnly so the landing page remains server-rendered.

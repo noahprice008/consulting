@@ -47,6 +47,7 @@ export function mountPhoneScene(
   let cleanup: (() => void) | null = null;
 
   const reducedMotion = () =>
+    host.dataset["motionPaused"] === "true" ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     document.documentElement.classList.contains("a11y-reduce-motion");
 
@@ -713,6 +714,7 @@ export function mountPhoneScene(
       particles.rotation.y = still ? 0 : t * 0.025;
       if (!still && cometGroup.visible) placeComets(t);
       renderer.render(scene, camera);
+      host.dataset["sceneReady"] = "true";
     };
 
     let running = false;
@@ -801,6 +803,7 @@ export function mountPhoneScene(
       attributes: true,
       attributeFilter: ["class"],
     });
+    motionWatcher.observe(host, { attributes: true, attributeFilter: ["data-motion-paused"] });
 
     render(0);
     sync();
@@ -831,6 +834,7 @@ export function mountPhoneScene(
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
       canvas.remove();
+      delete host.dataset["sceneReady"];
     };
   })();
 

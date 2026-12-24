@@ -24,3 +24,7 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Enlarge the approved three-phone image and keep its full proportions in the About ELEVEX section.
 - [x] Lead the browser and sharing title with Time-Saver Review, followed by the free video call.
 - [x] Verify the full image loads at 1280, 507 and 375px; browser and sharing titles match, with no overflow or runtime errors. Refreshed the stale preview.
+
+# Interactive ELEVEX Beta phone
+- [x] Replace the three-phone image with Beta’s existing 3D phone engine in a compact frame, preserving animation and pointer interactions.
+- [x] Desktop and phone checks at 1280, 507 and 375px pass: rendered scene, drag interaction, pause/play controls, no overflow or page errors. Rendering audit found no warnings or budget issues; real-device animation smoothness was not measured.

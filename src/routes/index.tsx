@@ -52,17 +52,17 @@ const NEEDS = {
   reports: { headline: "Spending hours on reports and spreadsheets?", area: "Reports and spreadsheets" },
 } as const;
 type NeedId = keyof typeof NEEDS;
-const DEFAULT_HEADLINE = "How much work are you losing because you’re too busy working?";
+const DEFAULT_HEADLINE = "How much business are you losing because you’re too busy working?";
 
 const STEPS = [
   { name: "Book", description: "Book a free 15-minute video call." },
-  { name: "Talk", description: "We talk about your day and show you where time is leaking." },
+  { name: "Talk", description: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build." },
   { name: "Review", description: "If you want the full picture, choose a 1-day Time-Saver Review or a 1-week Time-Saver Review: we look at where your time goes and rank what to automate." },
   { name: "Build", description: "Want it built? Your review fee comes off the build price." },
 ] as const;
 
 const FAQS = [
-  { q: "What happens on the free video call?", a: "We talk about your working day, the tasks that eat your time and where AI and automation could help. It’s a 15-minute video call with our founder. Nothing to prepare." },
+  { q: "What happens on the free video call?", a: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build. It’s a free 15-minute video call. Nothing to prepare." },
   { q: "Do I have to buy anything?", a: "No. The video call is free, with no obligation to buy a review or a build." },
   { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
   { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. Asking for your options is free: we email them to you and you choose whether to go ahead." },
@@ -138,8 +138,8 @@ function AutomationConsultationPage() {
             </div>
             <div className="rounded-2xl border border-cloud/15 bg-cloud/5 p-4 md:p-6">
               <div className="flex items-center gap-4 md:flex-col md:items-start">
-                <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX founder" width={160} height={160} fetchPriority="high" className="size-20 shrink-0 rounded-xl object-cover object-[50%_25%] md:size-28" />
-                <div><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Meet our founder on video. No cost, no obligation, nothing to prepare.</p></div>
+                <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX lead developer" width={720} height={1280} fetchPriority="high" className="h-32 w-24 shrink-0 rounded-xl object-cover object-center md:h-40 md:w-32" />
+                <div><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Discuss your business and how ELEVEX works with our lead developer. Free, with no obligation.</p></div>
               </div>
               <Button asChild size="lg" className="mt-3 w-full"><a href="#book">{CTA_LABEL}</a></Button>
             </div>
@@ -176,7 +176,7 @@ function AutomationConsultationPage() {
 
       <section id="about" aria-label="The person behind ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center sm:flex-row sm:items-start sm:gap-8 sm:text-left lg:px-8">
-          <img src="/founder.webp" alt="Noah Price, Founder and Lead Developer of ELEVEX" width={800} height={1000} loading="lazy" className="size-28 shrink-0 rounded-full border-2 border-primary/40 object-cover object-top sm:size-36" />
+          <img src="/founder.webp" alt="ELEVEX founder and lead developer" width={800} height={1000} loading="lazy" className="h-35 w-28 shrink-0 rounded-xl border-2 border-primary/40 object-cover sm:h-45 sm:w-36" />
           <figure>
             <p className="text-sm font-bold uppercase tracking-widest text-primary">The person behind ELEVEX</p>
             <blockquote className="mt-2 text-lg font-semibold leading-relaxed md:text-xl">

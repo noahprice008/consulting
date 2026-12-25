@@ -53,7 +53,7 @@ const NEEDS = {
   reports: { headline: "Spending hours on reports and spreadsheets?", area: "Reports and spreadsheets" },
 } as const;
 type NeedId = keyof typeof NEEDS;
-const DEFAULT_HEADLINE = "How much business are you losing because you’re too busy working?";
+const DEFAULT_HEADLINE = "Too busy doing the work to grow the business?";
 
 const STEPS = [
   { name: "Book", description: "Book a free 15-minute video call." },
@@ -137,9 +137,10 @@ function AutomationConsultationPage() {
           <div className="h-[4.5rem]" aria-hidden="true" />
           <div id="hero" className="grid gap-4 pb-6 pt-4 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10 md:py-12">
             <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">For trades and small businesses</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">AI &amp; Automation for Trades and Small Businesses</p>
               <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
-              <p className="mt-3 max-w-2xl text-sm text-cloud/85 md:text-lg">Missed calls, late quotes, unpaid invoices, evenings on paperwork. See where AI and automation can take that off your plate.</p>
+              <p className="mt-3 max-w-2xl text-sm text-cloud/85 md:text-lg">Missed enquiries. Delayed quotes. Unpaid invoices. Hours lost to paperwork. Discover what AI and automation can take off your plate — and let us make it happen.</p>
+              <p className="mt-3 text-sm font-bold text-cloud md:text-lg">Better Systems. Smarter Work. More Time.</p>
             </div>
             <div className="rounded-2xl border border-cloud/15 bg-cloud/5 p-4 md:p-6">
               <div className="flex items-center gap-4 md:flex-col md:gap-5 md:text-center">

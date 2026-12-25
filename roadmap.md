@@ -40,3 +40,8 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 # Compact footer
 - [x] Reduce the footer's width, empty space and section gaps while preserving its text and links.
 - [x] Checks at 1280, 768, 507 and 375px pass: compact spacing, unchanged link targets, no overflow or page errors. The phone booking bar hides over the footer, leaving legal links unobstructed.
+
+# Coordinated conversion update
+- [x] Update call card, steps, review copy and sitewide booking language; keep already-matching hero and prices, integrations and SEO unchanged.
+- [x] Checks at 1280, 768, 507 and 375px pass for the call card, unchanged UK prices, navigation, FAQ, booking confirmation and management. All 39 tests pass; browser booking writes were intercepted and real emails were not checked.
+- [ ] Confirm whether the call card may publish the personal name; use role only until answered.

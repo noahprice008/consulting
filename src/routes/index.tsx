@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
   component: AutomationConsultationPage,
 });
 
-export const CTA_LABEL = "Book my free video call";
+export const CTA_LABEL = "Book My Free Call";
 const SECTION_HEADING = "border-l-4 border-primary pl-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl";
 
 /** Ad-matched hero lines, picked with /?need=… so each advert lands on a headline that echoes it. */
@@ -56,17 +56,17 @@ type NeedId = keyof typeof NEEDS;
 const DEFAULT_HEADLINE = "Too busy doing the work to grow the business?";
 
 const STEPS = [
-  { name: "Book", description: "Book a free 15-minute video call." },
-  { name: "Talk", description: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build." },
-  { name: "Review", description: "Choose a 1-day Time-Saver Review or a 1-week Time-Saver Review: we look at where your time goes and rank what to automate." },
-  { name: "Build", description: "Want it built? Your review fee comes off the build price." },
+  { name: "Book", description: "Book a free 15-minute introductory call." },
+  { name: "Talk", description: "Discuss your business with our lead developer, learn how ELEVEX works and find the right starting point." },
+  { name: "Review", description: "Choose a 1-day or 1-week Time-Saver Review. We look at where your time goes and identify what could be automated to make your business run more efficiently." },
+  { name: "Build", description: "Ready to put the recommendations into action? We build and implement the solution, and your review fee is deducted from the build price, up to the full value of the build." },
 ] as const;
 
 const FAQS = [
-  { q: "What happens on the free video call?", a: "Discuss your business with our lead developer and learn how ELEVEX works, from first call to build. It’s a free 15-minute video call. Nothing to prepare." },
-  { q: "Do I have to buy anything?", a: "No. The video call is free, with no obligation to buy a review or a build." },
+  { q: "What happens on the free introductory call?", a: "Discuss your business with our lead developer, learn how ELEVEX works and find the right starting point. It’s a free 15-minute introductory call, held by video. Nothing to prepare." },
+  { q: "Do I have to buy anything?", a: "No. The introductory call is free, with no obligation to buy a review or a build." },
   { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain every opportunity in plain English." },
-  { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. The video call is free. Afterwards we email you your review options, and you choose whether to go ahead." },
+  { q: "What does it cost?", a: "Time-Saver Reviews start from the prices shown above. The introductory call is free. Afterwards we email you your review options, and you choose whether to go ahead." },
   { q: "Do you need access to my business systems?", a: "No logins, no passwords and no private business content. What you share with us is deleted 30 days after delivery." },
   { q: "What happens to my Time-Saver Review fee if I build with ELEVEX?", a: `It becomes build credit for ${CREDIT_MONTHS} months. Your fee is deducted from the cost of your solution, up to the full value of the build, and we carry your tools and details over so you never start again.` },
   ...(PAYPAL_LIVE
@@ -142,18 +142,20 @@ function AutomationConsultationPage() {
               <p className="mt-3 max-w-2xl text-sm text-cloud/85 md:text-lg">Missed enquiries. Delayed quotes. Unpaid invoices. Hours lost to paperwork. Discover what AI and automation can take off your plate — and let us make it happen.</p>
               <p className="mt-3 text-sm font-bold text-cloud md:text-lg">Better Systems. Smarter Work. More Time.</p>
             </div>
-            <div className="rounded-2xl border border-cloud/15 bg-cloud/5 p-4 md:p-6">
-              <div className="flex items-center gap-4 md:flex-col md:gap-5 md:text-center">
-                <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX lead developer" width={720} height={1280} fetchPriority="high" className="h-32 w-24 shrink-0 rounded-xl object-cover object-center md:h-40 md:w-32" />
-                <div className="min-w-0"><h2 className="text-lg font-extrabold md:text-2xl">Book your free 15-minute video call</h2><p className="mt-1 text-xs text-cloud/80 md:mt-3 md:text-base">Discuss your business and how ELEVEX works with our lead developer. Free, with no obligation.</p></div>
-              </div>
-              <Button asChild size="lg" className="mt-3 w-full md:mt-5"><a href="#book">{CTA_LABEL}</a></Button>
+            <div data-testid="hero-call-card" className="relative isolate overflow-hidden rounded-2xl border border-cloud/20 bg-navy p-5 text-center shadow-lg md:p-6">
+              <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX lead developer" width={720} height={1280} fetchPriority="high" className="mx-auto h-auto w-[105px] rounded-xl md:w-[130px]" />
+              <p className="mt-2 text-sm font-semibold text-cloud">Lead Developer, ELEVEX</p>
+              <h2 className="mt-4 text-xl font-extrabold leading-tight text-cloud md:text-2xl">Let's talk about your business.</h2>
+              <p className="mt-2 text-sm font-semibold text-cloud/85">Free 15-minute introductory call</p>
+              <p className="mt-3 text-sm leading-relaxed text-cloud/80">Meet our lead developer over a short video call. Discuss your business, learn how ELEVEX works and find the right starting point.</p>
+              <Button asChild size="lg" className="mt-4 w-full bg-electric text-navy shadow-none! hover:shadow-none! hover:translate-y-0 hover:brightness-100 hover:bg-electric/90"><a href="#book">{CTA_LABEL}</a></Button>
+              <p className="mt-2 text-xs text-cloud/75">Free · No obligation</p>
             </div>
           </div>
         </div>
       </DarkSurface>
       <section id="book" aria-labelledby="book-heading" className="scroll-mt-24 bg-secondary py-10 md:py-14">
-        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="book-heading" className={`${SECTION_HEADING} mb-7`}>Book your free 15-minute video call</h2><CallBooking /></div>
+        <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="book-heading" className={`${SECTION_HEADING} mb-7`}>Book your free introductory call</h2><p className="-mt-3 mb-5 text-sm text-muted-foreground">15 minutes · Held by video · Free · No obligation</p><CallBooking /></div>
       </section>
 
       <section id="how" aria-labelledby="answer-heading" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
@@ -175,8 +177,10 @@ function AutomationConsultationPage() {
 
       <section id="pricing" aria-labelledby="reviews-heading" className="scroll-mt-24 border-b bg-background py-10 md:py-14">
         <div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="reviews-heading" className={SECTION_HEADING}>Your Time-Saver Review options</h2><div className="mt-7 grid gap-4 md:grid-cols-2">
-          {[CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine].map((tier) => <article key={tier.intakeName} className="rounded-2xl border bg-card p-5"><h3 className="text-xl font-extrabold">{tier.name}: {tier === CONSULTATION_TIERS.snapshot ? "1-day" : "1-week"} Time-Saver Review</h3><p className="mt-3 text-foreground/75">{tier.description}</p><p className="mt-4 font-bold">From {money(tier.price)}. Choose after your video call.</p></article>)}
-        </div><p className="mt-4 text-sm text-muted-foreground">Your review fee comes off the build price.</p></div>
+          {[CONSULTATION_TIERS.snapshot, CONSULTATION_TIERS.routine].map((tier) => <article key={tier.intakeName} className="flex flex-col rounded-2xl border bg-card p-5"><h3 className="text-xl font-extrabold">{tier.name}</h3><p className="mt-1 font-semibold text-primary">{tier === CONSULTATION_TIERS.snapshot ? "1-day" : "1-week"} Time-Saver Review</p><p className="mt-3 text-foreground/75">{tier === CONSULTATION_TIERS.snapshot ? "A focused look at your business, identifying the top three opportunities to save time and providing a clear next step." : "A full working week mapped out, including your routines, processes and tools, with a prioritised plan of what to automate first."}</p><p className="mt-auto pt-4 font-bold">From {money(tier.price)}</p></article>)}
+        </div>
+        <div className="mt-6 text-center"><p className="text-foreground/80">Not sure which review is right for your business? We'll help you decide during your free introductory call.</p><Button asChild size="lg" className="mt-4 w-full sm:w-auto"><a href="#book">{CTA_LABEL}</a></Button><p className="mt-2 text-sm text-muted-foreground">Free · No obligation</p></div>
+        <p className="mt-6 rounded-xl border border-primary/25 bg-primary/5 p-4 text-center font-semibold">Go ahead with a build, and your review fee is deducted from the build price, up to the full value of the build.</p></div>
       </section>
 
       <section id="about" aria-label="About ELEVEX" className="scroll-mt-20 border-b bg-secondary py-10 md:py-14">
@@ -212,12 +216,12 @@ function AutomationConsultationPage() {
             <Button asChild size="lg" className="mt-5 w-full sm:w-auto">
               <a href="#book">{CTA_LABEL}<ArrowRight className="ml-2 size-5" aria-hidden="true" /></a>
             </Button>
-            <p className="mt-3 text-sm text-foreground/70">Free · 15 minutes · No obligation</p>
+            <p className="mt-3 text-sm text-foreground/70">Free · No obligation</p>
           </div>
         </div>
       </section>
-      <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="personal-link-heading" className={SECTION_HEADING}>Had your video call? Get your personal link</h2><PersonalCallLink /></div></section>
-      <section id="consultation" className="scroll-mt-24 border-t bg-background py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><details><summary className="cursor-pointer text-2xl font-extrabold leading-tight tracking-tight text-foreground">Rather not have a video call? Get the options by email</summary><ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} /><p className="mt-4 text-center text-sm text-muted-foreground">No logins, no system access, no private content needed. Deleted 30 days after delivery.</p></details></div></section>
+      <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><h2 id="personal-link-heading" className={SECTION_HEADING}>Had your introductory call? Get your personal link</h2><PersonalCallLink /></div></section>
+      <section id="consultation" className="scroll-mt-24 border-t bg-background py-10"><div className="mx-auto max-w-3xl px-5 lg:px-8"><details><summary className="cursor-pointer text-2xl font-extrabold leading-tight tracking-tight text-foreground">Rather not have an introductory call? Get the options by email</summary><ConsultationForm {...(needId ? { needArea: NEEDS[needId].area } : {})} /><p className="mt-4 text-center text-sm text-muted-foreground">No logins, no system access, no private content needed. Deleted 30 days after delivery.</p></details></div></section>
     </main>
     <StickyStart />
     <SiteFooter />

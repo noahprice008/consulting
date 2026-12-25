@@ -29,7 +29,8 @@ export function HeroScene({ className = "", interactive = false }: { className?:
     return mountPhoneScene(host, config, () => setFailed(true));
   }, []);
 
-  if (failed) return interactive ? <p className="p-6 text-center text-sm text-muted-foreground">The interactive preview isn’t available in this browser.</p> : null;
+  // Decorative: a browser without 3D support simply shows nothing here.
+  if (failed) return null;
   if (!interactive) return <div ref={hostRef} aria-hidden="true" className={`pointer-events-none ${className}`} />;
   return <div role="region" aria-label="Interactive ELEVEX 3D phone" className="relative w-full min-w-0">
     <div ref={hostRef} data-testid="interactive-phone" aria-hidden="true" className={className} />

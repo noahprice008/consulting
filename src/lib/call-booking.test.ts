@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { bookingError, callRequest, callTime, dayKey, upcomingSlots, validSlots, validateBooking } from "./call-booking";
+import { bookingError, callRequest, callTime, cleanWebsite, clockFor, dayKey, slotTime, upcomingSlots, validSlots, validateBooking, zoneLabel } from "./call-booking";
 afterEach(() => vi.unstubAllGlobals());
 describe('video calls', () => {
-  it('shows only future appointments within the next seven days, including the boundary', () => {
+  it('shows only future appointments within the next 14 days, including the boundary', () => {
     const now = Date.parse('2026-12-24T18:00:00Z');
     expect(upcomingSlots([
       '2026-12-24T17:59:00Z', '2026-12-24T18:00:00Z',
-      '2026-12-25T10:00:00Z', '2026-12-31T18:00:00Z',
-      '2026-12-31T18:00:01Z', '2027-01-01T10:00:00Z',
-    ], now)).toEqual(['2026-12-25T10:00:00Z', '2026-12-31T18:00:00Z']);
+      '2026-12-25T10:00:00Z', '2027-01-07T18:00:00Z',
+      '2027-01-07T18:00:01Z', '2027-01-08T10:00:00Z',
+    ], now)).toEqual(['2026-12-25T10:00:00Z', '2027-01-07T18:00:00Z']);
   });
   it('keeps UTC slots sorted and unique, ignoring invalid values', () => expect(validSlots({ slots: ['2027-01-01T10:00:00Z', 'bad', '2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z'] })).toEqual(['2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z']));
   it('rejects an invalid slots response instead of showing no availability', () => expect(() => validSlots({})).toThrow());
@@ -23,12 +23,23 @@ describe('video calls', () => {
     expect(callTime('2027-07-01T12:00:00Z', 'Europe/London')).toBe('Thursday 1 July at 13:00');
     expect(callTime('2027-07-01T12:00:00Z', 'America/New_York')).toBe('Thursday 1 July at 08:00');
   });
-  it('requires first name', () => expect(validateBooking('', 'a@b.com', 'Plumber', ['Reports'], '')).toBe('Enter your first name.'));
-  it('requires email', () => expect(validateBooking('A', 'bad', 'Plumber', ['Reports'], '')).toBe('Enter a valid email address.'));
-  it('requires trade or business', () => expect(validateBooking('A', 'a@b.com', '', ['Reports'], '')).toBe('Enter your trade or business.'));
-  it('requires a time-eating task', () => expect(validateBooking('A', 'a@b.com', 'Plumber', [], '')).toBe('Choose what eats most of your time.'));
-  it('accepts an optional empty website', () => expect(validateBooking('A', 'a@b.com', 'Plumber', ['Reports'], '')).toBe(''));
-  it('shows existing-booking details without claiming a new booking', () => expect(bookingError('has_booking')).toBe("You already have a video call booked. We've emailed you the details."));
+  it('labels the zone with the offset on the date of the call', () => {
+    expect(zoneLabel('2027-01-01T12:00:00Z', 'Europe/London', 'Europe/London')).toBe('your local time (GMT)');
+    expect(zoneLabel('2027-07-01T12:00:00Z', 'Europe/London', 'Europe/London')).toBe('your local time (GMT+1)');
+    expect(zoneLabel('2027-01-01T12:00:00Z', 'America/New_York', 'Europe/London')).toBe('New York time (GMT-5)');
+  });
+  it('uses a 12-hour clock for US visitors and a 24-hour clock for UK visitors', () => {
+    expect(slotTime('2027-01-01T18:30:00Z', 'America/New_York', clockFor('en-US')).replace(/\s/g, ' ')).toBe('1:30 PM');
+    expect(slotTime('2027-01-01T18:30:00Z', 'Europe/London', clockFor('en-GB'))).toBe('18:30');
+  });
+  it('needs only a first name and an email', () => expect(validateBooking('A', 'a@b.com', '')).toEqual({}));
+  it('requires first name and a valid email', () => expect(validateBooking(' ', 'bad', '')).toEqual({ name: 'Enter your first name.', email: 'Enter a valid email address.' }));
+  it('accepts a website without https and rejects one that is not a website', () => {
+    expect(cleanWebsite('example.com')).toBe('https://example.com/');
+    expect(cleanWebsite('javascript:alert(1)')).toBeNull();
+    expect(validateBooking('A', 'a@b.com', 'not a site').website).toBeTruthy();
+  });
+  it('shows existing-booking details without claiming a new booking', () => expect(bookingError('has_booking')).toBe("You already have an introductory call booked. We've emailed you the details."));
   it('surfaces a slot conflict', () => expect(bookingError('taken')).toContain('choose another time'));
   it('does not silently accept HTTP errors', async () => { vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('error', {status: 500}))); await expect(callRequest('book', {})).rejects.toThrow(); });
   it('sends booking JSON once, without automatic retries', async () => { const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true, start: '2027-01-01T10:00:00Z' }))); vi.stubGlobal('fetch', fetcher); await callRequest('book', { name: 'Test' }); expect(fetcher).toHaveBeenCalledTimes(1); expect(fetcher.mock.calls[0]?.[1].body).toBe('{"name":"Test"}'); });

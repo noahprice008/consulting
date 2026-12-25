@@ -14,6 +14,8 @@ export const CHECKOUT_CAPTURE_URL = `${API}checkout-capture`;
 
 /** How long the consultation fee can be used towards a build. Also in the emails and the terms. */
 export const CREDIT_MONTHS = 3;
+/** The same period in words. It runs from the day the review is paid for (Terms of Service, section 3). */
+export const CREDIT_PERIOD = "three months";
 export const REFUND_LINE = "Full refund any time before your first check-in is sent.";
 
 export type CheckoutPlan = "quick" | "week";

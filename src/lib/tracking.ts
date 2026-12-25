@@ -28,6 +28,48 @@ export const trackGetStarted = () => fire(["trackCustom", "GetStartedClick"], "g
 /** The intake was submitted and the server accepted it. Call only after success. */
 export const trackLead = () => fire(["track", "Lead"], "generate_lead");
 
+/**
+ * Has this visitor allowed analytics? Same rule as the consent banner: visitors in Europe and the UK
+ * must accept first, everyone else is counted unless they declined.
+ */
+function analyticsAllowed(): boolean {
+  let choice: string | null = null;
+  try {
+    choice = localStorage.getItem("elevex-consent");
+  } catch {
+    /* storage unavailable */
+  }
+  if (choice) return choice === "granted";
+  return (window as unknown as { __elevexConsentFirst?: boolean }).__elevexConsentFirst !== true;
+}
+
+export type FunnelEvent =
+  | "review_options_view"
+  | "book_call_clicked"
+  | "booking_date_selected"
+  | "booking_time_selected"
+  | "booking_details_started"
+  | "booking_completed"
+  | "booking_error"
+  | "email_options_clicked"
+  | "email_options_submitted"
+  | "email_options_error";
+
+/**
+ * Funnel steps, sent to GA4 only and only with consent. Landing views are GA4's own page_view and
+ * paid reviews are the `purchase` event, so neither is repeated here.
+ * Pass a placement or a short reason code, never anything the visitor typed.
+ */
+export function trackFunnel(event: FunnelEvent, params: { placement?: string; reason?: string } = {}): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (!analyticsAllowed()) return;
+    (window as unknown as { gtag?: Gtag }).gtag?.("event", event, params);
+  } catch {
+    /* tracking must never break the page */
+  }
+}
+
 /** The visitor touched the discovery form for the first time. */
 export const trackDiscoveryStart = () => fire(["trackCustom", "DiscoveryStart"], "discovery_start");
 
@@ -75,7 +117,7 @@ export function initGetStartedTracking(): () => void {
     const el = (event.target as HTMLElement | null)?.closest?.("a,button,[role=button]");
     if (!el) return;
     const label = `${el.getAttribute("aria-label") ?? ""} ${el.textContent ?? ""}`.trim();
-    if (/^(get started|start discovery|discover what|get my options)/i.test(label)) trackGetStarted();
+    if (/^(get started|start discovery|discover what)/i.test(label)) trackGetStarted();
   };
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);

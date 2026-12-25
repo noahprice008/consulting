@@ -47,5 +47,8 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Public name approved: “Noah Price - Lead Developer, ELEVEX” in the call card.
 
 # Complete conversion, messaging, design and SEO brief
-- [ ] Waiting on the user: the brief (25 Dec) arrived cut off after "Important:" in section 1. Apply it once the rest is supplied.
-- Gaps against section 1 so far: the email-options request is folded away at the bottom of the page; the search title and description do not mention trades or small businesses (an earlier brief asked to keep SEO metadata, so confirm against the full brief).
+- [x] Applied the full brief: page order, copy, navigation, call card, examples, reviews, booking, FAQs, email route, client access, footer, search and sharing details, funnel tracking.
+- [x] Checks at 320, 375, 390, 507, 768, 1024 and 1440px, booking and email failure and recovery, both themes, accessibility, speed. Bookings were intercepted; no real booking, email or payment was made.
+- [x] Remove the three portfolio examples above the FAQs and put the 3D phone back at 240px below the lead developer copy.
+- [ ] Waiting on the user: publish, then submit https://consult.elevex.digital/sitemap.xml in Google Search Console.
+- [ ] Waiting on the user: "From" wording (checkout charges fixed prices); whether to update the n8n emails that still say "video call"; whether enquiries that never buy should be deleted automatically (n8n deletes only delivered or refunded reviews); whether n8n should save campaign details from the email form (it receives them but does not store them).

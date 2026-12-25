@@ -125,7 +125,8 @@ export function PayStep({
         </li>
         <li>
           <strong className="text-foreground">Your fee comes back as credit.</strong> Build with
-          ELEVEX within {CREDIT_MONTHS} months and it comes off the price.
+          ELEVEX within {CREDIT_MONTHS} months of paying and it comes off the build price, up to its
+          full value.
         </li>
         <li>
           <strong className="text-foreground">Checked by a person.</strong> A real person checks

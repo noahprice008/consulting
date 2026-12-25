@@ -45,3 +45,7 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Update call card, steps, review copy and sitewide booking language; keep already-matching hero and prices, integrations and SEO unchanged.
 - [x] Checks at 1280, 768, 507 and 375px pass for the call card, unchanged UK prices, navigation, FAQ, booking confirmation and management. All 39 tests pass; browser booking writes were intercepted and real emails were not checked.
 - [x] Public name approved: “Noah Price - Lead Developer, ELEVEX” in the call card.
+
+# Complete conversion, messaging, design and SEO brief
+- [ ] Waiting on the user: the brief (25 Dec) arrived cut off after "Important:" in section 1. Apply it once the rest is supplied.
+- Gaps against section 1 so far: the email-options request is folded away at the bottom of the page; the search title and description do not mention trades or small businesses (an earlier brief asked to keep SEO metadata, so confirm against the full brief).

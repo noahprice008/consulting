@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><title>Your ELEVEX Automation Report</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Your ELEVEX Time-Saver Review report</title>
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/consult/shared.css">
 <style>.op{border-left:4px solid var(--blue)}.op h3{margin:0 0 4px;font-size:18px}.tag{display:inline-block;background:#eaf3ff;color:var(--blue);font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;margin:0 6px 8px 0}.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--blue)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats .card{margin:0;text-align:center}.stats small{display:block;color:var(--mute);font-weight:700}ol,ul{padding-left:20px;color:var(--mute)}.grp{font-size:15px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}@page{size:A4;margin:16mm 14mm}.pf{display:none}.share{background:#eaf3ff;border:1px solid #cfe0fb}.share h2{margin-top:0}@media print{.pf{display:block;text-align:center;font-size:12px;color:#52607a;margin-top:18px;padding-top:10px;border-top:1px solid #dbe3ef}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}.cta{background:#fff;color:var(--navy);border:1px solid var(--line)}.cta h2,.cta p{color:var(--navy)}.hide{display:none!important}}li{margin:0 0 8px}.cta{background:var(--navy);color:#fff}.cta p{color:#cbd5e1}.cta h2{margin-top:0;color:#fff}</style></head>
 <body><main class="wrap">
@@ -35,7 +35,7 @@ if(!r||!k){show('bad')}else{
   if(!d||!d.ok||!d.report){show('bad');return}
   var R=d.report;
   if(d.preview)$('preview').classList.remove('hide');
-  $('title').textContent=(R.name?R.name+', your':'Your')+' automation report';
+  $('title').textContent=(R.name?R.name+', your':'Your')+' Time-Saver Review report';
   $('sub').textContent=(R.plan_label||'')+(R.generated_on?' · '+R.generated_on:'');
   $('hrs').textContent=R.hours_recoverable_week;$('days').textContent=R.days_logged;
   $('summary').textContent=R.summary;$('where').textContent=R.where_time_goes;

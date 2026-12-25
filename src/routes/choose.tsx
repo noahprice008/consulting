@@ -95,7 +95,7 @@ function ChoosePage() {
             </span>
             <h1 className="mt-4 text-3xl font-extrabold">Thank you. We are preparing your {tier.name}.</h1>
             <p className="mt-3 text-lg text-foreground/80">Your {tier.name} Time-Saver Review is being tailored to you, and we've emailed you a confirmation.</p>
-            <p className="mt-3 text-base text-foreground/75">We read every request personally before anything is invoiced. That is why your invoice comes from us by hand, within 24 hours, rather than from an automated system. Once it is paid, your toolkit takes shape around your answers.</p>
+            <p className="mt-3 text-base text-foreground/75">We read every request personally before anything is invoiced. That is why your invoice comes from us by hand, within 24 hours, rather than from an automated system. Once it is paid, we start your review.</p>
           </div>
         ) : (
           <>
@@ -105,10 +105,10 @@ function ChoosePage() {
             <p className="mt-3 text-base text-foreground/75">Nothing is charged now. Here is exactly how it works, so you know what to expect before you pay.</p>
             <ol className="mt-5 grid gap-3 rounded-2xl bg-muted/50 p-5 text-base text-foreground/80">
               <li><strong className="text-foreground">1. We review your details.</strong> We read every request personally before anything is invoiced. That is why we send your invoice by hand, within 24 hours.</li>
-              <li><strong className="text-foreground">2. You pay, and we start.</strong> Once your invoice is paid, your {tier.name} begins and your toolkit starts to take shape.</li>
+              <li><strong className="text-foreground">2. You pay, and we start.</strong> Once your invoice is paid, your {tier.name} begins.</li>
               <li><strong className="text-foreground">3. You tell us.</strong> A few quick questions, about 2 minutes, about your business and the tools you use. You also pick your start day and check-in times.</li>
               <li><strong className="text-foreground">4. You check in, three times a day.</strong> A morning plan, a midday check-in and an evening wrap-up, by email at the times you choose. Each takes 2 to 3 minutes and builds on the last: we ask how far you got with your list and where you got stuck. Describe the task, never the content. No passwords or customer details, ever.</li>
-              <li><strong className="text-foreground">5. We design your toolkit.</strong> Our own tools add up where your time goes and spot what can be automated, then we shape it into suggestions made for you.</li>
+              <li><strong className="text-foreground">5. We build your report.</strong> Our own tools add up where your time goes and spot what can be automated, then we shape it into suggestions made for you.</li>
               <li><strong className="text-foreground">6. You get your plan.</strong> A clear report, also as a PDF, showing what to automate first and what it could save you.</li>
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">Safe by design: we never connect to your systems, and your answers are deleted 30 days after your report is delivered.</p>

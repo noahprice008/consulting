@@ -30,13 +30,13 @@ const REVIEWS = [
     tier: CONSULTATION_TIERS.snapshot,
     kind: "1-day Time-Saver Review",
     bestFor: "Best for exploring immediate opportunities.",
-    points: ["Focused business review", "Top three time-saving opportunities", "Clear recommended next step"],
+    points: CONSULTATION_TIERS.snapshot.features.slice(0, 3),
   },
   {
     tier: CONSULTATION_TIERS.routine,
     kind: "1-week Time-Saver Review",
     bestFor: "Best for a more complete understanding of the business.",
-    points: ["Full working week mapped out", "Review of routines, tools and processes", "Prioritised automation plan"],
+    points: CONSULTATION_TIERS.routine.features.slice(0, 3),
   },
 ] as const;
 
@@ -137,8 +137,8 @@ const FAQS = [
   { q: "Do I have to buy anything?", a: "No. The introductory call is free, with no obligation to buy a review or a build." },
   { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain the options in plain English." },
   { q: "What will I receive after my Time-Saver Review?", a: "A clear view of the opportunities to save time, what could be automated and what to prioritise. The Quick Look identifies the top three opportunities and a next step. The Working Week maps a full week and provides a prioritised automation plan." },
-  { q: "What's the difference between the 1-day and 1-week reviews?", a: "The Quick Look is a focused review of immediate opportunities. The Working Week takes a broader look at routines, tools and processes across a full working week. We'll help you choose the right option during your introductory call." },
-  { q: "What does it cost?", a: "The introductory call is free. Time-Saver Reviews are priced as shown above. After the call, you'll receive your options and can decide whether to proceed." },
+  { q: "What's the difference between the 1-day and 1-week reviews?", a: "The Quick Look is a focused review of immediate opportunities. The Working Week takes a broader look at routines, tools and processes across a full working week. There is also the Full Picture, which covers a full month and is priced on quotation. We'll help you choose the right option during your introductory call." },
+  { q: "What does it cost?", a: "The introductory call is free. Quick Look and Working Week are priced as shown above, and the Full Picture is quoted to fit your business. After the call, you'll receive your options and can decide whether to proceed." },
   { q: "Will I need to change the tools I already use?", a: "Not necessarily. We'll look at the tools and processes already in use before recommending a solution." },
   { q: "Do you need access to my business systems?", a: "During the review, no logins, passwords or private business content are required. If we later build a solution that needs integration with existing systems, we'll agree the necessary authorised access with you first." },
   { q: "Do I have to build the solution with ELEVEX?", a: "No. The introductory call and the review do not commit you to a build." },
@@ -326,7 +326,16 @@ function AutomationConsultationPage() {
                   </article>
                 ))}
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">The 1 day or 1 week is the working time we review, through short check-ins by email. It isn't a delivery date for your report.</p>
+              <article className="mt-4 rounded-2xl border bg-card p-5 md:p-6">
+                <h3 className="text-xl font-extrabold">{CONSULTATION_TIERS.deep.name}</h3>
+                <p className="mt-1 font-semibold text-primary">1-month Time-Saver Review · On quotation</p>
+                <p className="mt-2 text-foreground/80">A full month of your business analysed, quoted to fit your business.</p>
+                <ul className="mt-4 grid content-start gap-2 border-t pt-4">
+                  {CONSULTATION_TIERS.deep.features.map((point) => <Tick key={point}>{point}</Tick>)}
+                </ul>
+                <p className="mt-4 text-sm text-muted-foreground">Ask about it on your free introductory call. Nothing is charged unless you accept the quote.</p>
+              </article>
+              <p className="mt-3 text-sm text-muted-foreground">The 1 day, 1 week or 1 month is the working time we review, through short check-ins by email. It isn't a delivery date for your report.</p>
               <div id="build-credit" className="mt-5 scroll-mt-24 rounded-2xl border border-primary/30 bg-primary/5 p-5">
                 <h3 className="text-lg font-extrabold">Build with us. Put your review fee towards the build.</h3>
                 <p className="mt-1 text-foreground/80">If you proceed with ELEVEX within {CREDIT_PERIOD} of paying for your review, your review fee is deducted from the build price, up to the full value of the build.</p>

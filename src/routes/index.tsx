@@ -138,7 +138,7 @@ const FAQS = [
   { q: "Do I need to be technical?", a: "Not at all. We focus on how your business runs and explain the options in plain English." },
   { q: "What will I receive after my Time-Saver Review?", a: "A clear view of the opportunities to save time, what could be automated and what to prioritise. The Quick Look identifies the top three opportunities and a next step. The Working Week maps a full week and provides a prioritised automation plan." },
   { q: "What's the difference between the 1-day and 1-week reviews?", a: "The Quick Look is a focused review of immediate opportunities. The Working Week takes a broader look at routines, tools and processes across a full working week. We'll help you choose the right option during your introductory call." },
-  { q: "What does it cost?", a: "The introductory call is free. Time-Saver Reviews start from the prices shown above. After the call, you'll receive your options and can decide whether to proceed." },
+  { q: "What does it cost?", a: "The introductory call is free. Time-Saver Reviews are priced as shown above. After the call, you'll receive your options and can decide whether to proceed." },
   { q: "Will I need to change the tools I already use?", a: "Not necessarily. We'll look at the tools and processes already in use before recommending a solution." },
   { q: "Do you need access to my business systems?", a: "During the review, no logins, passwords or private business content are required. If we later build a solution that needs integration with existing systems, we'll agree the necessary authorised access with you first." },
   { q: "Do I have to build the solution with ELEVEX?", a: "No. The introductory call and the review do not commit you to a build." },
@@ -319,7 +319,7 @@ function AutomationConsultationPage() {
                     <h3 className="text-xl font-extrabold">{tier.name}</h3>
                     <p className="mt-1 font-semibold text-primary">{kind}</p>
                     <p className="mt-2 text-foreground/80">{bestFor}</p>
-                    <p className="mt-3 text-2xl font-extrabold tabular-nums"><span className="text-base font-semibold">From</span> {money(tier.price)} <span className="text-sm font-semibold text-muted-foreground">{currency}</span></p>
+                    <p className="mt-3 text-2xl font-extrabold tabular-nums">{money(tier.price)} <span className="text-sm font-semibold text-muted-foreground">{currency}</span></p>
                     <ul className="mt-4 grid content-start gap-2 border-t pt-4">
                       {points.map((point) => <Tick key={point}>{point}</Tick>)}
                     </ul>

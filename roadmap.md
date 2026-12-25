@@ -44,4 +44,4 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 # Coordinated conversion update
 - [x] Update call card, steps, review copy and sitewide booking language; keep already-matching hero and prices, integrations and SEO unchanged.
 - [x] Checks at 1280, 768, 507 and 375px pass for the call card, unchanged UK prices, navigation, FAQ, booking confirmation and management. All 39 tests pass; browser booking writes were intercepted and real emails were not checked.
-- [ ] Confirm whether the call card may publish the personal name; use role only until answered.
+- [x] Public name approved: “Noah Price - Lead Developer, ELEVEX” in the call card.

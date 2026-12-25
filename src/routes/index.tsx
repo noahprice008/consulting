@@ -144,7 +144,7 @@ function AutomationConsultationPage() {
             </div>
             <div data-testid="hero-call-card" className="relative isolate overflow-hidden rounded-2xl border border-cloud/20 bg-navy p-5 text-center shadow-lg md:p-6">
               <img src="/intake-videos/INT-01-welcome.jpg" alt="ELEVEX lead developer" width={720} height={1280} fetchPriority="high" className="mx-auto h-auto w-[105px] rounded-xl md:w-[130px]" />
-              <p className="mt-2 text-sm font-semibold text-cloud">Lead Developer, ELEVEX</p>
+              <p className="mt-2 text-sm font-semibold text-cloud">Noah Price - Lead Developer, ELEVEX</p>
               <h2 className="mt-4 text-xl font-extrabold leading-tight text-cloud md:text-2xl">Let's talk about your business.</h2>
               <p className="mt-2 text-sm font-semibold text-cloud/85">Free 15-minute introductory call</p>
               <p className="mt-3 text-sm leading-relaxed text-cloud/80">Meet our lead developer over a short video call. Discuss your business, learn how ELEVEX works and find the right starting point.</p>

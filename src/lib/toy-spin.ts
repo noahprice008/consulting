@@ -53,6 +53,9 @@ export function createToySpin(
   let downAt = 0;
   let lastX = 0;
   let lastY = 0;
+  const previousTouchAction = area.style.touchAction;
+  // Reserve gestures only inside the scene; the surrounding page still scrolls.
+  area.style.touchAction = "none";
   scope.style.cursor = "grab";
 
   const rotate = (rx: number, ry: number) => {
@@ -70,6 +73,7 @@ export function createToySpin(
     const rect = area.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
     activeId = event.pointerId;
+    area.setPointerCapture?.(event.pointerId);
     dragging = true;
     pendingX = 0;
     pendingY = 0;
@@ -92,9 +96,16 @@ export function createToySpin(
   };
   const onUp = (event: PointerEvent) => {
     if (event.pointerId !== activeId) return;
+    if (area.hasPointerCapture?.(event.pointerId)) area.releasePointerCapture(event.pointerId);
     activeId = null;
     dragging = false;
     scope.style.cursor = "grab";
+    if (event.type === "pointercancel") {
+      pendingX = 0;
+      pendingY = 0;
+      spin.set(0, 0, 0);
+      return;
+    }
     // A tap (no real movement) gives it a spin, like flicking a toy.
     if (travel < 6 && performance.now() - downAt < 350 && event.type === "pointerup") {
       const dir = Math.random() < 0.5 ? -1 : 1;
@@ -124,7 +135,9 @@ export function createToySpin(
       // Turn sideways without limit; tip up or down within a limit (never upside down),
       // so the picture never rolls over and stays recognisable while it moves.
       const maxPitch = limited ? MAX_PITCH : MAX_PITCH_DESKTOP;
-      if (dragging) {
+      // A quick swipe can end between frames. Keep its final movement rather
+      // than dropping it as soon as the finger lifts.
+      if (dragging || pendingX !== 0 || pendingY !== 0) {
         const ry = pendingX * RAD_PER_PIXEL;
         const rx = pendingY * RAD_PER_PIXEL;
         yaw += ry;
@@ -156,6 +169,8 @@ export function createToySpin(
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
+      if (activeId !== null && area.hasPointerCapture?.(activeId)) area.releasePointerCapture(activeId);
+      area.style.touchAction = previousTouchAction;
       scope.style.cursor = "";
     },
   };

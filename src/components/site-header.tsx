@@ -20,7 +20,7 @@ const mainNav: [string, string][] = [
 const groups: Group[] = [
   {
     title: "On this page",
-    items: [...mainNav, ["Get my options by email", "#consultation"], ["Retrieve my review options", "#existing-client"]],
+    items: [...mainNav, ["Get my options by email", "#consultation"], ["Had your call? Get your options", "#existing-client"]],
   },
   {
     title: "More",
@@ -123,7 +123,7 @@ export function SiteHeader() {
                       <ul className="mt-1.5 space-y-0.5">
                         {group.items.map(([label, href]) => {
                           return (
-                            <li key={href}>
+                            <li key={href} className={mainNav.some(([, link]) => link === href) ? "lg:hidden" : undefined}>
                               <a
                                 href={href.startsWith("#") ? `${base}${href}` : href}
                                 onClick={() => setMenuOpen(false)}

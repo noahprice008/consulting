@@ -30,6 +30,7 @@ function applyConsent(granted: boolean) {
  */
 export function ConsentBanner() {
   const [show, setShow] = useState(false);
+  const [reading, setReading] = useState(false);
 
   useEffect(() => {
     // Visitors in Europe (including the UK) must choose first, so only they see the banner.
@@ -43,7 +44,16 @@ export function ConsentBanner() {
     }
   }, []);
 
-  if (!show) return null;
+  // Nothing is collected before a choice, so the bar can wait until the first screen has been read.
+  useEffect(() => {
+    if (!show || reading) return;
+    const onScroll = () => { if (window.scrollY > 240) setReading(true); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [show, reading]);
+
+  if (!show || !reading) return null;
 
   const choose = (granted: boolean) => {
     try {
@@ -59,16 +69,16 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie choice"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t bg-background/95 p-4 shadow-lg backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t bg-background/95 px-4 py-3 shadow-lg backdrop-blur"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
-          We use a few cookies to see which of our adverts work, so we can improve them. Nothing is collected unless you accept.{" "}
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-foreground/80">
+          Cookies help us see which adverts work. Nothing is collected unless you accept.{" "}
           <a className="underline" href="https://elevex.digital/privacy">Privacy</a>
         </p>
-        <div className="flex shrink-0 gap-2">
-          <Button variant="outline" onClick={() => choose(false)}>Decline</Button>
-          <Button onClick={() => choose(true)}>Accept</Button>
+        <div className="grid shrink-0 grid-cols-2 gap-2">
+          <Button variant="outline" className="h-11" onClick={() => choose(false)}>Decline</Button>
+          <Button className="h-11" onClick={() => choose(true)}>Accept</Button>
         </div>
       </div>
     </div>

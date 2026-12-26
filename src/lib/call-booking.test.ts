@@ -1,14 +1,28 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { bookingError, callRequest, callTime, cleanWebsite, clockFor, dayKey, slotTime, upcomingSlots, validSlots, validateBooking, zoneLabel } from "./call-booking";
+import { bookingError, calendarFile, callRequest, callTime, cleanWebsite, clockFor, dayKey, dayPart, googleCalendarUrl, sensibleSlots, slotTime, upcomingSlots, validSlots, validateBooking, zoneLabel } from "./call-booking";
 afterEach(() => vi.unstubAllGlobals());
 describe('video calls', () => {
-  it('shows only future appointments within the next 14 days, including the boundary', () => {
+  it('shows only future appointments within the next 10 days, including the boundary', () => {
     const now = Date.parse('2026-12-24T18:00:00Z');
     expect(upcomingSlots([
       '2026-12-24T17:59:00Z', '2026-12-24T18:00:00Z',
-      '2026-12-25T10:00:00Z', '2027-01-07T18:00:00Z',
-      '2027-01-07T18:00:01Z', '2027-01-08T10:00:00Z',
-    ], now)).toEqual(['2026-12-25T10:00:00Z', '2027-01-07T18:00:00Z']);
+      '2026-12-25T10:00:00Z', '2027-01-03T18:00:00Z',
+      '2027-01-03T18:00:01Z', '2027-01-04T10:00:00Z',
+    ], now)).toEqual(['2026-12-25T10:00:00Z', '2027-01-03T18:00:00Z']);
+  });
+  it('offers only 08:00 to 19:59 in the visitor timezone', () => {
+    const slots = ['2027-01-01T06:00:00Z', '2027-01-01T08:00:00Z', '2027-01-01T13:30:00Z', '2027-01-01T14:00:00Z', '2027-01-01T19:30:00Z', '2027-01-01T20:00:00Z', '2027-01-01T21:30:00Z'];
+    expect(sensibleSlots(slots, 'Europe/London')).toEqual(slots.slice(1, 5));
+    expect(sensibleSlots(slots, 'America/Chicago')).toEqual(slots.slice(3));
+  });
+  it('sorts times into parts of the visitor day', () => {
+    expect(dayPart('2027-01-01T17:59:00Z', 'America/Chicago')).toBe('Morning');
+    expect(dayPart('2027-01-01T18:00:00Z', 'America/Chicago')).toBe('Afternoon');
+    expect(dayPart('2027-01-01T18:00:00Z', 'Europe/London')).toBe('Evening');
+  });
+  it('fills in a 15-minute calendar entry', () => {
+    expect(googleCalendarUrl('2027-01-01T18:00:00Z')).toContain('dates=20270101T180000Z%2F20270101T181500Z');
+    expect(calendarFile('2027-01-01T18:00:00Z')).toContain('DTEND:20270101T181500Z');
   });
   it('keeps UTC slots sorted and unique, ignoring invalid values', () => expect(validSlots({ slots: ['2027-01-01T10:00:00Z', 'bad', '2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z'] })).toEqual(['2027-01-01T09:00:00Z', '2027-01-01T10:00:00Z']));
   it('rejects an invalid slots response instead of showing no availability', () => expect(() => validSlots({})).toThrow());

@@ -31,7 +31,7 @@ export const CONSULTATION_TIERS = {
     features: [
       "Full working week mapped out",
       "Review of routines, tools and processes",
-      "Prioritised automation plan",
+      "A plan of what to automate first",
       "Your fee credited towards your build",
     ],
     available: true,
@@ -42,7 +42,7 @@ export const CONSULTATION_TIERS = {
     intakeName: "Deep Audit",
     duration: "1 Month",
     price: { usd: 990, gbp: 750 } satisfies Money,
-    description: "A full month of your business analysed, quoted to fit your business. Available on quotation.",
+    description: "A full month of your business reviewed, priced to fit your business. Price on request.",
     features: [
       "A full month mapped, including monthly tasks such as invoicing and reporting",
       "Complete workflow and tools analysis",

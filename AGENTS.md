@@ -23,3 +23,5 @@
 - The interactive phone uses the shared three.js engine and the `3d-game` skill; read that skill before rendering or performance changes. Load it lazily behind ClientOnly so the landing page remains server-rendered.
 - Primary buttons and selected choices use the `cta` colour token, not `primary`: `primary` turns light blue in the dark theme, and buttons must stay royal blue with white text.
 - Funnel events go through `trackFunnel` in src/lib/tracking.ts, which checks consent and accepts only a placement or a reason code, so nothing a visitor types can reach analytics.
+- Call hours live in the n8n workflow "ELEVEX Consult: video call booking" (id 23RrzEnJxejEWdjb, "Decide" node): 08:00 to 24:00 Israel time, away 14:00 to 19:00 on Sunday, Tuesday and Thursday, 10 days ahead. The page then shows only 08:00 to 20:00 in the visitor's own zone (`LOCAL_HOURS` in src/lib/call-booking.ts). `BOOKING_WINDOW_DAYS` must match the workflow.
+- Page copy says "we" and "us". "I" and "me" appear only inside a quote from Noah.

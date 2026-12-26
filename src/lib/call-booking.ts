@@ -21,8 +21,8 @@ export function validSlots(data: Record<string, unknown>): string[] {
   if (!Array.isArray(data['slots'])) throw new Error("We couldn't load the available times. Please try again.");
   return [...new Set(data['slots'].filter((slot): slot is string => typeof slot === "string" && Number.isFinite(Date.parse(slot))))].sort((a, b) => Date.parse(a) - Date.parse(b));
 }
-/** How far ahead visitors can book. The booking workflow offers the same 14 days. */
-export const BOOKING_WINDOW_DAYS = 14;
+/** How far ahead visitors can book. The booking workflow offers the same 10 days. */
+export const BOOKING_WINDOW_DAYS = 10;
 export function upcomingSlots(slots: string[], now = Date.now()): string[] {
   const end = now + BOOKING_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   return slots.filter((slot) => { const start = Date.parse(slot); return start > now && start <= end; });
@@ -30,6 +30,18 @@ export function upcomingSlots(slots: string[], now = Date.now()): string[] {
 export const slotsOptions = () => queryOptions({
   queryKey: ["call-slots"], queryFn: async () => upcomingSlots(validSlots(await callRequest("slots"))), retry: false, staleTime: 0,
 });
+/** Calls are only offered at sensible hours where the visitor is: 08:00 up to, but not including, 20:00. */
+export const LOCAL_HOURS = { from: 8, to: 20 } as const;
+export type DayPart = "Morning" | "Afternoon" | "Evening";
+export const DAY_PARTS: readonly DayPart[] = ["Morning", "Afternoon", "Evening"];
+const localHour = (start: string, timeZone: string) => Number(dateFormat("en-GB", { timeZone, hour: "2-digit", hourCycle: "h23" }).format(new Date(start)));
+export function sensibleSlots(slots: string[], timeZone: string): string[] {
+  return slots.filter((slot) => { const hour = localHour(slot, timeZone); return hour >= LOCAL_HOURS.from && hour < LOCAL_HOURS.to; });
+}
+export function dayPart(start: string, timeZone: string): DayPart {
+  const hour = localHour(start, timeZone);
+  return hour < 12 ? "Morning" : hour < 17 ? "Afternoon" : "Evening";
+}
 const formatters = new Map<string, Intl.DateTimeFormat>();
 /** Building a formatter is slow on phones and there are hundreds of slots, so each one is built once. */
 export function dateFormat(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
@@ -96,4 +108,17 @@ export function validateBooking(name: string, email: string, website: string): B
     ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? {} : { email: "Enter a valid email address." }),
     ...(cleanWebsite(website) === null ? { website: "Enter a website like example.com, or leave this empty." } : {}),
   };
+}
+const stamp = (at: number) => new Date(at).toISOString().replace(/[-:]|\.\d{3}/g, "");
+const CALENDAR_TITLE = "ELEVEX introductory call";
+const CALENDAR_NOTE = "Your video link is in the confirmation email from ELEVEX.";
+/** Opens Google Calendar with the call filled in. */
+export function googleCalendarUrl(start: string): string {
+  const at = Date.parse(start);
+  return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: CALENDAR_TITLE, dates: `${stamp(at)}/${stamp(at + 15 * 60_000)}`, details: CALENDAR_NOTE })}`;
+}
+/** A calendar file for Apple, Outlook and phone calendars. */
+export function calendarFile(start: string): string {
+  const at = Date.parse(start);
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ELEVEX//Call//EN", "BEGIN:VEVENT", `UID:${stamp(at)}@elevex.digital`, `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(at)}`, `DTEND:${stamp(at + 15 * 60_000)}`, `SUMMARY:${CALENDAR_TITLE}`, `DESCRIPTION:${CALENDAR_NOTE}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 }

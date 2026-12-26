@@ -209,11 +209,11 @@ export function EmailIntake({ needArea }: { needArea?: string }) {
   const legend = "text-sm font-bold";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative rounded-2xl border bg-card p-4 text-card-foreground sm:p-6 md:p-7">
+    <form onSubmit={handleSubmit} noValidate className="relative rounded-2xl border bg-card p-4 text-card-foreground sm:p-6">
       <fieldset aria-describedby={errors.areas ? "areas-error" : undefined}>
-        <legend className="text-xl font-extrabold">What takes up your time?</legend>
+        <legend className="text-lg font-extrabold">What takes up your time?</legend>
         <p className="mt-1 text-sm text-muted-foreground">Select all that apply.</p>
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
           {AREAS.map((area, index) => (
             <AreaCard key={area} label={area} icon={AREA_ICONS[index] ?? FileText} selected={values.areas.includes(area)} onToggle={() => toggleArea(area)} />
           ))}
@@ -233,7 +233,7 @@ export function EmailIntake({ needArea }: { needArea?: string }) {
           {errors.email && <p id="email-error" className={errorClassName}>{errors.email}</p>}
         </div>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">Choose at least one task and add your first name and email. That's all we need.</p>
+      <p className="mt-3 text-sm text-muted-foreground">That's all we need.</p>
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="hp-ref">Leave this field empty</label>
         <input id="hp-ref" name="hp-ref" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-form-type="other" />

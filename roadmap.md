@@ -51,4 +51,5 @@ Live availability returned slots. Browser tests intercepted writes so no real bo
 - [x] Checks at 320, 375, 390, 507, 768, 1024 and 1440px, booking and email failure and recovery, both themes, accessibility, speed. Bookings were intercepted; no real booking, email or payment was made.
 - [x] Remove the three portfolio examples above the FAQs and put the 3D phone back at 240px below the lead developer copy.
 - [ ] Waiting on the user: publish, then submit https://consult.elevex.digital/sitemap.xml in Google Search Console.
-- [ ] Waiting on the user: "From" wording (checkout charges fixed prices); whether to update the n8n emails that still say "video call"; whether enquiries that never buy should be deleted automatically (n8n deletes only delivered or refunded reviews); whether n8n should save campaign details from the email form (it receives them but does not store them).
+- [x] Remove “From” from review prices: desktop and phone checks confirm exact $99/£79 and $299/£239 prices, matching FAQ wording and no overflow. All 42 tests and the typecheck pass.
+- [ ] Waiting on the user: whether to update the n8n emails that still say "video call"; whether enquiries that never buy should be deleted automatically (n8n deletes only delivered or refunded reviews); whether n8n should save campaign details from the email form (it receives them but does not store them).

@@ -231,7 +231,20 @@ function AutomationConsultationPage() {
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">AI &amp; Automation for Trades and Small Businesses</p>
                 <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
-                <p className="mt-3 max-w-2xl text-base text-cloud/85 md:text-lg">Missed enquiries. Delayed quotes. Unpaid invoices. Hours lost to paperwork. We identify where AI and automation can save time, then build the systems that make it happen.</p>
+                <ul aria-label="Everyday business pressures" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm font-medium text-cloud/90">
+                  {[
+                    { icon: PhoneMissed, label: "Missed enquiries" },
+                    { icon: Files, label: "Delayed quotes" },
+                    { icon: Receipt, label: "Unpaid invoices" },
+                    { icon: FileText, label: "Hours lost to paperwork" },
+                  ].map(({ icon: Icon, label }) => (
+                    <li key={label} className="flex min-w-0 items-start gap-2">
+                      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-electric" strokeWidth={1.75} />
+                      <span className="min-w-0 leading-snug">{label}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 max-w-2xl text-base text-cloud/85 md:text-lg">We identify where AI and automation can save time, then build the systems that make it happen.</p>
                 <p className="mt-3 text-base font-bold text-cloud md:text-lg">Better Systems. Smarter Work. More Time.</p>
                 <a href="#how" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-cloud/85 underline underline-offset-4 hover:text-electric">See how it works</a>
               </div>
@@ -247,7 +260,7 @@ function AutomationConsultationPage() {
                   className="mx-auto aspect-[130/155] w-[108px] rounded-xl object-cover md:w-[130px]"
                 />
                 <p className="mt-2 text-sm font-bold leading-snug text-cloud">Noah Price</p>
-                <p className="text-sm leading-snug text-cloud/80">Lead Developer, ELEVEX</p>
+                <p className="text-sm leading-snug text-cloud/80">Lead Developer</p>
                 <h2 className="mt-3 text-xl font-extrabold leading-tight text-cloud md:text-2xl">Let's talk about your business.</h2>
                 <p className="mt-1 text-sm font-semibold text-cloud/90">Free 15-minute introductory call</p>
                 <p className="mt-2 text-sm leading-relaxed text-cloud/80">Tell me about your business, learn how we work and let's find the right starting point together.</p>

@@ -227,7 +227,7 @@ function AutomationConsultationPage() {
         <DarkSurface>
           <div className="relative z-10 mx-auto w-full max-w-6xl px-5 lg:px-8">
             <div className="h-[4.5rem]" aria-hidden="true" />
-            <div id="hero" className="grid gap-6 pb-8 pt-5 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10 md:py-10">
+            <div id="hero" className="grid items-start gap-6 pb-8 pt-5 md:grid-cols-[1.25fr_1fr] md:gap-10 md:pb-10 md:pt-6">
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">AI &amp; Automation for Trades and Small Businesses</p>
                 <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>

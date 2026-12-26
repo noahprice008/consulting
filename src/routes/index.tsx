@@ -18,7 +18,7 @@ import { captureAttribution, trackFunnel } from "@/lib/tracking";
 const InteractivePhone = lazy(() => import("@/components/hero-scene").then((module) => ({ default: module.HeroScene })));
 
 const title = "AI & Automation for Small Businesses | ELEVEX";
-const pageDescription = "Save time on paperwork, quotes, bookings and everyday tasks. ELEVEX identifies and builds practical automation solutions. Book a free introductory call.";
+const pageDescription = "Save time on enquiries, customer messages, bookings and paperwork. ELEVEX identifies and builds practical automation solutions. Book a free introductory call.";
 const shareTitle = "Better Systems. Smarter Work. More Time. | ELEVEX";
 const shareDescription = "Practical AI and automation solutions for trades and small businesses. Find out what's possible with a free introductory call.";
 const pageUrl = "https://consult.elevex.digital/";
@@ -109,14 +109,16 @@ const NEEDS = {
 type NeedId = keyof typeof NEEDS;
 const DEFAULT_HEADLINE = "Too busy doing the work to grow the business?";
 
+/** Most common first. The first four carry a short `pressure` line and also appear under the headline. */
 const EXAMPLES = [
-  { icon: PhoneMissed, name: "Missed enquiries", copy: "Automatically respond to missed calls and new customer enquiries." },
+  { icon: PhoneMissed, name: "Missed enquiries", pressure: "Missed enquiries", copy: "Automatically respond to missed calls and new customer enquiries." },
+  { icon: MessageSquareText, name: "Customer communication", pressure: "Constant customer messages", copy: "Reduce time spent answering repetitive customer questions." },
+  { icon: CalendarClock, name: "Scheduling and bookings", pressure: "Back-and-forth over bookings", copy: "Manage appointments, confirmations and reminders automatically." },
+  { icon: Files, name: "Everyday paperwork", pressure: "Hours lost to paperwork", copy: "Reduce manual data entry, reporting and repetitive administrative work." },
   { icon: FileText, name: "Quotes and follow-ups", copy: "Prepare quotes faster and automatically follow up with potential customers." },
   { icon: Receipt, name: "Invoices and payments", copy: "Send payment reminders without manually chasing every invoice." },
-  { icon: CalendarClock, name: "Scheduling and bookings", copy: "Manage appointments, confirmations and reminders automatically." },
-  { icon: MessageSquareText, name: "Customer communication", copy: "Reduce time spent answering repetitive customer questions." },
-  { icon: Files, name: "Everyday paperwork", copy: "Reduce manual data entry, reporting and repetitive administrative work." },
 ] as const;
+const PRESSURES = EXAMPLES.flatMap((example) => ("pressure" in example ? [{ icon: example.icon, label: example.pressure }] : []));
 
 const STEPS = [
   { name: "Book", description: "Book a free 15-minute introductory call." },
@@ -232,12 +234,7 @@ function AutomationConsultationPage() {
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">AI &amp; Automation for Trades and Small Businesses</p>
                 <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
                 <ul aria-label="Everyday business pressures" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm font-medium text-cloud/90">
-                  {[
-                    { icon: PhoneMissed, label: "Missed enquiries" },
-                    { icon: Files, label: "Delayed quotes" },
-                    { icon: Receipt, label: "Unpaid invoices" },
-                    { icon: FileText, label: "Hours lost to paperwork" },
-                  ].map(({ icon: Icon, label }) => (
+                  {PRESSURES.map(({ icon: Icon, label }) => (
                     <li key={label} className="flex min-w-0 items-start gap-2">
                       <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-electric" strokeWidth={1.75} />
                       <span className="min-w-0 leading-snug">{label}</span>

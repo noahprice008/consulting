@@ -186,7 +186,7 @@ const enquiry: SceneTab = {
     ctx.lineTo(20, -14);
     ctx.stroke();
     ctx.restore();
-    text(ctx, "New enquiry", 150, h / 2 - 8, 38);
+    text(ctx, "New customer", 150, h / 2 - 8, 38);
     text(ctx, "Quote request · just now", 150, h / 2 + 32, 25, "rgba(248,250,252,0.62)", 600);
     const count = t < 2.4 ? 1 : t < 3.6 ? 2 : 3;
     const since = t < 2.4 ? 0 : t < 3.6 ? t - 2.4 : t - 3.6;
@@ -212,7 +212,7 @@ const growth: SceneTab = {
   draw(ctx, w, h, time) {
     glass(ctx, w, h);
     const t = time % LOOP;
-    text(ctx, "Enquiries this month", 34, 62, 32);
+    text(ctx, "Customers this month", 34, 62, 32);
     const heights = [0.28, 0.4, 0.34, 0.55, 0.62, 0.78, 0.95];
     const fade = 1 - easeInOut((t - 5.3) / 0.6);
     ctx.save();

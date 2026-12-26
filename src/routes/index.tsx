@@ -117,7 +117,7 @@ const DEFAULT_HEADLINE = "Too busy doing the work to grow the business?";
 
 /** Most common first. The first four carry a short `pressure` line and also appear under the headline. */
 const EXAMPLES = [
-  { icon: PhoneMissed, name: "Missed enquiries", pressure: "Missed enquiries", copy: "Reply to missed calls and new customers automatically." },
+  { icon: PhoneMissed, name: "Missed calls", pressure: "Missed calls", copy: "Reply to every missed call and new customer automatically." },
   { icon: MessageSquareText, name: "Customer communication", pressure: "Constant customer messages", copy: "Answer common questions without typing them again." },
   { icon: CalendarClock, name: "Scheduling and bookings", pressure: "Back-and-forth over bookings", copy: "Send confirmations and reminders automatically." },
   { icon: Files, name: "Everyday paperwork", pressure: "Hours lost to paperwork", copy: "Cut down on typing, copying and reporting by hand." },

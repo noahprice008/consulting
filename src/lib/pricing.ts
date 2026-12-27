@@ -440,7 +440,7 @@ export const terms = {
   tax: "Prices exclude any applicable taxes.",
 };
 
-export const BUNDLE_LINE = "Take any two or more and we take 20% off your build fee and your monthly payment, for as long as you stay.";
+export const BUNDLE_LINE = "Take any two or more of our products and save 20% on all of them: the build fee and every month, for as long as you stay.";
 export const WEBSITE_NOTE = "Websites include monthly changes and, from Climb up, automations.";
 export const SOCIAL_PAYMENT_NOTE = "Your build fee includes your first month. Your monthly payment starts the month after.";
 export const ROI_DEFAULT_RATE: Money = { usd: 30, gbp: 24 };

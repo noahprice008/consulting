@@ -5,27 +5,39 @@ import { BookCta } from "@/components/ctas";
 import { LogoLockup } from "@/components/elevex-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityApplier, AccessibilityMenu } from "@/components/accessibility-widget";
-import { mainLink } from "@/lib/site-links";
+import { DIVISIONS, SOLUTIONS, mainLink } from "@/lib/site-links";
 
 type Group = { title: string; items: [string, string][] };
 
-/** Shown in the header on wide screens, and first in the menu everywhere. */
+/** The header links and menu match elevex.digital and the apps site: change all three together. */
 const mainNav: [string, string][] = [
-  ["How It Works", "#how"],
-  ["Review Options", "#pricing"],
-  ["About Us", "#about"],
-  ["FAQs", "#faq"],
+  ["Divisions", mainLink("/", "header", "#divisions")],
+  ["Products", mainLink("/", "header", "#products")],
+  ["About", mainLink("/", "header", "#about")],
+  ["Contact", mainLink("/", "header", "#contact")],
 ];
 
 const groups: Group[] = [
   {
     title: "On this page",
-    items: [...mainNav, ["Get my options by email", "#consultation"], ["Had your call? Get your options", "#existing-client"]],
-  },
-  {
-    title: "More",
     items: [
-      ["ELEVEX main site", mainLink("/")],
+      ["How It Works", "#how"],
+      ["Review Options", "#pricing"],
+      ["About Us", "#about"],
+      ["FAQs", "#faq"],
+      ["Get my options by email", "#consultation"],
+      ["Had your call? Get your options", "#existing-client"],
+    ],
+  },
+  { title: "Divisions", items: DIVISIONS("menu") },
+  { title: "Digital Solutions", items: [["Get a price", mainLink("/solutions", "menu", "#consultation")], ...SOLUTIONS("menu")] },
+  {
+    title: "Company",
+    items: [
+      ["ELEVEX home", mainLink("/")],
+      ["About", mainLink("/", "menu", "#about")],
+      ["Our Work", mainLink("/work")],
+      ["Contact", mainLink("/", "menu", "#contact")],
       ["Privacy Policy", mainLink("/privacy")],
       ["Terms of Service", mainLink("/terms")],
     ],
@@ -84,7 +96,7 @@ export function SiteHeader() {
           <ul className="flex items-center">
             {mainNav.map(([label, href]) => (
               <li key={href}>
-                <a href={`${base}${href}`} className="flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold text-cloud/80 transition-colors hover:text-electric">{label}</a>
+                <a href={href} className="flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm font-semibold text-cloud/80 transition-colors hover:text-electric">{label}</a>
               </li>
             ))}
           </ul>
@@ -123,7 +135,7 @@ export function SiteHeader() {
                       <ul className="mt-1.5 space-y-0.5">
                         {group.items.map(([label, href]) => {
                           return (
-                            <li key={href} className={mainNav.some(([, link]) => link === href) ? "lg:hidden" : undefined}>
+                            <li key={href}>
                               <a
                                 href={href.startsWith("#") ? `${base}${href}` : href}
                                 onClick={() => setMenuOpen(false)}

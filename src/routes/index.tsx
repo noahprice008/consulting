@@ -366,7 +366,8 @@ function AutomationConsultationPage() {
               <p className="mt-3 text-foreground/80">15 minutes · Nothing to prepare. We'll email you a video link. Just click it to join.</p>
               <div className="mt-5 hidden rounded-2xl border bg-card p-5 lg:block">
                 <div className="flex items-center gap-3">
-                  <img src="/lead-developer-260.webp?v=2" alt="" width={260} height={310} loading="lazy" decoding="async" className="size-14 rounded-full object-cover object-top" />
+                  {/* His photo is at the top of the page. One picture of him per page, so this is the ELEVEX X. */}
+                  <img src="/elevex-x-small.webp" alt="" loading="lazy" decoding="async" className="size-12 shrink-0 object-contain" />
                   <p className="text-[0.9375rem] leading-snug"><span className="font-extrabold">You'll speak with Noah Price</span><br />Lead Developer, ELEVEX</p>
                 </div>
                 <h3 className="mt-4 border-t pt-4 font-extrabold">What happens next</h3>

@@ -475,3 +475,6 @@ h1, h2, h3 { letter-spacing: -0.022em; }
   border-radius: 9999px;
   background: currentColor;
 }
+
+/* The font joins f with l or i into one shape, which reads as a spelling mistake ("floor"). Keep the letters apart. */
+html, button, input, select, textarea { font-variant-ligatures: no-common-ligatures; }

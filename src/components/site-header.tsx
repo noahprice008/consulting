@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BookCta } from "@/components/ctas";
 import { LogoLockup } from "@/components/elevex-logo";
+import { HeaderShare, QuickShare } from "@/components/quick-share";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccessibilityApplier, AccessibilityMenu } from "@/components/accessibility-widget";
 import { DIVISIONS, SOLUTIONS, mainLink } from "@/lib/site-links";
@@ -104,6 +105,7 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <BookCta placement="header" base={base} size="sm" className="h-11 px-4 text-[0.8125rem] sm:text-sm max-[389px]:hidden" />
+          <HeaderShare />
 
           <div className="relative">
             <button
@@ -126,6 +128,9 @@ export function SiteHeader() {
                 aria-label="Site menu"
                 className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[75vh] w-[min(20rem,calc(100vw-2.5rem))] origin-top-right animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 overflow-y-auto rounded-xl border border-cloud/12 bg-navy p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl duration-150 md:w-[34rem]"
               >
+                <div className="mb-3 flex justify-end md:hidden">
+                  <QuickShare inMenu />
+                </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   {groups.map((group) => (
                     <div key={group.title}>

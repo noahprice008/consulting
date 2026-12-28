@@ -22,7 +22,7 @@ const pageDescription = "Save time on missed calls, customer messages, bookings 
 const shareTitle = "Better Systems. Smarter Work. More Time. | ELEVEX";
 const shareDescription = "Practical AI and automation solutions for trades and small businesses. Find out what's possible with a free introductory call.";
 const pageUrl = "https://consult.elevex.digital/";
-const shareImage = `${pageUrl}og-consulting.jpg?v=1`;
+const shareImage = `${pageUrl}og-consulting.jpg?v=2`;
 const shareImageAlt = "ELEVEX: Better Systems. Smarter Work. More Time. AI and automation for trades and small businesses.";
 
 const REVIEWS = [
@@ -86,6 +86,8 @@ export const Route = createFileRoute("/")({
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: shareImageAlt },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:locale", content: "en_GB" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: shareTitle },
       { name: "twitter:description", content: shareDescription },
@@ -253,13 +255,14 @@ function AutomationConsultationPage() {
               <div data-testid="hero-call-card" className="relative isolate rounded-2xl border border-cloud/20 bg-navy px-5 pb-3 pt-5 text-center shadow-lg">
                 <div className="flex items-center gap-4 text-left">
                   <img
-                    src="/lead-developer-390.webp"
-                    srcSet="/lead-developer-260.webp 260w, /lead-developer-390.webp 390w"
+                    src="/lead-developer-390.webp?v=2"
+                    srcSet="/lead-developer-260.webp?v=2 260w, /lead-developer-390.webp?v=2 390w"
                     sizes="(min-width: 768px) 112px, 88px"
                     alt="Noah Price, Lead Developer at ELEVEX"
                     width={390}
                     height={465}
                     fetchPriority="high"
+                    decoding="async"
                     className="aspect-[130/155] w-[88px] shrink-0 rounded-xl object-cover md:w-[112px]"
                   />
                   <div className="min-w-0">
@@ -363,7 +366,7 @@ function AutomationConsultationPage() {
               <p className="mt-3 text-foreground/80">15 minutes · Nothing to prepare. We'll email you a video link. Just click it to join.</p>
               <div className="mt-5 hidden rounded-2xl border bg-card p-5 lg:block">
                 <div className="flex items-center gap-3">
-                  <img src="/lead-developer-260.webp" alt="" width={260} height={310} loading="lazy" className="size-14 rounded-full object-cover object-top" />
+                  <img src="/lead-developer-260.webp?v=2" alt="" width={260} height={310} loading="lazy" decoding="async" className="size-14 rounded-full object-cover object-top" />
                   <p className="text-[0.9375rem] leading-snug"><span className="font-extrabold">You'll speak with Noah Price</span><br />Lead Developer, ELEVEX</p>
                 </div>
                 <h3 className="mt-4 border-t pt-4 font-extrabold">What happens next</h3>

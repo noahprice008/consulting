@@ -31,8 +31,8 @@
 
 - The page shares its measures with elevex.digital and myoffice.elevex.digital: width `max-w-7xl`, the `H2` size, pill buttons, navy cards with a 1.75rem radius. The `.hero` rules in `styles.css` are the same in all three repos: change them together.
 - Neighbouring sections never share a colour: plain, `.band` (tinted) or `.deep` (navy).
-- The story is one light still on. `Night` in `routes/index.tsx` shows the office in the evening with one room lit; at the end of the page that light goes out. `day-scene.tsx` is the same desk through one day. Pictures are in `public/night`, rendered from the My Office 3D scene with `scripts/night` (it needs the myoffice dev server on port 4210).
-- One picture of Noah per page: `/founder-blue.webp`, beside his quote.
+- The story is one light still on. `Night` in `routes/index.tsx` shows the office in the evening with one room lit; at the end of the page that light goes out. `day-scene.tsx` is the same desk: evening turns to day while the jobs under the picture are ticked off (time-based, plays when seen; the picture is never covered; Noah, 29 Dec 2026). Pictures are in `public/night`, rendered from the My Office 3D scene with `scripts/night` (it needs the myoffice dev server on port 4210).
+- One picture of Noah per page: `/founder-blue.webp`, beside his quote, same size and crop as on My Office (`h-52 w-40`, `md:h-80 md:w-60`, `object-[50%_35%]`). Never crop it closer.
 - The sample review is always visible, so `sample_opened` now counts people who saw it, not clicks.
 - Keep these ids, adverts, emails and menus link to them: hero, hero-cta, how, pricing, build-credit, book, about, faq, consultation, start, existing-client.
 - Phones (29 Dec 2026): keep the page near 11 screens (about 9,300 px at 375 wide). What each review includes and the email form are folded on phones; any link to `#consultation` opens the form.

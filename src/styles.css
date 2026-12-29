@@ -537,41 +537,35 @@ html, button, input, select, textarea { font-variant-ligatures: no-common-ligatu
 .report-page { padding: 1.3rem 1.1rem 0.6rem; border-radius: 0 0 0.95rem 0.95rem; color: #0b1630; background: #fff; }
 @media (min-width: 768px) { .report { padding: 0.8rem; } .report-top { padding-inline: 2rem; } .report-page { padding: 2rem 2rem 1rem; } }
 
-/* One working day (day-scene.tsx). It stands still while the page scrolls past; without script, or with less motion, the finished picture shows. */
-.day-stage { display: grid; gap: 1.5rem; align-content: center; width: 100%; max-width: 80rem; margin-inline: auto; padding: 4rem 1.25rem; }
+/* One evening at the desk (day-scene.tsx): the picture stays in full view and the jobs are ticked off under it. */
+.day-scene { display: grid; gap: 1.5rem; max-width: 80rem; margin-inline: auto; padding: 3.25rem 1.25rem; }
 .day-scene h2, .day-scene li { animation: none; }
 .day-steps { margin-top: 1.25rem; }
 .day-step + .day-step { margin-top: 0.9rem; }
-.day-step { font-size: 1.125rem; line-height: 1.5; color: var(--muted-foreground); }
+.day-step { font-size: 1.125rem; line-height: 1.5; color: var(--muted-foreground); transition: opacity 0.4s; }
 .day-step b { display: block; font-size: 1.35rem; line-height: 1.3; color: var(--foreground); }
-.day-desk { position: relative; overflow: hidden; border-radius: 1.75rem; box-shadow: 0 34px 60px -44px rgb(8 20 50 / 75%); }
-.day-desk picture { position: absolute; inset: 0; }
-.day-desk img { width: 100%; height: 100%; object-fit: cover; }
-.day-evening { opacity: 0; }
-.day-jobs { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; padding: 5.5rem 0.8rem 0.8rem; }
-.day-job { display: grid; align-content: start; padding: 0.7rem 0.8rem 0.75rem; border-radius: 0.9rem; border-left: 0.35rem solid #e2554a; line-height: 1.3; color: #33415c; background: #fff; box-shadow: 0 18px 30px -16px rgb(3 8 24 / 65%); will-change: transform; transition: border-color 0.3s; }
-.day-job[data-done="true"] { border-color: #12804a; }
-.day-job h3 { font-size: 1rem; font-weight: 800; color: #0b1630; }
-.day-job p { grid-area: 2 / 1; margin-top: 0.2rem; font-size: 0.9375rem; transition: opacity 0.3s; }
-.day-mess i { display: block; font-style: normal; font-weight: 700; color: #b3362c; }
-.day-fix { font-weight: 600; color: #0f6b3e; }
+.day-desk { overflow: hidden; border-radius: 1.75rem; color: #fff; background: #0b1630; box-shadow: 0 34px 60px -44px rgb(8 20 50 / 75%); }
+.day-picture { position: relative; aspect-ratio: 16 / 9; }
+.day-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.day-evening { transition: opacity 0.9s linear; }
+.day-jobs { padding: 0.5rem 1.25rem 0.75rem; }
+.day-job { display: grid; grid-template-columns: 1.75rem 1fr; column-gap: 0.85rem; align-items: center; padding: 0.6rem 0; line-height: 1.35; }
+.day-job + .day-job { border-top: 1px solid rgb(255 255 255 / 0.14); }
+.day-mark { grid-row: 1 / 3; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; color: transparent; box-shadow: inset 0 0 0 2px #ff9b90; transition: all 0.35s; }
+.day-mark svg { width: 1.05rem; height: 1.05rem; }
+.day-job[data-done="true"] .day-mark { color: #0b1630; background: #5fdc9a; box-shadow: none; }
+.day-job h3 { font-size: 1.0625rem; font-weight: 800; }
+.day-job p { grid-area: 2 / 2; align-self: start; font-size: 0.9375rem; text-wrap: wrap; transition: opacity 0.35s; }
+.day-mess { color: #ffb8b0; }
+.day-fix { color: rgb(236 243 255 / 0.85); }
 .day-job[data-done="true"] .day-mess, .day-job[data-done="false"] .day-fix { opacity: 0; }
-@media (min-width: 700px) { .day-jobs { grid-template-columns: repeat(3, 1fr); padding: 16rem 1.25rem 1.25rem; } }
+/* On phones the three lines take turns in one place; by the end the last one stays. */
+@media (max-width: 1023px) { .day-scene[data-live] .day-steps { display: grid; } .day-scene[data-live] .day-step { grid-area: 1 / 1; margin: 0; } .day-scene[data-live] .day-step:not([data-on="true"]) { opacity: 0; } }
+@media (min-width: 700px) { .day-jobs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; padding: 0.75rem 1.75rem 1rem; } .day-job:nth-child(2) { border-top: 0; } }
 @media (min-width: 1024px) {
-  .day-stage { grid-template-columns: minmax(18rem, 0.6fr) 1fr; align-items: center; gap: 4rem; padding: 6rem 2rem; }
+  .day-scene { grid-template-columns: minmax(18rem, 0.6fr) 1fr; align-items: center; gap: 4rem; padding: 7rem 2rem; }
   .day-steps { margin-top: 2rem; } .day-step { font-size: 1.1875rem; } .day-step b { font-size: 1.6rem; }
-  .day-jobs { gap: 1.1rem; min-height: min(34rem, 72svh); align-content: end; padding: 1.5rem; }
-  .day-job { padding: 1rem 1.1rem 1.1rem; }
-  .day-job h3 { font-size: 1.1875rem; } .day-job p { font-size: 1.0625rem; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-  .day-scene[data-live] { height: 300svh; }
-  .day-scene[data-live] .day-stage { position: sticky; top: 0; height: 100svh; padding-block: 5.5rem 1.5rem; }
-  .day-scene[data-live] .day-step { opacity: 0.38; transition: opacity 0.35s; }
-  .day-scene[data-live] .day-step[data-on="true"] { opacity: 1; }
-  @media (max-width: 1023px) {
-    .day-scene[data-live] { height: 145svh; }
-    .day-scene[data-live] .day-steps { display: grid; }
-    .day-scene[data-live] .day-step { grid-area: 1 / 1; margin: 0; opacity: 0; }
-  }
+  .day-scene[data-live] .day-step[data-on="false"] { opacity: 0.45; }
+  .day-picture { aspect-ratio: 2 / 1; }
+  .day-job { padding: 0.85rem 0; } .day-job h3 { font-size: 1.1875rem; } .day-job p { font-size: 1.0625rem; }
 }

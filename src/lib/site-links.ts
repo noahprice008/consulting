@@ -28,7 +28,6 @@ export const SOLUTIONS = (campaign: string): SiteLink[] => [
   ["App Development", mainLink("/app-development", campaign)],
   ["Website Design", mainLink("/website-design", campaign)],
   ["AI Automation", mainLink("/ai-automation", campaign)],
-  ["Automation Blueprints", mainLink("/blueprints", campaign)],
 ];
 export const PRODUCTS = (campaign: string): SiteLink[] => [
   ["SpaFlow", tagged("https://spa.elevex.digital", campaign)],

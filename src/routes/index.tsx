@@ -306,13 +306,13 @@ function AutomationConsultationPage() {
 
         <section id="about" aria-labelledby="about-heading" className={`${SECTION} bg-background`}>
           <div className={WRAP}>
-            <h2 id="about-heading" className={H2}>One person, start to finish</h2>
+            <h2 id="about-heading" className={H2}>With you from start to finish</h2>
             <p className={`${INTRO} hidden md:block`}>We learn how your business works, suggest practical improvements and build the systems behind them.</p>
             <figure className="mt-7 grid gap-6 md:mt-12 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
               {/* The only picture of Noah on this page, the same size and crop as on My Office. Never add a second one, never crop it closer. */}
               <img src="/founder-blue.webp" alt="Noah Price, Lead Developer at ELEVEX" width={480} height={720} loading="lazy" decoding="async" className="h-52 w-40 rounded-2xl object-cover object-[50%_35%] md:h-80 md:w-60" />
               <div>
-                <blockquote className="max-w-3xl text-balance text-2xl font-extrabold leading-snug md:text-[2rem]">“You'll deal directly with me, from our first call to the finished system. My mission is to give you control, peace of mind and time back in your day.”</blockquote>
+                <blockquote className="max-w-3xl text-balance text-2xl font-extrabold leading-snug md:text-[2rem]">“We’re making work simpler, finding the jobs you shouldn’t have to do by hand and taking them off your desk. Our mission is to give you control, peace of mind and your time back.”</blockquote>
                 <figcaption className="mt-4 text-lg text-muted-foreground"><strong className="font-extrabold text-foreground">Noah Price</strong>, Lead Developer, ELEVEX</figcaption>
               </div>
             </figure>

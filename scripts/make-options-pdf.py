@@ -18,7 +18,8 @@ def build(cur: str) -> str:
     # no live buttons in a PDF, and no "recommended" badge
     h = re.sub(r'<table[^>]*><tr><td align="center"[^>]*>\s*<a href="https://consult\.elevex\.digital/choose[^>]*>.*?</a></td></tr></table>', "", h, flags=re.S)
     h = h.replace("https://consult.elevex.digital/email/elevex-logo.png", (root / "public/email/elevex-logo.png").as_uri())
-    h = h.replace("border:2px solid #2563eb", "border:1px solid #dbe3ef")
+    h = re.sub(r'<tr><td[^>]*><img src="https://elevex\.digital/email/[a-z-]+\.jpg"[^>]*></td></tr>', "", h)  # the picture is for the email; the PDF is for printing
+    h = h.replace("border:2px solid #1a6dff", "border:1px solid #dbe3ef")
     h = re.sub(r'<p style="margin:0 0 10px 0;"><span[^>]*>Recommended for you</span></p>', "", h)
     h = h.replace("Hi there, here are your options. Each one shows you where your time goes and which jobs to take off your plate first. Choose the one that suits you. It takes one click.",
                   "Each option shows you where your time goes and which jobs to take off your plate first. Choose yours from the email we sent you.")

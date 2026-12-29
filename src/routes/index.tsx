@@ -312,7 +312,7 @@ function AutomationConsultationPage() {
               {/* The only picture of Noah on this page, the same size and crop as on My Office. Never add a second one, never crop it closer. */}
               <img src="/founder-blue.webp" alt="Noah Price, Lead Developer at ELEVEX" width={480} height={720} loading="lazy" decoding="async" className="h-52 w-40 rounded-2xl object-cover object-[50%_35%] md:h-80 md:w-60" />
               <div>
-                <blockquote className="max-w-3xl text-balance text-2xl font-extrabold leading-snug md:text-4xl">“You'll deal directly with me, from our first call to the finished system.”</blockquote>
+                <blockquote className="max-w-3xl text-balance text-2xl font-extrabold leading-snug md:text-[2rem]">“You'll deal directly with me, from our first call to the finished system. My job is to give you control, peace of mind and time back in your day.”</blockquote>
                 <figcaption className="mt-4 text-lg text-muted-foreground"><strong className="font-extrabold text-foreground">Noah Price</strong>, Lead Developer, ELEVEX</figcaption>
               </div>
             </figure>

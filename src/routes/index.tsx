@@ -1,39 +1,41 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { CalendarClock, Check, ChevronDown, FileText, Files, MessageSquareText, PhoneMissed, Receipt } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { CallBooking, PersonalCallLink } from "@/components/call-booking";
 import { BookCta, EmailOptionsLink, LinkedDetails } from "@/components/ctas";
 import { EmailIntake } from "@/components/email-intake";
-import { DarkSurface } from "@/components/page-blocks";
+import { DayScene } from "@/components/day-scene";
+import { ReviewSpan } from "@/components/review-span";
 import { SampleReview } from "@/components/sample-report";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Button } from "@/components/ui/button";
 import { useLocalizedPrice } from "@/hooks/use-currency";
+import { useSeen } from "@/hooks/use-seen";
 import { CREDIT_PERIOD, PAYPAL_LIVE } from "@/lib/checkout";
 import { CONSULTATION_TIERS } from "@/lib/pricing";
-import { MAIN_SITE, mainLink } from "@/lib/site-links";
+import { appsLink, DIVISIONS, MAIN_SITE, mainLink } from "@/lib/site-links";
 import { captureAttribution, trackFunnel } from "@/lib/tracking";
-
-/** Three.js only downloads when a visitor is about to reach the phone. */
-const InteractivePhone = lazy(() => import("@/components/hero-scene").then((module) => ({ default: module.HeroScene })));
 
 const title = "AI & Automation for Small Businesses | ELEVEX";
 const pageDescription = "Save time on missed calls, customer messages, bookings and paperwork. ELEVEX identifies and builds practical automation solutions. Book a free introductory call.";
-const shareTitle = "Better Systems. Smarter Work. More Time. | ELEVEX";
+const shareTitle = "Too busy doing the work to grow the business? | ELEVEX";
 const shareDescription = "Practical AI and automation solutions for trades and small businesses. Find out what's possible with a free introductory call.";
 const pageUrl = "https://consult.elevex.digital/";
-const shareImage = `${pageUrl}og-consulting.jpg?v=2`;
-const shareImageAlt = "ELEVEX: Better Systems. Smarter Work. More Time. AI and automation for trades and small businesses.";
+const shareImage = `${pageUrl}og-consulting.jpg?v=3`;
+const shareImageAlt = "ELEVEX Consulting: Too busy doing the work to grow the business? A small office at night with one light still on.";
 
 const REVIEWS = [
   {
     tier: CONSULTATION_TIERS.snapshot,
+    span: "day",
     kind: "1-day Time-Saver Review",
     bestFor: "Best for a quick, focused answer.",
     points: CONSULTATION_TIERS.snapshot.features.slice(0, 3),
   },
   {
     tier: CONSULTATION_TIERS.routine,
+    span: "week",
     kind: "1-week Time-Saver Review",
     bestFor: "Best for seeing your whole week.",
     points: CONSULTATION_TIERS.routine.features.slice(0, 3),
@@ -100,11 +102,11 @@ export const Route = createFileRoute("/")({
   component: AutomationConsultationPage,
 });
 
-const WRAP = "mx-auto max-w-6xl px-5 lg:px-8";
-const SECTION = "scroll-mt-[4.5rem] py-9 md:py-11";
-const SECTION_HEADING = "border-l-4 border-primary pl-4 text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-4xl";
-/** Heading on the left, the working part on the right. */
-const SPLIT = `${WRAP} grid gap-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-12`;
+/* The same measures as elevex.digital and myoffice.elevex.digital. */
+const WRAP = "mx-auto max-w-7xl px-5 lg:px-8";
+const SECTION = "scroll-mt-[4.5rem] py-13 md:py-28";
+const H2 = "text-balance text-3xl font-extrabold leading-[1.1] md:text-5xl";
+const INTRO = "mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl";
 
 /** Ad-matched hero lines, picked with /?need=… so each advert lands on a headline that echoes it. */
 const NEEDS = {
@@ -117,17 +119,6 @@ const NEEDS = {
 type NeedId = keyof typeof NEEDS;
 const DEFAULT_HEADLINE = "Too busy doing the work to grow the business?";
 
-/** Most common first. The first four carry a short `pressure` line and also appear under the headline. */
-const EXAMPLES = [
-  { icon: PhoneMissed, name: "Missed calls", pressure: "Missed calls", copy: "Reply to every missed call and new customer automatically." },
-  { icon: MessageSquareText, name: "Customer communication", pressure: "Constant customer messages", copy: "Answer common questions without typing them again." },
-  { icon: CalendarClock, name: "Scheduling and bookings", pressure: "Back-and-forth over bookings", copy: "Send confirmations and reminders automatically." },
-  { icon: Files, name: "Everyday paperwork", pressure: "Hours lost to paperwork", copy: "Cut down on typing, copying and reporting by hand." },
-  { icon: FileText, name: "Quotes and follow-ups", copy: "Send quotes faster and follow up every one." },
-  { icon: Receipt, name: "Invoices and payments", copy: "Send payment reminders without the chasing." },
-] as const;
-const PRESSURES = EXAMPLES.flatMap((example) => ("pressure" in example ? [{ icon: example.icon, label: example.pressure }] : []));
-
 const STEPS = [
   { name: "Book", description: "Pick a time for a free 15-minute video call." },
   { name: "Talk", description: "Tell us what takes up your time. We'll suggest where to start." },
@@ -139,6 +130,14 @@ const NEXT_STEPS = [
   "Pick a day and time.",
   "We email you a video link.",
   "Click the link when it's time to talk.",
+] as const;
+
+/** The rest of ELEVEX, for people who need something else. */
+const officeBuilders = DIVISIONS("next").find(([label]) => label === "Office Builders")?.[1] ?? MAIN_SITE;
+const MORE = [
+  { name: "Digital offices", text: "See every department and deadline in one live office.", href: officeBuilders },
+  { name: "Apps, websites and AI", text: "Tell us what you need built and we'll build it.", href: mainLink("/solutions", "next") },
+  { name: "Our own products", text: "Ready-made and free apps we designed, built and run.", href: appsLink("next") },
 ] as const;
 
 const DELIVERS = [
@@ -160,7 +159,6 @@ const FAQS = [
     ? [{ q: "How do I pay, and can I get a refund?", a: "You pay securely through PayPal, and ELEVEX never receives your card details. You can have a full refund any time before your first check-in is sent. Just reply to any of our emails." }]
     : []),
 ];
-const FAQ_COLUMNS = [FAQS.slice(0, Math.ceil(FAQS.length / 2)), FAQS.slice(Math.ceil(FAQS.length / 2))];
 
 /**
  * Phone-only bar. It hides while another booking button, the booking form, the email form or the footer
@@ -202,26 +200,10 @@ function StickyStart() {
   );
 }
 
-/** Counts the pricing area once, when a good part of it is really on screen. */
-function useReviewOptionsView() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!ref.current || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      trackFunnel("review_options_view");
-    }, { threshold: 0.4 });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
-
 function AutomationConsultationPage() {
   const { need } = Route.useSearch();
   const { money, currency } = useLocalizedPrice();
-  const optionsRef = useReviewOptionsView();
+  const optionsRef = useSeen<HTMLDivElement>(() => trackFunnel("review_options_view"));
   const needId = (need && need in NEEDS ? need : undefined) as NeedId | undefined;
   const headline = needId ? NEEDS[needId].headline : DEFAULT_HEADLINE;
 
@@ -232,230 +214,166 @@ function AutomationConsultationPage() {
   return (
     <>
       <SiteHeader />
-      <main id="top" className="overflow-hidden">
-        <DarkSurface>
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-5 lg:px-8">
-            <div className="h-[4.5rem]" aria-hidden="true" />
-            <div id="hero" className="grid items-start gap-6 pb-8 pt-5 md:grid-cols-[1.25fr_1fr] md:gap-10 md:pb-10 md:pt-6">
-              <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-electric md:text-sm">AI &amp; Automation for Trades and Small Businesses</p>
-                <h1 className="text-[1.75rem] font-extrabold leading-[1.1] sm:text-4xl md:text-5xl">{headline}</h1>
-                <ul aria-label="Everyday business pressures" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm font-medium text-cloud/90">
-                  {PRESSURES.map(({ icon: Icon, label }) => (
-                    <li key={label} className="flex min-w-0 items-start gap-2">
-                      <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-electric" strokeWidth={1.75} />
-                      <span className="min-w-0 leading-snug">{label}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 max-w-2xl text-base text-cloud/85 md:text-lg">We identify where AI and automation can save time, then build the systems that make it happen.</p>
-                <p className="mt-3 text-base font-bold text-cloud md:text-lg">Better Systems. Smarter Work. More Time.</p>
-                <a href="#how" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-cloud/85 underline underline-offset-4 hover:text-electric">See how it works</a>
-              </div>
-              <div data-testid="hero-call-card" className="relative isolate rounded-2xl border border-cloud/20 bg-navy px-5 pb-3 pt-5 text-center shadow-lg">
-                <div className="flex items-center gap-4 text-left">
-                  <img
-                    src="/lead-developer-390.webp?v=2"
-                    srcSet="/lead-developer-260.webp?v=2 260w, /lead-developer-390.webp?v=2 390w"
-                    sizes="(min-width: 768px) 112px, 88px"
-                    alt="Noah Price, Lead Developer at ELEVEX"
-                    width={390}
-                    height={465}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="aspect-[130/155] w-[88px] shrink-0 rounded-xl object-cover md:w-[112px]"
-                  />
-                  <div className="min-w-0">
-                    <h2 className="text-xl font-extrabold leading-tight text-cloud md:text-2xl">Let's talk about your business.</h2>
-                    <p className="mt-2 text-sm font-bold leading-snug text-cloud">Noah Price</p>
-                    <p className="text-sm leading-snug text-cloud/80">Lead Developer</p>
-                  </div>
-                </div>
-                <p className="mt-4 text-base font-semibold text-cloud">Free 15-minute introductory call</p>
-                <p className="mt-1 text-balance text-[0.9375rem] leading-relaxed text-cloud/85">Tell us about your business. We'll show you where you could save time.</p>
-                <div id="hero-cta"><BookCta placement="hero" size="lg" className="mt-3 w-full" /></div>
-                <p className="mt-2 text-sm text-cloud/80">Held by video · No obligation</p>
-                <EmailOptionsLink placement="hero" className="text-cloud/85 hover:text-electric">Prefer email? Get your options by email.</EmailOptionsLink>
-              </div>
+      <main id="top">
+        <section id="hero" className="hero night">
+          <Night light="on" priority />
+          <div className={`hero-words ${WRAP}`}>
+            <h1 className="max-w-[17ch]">{headline}</h1>
+            <p className="hero-text">We identify where AI and automation can save time, then build the systems that make it happen.</p>
+            <div id="hero-cta" className="hero-links">
+              <BookCta placement="hero" size="lg" />
+              <Button asChild size="lg" variant="outline" className="on-sky"><a href="#how">See how it works</a></Button>
             </div>
-          </div>
-        </DarkSurface>
-
-        <section id="examples" aria-labelledby="examples-heading" className={`${SECTION} bg-background`}>
-          <div className={WRAP}>
-            <h2 id="examples-heading" className={SECTION_HEADING}>What could run itself?</h2>
-            <ul className="mt-5 grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-              {EXAMPLES.map(({ icon: Icon, name, copy }) => (
-                <li key={name} className="rounded-2xl border bg-card p-3.5 sm:flex sm:gap-3 sm:p-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="size-5" strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <div className="mt-2 min-w-0 sm:mt-0">
-                    <h3 className="text-base font-extrabold leading-snug">{name}</h3>
-                    <p className="mt-0.5 text-[0.9375rem] leading-snug text-foreground/80">{copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-center font-semibold">Every business is different, so we look at how yours works first.</p>
           </div>
         </section>
 
-        <section id="how" aria-labelledby="answer-heading" className={`${SECTION} border-y bg-secondary`}>
+        <section id="examples" aria-labelledby="examples-heading" className="border-t-4 border-primary bg-background"><DayScene h2={H2} /></section>
+
+        <section id="how" aria-labelledby="answer-heading" className={`${SECTION} deep`}>
           <div className={WRAP}>
-            <h2 id="answer-heading" className={SECTION_HEADING}>How it works</h2>
-            <ol className="mt-5 grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            <h2 id="answer-heading" className={H2}>How it works</h2>
+            <ol className="mt-8 border-t border-white/20 md:mt-10">
               {STEPS.map((step, index) => (
-                <li key={step.name} className="group relative flex gap-4 pb-5 last:pb-0 sm:pb-0 lg:block">
-                  <span aria-hidden="true" className="absolute bottom-0 left-[1.125rem] top-9 w-px bg-primary/30 group-last:hidden sm:hidden lg:-right-6 lg:bottom-auto lg:left-9 lg:top-[1.125rem] lg:block lg:h-px lg:w-auto" />
-                  <span aria-hidden="true" className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-cta text-sm font-extrabold text-cta-foreground">{index + 1}</span>
-                  <div className="lg:mt-2.5">
-                    <h3 className="text-lg font-extrabold text-primary">{step.name}</h3>
-                    <p className="text-[0.9375rem] leading-snug text-foreground/80">{step.description}</p>
-                  </div>
+                <li key={step.name} className="grid grid-cols-[2.25rem_1fr] gap-x-4 gap-y-0.5 border-b border-white/20 py-4 md:grid-cols-[3rem_minmax(12rem,1fr)_2.4fr] md:items-baseline md:gap-x-10 md:py-7">
+                  <span aria-hidden="true" className="text-3xl font-extrabold leading-none tabular-nums text-electric md:text-4xl">{index + 1}</span>
+                  <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">{step.name}</h3>
+                  <p className="col-start-2 text-lg leading-relaxed text-white/85 md:col-start-3">{step.description}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-center text-[0.9375rem] text-foreground/80">Already know what you need built? Tell us on the call. You may not need a review.</p>
+            <p className="mt-6 text-lg text-white/85">Already know what you need built? Tell us on the call. You may not need a review.</p>
           </div>
         </section>
 
-        <section aria-labelledby="deliver-heading" className="bg-background py-9 md:py-11">
-          <div className={WRAP}>
-            <div className="grid gap-4 lg:grid-cols-2 lg:items-center lg:gap-12">
-              <div>
-                <h2 id="deliver-heading" className={SECTION_HEADING}>Find out what's worth automating first.</h2>
-                <p className="mt-3 text-foreground/80">A Time-Saver Review shows where your time goes and what could run itself. When you're ready, ELEVEX can build it for you.</p>
-              </div>
-              <ul className="grid gap-x-6 gap-y-2.5 rounded-2xl border bg-card p-4 sm:grid-cols-2 sm:p-5">
-                {DELIVERS.map((point) => <Tick key={point}>{point}</Tick>)}
-              </ul>
+        <section aria-labelledby="deliver-heading" className={`${SECTION} band`}>
+          <div className={`${WRAP} grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16`}>
+            <div>
+              <h2 id="deliver-heading" className={H2}>Find out what's worth automating first</h2>
+              <p className={INTRO}>A Time-Saver Review shows where your time goes and what could run itself. When you're ready, ELEVEX can build it for you.</p>
+              <ul className="mt-6 hidden gap-3 text-lg font-semibold md:grid">{DELIVERS.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
             </div>
             <SampleReview />
+          </div>
+        </section>
 
-            <div id="pricing" ref={optionsRef} className="mt-9 scroll-mt-24">
-              <h2 id="reviews-heading" className={SECTION_HEADING}>Your Time-Saver Review options</h2>
-              <div className="mt-5 grid gap-3 md:grid-cols-3 md:grid-rows-[repeat(5,auto)] md:gap-x-4 md:gap-y-0">
-                {REVIEWS.map(({ tier, kind, bestFor, points }) => (
-                  <ReviewCard key={tier.intakeName} name={tier.name} kind={kind} bestFor={bestFor} points={points}>
-                    {money(tier.price)} <span className="text-sm font-semibold text-muted-foreground">{currency}</span>
-                  </ReviewCard>
-                ))}
-                <ReviewCard name={CONSULTATION_TIERS.deep.name} kind="1-month Time-Saver Review" bestFor="Best for the full monthly picture." points={FULL_PICTURE_POINTS}>
-                  <span className="text-xl">Price on request</span>
+        <section id="pricing" aria-labelledby="reviews-heading" className={`${SECTION} bg-background`}>
+          <div className={WRAP}>
+            <h2 id="reviews-heading" className={H2}>Your Time-Saver Review options</h2>
+            <p className={INTRO}>We review your work through short check-ins by email, for a day, a week or a month.</p>
+            <div ref={optionsRef} className="mt-8 grid gap-5 md:mt-10 md:grid-cols-3 lg:gap-7">
+              {REVIEWS.map(({ tier, kind, span, bestFor, points }) => (
+                <ReviewCard key={tier.intakeName} span={span} name={tier.name} kind={kind} bestFor={bestFor} points={points}>
+                  {money(tier.price)} <span className="text-base font-semibold text-white/75">{currency}</span>
                 </ReviewCard>
+              ))}
+              <ReviewCard span="month" name={CONSULTATION_TIERS.deep.name} kind="1-month Time-Saver Review" bestFor="Best for the full monthly picture." points={FULL_PICTURE_POINTS}>
+                <span className="text-2xl lg:text-3xl">Price on request</span>
+              </ReviewCard>
+            </div>
+            <p className="mt-6 max-w-4xl text-muted-foreground">The 1 day, 1 week or 1 month is the time we review, not a delivery date for your report. For the Full Picture, nothing is charged unless you accept the quote.</p>
+            <div className="mt-10 grid gap-8 border-t pt-10 lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-16">
+              <div id="build-credit" className="scroll-mt-24">
+                <h3 className="text-balance text-2xl font-extrabold leading-tight md:text-3xl">Build with us and your review fee comes off the price</h3>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">Go ahead within {CREDIT_PERIOD} of paying for your review and the fee is deducted from the build price, up to the full value of the build.</p>
               </div>
-              <p className="mt-3 text-center text-sm text-foreground/70">We review your work through short check-ins by email. The 1 day, 1 week or 1 month is the time we review, not a delivery date for your report. For the Full Picture, nothing is charged unless you accept the quote.</p>
-              <div id="build-credit" className="mt-4 scroll-mt-24 rounded-2xl border border-primary/30 bg-primary/5 p-4 text-center sm:p-5">
-                <h3 className="text-lg font-extrabold">Build with us and your review fee comes off the price.</h3>
-                <p className="mx-auto mt-1 max-w-3xl text-foreground/80">Go ahead within {CREDIT_PERIOD} of paying for your review and the fee is deducted from the build price, up to the full value of the build.</p>
-              </div>
-              <div className="mt-5 text-center">
-                <p className="text-foreground/80">Not sure which one is right? We'll help you choose on your free call.</p>
-                <BookCta placement="pricing" size="lg" className="mt-3 w-full sm:w-auto" />
-                <p className="mt-2 text-sm text-foreground/70">Free · No obligation</p>
+              <div>
+                <p className="text-lg font-semibold">Not sure which one is right? We'll help you choose on your free call.</p>
+                <BookCta placement="pricing" size="lg" className="mt-4 w-full sm:w-auto" />
               </div>
             </div>
           </div>
         </section>
 
-        <section id="book" aria-labelledby="book-heading" className={`${SECTION} border-y bg-secondary`}>
-          <div className={SPLIT}>
+        <section id="book" aria-labelledby="book-heading" className={`${SECTION} deep book-sky`}>
+          <div className={`${WRAP} grid gap-8 lg:grid-cols-[1fr_minmax(0,1.25fr)] lg:items-center lg:gap-16`}>
             <div>
-              <h2 id="book-heading" className={SECTION_HEADING}>Book your free introductory call</h2>
-              <p className="mt-3 text-foreground/80">15 minutes · Nothing to prepare. We'll email you a video link. Just click it to join.</p>
-              <div className="mt-5 hidden rounded-2xl border bg-card p-5 lg:block">
-                <div className="flex items-center gap-3">
-                  {/* His photo is at the top of the page. One picture of him per page, so this is the ELEVEX X. */}
-                  <img src="/elevex-x-small.webp" alt="" loading="lazy" decoding="async" className="size-12 shrink-0 object-contain" />
-                  <p className="text-[0.9375rem] leading-snug"><span className="font-extrabold">You'll speak with Noah Price</span><br />Lead Developer, ELEVEX</p>
-                </div>
-                <h3 className="mt-4 border-t pt-4 font-extrabold">What happens next</h3>
-                <ol className="mt-3 grid gap-3">
-                  {NEXT_STEPS.map((step, index) => (
-                    <li key={step} className="flex items-center gap-3 text-[0.9375rem]">
-                      <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-extrabold text-primary">{index + 1}</span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              <h2 id="book-heading" className={H2}>Book your free introductory call</h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/85 md:text-xl">15 minutes with Noah Price, our Lead Developer. By video, with nothing to prepare and no obligation.</p>
+              <ol className="mt-8 hidden border-t border-white/20 lg:block">
+                {NEXT_STEPS.map((step, index) => (
+                  <li key={step} className="flex items-baseline gap-5 border-b border-white/20 py-4 text-lg font-semibold">
+                    <span aria-hidden="true" className="text-2xl font-extrabold tabular-nums text-electric">{index + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <EmailOptionsLink placement="book" className="mt-2 text-base text-white/85 hover:text-electric lg:mt-5">Prefer email? Get your options by email.</EmailOptionsLink>
             </div>
             <CallBooking />
           </div>
         </section>
 
         <section id="about" aria-labelledby="about-heading" className={`${SECTION} bg-background`}>
-          <div className={WRAP}>
-            <div className="grid items-center gap-5 md:grid-cols-2 md:gap-10">
+          <div className={`${WRAP} grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center md:gap-14 lg:gap-20`}>
+            {/* The only picture of Noah on this page. Never add a second one. */}
+            <img src="/founder-blue.webp" alt="Noah Price, Lead Developer at ELEVEX" width={480} height={720} loading="lazy" decoding="async" className="order-2 aspect-[5/4] w-full rounded-[1.75rem] object-cover object-[50%_22%] md:order-none md:aspect-[4/5] md:object-[50%_35%]" />
+            <div className="contents md:block">
               <div>
-                <h2 id="about-heading" className={SECTION_HEADING}>Real people. Practical solutions.</h2>
-                <p className="mt-4 text-foreground/80">Technology should make running a business easier, not more complicated. We learn how your business works, suggest practical improvements and build the systems behind them.</p>
-                <figure className="mt-5 rounded-2xl border bg-card p-5">
-                  <blockquote className="text-lg font-bold leading-snug">“You'll deal directly with me, from our first call to the finished system.”</blockquote>
-                  <figcaption className="mt-3 text-[0.9375rem]"><span className="font-extrabold">Noah Price</span>, Lead Developer, ELEVEX</figcaption>
-                </figure>
+                <h2 id="about-heading" className={H2}>One person, start to finish</h2>
+                <p className={INTRO}>We learn how your business works, suggest practical improvements and build the systems behind them.</p>
               </div>
-              <div className="mx-auto w-full max-w-sm empty:hidden md:max-w-md">
-                <ClientOnly fallback={<div className="h-64 md:h-[22rem]" />}><Suspense fallback={<div className="h-64 md:h-[22rem]" />}><InteractivePhone interactive className="h-64 w-full md:h-[22rem]" /></Suspense></ClientOnly>
-              </div>
+              <figure className="order-3 md:mt-10 md:border-t md:pt-10">
+                <blockquote className="text-balance text-2xl font-extrabold leading-snug md:text-3xl">“You'll deal directly with me, from our first call to the finished system.”</blockquote>
+                <figcaption className="mt-4 text-lg text-muted-foreground"><strong className="font-extrabold text-foreground">Noah Price</strong>, Lead Developer, ELEVEX</figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-heading" className={`${SECTION} border-y bg-secondary`}>
-          <div className={WRAP}>
-            <h2 id="faq-heading" className={SECTION_HEADING}>Frequently asked questions</h2>
-            {/* The browser's own accordion: one open at a time, and every answer is in the page for search engines. */}
-            <div className="mt-5 grid items-start gap-y-3 md:grid-cols-2 md:gap-x-4">
-              {FAQ_COLUMNS.map((column, index) => (
-                <div key={index} className="grid gap-3">
-                  {column.map((item) => (
-                    <details key={item.q} name="faq" className="group rounded-2xl border bg-card px-4 sm:px-5">
-                      <summary className="flex min-h-14 cursor-pointer list-none md:min-h-[4.5rem] lg:min-h-14 items-center justify-between gap-4 py-3 hover:text-primary [&::-webkit-details-marker]:hidden">
-                        <h3 className="text-base font-bold leading-snug">{item.q}</h3>
-                        <ChevronDown className="size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
-                      </summary>
-                      <p className="pb-4 text-foreground/80">{item.a}</p>
-                    </details>
-                  ))}
-                </div>
+        <section aria-labelledby="more-heading" className="band py-11 md:py-20">
+          <div className={`${WRAP} grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_2.4fr]`}>
+            <h2 id="more-heading" className="text-balance text-2xl font-extrabold leading-tight md:text-4xl">More from ELEVEX</h2>
+            <ul className="grid gap-x-10 md:grid-cols-3">
+              {MORE.map((item) => (
+                <li key={item.name} className="border-t py-4 md:py-5">
+                  <a href={item.href} className="group flex items-start justify-between gap-4">
+                    <span><b className="block text-xl font-extrabold leading-snug group-hover:text-primary">{item.name}</b><span className="mt-1 block leading-snug text-muted-foreground md:text-lg md:leading-relaxed">{item.text}</span></span>
+                    <ArrowRight aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+                  </a>
+                </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-heading" className={`${SECTION} bg-background`}>
+          <div className={`${WRAP} grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.7fr]`}>
+            <h2 id="faq-heading" className={H2}>Questions people ask</h2>
+            {/* The browser's own accordion: one open at a time, and every answer is in the page for search engines. */}
+            <div className="border-t">
+              {FAQS.map((item) => (
+                <details key={item.q} name="faq" className="group border-b">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-4 hover:text-primary [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-lg font-bold leading-snug md:text-xl">{item.q}</h3>
+                    <Plus className="size-6 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <p className="max-w-3xl pb-6 text-lg leading-relaxed text-muted-foreground">{item.a}</p>
+                </details>
+              ))}
+              <LinkedDetails id="existing-client" summary={<h3 className="text-lg font-bold underline decoration-primary/40 underline-offset-4">Had your call? Get your options here.</h3>}>
+                <div className="max-w-2xl pb-4">
+                  <p className="text-muted-foreground">Enter your email address and we'll send your review options again.</p>
+                  <PersonalCallLink />
+                </div>
+              </LinkedDetails>
             </div>
           </div>
         </section>
 
-        <section id="consultation" aria-labelledby="email-heading" className={`${SECTION} bg-background`}>
-          <div className={`${WRAP} grid gap-4 lg:grid-cols-[21rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12`}>
+        <section id="start" aria-labelledby="start-heading" className="night ending">
+          <Night light="off" />
+          <div className={`${WRAP} grid gap-10 lg:grid-cols-[1fr_minmax(0,1.1fr)] lg:gap-16`}>
             <div>
-              <h2 id="email-heading" className={SECTION_HEADING}>Prefer email?</h2>
-              <p className="mt-3 text-foreground/80">Tell us what takes up your time and we'll email you the review options. No call needed.</p>
+              <h2 id="start-heading" className={H2}>Less time on admin. More time for what matters.</h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/85 md:text-xl">Let's discuss your business and find the right starting point.</p>
+              <BookCta placement="final" size="lg" className="mt-6 w-full sm:w-auto" />
             </div>
-            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div id="consultation" className="scroll-mt-24">
+              <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Prefer email?</h3>
+              <p className="mb-5 mt-2 text-lg leading-relaxed text-white/85">Tell us what takes up your time and we'll email you the review options. No call needed.</p>
               <EmailIntake {...(needId ? { needArea: NEEDS[needId].area } : {})} />
+              <p className="mt-4 text-sm leading-relaxed text-white/80">No logins or private business content needed. If you buy a review, your answers, check-ins and report are deleted 30 days after the report is delivered. Payment records are kept for as long as the law requires. <a href={mainLink("/privacy", "email-options")} className="underline underline-offset-4">Privacy Policy</a></p>
             </div>
-            <p className="text-sm text-foreground/70">No logins or private business content needed. If you buy a review, your answers, check-ins and report are deleted 30 days after the report is delivered. Payment records are kept for as long as the law requires. <a href={mainLink("/privacy", "email-options")} className="underline underline-offset-4">Privacy Policy</a></p>
-          </div>
-        </section>
-
-        <section id="start" aria-labelledby="start-heading" className="bg-navy py-9 text-center text-cloud md:py-11">
-          <div className={WRAP}>
-            <h2 id="start-heading" className="text-3xl font-extrabold leading-tight md:text-4xl">Less time on admin. More time for what matters.</h2>
-            <p className="mt-3 text-cloud/85">Let's discuss your business and find the right starting point.</p>
-            <BookCta placement="final" size="lg" className="mt-5 w-full sm:w-auto" />
-            <p className="mt-2 text-sm text-cloud/80">Free · No obligation</p>
-            <EmailOptionsLink placement="final" className="text-cloud/85 hover:text-electric">Get my options by email</EmailOptionsLink>
-          </div>
-        </section>
-
-        <section aria-labelledby="personal-link-heading" className="border-t bg-secondary py-2">
-          <div className={WRAP}>
-            <LinkedDetails id="existing-client" summary={<h2 id="personal-link-heading" className="text-base font-bold underline decoration-primary/40 underline-offset-4">Had your call? Get your options here.</h2>}>
-              <div className="max-w-2xl pb-4">
-                <p className="text-sm text-foreground/80">Enter your email address and we'll send your review options again.</p>
-                <PersonalCallLink />
-              </div>
-            </LinkedDetails>
           </div>
         </section>
       </main>
@@ -465,25 +383,55 @@ function AutomationConsultationPage() {
   );
 }
 
-/** The three options share one card, and their rows line up on wide screens. */
-function ReviewCard({ name, kind, bestFor, points, children }: { name: string; kind: string; bestFor: string; points: readonly string[]; children: ReactNode }) {
+/** One ELEVEX Place in the evening. At the top one room is still lit; at the end of the page that light goes out as you reach it. */
+function Night({ light, priority = false }: { light: "on" | "off"; priority?: boolean }) {
+  const end = useRef<HTMLImageElement>(null);
+  const [lit, setLit] = useState<boolean>();
+
+  useEffect(() => {
+    const picture = end.current;
+    if (!picture || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setLit(true);
+    let wait = 0;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      wait = window.setTimeout(() => setLit(false), 700);
+    }, { threshold: 0.6 });
+    observer.observe(picture);
+    return () => { observer.disconnect(); window.clearTimeout(wait); };
+  }, []);
+
+  const picture = (state: "on" | "off", alt: string, over = false) => (
+    <picture {...(alt ? {} : { "aria-hidden": true })}>
+      <source media="(max-width: 699px), (max-width: 1100px) and (orientation: portrait)" srcSet={`/night/office-${state}-phone.webp`} />
+      <img src={`/night/office-${state}.webp`} alt={alt} width={2400} height={992} decoding="async" {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} {...(over ? { ref: end, "data-lit": lit } : {})} className={`night-picture ${over ? "night-light" : ""}`} />
+    </picture>
+  );
+  if (light === "on") return picture("on", "A small brick office at night. Everyone has gone home except one person, still working in the only room with a light on.");
+  return <>{picture("off", "The same office at night, now with every light off")}{picture("on", "", true)}</>;
+}
+
+/** The three options share one card: a picture of the time we look at, then the price. */
+function ReviewCard({ span, name, kind, bestFor, points, children }: { span: "day" | "week" | "month"; name: string; kind: string; bestFor: string; points: readonly string[]; children: ReactNode }) {
   return (
-    <article className="rounded-2xl border bg-card p-4 md:row-span-5 md:grid md:grid-rows-subgrid lg:p-5">
-      <h3 className="text-xl font-extrabold">{name}</h3>
-      <p className="font-semibold text-primary">{kind}</p>
-      <p className="mt-1 text-foreground/80">{bestFor}</p>
-      <p className="mt-2 flex min-h-9 items-center gap-1.5 text-2xl font-extrabold tabular-nums">{children}</p>
-      <ul className="mt-3 grid content-start gap-2 border-t pt-3">
-        {points.map((point) => <Tick key={point}>{point}</Tick>)}
-      </ul>
+    <article className="division">
+      <div className="review-picture"><ReviewSpan span={span} /></div>
+      <div className="flex flex-1 flex-col p-5 md:p-6 lg:p-8">
+        <h3 className="text-2xl font-extrabold leading-tight lg:text-3xl">{name}</h3>
+        <p className="mt-1 font-bold text-electric">{kind}</p>
+        <p className="mt-4 flex min-h-11 flex-wrap items-baseline gap-x-2 text-4xl font-extrabold leading-none lg:text-5xl">{children}</p>
+        <p className="mt-3 hidden text-lg font-semibold md:block">{bestFor}</p>
+        <ul className="mt-3 grid gap-2 border-t md:mt-4 md:gap-2.5 border-white/20 pt-4 text-white/85">{points.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
+      </div>
     </article>
   );
 }
 
 function Tick({ children }: { children: string }) {
   return (
-    <li className="flex gap-2.5">
-      <Check className="mt-1 size-4 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
+    <li className="flex gap-3">
+      <Check className="mt-1 size-5 shrink-0 text-[var(--btn-ink)]" strokeWidth={3} aria-hidden="true" />
       {children}
     </li>
   );

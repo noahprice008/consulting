@@ -26,3 +26,12 @@
 - Call hours live in the n8n workflow "ELEVEX Consult: video call booking" (id 23RrzEnJxejEWdjb, "Decide" node): 08:00 to 24:00 Israel time, away 14:00 to 19:00 on Sunday, Tuesday and Thursday, 10 days ahead. The page then shows only 08:00 to 20:00 in the visitor's own zone (`LOCAL_HOURS` in src/lib/call-booking.ts). `BOOKING_WINDOW_DAYS` must match the workflow.
 - The header links, menu and footer match elevex.digital and the apps site (lists in src/lib/site-links.ts): change all three together. The header button stays the call booking.
 - Page copy says "we" and "us". "I" and "me" appear only inside a quote from Noah.
+
+## The look (29 Dec 2026)
+
+- The page shares its measures with elevex.digital and myoffice.elevex.digital: width `max-w-7xl`, the `H2` size, pill buttons, navy cards with a 1.75rem radius. The `.hero` rules in `styles.css` are the same in all three repos: change them together.
+- Neighbouring sections never share a colour: plain, `.band` (tinted) or `.deep` (navy).
+- The story is one light still on. `Night` in `routes/index.tsx` shows the office in the evening with one room lit; at the end of the page that light goes out. `day-scene.tsx` is the same desk through one day. Pictures are in `public/night`, rendered from the My Office 3D scene with `scripts/night` (it needs the myoffice dev server on port 4210).
+- One picture of Noah per page: `/founder-blue.webp`, beside his quote.
+- The sample review is always visible, so `sample_opened` now counts people who saw it, not clicks.
+- Keep these ids, adverts, emails and menus link to them: hero, hero-cta, how, pricing, build-credit, book, about, faq, consultation, start, existing-client.

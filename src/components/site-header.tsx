@@ -76,7 +76,7 @@ export function SiteHeader() {
     <>
     <AccessibilityApplier />
     <header className="fixed inset-x-0 top-0 z-50 border-b border-cloud/10 bg-navy/95 backdrop-blur">
-      <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
+      <div className="relative z-10 mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
         <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={pathname === "/" ? "#top" : "/"}
@@ -89,7 +89,7 @@ export function SiteHeader() {
             aria-label="ELEVEX, back to top"
             className="hidden border-l border-cloud/15 py-4 pl-2.5 text-xs font-extrabold uppercase leading-none tracking-[0.14em] text-electric transition-colors hover:text-cloud sm:inline-block lg:hidden xl:inline-block"
           >
-            Time-Saver Review
+            Consulting
           </a>
         </div>
 

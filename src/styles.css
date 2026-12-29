@@ -420,20 +420,6 @@ h1, h2, h3 { letter-spacing: -0.022em; }
 }
 .btn-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 16px 32px -14px color-mix(in oklab, var(--cta) 85%, transparent); }
 
-/* Light depth on the existing example cards: same size and place, a quieter lift on hover. */
-#examples li {
-  box-shadow: 0 10px 24px -20px color-mix(in oklab, var(--navy) 45%, transparent);
-  transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease;
-}
-#examples li:hover {
-  border-color: color-mix(in oklab, var(--primary) 28%, var(--border));
-  box-shadow: 0 18px 36px -22px color-mix(in oklab, var(--primary) 40%, transparent);
-  transform: translateY(-1px);
-}
-@media (prefers-reduced-motion: reduce) {
-  #examples li, #examples li:hover { transform: none; transition: none; }
-}
-
 /* Card rows that scroll sideways on a phone keep their edges clean. */
 .snap-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .snap-row::-webkit-scrollbar { display: none; }
@@ -478,3 +464,114 @@ h1, h2, h3 { letter-spacing: -0.022em; }
 
 /* The font joins f with l or i into one shape, which reads as a spelling mistake ("floor"). Keep the letters apart. */
 html, button, input, select, textarea { font-variant-ligatures: no-common-ligatures; }
+
+/* ------------------------------------------------------------------ *
+ * The shared ELEVEX look (29 Dec 2026): the same measures as elevex.digital and myoffice.elevex.digital
+ * ------------------------------------------------------------------ */
+
+/* Hero, the same rules on both ELEVEX sites (28 Dec 2026): the first screen of a computer holds the whole picture and every word.
+   The picture stands on the bottom edge at full width; the words start just under the header; their size follows the height of the window as well as its width. */
+.hero { --roof: 50vw; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; color: #fff; background: #191f3d; overflow: hidden; }
+.hero-words { width: 100%; margin-inline: auto; padding-top: 6.75rem; padding-bottom: calc(var(--roof) + 1.75rem); }
+.hero-words h1 { font-size: clamp(2rem, 9.6vw, 3.4rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.hero-words .hero-text { margin-top: 1rem; max-width: 36rem; font-size: 1.125rem; font-weight: 500; line-height: 1.6; }
+.hero-words .hero-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+@media (min-width: 700px) {
+  .hero { --roof: 21.5vw; --gap: clamp(1.1rem, 4.6svh, 3.5rem); }
+  .hero-words { padding-top: calc(4.5rem + var(--gap)); padding-bottom: calc(var(--roof) + 0.5rem); }
+  .hero-words h1 { font-size: clamp(2.4rem, min(4.7vw, 8.4svh), 5.4rem); }
+  .hero-words .hero-text { margin-top: clamp(0.6rem, 1.8svh, 1.25rem); max-width: 46rem; font-size: clamp(1.0625rem, min(1.4vw, 2.7svh), 1.35rem); line-height: 1.5; }
+  .hero-words .hero-links { margin-top: clamp(0.9rem, 2.8svh, 1.75rem); }
+}
+
+/* An outline button over a sky that changes colour all day. */
+.btn-outline.on-sky { --btn-ink: #fff; background: rgb(8 16 42 / 0.55); border-color: rgb(255 255 255 / 0.45); }
+.btn-outline.on-sky:hover { background: rgb(8 16 42 / 0.72); }
+/* Neighbouring sections never share a colour: plain, tinted (.band) or navy (.deep). */
+.band { background: oklch(0.95 0.012 255); --border: oklch(0.87 0.02 255); }
+.dark .band { background: var(--secondary); --border: rgb(255 255 255 / 0.14); }
+.deep { color: #fff; background: #0d1a35; }
+.deep, .night, .division { --btn-ink: var(--electric); --focus-ink: var(--electric); }
+.book-sky { background: linear-gradient(155deg, #0d1a35 20%, #17305f 60%, #1f4fae); }
+/* A white working card (the calendar, the email form) on a navy section. */
+.work-card { --btn-ink: var(--primary); --focus-ink: var(--primary); padding: 1.1rem; border-radius: 1.75rem; color: var(--card-foreground); background: var(--card); box-shadow: 0 34px 60px -34px rgb(3 8 24 / 80%); }
+.dark .work-card { box-shadow: 0 0 0 1px rgb(255 255 255 / 14%), 0 34px 60px -34px rgb(3 8 24 / 80%); }
+@media (min-width: 640px) { .work-card { padding: 2rem; } }
+
+/* One ELEVEX Place in the evening (public/night, made with scripts/night). The sky carries on above the picture in the same colours. */
+.night { color: #fff; background: #121932; }
+.night-picture { position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: auto; max-width: none; mask-image: linear-gradient(transparent, #000 18%); }
+.ending { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.25rem calc(62vw + 1rem); }
+@media (min-width: 700px) { .ending { padding-block: 7rem calc(24vw + 3rem); } }
+/* The light is still on until the visitor reaches the picture, then it goes out (Night in routes/index.tsx). */
+.night-light { opacity: 0; }
+.night-light[data-lit="true"] { opacity: 1; }
+.night-light[data-lit="false"] { animation: light-out 0.9s linear both; }
+@keyframes light-out { 0% { opacity: 1; } 25% { opacity: 0.3; } 40% { opacity: 0.85; } 100% { opacity: 0; } }
+/* A tablet held upright: the close-up picture and larger words, so the sky is not left empty. */
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero.night .hero-words { padding-top: 9rem; padding-bottom: calc(50vw + 2rem); }
+  .hero.night .hero-words h1 { font-size: 4.4rem; }
+  .hero.night .hero-text { font-size: 1.5rem; }
+  .ending { padding-bottom: 62vw; }
+}
+
+/* A dark card with a picture on top, the same as the divisions on elevex.digital. */
+.division { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.75rem; color: var(--cloud); background: #0b1630; box-shadow: 0 34px 60px -44px rgb(8 20 50 / 75%); }
+.dark .division { box-shadow: 0 0 0 1px rgb(255 255 255 / 14%); }
+.review-picture { height: 6rem; padding: 1rem 1.5rem; background: linear-gradient(155deg, #17305f, #1f4fae 75%, #2f7de0); }
+@media (min-width: 1024px) { .review-picture { height: 13rem; padding: 1.9rem 2rem; } }
+/* The time we look at (review-span.tsx): white is work, amber is time that could be saved. */
+.span { display: grid; gap: 0.35rem; height: 100%; }
+.span i { border-radius: 0.3rem; background: rgb(255 255 255 / 0.9); }
+.span i[data-save="true"] { background: #ffb547; }
+.span-day { grid-template-columns: repeat(10, 1fr); align-items: end; }
+.span-week { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); grid-auto-flow: column; gap: 0.35rem 0.6rem; }
+.span-month { grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); }
+
+/* The sample review: a report on a screen. Always light, like paper. */
+.report { position: relative; padding: 0.55rem; border-radius: 1.4rem; background: linear-gradient(#2a3246, #10151f 12%, #0a0d14); box-shadow: 0 0 0 1px rgb(255 255 255 / 22%), 0 50px 70px -45px rgb(8 20 50 / 80%); }
+.report::before { content: ""; position: absolute; left: 50%; top: 100%; width: 16%; height: 1.4rem; translate: -50% 0; background: linear-gradient(#05070b, #2b3448); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.report::after { content: ""; position: absolute; left: 50%; top: calc(100% + 1.4rem); width: 32%; height: 0.45rem; translate: -50% 0; border-radius: 0.5rem 0.5rem 0.2rem 0.2rem; background: linear-gradient(#4a5672, #1c2333); }
+.report-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.55rem 1.1rem; border-radius: 0.95rem 0.95rem 0 0; font-size: 0.9375rem; font-weight: 700; color: #fff; background: #1d4fd8; }
+.report-page { padding: 1.3rem 1.1rem 0.6rem; border-radius: 0 0 0.95rem 0.95rem; color: #0b1630; background: #fff; }
+@media (min-width: 768px) { .report { padding: 0.8rem; } .report-top { padding-inline: 2rem; } .report-page { padding: 2rem 2rem 1rem; } }
+
+/* One working day (day-scene.tsx). It stands still while the page scrolls past; without script, or with less motion, the finished picture shows. */
+.day-stage { display: grid; gap: 1.5rem; align-content: center; width: 100%; max-width: 80rem; margin-inline: auto; padding: 4rem 1.25rem; }
+.day-scene h2, .day-scene li { animation: none; }
+.day-steps { margin-top: 1.25rem; }
+.day-step + .day-step { margin-top: 0.9rem; }
+.day-step { font-size: 1.125rem; line-height: 1.5; color: var(--muted-foreground); }
+.day-step b { display: block; font-size: 1.35rem; line-height: 1.3; color: var(--foreground); }
+.day-desk { position: relative; overflow: hidden; border-radius: 1.75rem; box-shadow: 0 34px 60px -44px rgb(8 20 50 / 75%); }
+.day-desk picture { position: absolute; inset: 0; }
+.day-desk img { width: 100%; height: 100%; object-fit: cover; }
+.day-evening { opacity: 0; }
+.day-jobs { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; padding: 5.5rem 0.8rem 0.8rem; }
+.day-job { display: grid; align-content: start; padding: 0.7rem 0.8rem 0.75rem; border-radius: 0.9rem; border-left: 0.35rem solid #e2554a; line-height: 1.3; color: #33415c; background: #fff; box-shadow: 0 18px 30px -16px rgb(3 8 24 / 65%); will-change: transform; transition: border-color 0.3s; }
+.day-job[data-done="true"] { border-color: #12804a; }
+.day-job h3 { font-size: 1rem; font-weight: 800; color: #0b1630; }
+.day-job p { grid-area: 2 / 1; margin-top: 0.2rem; font-size: 0.9375rem; transition: opacity 0.3s; }
+.day-mess i { display: block; font-style: normal; font-weight: 700; color: #b3362c; }
+.day-fix { font-weight: 600; color: #0f6b3e; }
+.day-job[data-done="true"] .day-mess, .day-job[data-done="false"] .day-fix { opacity: 0; }
+@media (min-width: 700px) { .day-jobs { grid-template-columns: repeat(3, 1fr); padding: 16rem 1.25rem 1.25rem; } }
+@media (min-width: 1024px) {
+  .day-stage { grid-template-columns: minmax(18rem, 0.6fr) 1fr; align-items: center; gap: 4rem; padding: 6rem 2rem; }
+  .day-steps { margin-top: 2rem; } .day-step { font-size: 1.1875rem; } .day-step b { font-size: 1.6rem; }
+  .day-jobs { gap: 1.1rem; min-height: min(34rem, 72svh); align-content: end; padding: 1.5rem; }
+  .day-job { padding: 1rem 1.1rem 1.1rem; }
+  .day-job h3 { font-size: 1.1875rem; } .day-job p { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .day-scene[data-live] { height: 300svh; }
+  .day-scene[data-live] .day-stage { position: sticky; top: 0; height: 100svh; padding-block: 5.5rem 1.5rem; }
+  .day-scene[data-live] .day-step { opacity: 0.38; transition: opacity 0.35s; }
+  .day-scene[data-live] .day-step[data-on="true"] { opacity: 1; }
+  @media (max-width: 1023px) {
+    .day-scene[data-live] { height: 190svh; }
+    .day-scene[data-live] .day-steps { display: grid; }
+    .day-scene[data-live] .day-step { grid-area: 1 / 1; margin: 0; opacity: 0; }
+  }
+}

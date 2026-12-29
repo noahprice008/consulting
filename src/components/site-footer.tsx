@@ -44,7 +44,7 @@ export function SiteFooter() {
   const m = (path: string, hash = "") => mainLink(path, "footer", hash);
   return (
     <footer id="contact" className="relative overflow-hidden bg-navy text-cloud">
-      <div className="relative z-10 mx-auto max-w-6xl border-t border-cloud/10 px-5 py-12 md:py-14 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl border-t border-cloud/10 px-5 py-12 md:py-14 lg:px-8">
         <div className="grid md:grid-cols-3 md:gap-8 xl:grid-cols-6">
           <div className="mb-6 md:mb-0">
             <a href={m("/")} aria-label="ELEVEX main site" className="inline-flex min-h-11 items-center hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric">

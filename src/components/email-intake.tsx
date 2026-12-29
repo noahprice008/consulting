@@ -176,7 +176,7 @@ export function EmailIntake({ needArea }: { needArea?: string }) {
         role="status"
         aria-labelledby="confirmation-heading"
         tabIndex={-1}
-        className="scroll-mt-24 rounded-2xl border border-primary/25 bg-card p-6 text-card-foreground md:p-8"
+        className="work-card scroll-mt-24"
       >
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-6" strokeWidth={2.5} aria-hidden="true" />
@@ -209,7 +209,7 @@ export function EmailIntake({ needArea }: { needArea?: string }) {
   const legend = "text-sm font-bold";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative rounded-2xl border bg-card p-4 text-card-foreground sm:p-6">
+    <form onSubmit={handleSubmit} noValidate className="work-card relative">
       <fieldset aria-describedby={errors.areas ? "areas-error" : undefined}>
         <legend className="text-lg font-extrabold">What takes up your time?</legend>
         <p className="mt-1 text-sm text-muted-foreground">Select all that apply.</p>

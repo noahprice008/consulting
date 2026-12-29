@@ -1,0 +1,1 @@
+echo "$2" | python3 -c "import json,sys;d=eval(sys.stdin.read());d['out']='/home/claude/night/$1.png';json.dump(d,open('/home/claude/night/jobs/$1.tmp','w'))"; mv jobs/$1.tmp jobs/$1.json; rm -f $1.png; for i in $(seq 100); do [ -f $1.png ] && break; sleep 1; tail -1 s.log | grep -q ERR && break; done; sleep 1; tail -2 s.log | cut -c1-500

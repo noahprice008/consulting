@@ -230,7 +230,7 @@ export function CallBooking() {
   const when = (at: string) => `${callTime(at, zone, clock)} · ${zoneLabel(at, zone, home)}`;
 
   return (
-    <div ref={panel} tabIndex={-1} className="scroll-mt-24 rounded-2xl border bg-card p-4 text-card-foreground shadow-lg outline-none sm:p-6">
+    <div ref={panel} tabIndex={-1} className="work-card scroll-mt-24 outline-none">
       {step === 3 ? (
         <div role="status">
           <span className="flex size-11 items-center justify-center rounded-full bg-cta text-cta-foreground"><Check className="size-6" strokeWidth={2.5} aria-hidden="true" /></span>

@@ -104,7 +104,7 @@ export const Route = createFileRoute("/")({
 
 /* The same measures as elevex.digital and myoffice.elevex.digital. */
 const WRAP = "mx-auto max-w-7xl px-5 lg:px-8";
-const SECTION = "scroll-mt-[4.5rem] py-13 md:py-28";
+const SECTION = "scroll-mt-[4.5rem] py-11 md:py-28";
 const H2 = "text-balance text-3xl font-extrabold leading-[1.1] md:text-5xl";
 const INTRO = "mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl";
 
@@ -241,7 +241,7 @@ function AutomationConsultationPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-lg text-white/85">Already know what you need built? Tell us on the call. You may not need a review.</p>
+            <p className="mt-6 hidden text-lg text-white/85 md:block">Already know what you need built? Tell us on the call. You may not need a review.</p>
           </div>
         </section>
 
@@ -249,7 +249,7 @@ function AutomationConsultationPage() {
           <div className={`${WRAP} grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16`}>
             <div>
               <h2 id="deliver-heading" className={H2}>Find out what's worth automating first</h2>
-              <p className={INTRO}>A Time-Saver Review shows where your time goes and what could run itself. When you're ready, ELEVEX can build it for you.</p>
+              <p className={`${INTRO} hidden md:block`}>A Time-Saver Review shows where your time goes and what could run itself. When you're ready, ELEVEX can build it for you.</p>
               <ul className="mt-6 hidden gap-3 text-lg font-semibold md:grid">{DELIVERS.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
             </div>
             <SampleReview />
@@ -276,7 +276,8 @@ function AutomationConsultationPage() {
                 <h3 className="text-balance text-2xl font-extrabold leading-tight md:text-3xl">Build with us and your review fee comes off the price</h3>
                 <p className="mt-3 text-lg leading-relaxed text-muted-foreground">Go ahead within {CREDIT_PERIOD} of paying for your review and the fee is deducted from the build price, up to the full value of the build.</p>
               </div>
-              <div>
+              {/* Phones have the booking button at the bottom of the screen here. */}
+              <div className="hidden md:block">
                 <p className="text-lg font-semibold">Not sure which one is right? We'll help you choose on your free call.</p>
                 <BookCta placement="pricing" size="lg" className="mt-4 w-full sm:w-auto" />
               </div>
@@ -306,11 +307,11 @@ function AutomationConsultationPage() {
         <section id="about" aria-labelledby="about-heading" className={`${SECTION} bg-background`}>
           <div className={`${WRAP} grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center md:gap-14 lg:gap-20`}>
             {/* The only picture of Noah on this page. Never add a second one. */}
-            <img src="/founder-blue.webp" alt="Noah Price, Lead Developer at ELEVEX" width={480} height={720} loading="lazy" decoding="async" className="order-2 aspect-[5/4] w-full rounded-[1.75rem] object-cover object-[50%_22%] md:order-none md:aspect-[4/5] md:object-[50%_35%]" />
+            <img src="/founder-blue.webp" alt="Noah Price, Lead Developer at ELEVEX" width={480} height={720} loading="lazy" decoding="async" className="order-2 aspect-[4/3] w-full rounded-[1.75rem] object-cover object-[50%_22%] md:order-none md:aspect-[4/5] md:object-[50%_35%]" />
             <div className="contents md:block">
               <div>
                 <h2 id="about-heading" className={H2}>One person, start to finish</h2>
-                <p className={INTRO}>We learn how your business works, suggest practical improvements and build the systems behind them.</p>
+                <p className={`${INTRO} hidden md:block`}>We learn how your business works, suggest practical improvements and build the systems behind them.</p>
               </div>
               <figure className="order-3 md:mt-10 md:border-t md:pt-10">
                 <blockquote className="text-balance text-2xl font-extrabold leading-snug md:text-3xl">“You'll deal directly with me, from our first call to the finished system.”</blockquote>
@@ -325,9 +326,9 @@ function AutomationConsultationPage() {
             <h2 id="more-heading" className="text-balance text-2xl font-extrabold leading-tight md:text-4xl">More from ELEVEX</h2>
             <ul className="grid gap-x-10 md:grid-cols-3">
               {MORE.map((item) => (
-                <li key={item.name} className="border-t py-4 md:py-5">
+                <li key={item.name} className="border-t py-3.5 md:py-5">
                   <a href={item.href} className="group flex items-start justify-between gap-4">
-                    <span><b className="block text-xl font-extrabold leading-snug group-hover:text-primary">{item.name}</b><span className="mt-1 block leading-snug text-muted-foreground md:text-lg md:leading-relaxed">{item.text}</span></span>
+                    <span><b className="block text-xl font-extrabold leading-snug group-hover:text-primary">{item.name}</b><span className="mt-1 hidden leading-snug text-muted-foreground md:block md:text-lg md:leading-relaxed">{item.text}</span></span>
                     <ArrowRight aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
                   </a>
                 </li>
@@ -368,18 +369,43 @@ function AutomationConsultationPage() {
               <p className="mt-4 text-lg leading-relaxed text-white/85 md:text-xl">Let's discuss your business and find the right starting point.</p>
               <BookCta placement="final" size="lg" className="mt-6 w-full sm:w-auto" />
             </div>
-            <div id="consultation" className="scroll-mt-24">
-              <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">Prefer email?</h3>
+            <FoldedOnPhones id="consultation" title="Prefer email?">
               <p className="mb-5 mt-2 text-lg leading-relaxed text-white/85">Tell us what takes up your time and we'll email you the review options. No call needed.</p>
               <EmailIntake {...(needId ? { needArea: NEEDS[needId].area } : {})} />
               <p className="mt-4 text-sm leading-relaxed text-white/80">No logins or private business content needed. If you buy a review, your answers, check-ins and report are deleted 30 days after the report is delivered. Payment records are kept for as long as the law requires. <a href={mainLink("/privacy", "email-options")} className="underline underline-offset-4">Privacy Policy</a></p>
-            </div>
+            </FoldedOnPhones>
           </div>
         </section>
       </main>
       <StickyStart />
       <SiteFooter />
     </>
+  );
+}
+
+/** The email form: open on computers, one tap on phones. Any link to it, or an address ending in it, opens it. */
+function FoldedOnPhones({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    if (!wide && window.location.hash !== `#${id}`) setOpen(false);
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link?.hash === `#${id}`) setOpen(true);
+    };
+    const onHash = () => { if (window.location.hash === `#${id}`) setOpen(true); };
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("hashchange", onHash);
+    return () => { document.removeEventListener("click", onClick, true); window.removeEventListener("hashchange", onHash); };
+  }, [id]);
+  return (
+    <details id={id} open={open} onToggle={(event) => setOpen(event.currentTarget.open)} className="group scroll-mt-24 border-t border-white/20 pt-3 lg:border-0 lg:pt-0">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 lg:pointer-events-none [&::-webkit-details-marker]:hidden">
+        <h3 className="text-2xl font-extrabold leading-tight md:text-3xl">{title}</h3>
+        <Plus aria-hidden="true" className="size-7 text-electric transition-transform group-open:rotate-45 lg:hidden" />
+      </summary>
+      {children}
+    </details>
   );
 }
 
@@ -422,7 +448,11 @@ function ReviewCard({ span, name, kind, bestFor, points, children }: { span: "da
         <p className="mt-1 font-bold text-electric">{kind}</p>
         <p className="mt-4 flex min-h-11 flex-wrap items-baseline gap-x-2 text-4xl font-extrabold leading-none lg:text-5xl">{children}</p>
         <p className="mt-3 hidden text-lg font-semibold md:block">{bestFor}</p>
-        <ul className="mt-3 grid gap-2 border-t md:mt-4 md:gap-2.5 border-white/20 pt-4 text-white/85">{points.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
+        <ul className="mt-4 hidden gap-2.5 border-t border-white/20 pt-4 text-white/85 md:grid">{points.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
+        <details className="group mt-3 border-t border-white/20 md:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between pt-1 font-bold [&::-webkit-details-marker]:hidden">What you get<Plus aria-hidden="true" className="size-5 text-electric transition-transform group-open:rotate-45" /></summary>
+          <ul className="grid gap-2 pb-1 text-white/85">{points.map((point) => <Tick key={point}>{point}</Tick>)}</ul>
+        </details>
       </div>
     </article>
   );

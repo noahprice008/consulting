@@ -26,17 +26,17 @@ export function SampleReview() {
           </div>
           <ol className="mt-5 md:mt-7">
             {IDEAS.map((idea, index) => (
-              <li key={idea.title} className="grid gap-x-8 gap-y-1 border-t border-[#d5deeb] py-4 md:grid-cols-[1fr_9.5rem] md:py-5">
+              <li key={idea.title} className="grid gap-x-8 gap-y-1 border-t border-[#d5deeb] py-3 md:grid-cols-[1fr_9.5rem] md:py-5">
                 <h4 className="text-lg md:col-start-1 md:row-start-1 font-extrabold leading-snug">{index + 1}. {idea.title}</h4>
                 <p className="font-bold text-[#1d4fd8] md:col-start-2 md:row-start-1 md:text-right">{idea.hours} hours a week</p>
-                <p className="text-[#3d4a63] md:col-span-2"><span className="hidden md:inline"><b>Today:</b> {idea.now} </span><b>The fix:</b> {idea.fix}</p>
+                <p className="hidden text-[#3d4a63] md:col-span-2 md:block"><span className="hidden md:inline"><b>Today:</b> {idea.now} </span><b>The fix:</b> {idea.fix}</p>
                 <span aria-hidden="true" className="mt-1.5 hidden h-2 md:block overflow-hidden rounded-full bg-[#e3eaf5] md:col-span-2"><span className="block h-full rounded-full bg-[#2f7de0]" style={{ width: `${(idea.hours / TOTAL) * 200}%` }} /></span>
               </li>
             ))}
           </ol>
         </div>
       </div>
-      <p className="mt-12 text-center text-sm text-muted-foreground md:mt-16">The times are made up to show the format. Your review is based on how your own business works.</p>
+      <p className="mt-10 text-center text-sm text-muted-foreground md:mt-16">The times are made up to show the format. Your review is based on how your own business works.</p>
     </div>
   );
 }

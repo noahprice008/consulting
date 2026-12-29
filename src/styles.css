@@ -501,7 +501,7 @@ html, button, input, select, textarea { font-variant-ligatures: no-common-ligatu
 /* One ELEVEX Place in the evening (public/night, made with scripts/night). The sky carries on above the picture in the same colours. */
 .night { color: #fff; background: #121932; }
 .night-picture { position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: auto; max-width: none; mask-image: linear-gradient(transparent, #000 18%); }
-.ending { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.25rem calc(62vw + 1rem); }
+.ending { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.25rem 56vw; }
 @media (min-width: 700px) { .ending { padding-block: 7rem calc(24vw + 3rem); } }
 /* The light is still on until the visitor reaches the picture, then it goes out (Night in routes/index.tsx). */
 .night-light { opacity: 0; }
@@ -519,7 +519,7 @@ html, button, input, select, textarea { font-variant-ligatures: no-common-ligatu
 /* A dark card with a picture on top, the same as the divisions on elevex.digital. */
 .division { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.75rem; color: var(--cloud); background: #0b1630; box-shadow: 0 34px 60px -44px rgb(8 20 50 / 75%); }
 .dark .division { box-shadow: 0 0 0 1px rgb(255 255 255 / 14%); }
-.review-picture { height: 6rem; padding: 1rem 1.5rem; background: linear-gradient(155deg, #17305f, #1f4fae 75%, #2f7de0); }
+.review-picture { height: 5rem; padding: 0.9rem 1.4rem; background: linear-gradient(155deg, #17305f, #1f4fae 75%, #2f7de0); }
 @media (min-width: 1024px) { .review-picture { height: 13rem; padding: 1.9rem 2rem; } }
 /* The time we look at (review-span.tsx): white is work, amber is time that could be saved. */
 .span { display: grid; gap: 0.35rem; height: 100%; }
@@ -570,7 +570,7 @@ html, button, input, select, textarea { font-variant-ligatures: no-common-ligatu
   .day-scene[data-live] .day-step { opacity: 0.38; transition: opacity 0.35s; }
   .day-scene[data-live] .day-step[data-on="true"] { opacity: 1; }
   @media (max-width: 1023px) {
-    .day-scene[data-live] { height: 190svh; }
+    .day-scene[data-live] { height: 145svh; }
     .day-scene[data-live] .day-steps { display: grid; }
     .day-scene[data-live] .day-step { grid-area: 1 / 1; margin: 0; opacity: 0; }
   }

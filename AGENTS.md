@@ -35,3 +35,4 @@
 - One picture of Noah per page: `/founder-blue.webp`, beside his quote.
 - The sample review is always visible, so `sample_opened` now counts people who saw it, not clicks.
 - Keep these ids, adverts, emails and menus link to them: hero, hero-cta, how, pricing, build-credit, book, about, faq, consultation, start, existing-client.
+- Phones (29 Dec 2026): keep the page near 11 screens (about 9,300 px at 375 wide). What each review includes and the email form are folded on phones; any link to `#consultation` opens the form.

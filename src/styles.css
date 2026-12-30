@@ -569,3 +569,22 @@ html, button, input, select, textarea { font-variant-ligatures: no-common-ligatu
   .day-picture { aspect-ratio: 2 / 1; }
   .day-job { padding: 0.85rem 0; } .day-job h3 { font-size: 1.1875rem; } .day-job p { font-size: 1.0625rem; }
 }
+
+/* The quote card, the same on elevex.digital, My Office and Consulting: change all three together (30 Dec 2026).
+   Narrow: the quote at full width, his picture and name under it. Wide: his whole picture fills the side of the card (14 by 21rem is its own shape, so it is never zoomed in). */
+.quote-box { container-type: inline-size; }
+.quote-box .quote-card { display: grid; grid-template: "quote quote" auto "face name" auto / auto 1fr; align-items: center; gap: 1.5rem 1rem; margin: 0; padding: 1.75rem; border-radius: 1.75rem; color: #0b1630; background: linear-gradient(150deg, #dbe8fb, #eef4fd); }
+.quote-box img { grid-area: face; width: 5rem; height: 6rem; max-width: none; border-radius: 1rem; box-shadow: none; object-fit: cover; object-position: 50% 30%; }
+.quote-box blockquote { grid-area: quote; margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.quote-box figcaption { grid-area: name; margin: 0; font-size: 1.0625rem; line-height: 1.4; color: #465675; }
+.quote-box strong { display: block; font-size: 1.1875rem; font-weight: 800; color: #0b1630; }
+@container (min-width: 520px) {
+  .quote-box .quote-card { position: relative; grid-template: "quote" auto "name" auto / 1fr; align-content: center; gap: 1.25rem; min-height: 21rem; padding: 2rem 2rem 2rem 16rem; overflow: hidden; }
+  .quote-box img { position: absolute; left: 0; top: 0; width: 14rem; height: 100%; border-radius: 0; }
+  .quote-box blockquote { font-size: 1.5rem; }
+}
+@container (min-width: 620px) { .quote-box blockquote { font-size: 1.8rem; } }
+@container (min-width: 720px) { .quote-box blockquote { font-size: 2rem; } }
+.dark .quote-box .quote-card { color: #fff; background: #14264d; }
+.dark .quote-box figcaption { color: #b8c4da; }
+.dark .quote-box strong { color: #fff; }

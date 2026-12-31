@@ -42,15 +42,15 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "travel-safety-watch",
-    icon: "/work/icons/travel-safety-watch.webp",
+    icon: "/work/icons/travel-safety-watch.webp?v=2",
     name: "Travel Safety Watch",
     kind: "Live app · built and run by ELEVEX",
     status: "live",
     url: "https://travelsafetywatch.com",
     slides: [
-      { src: "/work/screens/tsw-1.webp", alt: "Travel Safety Watch home screen" },
-      { src: "/work/screens/tsw-2.webp", alt: "Travel Safety Watch destination alerts" },
-      { src: "/work/screens/tsw-3.webp", alt: "Travel Safety Watch trip alerts" },
+      { src: "/work/screens/tsw-1.webp?v=2", alt: "Travel Safety Watch home screen with places to watch and one search box" },
+      { src: "/work/screens/tsw-2.webp?v=2", alt: "Travel Safety Watch live world map with day and night" },
+      { src: "/work/screens/tsw-3.webp?v=2", alt: "Travel Safety Watch page for Japan with official travel advice" },
     ],
     summary:
       "Travel informed. Weather warnings, official travel advice and local news for destinations worldwide — local-language reports translated and turned into calm, clear alerts for each trip.",
@@ -66,15 +66,15 @@ export const projects: Project[] = [
   },
   {
     id: "magen-alert",
-    icon: "/work/icons/magen-alert.webp",
+    icon: "/work/icons/magen-alert.webp?v=2",
     name: "Magen Alert",
     kind: "Live data platform · 24/7 automation",
     status: "live",
     url: "https://magenalert.com",
     slides: [
-      { src: "/work/screens/magen-1.webp", alt: "Magen Alert home screen with the global threat level" },
-      { src: "/work/screens/magen-2.webp", alt: "Magen Alert live alerts" },
-      { src: "/work/screens/magen-3.webp", alt: "Magen Alert alerts for your trips" },
+      { src: "/work/screens/magen-1.webp?v=2", alt: "Magen Alert home screen with the watchlist and location search" },
+      { src: "/work/screens/magen-2.webp?v=2", alt: "Magen Alert live world map with day and night" },
+      { src: "/work/screens/magen-3.webp?v=2", alt: "Magen Alert page for London with its current level and the last 7 days" },
     ],
     summary:
       "Real-time safety alerts for Jewish communities worldwide. It gathers reports from official sources and the news around the clock, checks them with AI, publishes them automatically and sends push alerts to people nearby.",
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     ],
     goodFor:
       "Any business that needs information collected, checked and sent to the right people automatically.",
-    accent: "#ef4444",
+    accent: "#2f6fe4",
     group: "live",
     stores: { google: "soon", apple: "soon" },
   },

@@ -72,9 +72,9 @@ export const projects: Project[] = [
     status: "live",
     url: "https://magenalert.com",
     slides: [
-      { src: "/work/screens/magen-1.webp?v=2", alt: "Magen Alert home screen with the watchlist and location search" },
-      { src: "/work/screens/magen-2.webp?v=2", alt: "Magen Alert live world map with day and night" },
-      { src: "/work/screens/magen-3.webp?v=2", alt: "Magen Alert page for London with its current level and the last 7 days" },
+      { src: "/work/screens/magen-1.webp?v=3", alt: "Magen Alert home screen with the watchlist and location search" },
+      { src: "/work/screens/magen-2.webp?v=3", alt: "Magen Alert live world map with day and night" },
+      { src: "/work/screens/magen-3.webp?v=3", alt: "Magen Alert page for London with its current level and the last 7 days" },
     ],
     summary:
       "Real-time safety alerts for Jewish communities worldwide. It gathers reports from official sources and the news around the clock, checks them with AI, publishes them automatically and sends push alerts to people nearby.",
